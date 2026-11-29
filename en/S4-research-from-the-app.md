@@ -1734,7 +1734,9 @@ research's terminal, even when it starts with a click in the app.
     actions of directions and of the queue. From research 1.36.0 the agent's work without a price in money can start
     without confirmation ([S4.5.5](#S4.5.5)); only a person turns this on: in the terminal, or from app 3.32.0 with
     research 1.37.0 after a confirmation in the app on the computer with the research ([S4.4.15](#S4.4.15)).
-  - On a phone there are no links; answers are given in the research on the computer ([S5](S5-phone.md)).
+  - On a phone there are no links; answers are given in the research on the computer ([S5](S5-phone.md)). From
+    research 1.38.0 (app 3.33.0) a device with the research in the Strom app starts the agent in the terminal on the
+    computer ([S5.13](S5-phone.md#S5.13)).
 - **Since:** app 3.4.0 (research 1.6.0)
 - **From app 3.22.0:** with research 1.26.0 directions ([S4.3.1](#S4.3.1)), work outside the directions by branches
   ([S4.3.2](#S4.3.2)) and a task's place in the queue ([S4.2](#S4.2)) go without the terminal.

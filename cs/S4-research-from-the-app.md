@@ -1569,7 +1569,9 @@ v terminálu výzkumu, i když to začne kliknutím v aplikaci.
     Práci agenta bez ceny v penězích jde od výzkumu 1.36.0 spouštět bez potvrzení ([S4.5.5](#S4.5.5)); tuto volbu
     zapíná jen člověk: v terminálu, nebo od aplikace 3.32.0 s výzkumem 1.37.0 po potvrzení v aplikaci na počítači
     s výzkumem ([S4.4.15](#S4.4.15)).
-  - Na telefonu odkazy nejsou; odpovídá se ve výzkumu na počítači ([S5](S5-phone.md)).
+  - Na telefonu odkazy nejsou; odpovídá se ve výzkumu na počítači ([S5](S5-phone.md)). Od výzkumu 1.38.0
+    (aplikace 3.33.0) spustí zařízení s výzkumem v aplikaci Strom agenta v terminálu na počítači
+    ([S5.13](S5-phone.md#S5.13)).
 - **Platí od:** aplikace 3.4.0 (výzkum 1.6.0)
 - **Od aplikace 3.22.0:** s výzkumem 1.26.0 jdou bez terminálu linie ([S4.3.1](#S4.3.1)), práce mimo linie po
   větvích

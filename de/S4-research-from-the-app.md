@@ -1850,7 +1850,9 @@ immer im Terminal der Forschung bestätigt, auch wenn es mit einem Klick in der 
     der Linien und der Warteschlange. Ab Forschung 1.36.0 kann die Arbeit des Agenten ohne Preis in Geld ohne
     Bestätigung starten ([S4.5.5](#S4.5.5)); das schaltet nur der Mensch ein: im Terminal, oder ab App 3.32.0 mit
     Forschung 1.37.0 nach einer Bestätigung in der App auf dem Computer mit der Forschung ([S4.4.15](#S4.4.15)).
-  - Auf dem Telefon gibt es keine Links; geantwortet wird in der Forschung am Computer ([S5](S5-phone.md)).
+  - Auf dem Telefon gibt es keine Links; geantwortet wird in der Forschung am Computer ([S5](S5-phone.md)). Ab
+    Forschung 1.38.0 (App 3.33.0) startet ein Gerät mit der Forschung in der Strom-App den Agenten im Terminal am
+    Computer ([S5.13](S5-phone.md#S5.13)).
 - **Gilt seit:** App 3.4.0 (Forschung 1.6.0)
 - **Ab App 3.22.0:** mit der Forschung 1.26.0 gehen ohne Terminal die Linien ([S4.3.1](#S4.3.1)), die Arbeit
   außerhalb der Linien nach Zweigen

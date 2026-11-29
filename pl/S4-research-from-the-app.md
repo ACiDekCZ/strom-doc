@@ -1707,7 +1707,9 @@ zawsze w terminalu badania, nawet gdy zaczyna się kliknięciem w aplikacji.
     linii i kolejki. Od badania 1.36.0 pracę agenta bez ceny w pieniądzach można uruchamiać bez potwierdzenia
     ([S4.5.5](#S4.5.5)); włącza to tylko człowiek: w terminalu albo od aplikacji 3.32.0 z badaniem 1.37.0 po
     potwierdzeniu w aplikacji na komputerze z badaniem ([S4.4.15](#S4.4.15)).
-  - Na telefonie linków nie ma; odpowiada się w badaniu na komputerze ([S5](S5-phone.md)).
+  - Na telefonie linków nie ma; odpowiada się w badaniu na komputerze ([S5](S5-phone.md)). Od badania 1.38.0
+    (aplikacja 3.33.0) urządzenie z badaniem w aplikacji Strom uruchamia agenta w terminalu na komputerze
+    ([S5.13](S5-phone.md#S5.13)).
 - **Obowiązuje od:** aplikacja 3.4.0 (badanie 1.6.0)
 - **Od aplikacji 3.22.0:** z badaniem 1.26.0 bez terminala działają linie ([S4.3.1](#S4.3.1)), praca poza liniami
   według gałęzi ([S4.3.2](#S4.3.2)) i miejsce zadania w kolejce ([S4.2](#S4.2)).
