@@ -241,7 +241,9 @@ jedno zařízení. Každé zařízení má v seznamu vlastní řádek a vlastní
 
 - **Hranice:**
   - v jednu chvíli platí jen jeden kód: dialog i terminál ukazují tentýž a nový nahradí nepoužitý; použitý nebo
-    prošlý kód zařízení odmítne („Tento kód už neplatí.“) a v dialogu je **Nový kód**;
+    prošlý kód zařízení odmítne („Tento kód už neplatí.“, „Kód platí 10 minut, jednou a jen ve stejné domácí
+    síti.“ a cesta „Na počítači s výzkumem: Výzkum → Další → Připojit zařízení… (při zapnutém propojení Zařízení)
+    → nový kód.“) a v dialogu je **Nový kód**;
   - nový kód je vždy kód pro aplikaci Strom; telefon spárovaný dřív se stránkou telefonu se jím spáruje s aplikací;
   - tajemství kódu se z adresy na zařízení hned odstraní a na počítač se neposílá; spárování nemá dobu platnosti
     (stránka telefonu 400 dní, [S5.2](#S5.2));
@@ -254,6 +256,8 @@ jedno zařízení. Každé zařízení má v seznamu vlastní řádek a vlastní
     a úpravy čekající v zařízení zůstanou ([S5.15](#S5.15));
   - **Ikona na ploše** dostane od zařízení vlastní kód (platí 24 h) a v seznamu je jako samostatný řádek u svého
     zařízení;
+  - ikona na ploše, která ještě spárovaná není, ukáže „Ikona na ploše ještě není spárovaná.“ a „Naskenovat QR kód
+    na počítači s výzkumem: Výzkum → Další → Připojit zařízení… (při zapnutém propojení Zařízení).“;
   - položku nabízí jen aplikace na počítači s výzkumem, s myší a ne v Safari (jako u telefonu, [S5.5](#S5.5));
     v terminálu `strom phone remove` odebere jen telefon spárovaný se stránkou telefonu.
 - **Ovládání:** aplikace na počítači: **Výzkum → Další → Připojit zařízení…** (se zapnutým propojením se položka
@@ -266,6 +270,8 @@ jedno zařízení. Každé zařízení má v seznamu vlastní řádek a vlastní
   zařízení** · terminál: `strom phone qr` (jen v terminálu člověka; `--address` pro jinou síť), `strom phone list`
   (telefony i zařízení s druhem).
 - **Platí od:** výzkum 1.38.0, aplikace 3.33.0
+
+<!-- zdroj 1129: app:00f4286a strings.ts phoneDevices.intro (agent ze zařízení v terminálu na počítači, souhlasy tady; spec 094 K3.15), device.codeBad, codeBadNote, codeBadHow, homeUnpaired, homeUnpairedHow, moved (Výzkum → Další → Připojit zařízení… / Zařízení) · src/ui/device-offline-ui.ts deviceDownKindOf otherAddress → moved · CHANGELOG.cs.md 3.33.0 -->
 
 <!-- zdroj: research:1.38.0 src/core/devices.ts PAIR_MS, devicePairCode, devicePairShown, USED_MS, NAME_MAX, DEVICE_CONNECTED_MS, HOME_MS · src/core/live.ts POST phone/pair, PUT/DELETE phone/devices/<id>, PHONE_RESTORE_MS · src/commands/phone.ts qr, list, remove · assets/lang/cs.json ui.phone.qr.devices · app:3.33.0 src/ui/research-actions-ui.ts (phone v r.more, přesun při chybě) · src/ui/phone-ui.ts phoneMenuItem, phoneAvailable, loadDeviceQr, PHONE_SILENT_MS, UNDO_MS · src/device/device-mode.ts codePairs · src/device/device-store.ts proposeDevice · strings.ts phoneDevices.*, device.codeBad, device.newToast · CHANGELOG 3.33.0, 1.38.0 -->
 
@@ -298,7 +304,8 @@ nálezy a linie. Strom se do telefonu stáhne, až se otevře.
 ## S5.12 Co jde ze zařízení a co jen na počítači
 
 Na zařízení jde číst vše, co výzkum v aplikaci ukazuje, a dělat úpravy člověka. Souhlasy, nastavení výzkumu
-a zakládání nové práce zůstávají na počítači. Co zařízení nesmí, výzkum odmítne a aplikace akci skryje („Jen na
+a zakládání nové práce zůstávají na počítači. Agenta jde spustit i ze zařízení; pracuje v terminálu na počítači
+([S5.13](#S5.13)). Co zařízení nesmí, výzkum odmítne a aplikace akci skryje („Jen na
 počítači s výzkumem.“).
 
 - **Hranice:**
@@ -321,7 +328,8 @@ počítači s výzkumem.“).
 
 Ze zařízení jde spustit agenta: práci na frontě nebo linii, rozhovor, kroky míst, hledání v historii, rozhovor
 u úkolu, agenta u konfliktu a placenou opravu, která čte znovu. Agent ale vždy běží v terminálu na počítači;
-zařízení ho jen spustí a ukazuje, že běží.
+zařízení ho jen spustí a ukazuje, že běží. Úvod dialogu **Připojit zařízení** ([S5.10](#S5.10)): „Na zařízení jde vše
+jako tady; agent spuštěný odtamtud pracuje v terminálu na tomto počítači a souhlasy zůstávají tady.“
 
 - **Hranice:**
   - zařízení před startem ukáže otázku, kterou by položil terminál; jeho souhlas platí jednou, 10 minut, pro ten
@@ -337,6 +345,8 @@ zařízení ho jen spustí a ukazuje, že běží.
 - **Ovládání:** zařízení: **Spustit na počítači …** / **Otevřít na počítači …**, **Zpět**; zastavit jde v **Teď**
   (⋯ → **Zastavit běh**, **Nechat běžet**) nebo Ctrl-C v terminálu.
 - **Platí od:** výzkum 1.38.0, aplikace 3.33.0
+
+<!-- zdroj 1129: app:00f4286a strings.ts phoneDevices.intro (agent ze zařízení v terminálu na počítači, souhlasy tady; spec 094 K3.15), device.codeBad, codeBadNote, codeBadHow, homeUnpaired, homeUnpairedHow, moved (Výzkum → Další → Připojit zařízení… / Zařízení) · src/ui/device-offline-ui.ts deviceDownKindOf otherAddress → moved · CHANGELOG.cs.md 3.33.0 -->
 
 <!-- zdroj: research:1.38.0 src/commands/links.ts deviceLink, deviceMay · src/core/deviceagent.ts YES_MS, markAsking · src/core/device-gateway.ts agent.start (jen at.research) · assets/lang/cs.json ui.link.device.* · app:3.33.0 src/device/device-agent.ts DEVICE_AGENT_PROOF_MS · src/ui/device-agent-ui.ts · strings.ts deviceAgent.*, deviceResearch.stopText, live.stopRun · dirigent:spec/094 K3.15 -->
 
@@ -382,7 +392,8 @@ a odešlou se, až bude počítač dostupný; bez potvrzení se nic nezahodí.
     výzkumu; fotky a úpravy ve frontě zůstanou a odešlou se po novém spárování; strom s neodeslanými úpravami
     zůstane jen ke čtení, dokud se úpravy neuloží nebo nezahodí;
   - po změně adresy počítače je zařízení spárované na staré adrese odpárované („adresa počítače se změnila –
-    spárovat znovu“) a potřebuje nový QR kód.
+    spárovat znovu“) a potřebuje nový QR kód. Zařízení, které počítač zastihne na jiné adrese, napíše „Počítač … je teď na jiné adrese.
+    Na počítači: Výzkum → Další → Zařízení → nový QR kód.“
 - **Ovládání:** zařízení: **Zkusit znovu**; **Čeká na odeslání: … ›** → **Čeká v zařízení** → **Zahodit…**;
   **Uložit fotky do zařízení**.
 - **Platí od:** výzkum 1.38.0, aplikace 3.33.0

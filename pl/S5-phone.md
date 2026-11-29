@@ -254,7 +254,9 @@ i rozparować można każde osobno.
 
 - **Granice:**
   - w danej chwili ważny jest tylko jeden kod: okno i terminal pokazują ten sam, a nowy zastępuje nieużyty; użyty lub
-    wygasły kod urządzenie odrzuca („Ten kod jest już nieważny.”), a w oknie jest **Nowy kod**;
+    wygasły kod urządzenie odrzuca („Ten kod jest już nieważny.”, „Kod jest ważny 10 minut, raz i tylko w tej samej sieci domowej.” i droga „Na
+    komputerze z badaniem: Badanie → Więcej → Połącz urządzenie… (przy włączonym połączeniu Urządzenia) → nowy
+    kod.”), a w oknie jest **Nowy kod**;
   - nowy kod jest zawsze kodem dla aplikacji Strom; telefon sparowany wcześniej ze stroną telefonu paruje się nim
     z aplikacją;
   - sekret kodu zostaje od razu usunięty z adresu na urządzeniu i nie jest wysyłany do komputera; sparowanie nie ma
@@ -269,6 +271,9 @@ i rozparować można każde osobno.
     sparować ponownie; zdjęcia i zmiany czekające na urządzeniu zostają ([S5.15](#S5.15));
   - **Ikona na ekranie głównym** dostaje od urządzenia własny kod (ważny 24 h) i jest na liście osobnym wierszem przy
     swoim urządzeniu;
+  - ikona na ekranie głównym, która nie jest jeszcze sparowana, pokazuje „Ikona na ekranie głównym nie jest jeszcze
+    sparowana.” i „Zeskanować kod QR na komputerze z badaniem: Badanie → Więcej → Połącz urządzenie… (przy włączonym
+    połączeniu Urządzenia).”;
   - pozycję proponuje tylko aplikacja na komputerze z badaniem, z myszą i nie w Safari (jak przy telefonie,
     [S5.5](#S5.5)); w terminalu `strom phone remove` usuwa tylko telefon sparowany ze stroną telefonu.
 - **Obsługa:** aplikacja na komputerze: **Badanie → Więcej → Połącz urządzenie…** (przy włączonym połączeniu pozycja
@@ -281,6 +286,8 @@ i rozparować można każde osobno.
   adres do przeglądarki; **Połączenie… → Zmień nazwę**, **Odłącz to urządzenie** · terminal: `strom phone qr` (tylko
   w terminalu człowieka; `--address` dla innej sieci), `strom phone list` (telefony i urządzenia z rodzajem).
 - **Obowiązuje od:** badanie 1.38.0, aplikacja 3.33.0
+
+<!-- zdroj 1129: app:00f4286a strings.ts phoneDevices.intro (agent ze zařízení v terminálu na počítači, souhlasy tady; spec 094 K3.15), device.codeBad, codeBadNote, codeBadHow, homeUnpaired, homeUnpairedHow, moved (Výzkum → Další → Připojit zařízení… / Zařízení) · src/ui/device-offline-ui.ts deviceDownKindOf otherAddress → moved · CHANGELOG.cs.md 3.33.0 -->
 
 <!-- zdroj: research:1.38.0 src/core/devices.ts PAIR_MS, devicePairCode, devicePairShown, USED_MS, NAME_MAX, DEVICE_CONNECTED_MS, HOME_MS · src/core/live.ts POST phone/pair, PUT/DELETE phone/devices/<id>, PHONE_RESTORE_MS · src/commands/phone.ts qr, list, remove · assets/lang/cs.json ui.phone.qr.devices · app:3.33.0 src/ui/research-actions-ui.ts (phone v r.more, přesun při chybě) · src/ui/phone-ui.ts phoneMenuItem, phoneAvailable, loadDeviceQr, PHONE_SILENT_MS, UNDO_MS · src/device/device-mode.ts codePairs · src/device/device-store.ts proposeDevice · strings.ts phoneDevices.*, device.codeBad, device.newToast · CHANGELOG 3.33.0, 1.38.0 -->
 
@@ -313,7 +320,8 @@ człowieka, znaleziska i linie. Drzewo pobiera się do telefonu dopiero po jego 
 ## S5.12 Co można z urządzenia, a co tylko na komputerze
 
 Na urządzeniu można czytać wszystko, co badanie pokazuje w aplikacji, i robić zmiany człowieka. Zgody, ustawienia
-badania i rozpoczynanie nowej pracy zostają na komputerze. Czego urządzeniu nie wolno, badanie odrzuca, a aplikacja
+badania i rozpoczynanie nowej pracy zostają na komputerze. Agenta można uruchomić także z urządzenia; pracuje w terminalu
+na komputerze ([S5.13](#S5.13)). Czego urządzeniu nie wolno, badanie odrzuca, a aplikacja
 ukrywa działanie („Tylko na komputerze z badaniem.”).
 
 - **Granice:**
@@ -337,7 +345,8 @@ ukrywa działanie („Tylko na komputerze z badaniem.”).
 
 Z urządzenia można uruchomić agenta: pracę nad kolejką lub linią, rozmowę, kroki dla miejsc, szukanie w historii,
 rozmowę o zadaniu, agenta przy sprzeczności i płatną poprawkę, która czyta ponownie. Agent zawsze jednak działa
-w terminalu na komputerze; urządzenie tylko go uruchamia i pokazuje, że działa.
+w terminalu na komputerze; urządzenie tylko go uruchamia i pokazuje, że działa. Wstęp okna **Połącz urządzenie** ([S5.10](#S5.10)): „Tam
+działa wszystko jak tutaj; agent uruchomiony stamtąd pracuje w terminalu na tym komputerze, a zgody zostają tutaj.”
 
 - **Granice:**
   - urządzenie przed startem pokazuje pytanie, które zadałby terminal; jego zgoda obowiązuje raz, 10 minut, dla tego
@@ -353,6 +362,8 @@ w terminalu na komputerze; urządzenie tylko go uruchamia i pokazuje, że dział
 - **Obsługa:** urządzenie: **Uruchom na komputerze …** / **Otwórz na komputerze …**, **Wstecz**; zatrzymać można
   w **Teraz** (⋯ → **Zatrzymaj przebieg**, **Niech działa dalej**) lub Ctrl-C w terminalu.
 - **Obowiązuje od:** badanie 1.38.0, aplikacja 3.33.0
+
+<!-- zdroj 1129: app:00f4286a strings.ts phoneDevices.intro (agent ze zařízení v terminálu na počítači, souhlasy tady; spec 094 K3.15), device.codeBad, codeBadNote, codeBadHow, homeUnpaired, homeUnpairedHow, moved (Výzkum → Další → Připojit zařízení… / Zařízení) · src/ui/device-offline-ui.ts deviceDownKindOf otherAddress → moved · CHANGELOG.cs.md 3.33.0 -->
 
 <!-- zdroj: research:1.38.0 src/commands/links.ts deviceLink, deviceMay · src/core/deviceagent.ts YES_MS, markAsking · src/core/device-gateway.ts agent.start (jen at.research) · assets/lang/cs.json ui.link.device.* · app:3.33.0 src/device/device-agent.ts DEVICE_AGENT_PROOF_MS · src/ui/device-agent-ui.ts · strings.ts deviceAgent.*, deviceResearch.stopText, live.stopRun · dirigent:spec/094 K3.15 -->
 
@@ -400,7 +411,8 @@ urządzeniu i wyślą się, gdy komputer będzie dostępny; bez potwierdzenia ni
     i stan badania; zdjęcia i zmiany w kolejce zostają i wyślą się po nowym sparowaniu; drzewo z niewysłanymi
     zmianami zostaje tylko do odczytu, dopóki zmiany nie zostaną zapisane lub odrzucone;
   - po zmianie adresu komputera urządzenie sparowane pod starym adresem jest rozparowane („adres komputera się
-    zmienił – sparować ponownie”) i potrzebuje nowego kodu QR.
+    zmienił – sparować ponownie”) i potrzebuje nowego kodu QR. Urządzenie, które zastaje komputer pod innym adresem, pisze „Komputer … ma teraz
+    inny adres. Na komputerze: Badanie → Więcej → Urządzenia → nowy kod QR.”
 - **Obsługa:** urządzenie: **Spróbuj ponownie**; **Czeka na wysłanie: … ›** → **Czeka na tym urządzeniu** →
   **Odrzuć…**; **Zapisz zdjęcia na urządzeniu**.
 - **Obowiązuje od:** badanie 1.38.0, aplikacja 3.33.0

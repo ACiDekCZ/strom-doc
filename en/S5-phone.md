@@ -257,8 +257,9 @@ and unpaired on its own.
 
 - **Limits:**
   - only one code is valid at a time: the dialog and the terminal show the same one and a new one replaces an unused
-    one; a used or expired code is refused by the device ("This code is no longer valid.") and the dialog has
-    **New code**;
+    one; a used or expired code is refused by the device ("This code is no longer valid.", "A code is valid for 10 minutes, once, and only on the same home network." and
+    the way "On the computer with the research: Research → Other actions → Connect a device… (with the connection on:
+    Devices) → new code.") and the dialog has **New code**;
   - a new code is always a code for the Strom app; a phone paired earlier with the phone's page pairs with the app
     by it;
   - the code's secret is removed from the address on the device at once and is not sent to the computer; a pairing
@@ -273,6 +274,8 @@ and unpaired on its own.
     paired again; photos and edits waiting on the device stay there ([S5.15](#S5.15));
   - a **Home-screen icon** gets its own code from the device (valid for 24 h) and is a row of its own in the list,
     under its device;
+  - a home-screen icon that is not paired yet shows "The home-screen icon is not paired yet." and "Scan the QR code on
+    the computer with the research: Research → Other actions → Connect a device… (with the connection on: Devices).";
   - the item is offered only by the app on the computer with the research, with a mouse and not in Safari (as for
     the phone, [S5.5](#S5.5)); in the terminal `strom phone remove` removes only a phone paired with the phone's
     page.
@@ -286,6 +289,8 @@ and unpaired on its own.
   **Disconnect this device** · terminal: `strom phone qr` (only in a person's terminal; `--address` for another
   network), `strom phone list` (phones and devices with their kind).
 - **Since:** research 1.38.0, app 3.33.0
+
+<!-- zdroj 1129: app:00f4286a strings.ts phoneDevices.intro (agent ze zařízení v terminálu na počítači, souhlasy tady; spec 094 K3.15), device.codeBad, codeBadNote, codeBadHow, homeUnpaired, homeUnpairedHow, moved (Výzkum → Další → Připojit zařízení… / Zařízení) · src/ui/device-offline-ui.ts deviceDownKindOf otherAddress → moved · CHANGELOG.cs.md 3.33.0 -->
 
 <!-- zdroj: research:1.38.0 src/core/devices.ts PAIR_MS, devicePairCode, devicePairShown, USED_MS, NAME_MAX, DEVICE_CONNECTED_MS, HOME_MS · src/core/live.ts POST phone/pair, PUT/DELETE phone/devices/<id>, PHONE_RESTORE_MS · src/commands/phone.ts qr, list, remove · assets/lang/cs.json ui.phone.qr.devices · app:3.33.0 src/ui/research-actions-ui.ts (phone v r.more, přesun při chybě) · src/ui/phone-ui.ts phoneMenuItem, phoneAvailable, loadDeviceQr, PHONE_SILENT_MS, UNDO_MS · src/device/device-mode.ts codePairs · src/device/device-store.ts proposeDevice · strings.ts phoneDevices.*, device.codeBad, device.newToast · CHANGELOG 3.33.0, 1.38.0 -->
 
@@ -320,7 +325,8 @@ for a person, the finds and the lines. The tree is downloaded to the phone when 
 ## S5.12 What works from a device and what only on the computer
 
 On a device everything the research shows in the app can be read and a person's edits can be made. Consents, the
-research's settings and starting new work stay on the computer. What a device may not do is refused by the research
+research's settings and starting new work stay on the computer. An agent can be started from a device too; it works in the terminal on
+the computer ([S5.13](#S5.13)). What a device may not do is refused by the research
 and the app hides the action ("Only on the computer with the research.").
 
 - **Limits:**
@@ -344,7 +350,9 @@ and the app hides the action ("Only on the computer with the research.").
 
 An agent can be started from a device: work on the queue or a line, a conversation, the steps of places, a search in
 the history, a conversation about a task, the agent of a conflict and a paid fix that reads again. The agent,
-however, always runs in the terminal on the computer; the device only starts it and shows that it runs.
+however, always runs in the terminal on the computer; the device only starts it and shows that it runs. The intro of the dialog **Connect a device** ([S5.10](#S5.10)):
+"Everything works there as here; an agent started there works in the terminal on this computer, and approvals stay
+here."
 
 - **Limits:**
   - before the start the device shows the question the terminal would ask; its yes is valid once, for 10 minutes,
@@ -360,6 +368,8 @@ however, always runs in the terminal on the computer; the device only starts it 
 - **Controls:** device: **Start on …** / **Open on …**, **Back**; it can be stopped in **Now** (⋯ → **Stop run**,
   **Keep running**) or with Ctrl-C in the terminal.
 - **Since:** research 1.38.0, app 3.33.0
+
+<!-- zdroj 1129: app:00f4286a strings.ts phoneDevices.intro (agent ze zařízení v terminálu na počítači, souhlasy tady; spec 094 K3.15), device.codeBad, codeBadNote, codeBadHow, homeUnpaired, homeUnpairedHow, moved (Výzkum → Další → Připojit zařízení… / Zařízení) · src/ui/device-offline-ui.ts deviceDownKindOf otherAddress → moved · CHANGELOG.cs.md 3.33.0 -->
 
 <!-- zdroj: research:1.38.0 src/commands/links.ts deviceLink, deviceMay · src/core/deviceagent.ts YES_MS, markAsking · src/core/device-gateway.ts agent.start (jen at.research) · assets/lang/cs.json ui.link.device.* · app:3.33.0 src/device/device-agent.ts DEVICE_AGENT_PROOF_MS · src/ui/device-agent-ui.ts · strings.ts deviceAgent.*, deviceResearch.stopText, live.stopRun · dirigent:spec/094 K3.15 -->
 
@@ -406,7 +416,8 @@ wait on the device and are sent when the computer is reachable; nothing is disca
     state of the research; the photos and edits in the queue stay and are sent after a new pairing; a tree with
     unsent edits stays read-only until the edits are saved or discarded;
   - after the computer's address changes, a device paired at the old address is unpaired ("computer’s address changed
-    – pair again") and needs a new QR code.
+    – pair again") and needs a new QR code. A device that reaches the computer at another address says "The computer … is now at
+    another address. On the computer: Research → Other actions → Devices → new QR code."
 - **Controls:** device: **Try again**; **Waiting to be sent: … ›** → **Waiting on this device** → **Discard…**;
   **Save photos to the device**.
 - **Since:** research 1.38.0, app 3.33.0

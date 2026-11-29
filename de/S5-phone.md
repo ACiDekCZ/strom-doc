@@ -279,8 +279,9 @@ umbenennen und trennen lässt sich jedes für sich.
 
 - **Grenzen:**
   - es gilt immer nur ein Code: Dialog und Terminal zeigen denselben, und ein neuer ersetzt einen unbenutzten; einen
-    benutzten oder abgelaufenen Code lehnt das Gerät ab („Dieser Code gilt nicht mehr.“), und im Dialog steht
-    **Neuer Code**;
+    benutzten oder abgelaufenen Code lehnt das Gerät ab („Dieser Code gilt nicht mehr.“, „Ein Code gilt 10 Minuten, einmal und nur im selben Heimnetz.“ und der Weg „Am
+    Computer mit der Forschung: Forschung → Weitere Aktionen → Gerät verbinden… (bei eingeschalteter Verbindung
+    Geräte) → neuer Code.“), und im Dialog steht **Neuer Code**;
   - ein neuer Code ist immer ein Code für die Strom-App; ein früher mit der Seite des Telefons gekoppeltes Telefon
     wird damit mit der App gekoppelt;
   - das Geheimnis des Codes wird auf dem Gerät sofort aus der Adresse entfernt und nicht an den Computer gesendet;
@@ -295,6 +296,9 @@ umbenennen und trennen lässt sich jedes für sich.
     muss das Gerät neu gekoppelt werden; auf dem Gerät wartende Fotos und Änderungen bleiben ([S5.15](#S5.15));
   - **Symbol auf dem Startbildschirm** bekommt vom Gerät einen eigenen Code (gilt 24 h) und steht in der Liste als
     eigene Zeile bei seinem Gerät;
+  - ein noch nicht gekoppeltes Symbol auf dem Startbildschirm zeigt „Das Symbol auf dem Startbildschirm ist noch nicht
+    gekoppelt.“ und „QR-Code am Computer mit der Forschung scannen: Forschung → Weitere Aktionen → Gerät verbinden…
+    (bei eingeschalteter Verbindung Geräte).“;
   - den Eintrag bietet nur die App am Computer mit der Forschung an, mit Maus und nicht in Safari (wie beim Telefon,
     [S5.5](#S5.5)); im Terminal entfernt `strom phone remove` nur ein mit der Seite des Telefons gekoppeltes Telefon.
 - **Bedienung:** App am Computer: **Forschung → Weitere Aktionen → Gerät verbinden…** (bei eingeschalteter Verbindung
@@ -308,6 +312,8 @@ umbenennen und trennen lässt sich jedes für sich.
   (nur im Terminal des Menschen; `--address` für ein anderes Netz), `strom phone list` (Telefone und Geräte mit ihrer
   Art).
 - **Gilt seit:** Forschung 1.38.0, App 3.33.0
+
+<!-- zdroj 1129: app:00f4286a strings.ts phoneDevices.intro (agent ze zařízení v terminálu na počítači, souhlasy tady; spec 094 K3.15), device.codeBad, codeBadNote, codeBadHow, homeUnpaired, homeUnpairedHow, moved (Výzkum → Další → Připojit zařízení… / Zařízení) · src/ui/device-offline-ui.ts deviceDownKindOf otherAddress → moved · CHANGELOG.cs.md 3.33.0 -->
 
 <!-- zdroj: research:1.38.0 src/core/devices.ts PAIR_MS, devicePairCode, devicePairShown, USED_MS, NAME_MAX, DEVICE_CONNECTED_MS, HOME_MS · src/core/live.ts POST phone/pair, PUT/DELETE phone/devices/<id>, PHONE_RESTORE_MS · src/commands/phone.ts qr, list, remove · assets/lang/cs.json ui.phone.qr.devices · app:3.33.0 src/ui/research-actions-ui.ts (phone v r.more, přesun při chybě) · src/ui/phone-ui.ts phoneMenuItem, phoneAvailable, loadDeviceQr, PHONE_SILENT_MS, UNDO_MS · src/device/device-mode.ts codePairs · src/device/device-store.ts proposeDevice · strings.ts phoneDevices.*, device.codeBad, device.newToast · CHANGELOG 3.33.0, 1.38.0 -->
 
@@ -342,7 +348,8 @@ was auf den Menschen wartet, Funde und Linien. Der Stammbaum wird erst auf das T
 ## S5.12 Was vom Gerät aus geht und was nur am Computer
 
 Auf dem Gerät lässt sich alles lesen, was die Forschung in der App zeigt, und es lassen sich Änderungen des Menschen
-vornehmen. Zustimmungen, Einstellungen der Forschung und das Anlegen neuer Arbeit bleiben am Computer. Was das Gerät
+vornehmen. Zustimmungen, Einstellungen der Forschung und das Anlegen neuer Arbeit bleiben am Computer. Ein Agent lässt sich auch vom Gerät starten; er arbeitet im
+Terminal am Computer ([S5.13](#S5.13)). Was das Gerät
 nicht darf, lehnt die Forschung ab, und die App blendet die Aktion aus („Nur auf dem Computer mit der Forschung.“).
 
 - **Grenzen:**
@@ -366,7 +373,9 @@ nicht darf, lehnt die Forschung ab, und die App blendet die Aktion aus („Nur a
 
 Vom Gerät aus lässt sich ein Agent starten: Arbeit an der Warteschlange oder an einer Linie, Gespräch, Schritte zu
 Orten, Suche in der Geschichte, Gespräch zu einer Aufgabe, Agent zu einem Widerspruch und die bezahlte Korrektur, die
-neu liest. Der Agent läuft aber immer im Terminal am Computer; das Gerät startet ihn nur und zeigt, dass er läuft.
+neu liest. Der Agent läuft aber immer im Terminal am Computer; das Gerät startet ihn nur und zeigt, dass er läuft. Die Einleitung des Dialogs **Gerät verbinden**
+([S5.10](#S5.10)): „Dort geht alles wie hier; ein dort gestarteter Agent arbeitet im Terminal auf diesem Computer,
+und Zustimmungen bleiben hier.“
 
 - **Grenzen:**
   - vor dem Start zeigt das Gerät die Frage, die das Terminal stellen würde; seine Zustimmung gilt einmal, 10 Minuten,
@@ -382,6 +391,8 @@ neu liest. Der Agent läuft aber immer im Terminal am Computer; das Gerät start
 - **Bedienung:** Gerät: **Auf … starten** / **Auf … öffnen**, **Zurück**; anhalten lässt er sich unter **Jetzt**
   (⋯ → **Lauf stoppen**, **Weiterlaufen lassen**) oder mit Strg-C im Terminal.
 - **Gilt seit:** Forschung 1.38.0, App 3.33.0
+
+<!-- zdroj 1129: app:00f4286a strings.ts phoneDevices.intro (agent ze zařízení v terminálu na počítači, souhlasy tady; spec 094 K3.15), device.codeBad, codeBadNote, codeBadHow, homeUnpaired, homeUnpairedHow, moved (Výzkum → Další → Připojit zařízení… / Zařízení) · src/ui/device-offline-ui.ts deviceDownKindOf otherAddress → moved · CHANGELOG.cs.md 3.33.0 -->
 
 <!-- zdroj: research:1.38.0 src/commands/links.ts deviceLink, deviceMay · src/core/deviceagent.ts YES_MS, markAsking · src/core/device-gateway.ts agent.start (jen at.research) · assets/lang/cs.json ui.link.device.* · app:3.33.0 src/device/device-agent.ts DEVICE_AGENT_PROOF_MS · src/ui/device-agent-ui.ts · strings.ts deviceAgent.*, deviceResearch.stopText, live.stopRun · dirigent:spec/094 K3.15 -->
 
@@ -435,7 +446,8 @@ verworfen.
     Koppeln gesendet; ein Stammbaum mit ungesendeten Änderungen bleibt nur zum Lesen, bis die Änderungen gespeichert
     oder verworfen sind;
   - nach einer Änderung der Adresse des Computers ist ein auf der alten Adresse gekoppeltes Gerät getrennt („Adresse
-    des Computers hat sich geändert – neu koppeln“) und braucht einen neuen QR-Code.
+    des Computers hat sich geändert – neu koppeln“) und braucht einen neuen QR-Code. Ein Gerät, das den Computer unter einer anderen Adresse erreicht, sagt „Der
+    Computer … hat jetzt eine andere Adresse. Am Computer: Forschung → Weitere Aktionen → Geräte → neuer QR-Code.“
 - **Bedienung:** Gerät: **Erneut versuchen**; **Wartet auf das Senden: … ›** → **Wartet auf diesem Gerät** →
   **Verwerfen…**; **Fotos auf dem Gerät speichern**.
 - **Gilt seit:** Forschung 1.38.0, App 3.33.0
