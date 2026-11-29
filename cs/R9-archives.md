@@ -108,7 +108,7 @@ Archiv s úrovní omezeno nebo neznámé otevře pro snímky jen svolení člov�
 | Způsob (terminál) | Text volby | Co agent smí |
 |---|---|---|
 | `--way slow` | Pomalu, lidským tempem | snímky přes stahovač, nejvýš jeden za 10 s a 120 za hodinu |
-| `--way browser` | Přes prohlížeč na tomto počítači | stahovač s cestou přes prohlížeč, nebo prohlížeč agenta po jednom snímku ([R9.5](#R9.5)) |
+| `--way browser` | Přes prohlížeč na tomto počítači | stahovač s cestou přes prohlížeč, nebo prohlížeč agenta snímek po snímku ([R9.5](#R9.5)) |
 | `--way manual` | Jen ručně – snímky se uloží do připravené složky | nic; snímky uloží člověk ([R9.6](#R9.6)) |
 
 - **Hlídá kód:**
@@ -123,6 +123,8 @@ Archiv s úrovní omezeno nebo neznámé otevře pro snímky jen svolení člov�
     odmítne a aplikace odkaz **Svolení…** nenabídne;
   - tempo člověka (10 s, 120 za hodinu) jde změnit v nastavení `archive.pace` nebo `strom allow host --pace
     --per-hour`. Tempo ze seznamu archivů je spodní mez: strom jde vždy pomaleji z obou.
+- **Od výzkumu 1.39.0:** prohlížeč agenta má vlastní tempo člověka (5 s, nejvýš 20 za sebou, 120 za hodinu), nastavení
+  `browser.pace` ([R9.5.3](#R9.5.3)); `archive.pace` platí pro stahovač.
 - **Hranice:** po rozhodnutí se vrátí do fronty úkoly čekající na tento archiv ve všech výzkumech na počítači. Při
   volbě **Jen ručně** čekají dál úkoly na ručně uložené snímky. Úkol, jehož snímky už leží ve složce, se nevrátí: snímky
   se převezmou ([R9.6](#R9.6)). Úkol **ověřit web** se neprobudí nikdy ([R6.2.2](R6-awaiting-action.md#R6.2.2)).
@@ -185,7 +187,7 @@ hlídá i vestavěný prohlížeč aplikace Claude ([R12.2](R12-where-the-agent-
 
 - **Hlídá kód (hook před otevřením stránky):**
   - archiv jen přes prohlížeč člověka a snímky archivu s omezením se otevřou jen se svolením **přes prohlížeč**,
-    po jedné stránce, tempem člověka. Zakázané cesty ze seznamu archivů zůstanou zavřené;
+    po jedné stránce, tempem člověka ([R9.5.3](#R9.5.3)). Zakázané cesty ze seznamu archivů zůstanou zavřené;
   - archiv zakázaný, web, který klienta stromu odmítl, cesta zakázaná v robots.txt, snímky jen ručně a most do
     aplikace Strom: odmítnuto;
   - každé otevření stránky se zapíše, počítá a zpomaluje spolu se staženími téhož webu (stejné meze jako
@@ -201,6 +203,8 @@ hlídá i vestavěný prohlížeč aplikace Claude ([R12.2](R12-where-the-agent-
   není (ověřeno 4. 11. 2026).
 - **Ovládání:** terminál: `strom doctor` (řádek **prohlížeč (Claude in Chrome)**), `strom agents use claude`.
 - **Platí od:** výzkum 1.27.0
+- **Od výzkumu 1.39.0:** stránka snímku, který strom dal prohlížeči agenta uložit (`strom media save`), se počítá jen do
+  hodiny archivu, ne do mezí sezení u webu ([R9.5.3](#R9.5.3)).
 
 <!-- zdroj: research:src/core/chromehook.ts:1-25 (navigate, page tools, what the hook cannot see) · src/core/webgate.ts browserGate · src/core/browser.ts CHROME_DENY · src/core/browserhelp.ts GUARDED_BROWSER_AGENTS · assets/lang/cs.json ui.doc.browser · CHANGELOG.cs.md 1.27.0 -->
 
@@ -270,7 +274,7 @@ hlídá i vestavěný prohlížeč aplikace Claude ([R12.2](R12-where-the-agent-
 <a id="R9.5"></a>
 ## R9.5 Snímek přes prohlížeč agenta
 
-Kde člověk archivu jen přes prohlížeč dal svolení **přes prohlížeč**, agent uloží snímky sám, po jednom: otevře
+Kde člověk archivu jen přes prohlížeč dal svolení **přes prohlížeč**, agent uloží snímky sám, snímek po snímku: otevře
 snímek v Chrome a uloží to, co ukazuje prohlížeč snímků archivu.
 
 - **Hlídá kód:**
@@ -327,6 +331,14 @@ snímek v Chrome a uloží to, co ukazuje prohlížeč snímků archivu.
   (`strom task wait --images` po `strom media save`): nedokončená uložení se zahodí a úkol je hned v **Co čeká**
   s jeho slovy. Úkol čekající na snímek, jehož stránku hlídání odmítlo (vyčerpaný limit webu), se s koncem sezení
   vrátí do fronty s poznámkou, které snímky zbývají.
+- **Od výzkumu 1.39.0 (rozsah):**
+  - snímky, které úkol potřebuje, i celý jejich rozsah (záznam přes víc stránek, ročník matriky), ukládá agent sám,
+    snímek po snímku, tempem, které hlídá strom ([R9.5.3](#R9.5.3)). Víc než 10 snímků: další volání hned po prvním;
+  - ručně je uloží člověk jen tehdy, když k archivu prohlížeč agenta nedosáhne. Žádný prohlížeč připojený nebo víc
+    prohlížečů jiného počítače: úkol čeká na prohlížeč agenta, ne na ruční uložení
+    ([R6.2.3](R6-awaiting-action.md#R6.2.3));
+  - **jen metodika:** nikdy celá kniha a nic do zásoby; stránku v knize agent hledá dál šetrně (rejstřík půlením,
+    záznam ±1).
 
 <!-- zdroj: research:a4a2f6c0 src/core/browser.ts SaveRecord, HELD_AFTER_MS 5000 · src/commands/media.ts heldSaves, heldLine (media add --inbox --waiting) · assets/lang/cs.json browser.wait.held · research:src/commands/media.ts:1206-1294 media save (browserGate, guarded browser, permission browser) · commit dadd91e7 (viewer paged on) · src/core/browserhelp.ts agentBrowserAdvice · src/agents/files.ts:80-95 · CHANGELOG.cs.md 1.27.0 · research:c6b6444d, dee0bb03 src/core/browser.ts VIEWER_HIDDEN_MS = 30_000, CAPTURE_JS (čekání jen na snímky kreslené karty, NOT_SHOWN, „the viewer's tiles did not all come in 30 s“, „the viewer was paged to another image … nothing saved“) · CHANGELOG.cs.md 1.31.0 · 1.33.0: research:7306f2a7 src/core/browser.ts researchMark (8 hex z id), waitFileBase (strom-<značka>-T…-NNNN), staré jméno jen podle SaveRecord.file · f6de01b7 src/commands/media.ts saveBookOf (kniha bez --recordset), tidyDownloads, TAKEN_KEEP_MS 14 dní · 903ce928 media add --inbox --waiting (zapisované stahování, STROM_DOWNLOAD_WAIT_MS, heldSaves dl.unfinished) · f5339b36 findViewer (OpenSeadragon v kódu stránky), hláška „strom cannot reach it … nothing saved“ · strom help media save · CHANGELOG.cs.md 1.33.0 · 1.37.0: research:66ef4451 src/commands/media.ts media save (--image seznam nebo rozsah, nejvýš 10, --at ke každému nebo {n}; skript pozná snímek podle adresy karty; neotevřená stránka není zadržená), agent strom-image-saver (model.cheap, delegate hook) · 81de7cdb, aae8f1aa src/core/waiting.ts savedByAgentNow, waitOnNow · 1c8a4380 (task wait --images po media save: uložení zahozena, čekání hned člověka) · src/core/ownsave.ts unsavedOwnWait, saveNeverOpened (návrat do fronty s koncem sezení) · CHANGELOG.cs.md 1.37.0 -->
 
@@ -412,6 +424,50 @@ snímku minuty a ukládání po 30 s skončí hláškou „the viewer's tiles di
 - **Platí od:** výzkum 1.32.0
 
 <!-- zdroj: research:75245c94 src/core/browser.ts TILE_WAIT_MIN_S 60, TILE_WAIT_MAX_S 600, TILE_WAIT_SUGGESTED_S 180, TILE_RECENT_MS 10_000, TILE_QUIET_MS 30_000, WAIT_CALL_MS 35_000, CAPTURE_JS ("the viewer's tiles did not all come in 30 s" + věta strom config set browser.tileWait 180; "last frame … s ago"), "strom-wait" · src/core/config.ts browser.tileWait (hidden, tree false, rozsah, hint config unset) · src/commands/media.ts:1686 media save · src/commands/connectors.ts:3152 viewerScript, takeOver (strom-wait nic nepřevezme) · test/cli/connector-mza.test.ts:303 (skryté do nastavení: config where, help config) · CHANGELOG.cs.md 1.32.0 · dirigent:prace/1112-vyzkum-dlazdice-pokrok/karta.md (OSD ~1 dlaždice na snímek; závěr 2: grafická akcelerace, chrome://gpu, neověřeno u reportéra) -->
+
+<a id="R9.5.3"></a>
+### R9.5.3 Tempo prohlížeče agenta
+
+Prohlížeč agenta otevírá stránky archivu jen přes prohlížeč člověka (se svolením **přes prohlížeč**) tempem člověka.
+Hlídá ho strom sám před každým otevřením stránky, ne jen pokyn agentovi.
+
+| Mez | Výchozí | Co znamená |
+|---|---|---|
+| odstup | 5 s | nejméně 5 s mezi dvěma stránkami archivu, ke každé pauze náhodně 0–40 % navíc (5–7 s) |
+| za sebou | 20, pak pauza 180 s | po 20 stránkách za sebou další až po 3 minutách; za sebou jsou stránky s odstupem kratším než ta pauza |
+| za hodinu | 120 | nejvýš 120 stránek archivu za hodinu; každý snímek je jedna stránka |
+
+- **Hlídá kód (hook před otevřením stránky):**
+  - meze platí pro každý archiv (web) zvlášť a počítají se na tomto počítači za všechna sezení i výzkumy dohromady;
+  - nikdy rychleji než tempo archivu ze seznamu archivů nebo z jeho stahovače a nikdy víc za hodinu než strop archivu:
+    platí pomalejší z obou (Moravský zemský archiv má tempo 4 s, platí 5 s; [R9.10.1](#R9.10.1));
+  - stránka snímku, který strom dal prohlížeči uložit (`strom media save`) a který ještě není uložený, se počítá jen
+    do hodiny archivu. Do mezí sezení u webu (12 a 30 stránek, `web.perHost`, [R9.3](#R9.3)) se nepočítá, takže
+    rozsah, který úkol potřebuje, projde snímek po snímku;
+  - když další stránka archivu může jít až za dlouho (vyčerpaná hodina, pauza po 20 za sebou, archiv chce pomaleji),
+    hook stránku odmítne, v automatickém sezení i v chatu, a řekne agentovi čas, od kdy archiv stránky zase dá. Do té
+    doby jiná práce, jinak úkol zpět do fronty na později (`strom session close --continue`); nikdy čekání na
+    člověka, protože od něj nic potřeba není;
+  - ze složky nastavení, kterou strom pod agentem nemůže ověřit jako člověkovu, platí `browser.pace` jen tam, kde je
+    pomalejší než výchozí.
+- **Nastavení (jen člověk):**
+  - `strom config set browser.pace "5 120"` nebo `"5 120 20 180"`: odstup v sekundách (nejméně 0,25), stránky za
+    hodinu, pak počet za sebou a pauza po nich v sekundách (nejméně 1). Bez posledních dvou čísel platí 20 a 180 s;
+    za sebou 0 znamená bez této meze, `auto` výchozí hodnoty. Platí pro všechny výzkumy na tomto počítači;
+  - pro jeden archiv `strom allow host <web> --pace <s> --per-hour <n> --burst "<n> <s>"`; `--burst none` je bez meze
+    za sebou, `--burst auto` vrátí `browser.pace`. `--pace` a `--per-hour` platí i pro stahovač téhož webu
+    ([R9.2](#R9.2));
+  - obojí potvrdí člověk ve svém terminálu, nebo v systémovém okně, když příkaz spustí agent ([R9.2](#R9.2)). Okno
+    řekne tempo slovy („Tempo, jakým prohlížeč agenta ukládá snímky z archivů jen přes prohlížeč člověka … Nastavit?“).
+- **Jen metodika:** po hodinovém stropu nebo v pauze agent dělá jinou práci, jinak ukončí sezení s pokračováním
+  později; tempo nikdy neobchází jinou cestou.
+- **Proč:** svolení „přes prohlížeč“ dovoluje to, co by člověk udělal ve svém prohlížeči, jeho tempem. Čísla jdou
+  upravit; hlavní je tempo člověka.
+- **Ovládání:** terminál: `strom config set browser.pace "…"`, `strom config get browser.pace`,
+  `strom allow host <web> --pace --per-hour --burst`, `strom help config`.
+- **Platí od:** výzkum 1.39.0. Do té doby platilo pro prohlížeč agenta tempo `archive.pace` (10 s, 120 za hodinu).
+
+<!-- zdroj: research:e8050986 src/core/net.ts BROWSER_PACE (5000 ms, 120/h, burst 20, burstPauseMs 180000), BROWSER_JITTER 0.4, gapOf (jitter), burstFree, nextAt, paceWithOwn (own.burst, služba nejpomalejší), basePace · src/core/terms.ts browserPace (settingsTrust: neověřené jen pomaleji), parseBrowserPace · src/core/config.ts browser.pace (kind pace, „5 120“ / „5 120 20 180“, ≥ 0,25 s, pauza ≥ 1 s, 0 bez meze, auto) · src/commands/setup.ts setUserSetting browser.pace requireHuman (ui.consent.browser.pace) · src/commands/connectors.ts allow host --burst "<n> <s>"|none|auto · src/core/web.ts answerWeb (ev.browser → browserPace; plannedSave → WEB_IMAGE mimo perHost/soft; browserLateText: odmítnuto i v chatu, session close --continue, nikdy task wait) · src/core/metrics.ts WEB_IMAGE · src/brief/brief.ts browserImagesLine · assets/method/core.md · assets/archives.json mza.cz pace 4000 · CHANGELOG.cs.md 1.39.0 · test/unit/browser-pace.test.ts -->
 
 <a id="R9.6"></a>
 ## R9.6 Čekání na snímky a návrat úkolu
@@ -531,7 +587,9 @@ Pravidla archivů jsou v obou stejná. Liší se v tom, kdo je u toho a co se st
 | omezeno nebo neznámé | žádné | jakýkoli | katalog a stránky; snímky ne; stahovač položí otázku archivu | čeká na svolení ([R6.3.1](R6-awaiting-action.md#R6.3.1)) |
 | omezeno nebo neznámé | pomalu | jakýkoli | snímky přes stahovač tempem člověka | snímky ve výzkumu |
 | omezeno nebo neznámé | přes prohlížeč | Claude + Chrome | stahovač cestou přes prohlížeč | snímky ve výzkumu |
-| jen přes prohlížeč | přes prohlížeč | Claude + Chrome | `strom media save`, snímek po snímku | snímky ve výzkumu, úkol se vrátí |
+| jen přes prohlížeč | přes prohlížeč | Claude + Chrome | `strom media save`, snímek po snímku, i rozsah, který úkol potřebuje, tempem [R9.5.3](#R9.5.3) | snímky ve výzkumu, úkol se vrátí |
+| jen přes prohlížeč | přes prohlížeč | Claude Code, žádný prohlížeč připojený | `task wait --browser none` | čeká na prohlížeč agenta, vrátí se sám ([R6.2.3](R6-awaiting-action.md#R6.2.3)) |
+| jen přes prohlížeč | přes prohlížeč | Claude Code, víc prohlížečů, žádný na tomto počítači | `task wait --browser "A\|B"` | čeká na volbu prohlížeče člověkem ([R6.2.3](R6-awaiting-action.md#R6.2.3)) |
 | jen přes prohlížeč | žádné | Claude + Chrome | nic v archivu; `task wait --images` | čeká na snímky; Co čeká nabídne svolení |
 | jen přes prohlížeč | jakékoli | jiný agent nebo bez rozšíření | nic v archivu; `task wait --images` | čeká na snímky, uloží člověk |
 | jen přes prohlížeč | jen ručně | jakýkoli | nic; `task wait --images` | čeká na snímky, uloží člověk |
@@ -539,7 +597,7 @@ Pravidla archivů jsou v obou stejná. Liší se v tom, kdo je u toho a co se st
 | zakázáno, odmítl klienta | svolení neotevře | jakýkoli | jen stránka podmínek a robots.txt; jiná cesta | hledání neprůkazné; je-li pramen nutný, ověřit web ([R6.2.2](R6-awaiting-action.md#R6.2.2)) |
 
 - **Hranice:** stažení stránek webu (katalog, popis knihy) se řídí [R9.3](#R9.3) nezávisle na snímcích.
-- **Platí od:** výzkum 1.27.0
+- **Platí od:** výzkum 1.27.0. Řádky s `--browser` od výzkumu 1.39.0.
 
 <!-- zdroj: research:src/core/terms.ts:789-803 allows · src/core/webgate.ts webGate, browserGate · src/core/browserhelp.ts agentBrowserAdvice, browserHelps · src/commands/media.ts:1206 media save · src/commands/tasks.ts:1041 task wait -->
 
@@ -607,6 +665,9 @@ Kroky u úkolu, který čeká na snímky archivu, kam agent nesmí:
 - Úkol: křest Marie Horákové v matrice v Acta Publica. Stahovač ani stažení webu se do archivu nedostanou.
 - S Claude Code, rozšířením a svolením **přes prohlížeč**: agent otevře snímek a uloží ho `strom media save`, tempem
   člověka (10 s; tempo archivu 4 s je spodní mez). Úkol se vrátí, až má všechny snímky.
+- **Od výzkumu 1.39.0:** i rozsah, který úkol potřebuje (například 14 snímků záznamu přes víc stránek), uloží agent
+  sám, snímek po snímku: nejméně 5 s mezi snímky s náhodným přídavkem, nejvýš 20 za sebou a pak 3 minuty pauza,
+  nejvýš 120 za hodinu ([R9.5.3](#R9.5.3)). Po hodinovém stropu agent pokračuje později, úkol na člověka nepřejde.
 - Bez svolení nebo s jiným agentem: úkol čeká na snímky; Co čeká řekne, s čím by je agent uložil sám.
 - Stahovač, vytvořený pro tento archiv dřív, strom odmítne před jakýmkoli požadavkem, i jeho zkoušku. Svolení
   „pomalu“ z dřívějška zůstává uložené, ale snímky přes stahovač už nejdou.
@@ -693,8 +754,8 @@ Kroky u úkolu, který čeká na snímky archivu, kam agent nesmí:
   snímky lidským tempem a nechat je číst AI asistenta na svém počítači, snímky jsou pod licencí CC-0. Nejvýš dva
   požadavky najednou. Nikdy prohledávání databáze archivu ani celá kniha.
 - Úkol: křest Anny Vlkové v duplikátu matriky. S Claude Code, rozšířením a svolením **přes prohlížeč** agent otevře
-  prohlížeč knihy, přejde na snímek a uloží ten zobrazený `strom media save`, tempem člověka (10 s). Adresa prohlížeče
-  snímek nejmenuje.
+  prohlížeč knihy, přejde na snímek a uloží ten zobrazený `strom media save`, tempem člověka (10 s; od výzkumu
+  1.39.0 tempem prohlížeče agenta, [R9.5.3](#R9.5.3)). Adresa prohlížeče snímek nejmenuje.
 - Bez svolení nebo s jiným agentem: úkol čeká na snímky; Co čeká řekne, s čím by je agent uložil sám.
 - Kniha: seznam u archivu údaj o celé knize nemá, takže se nabízejí jen potřebné snímky
   ([R6.8.1](R6-awaiting-action.md#R6.8.1)).

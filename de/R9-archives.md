@@ -124,7 +124,7 @@ hat drei Arten, und nur der Mensch gibt sie.
 | Art (Terminal) | Text der Wahl | Was der Agent darf |
 |---|---|---|
 | `--way slow` | Langsam, im Tempo eines Menschen | Bilder über den Downloader, höchstens eines in 10 s und 120 pro Stunde |
-| `--way browser` | Über den Browser auf diesem Computer | den Downloader mit dem Weg über den Browser oder den Browser des Agenten, ein Bild nach dem anderen ([R9.5](#R9.5)) |
+| `--way browser` | Über den Browser auf diesem Computer | den Downloader mit dem Weg über den Browser oder den Browser des Agenten, Bild für Bild ([R9.5](#R9.5)) |
 | `--way manual` | Nur von Hand – die Bilder werden in einen vorbereiteten Ordner gespeichert | nichts; die Bilder speichert der Mensch ([R9.6](#R9.6)) |
 
 - **Prüft der Code:**
@@ -141,6 +141,8 @@ hat drei Arten, und nur der Mensch gibt sie.
   - das Tempo eines Menschen (10 s, 120 pro Stunde) lässt sich in der Einstellung `archive.pace` oder mit `strom
     allow host --pace --per-hour` ändern. Das Tempo aus der Liste der Archive ist die untere Grenze: strom geht immer
     langsamer von beiden.
+- **Ab Forschung 1.39.0:** der Browser des Agenten hat ein eigenes Tempo eines Menschen (5 s, höchstens 20 hintereinander,
+  120 pro Stunde), die Einstellung `browser.pace` ([R9.5.3](#R9.5.3)); `archive.pace` gilt für den Downloader.
 - **Grenzen:** nach der Entscheidung kehren die Aufgaben, die auf dieses Archiv warten, in allen Forschungen auf dem
   Computer in die Warteschlange zurück. Bei der Wahl **Nur von Hand** warten die Aufgaben weiter auf von Hand
   gespeicherte Bilder. Eine Aufgabe, deren Bilder schon im Ordner liegen, kehrt nicht zurück: die Bilder werden
@@ -215,8 +217,8 @@ Menschen. Genauso überwacht es den eingebauten Browser der App Claude
 
 - **Prüft der Code (Hook vor dem Öffnen einer Seite):**
   - ein Archiv nur über den Browser eines Menschen und Bilder eines Archivs mit Einschränkung öffnen sich nur mit der
-    Erlaubnis **über den Browser**, eine Seite nach der anderen, im Tempo eines Menschen. Verbotene Pfade aus der Liste
-    der Archive bleiben geschlossen;
+    Erlaubnis **über den Browser**, eine Seite nach der anderen, im Tempo eines Menschen
+    ([R9.5.3](#R9.5.3)). Verbotene Pfade aus der Liste der Archive bleiben geschlossen;
   - ein verbotenes Archiv, eine Website, die den Client von strom abgelehnt hat, ein in robots.txt verbotener Pfad,
     Bilder nur von Hand und die Brücke zur Strom-App: abgelehnt;
   - jedes Öffnen einer Seite wird festgehalten, gezählt und zusammen mit den Abrufen derselben Website gebremst
@@ -234,6 +236,8 @@ Menschen. Genauso überwacht es den eingebauten Browser der App Claude
   es keinen solchen Hook (geprüft am 4. 11. 2026).
 - **Bedienung:** Terminal: `strom doctor` (Zeile **Browser (Claude in Chrome)**), `strom agents use claude`.
 - **Gilt seit:** Forschung 1.27.0
+- **Ab Forschung 1.39.0:** die Seite eines Bildes, das strom dem Browser des Agenten zu speichern gab (`strom media
+  save`), zählt nur in der Stunde des Archivs, nicht in den Grenzen einer Sitzung für die Website ([R9.5.3](#R9.5.3)).
 
 <!-- zdroj: research:src/core/chromehook.ts:1-25 (navigate, page tools, what the hook cannot see) · src/core/webgate.ts browserGate · src/core/browser.ts CHROME_DENY · src/core/browserhelp.ts GUARDED_BROWSER_AGENTS · assets/lang/cs.json ui.doc.browser · CHANGELOG.cs.md 1.27.0 -->
 
@@ -311,7 +315,7 @@ arbeitet:
 ## R9.5 Ein Bild über den Browser des Agenten
 
 Wo der Mensch einem Archiv nur über den Browser die Erlaubnis **über den Browser** gegeben hat, speichert der Agent
-die Bilder selbst, eines nach dem anderen: er öffnet das Bild in Chrome und speichert, was der Bildbetrachter des
+die Bilder selbst, Bild für Bild: er öffnet das Bild in Chrome und speichert, was der Bildbetrachter des
 Archivs zeigt.
 
 - **Prüft der Code:**
@@ -378,6 +382,16 @@ Archivs zeigt.
   steht sofort mit seinen Worten in **Was wartet**. Eine Aufgabe, die auf ein Bild wartet, dessen Seite die
   Überwachung abgewiesen hat (erschöpftes Limit der Website), kehrt mit dem Ende der Sitzung in die Warteschlange
   zurück, mit einer Notiz, welche Bilder bleiben.
+
+- **Ab Forschung 1.39.0 (ein Bereich):**
+  - die Bilder, die die Aufgabe braucht, auch ihren ganzen Bereich (ein Eintrag über mehrere Seiten, ein Jahr einer
+    Matrik), speichert der Agent selbst, Bild für Bild, im Tempo, das strom hält ([R9.5.3](#R9.5.3)). Mehr als
+    10 Bilder: der nächste Aufruf gleich nach dem ersten;
+  - von Hand speichert sie der Mensch nur, wenn der Browser des Agenten das Archiv nicht erreicht. Kein Browser
+    verbunden oder mehrere Browser eines anderen Computers: die Aufgabe wartet auf den Browser des Agenten, nicht auf
+    das Speichern von Hand ([R6.2.3](R6-awaiting-action.md#R6.2.3));
+  - **nur Methodik:** nie ein ganzes Buch und nichts auf Vorrat; die Seite im Buch sucht der Agent weiter sparsam
+    (ein Register durch Halbieren, ein Eintrag ±1).
 
 <!-- zdroj: research:a4a2f6c0 src/core/browser.ts SaveRecord, HELD_AFTER_MS 5000 · src/commands/media.ts heldSaves, heldLine (media add --inbox --waiting) · assets/lang/cs.json browser.wait.held · research:src/commands/media.ts:1206-1294 media save (browserGate, guarded browser, permission browser) · commit dadd91e7 (viewer paged on) · src/core/browserhelp.ts agentBrowserAdvice · src/agents/files.ts:80-95 · CHANGELOG.cs.md 1.27.0 · research:c6b6444d, dee0bb03 src/core/browser.ts VIEWER_HIDDEN_MS = 30_000, CAPTURE_JS (čekání jen na snímky kreslené karty, NOT_SHOWN, „the viewer's tiles did not all come in 30 s“, „the viewer was paged to another image … nothing saved“) · CHANGELOG.cs.md 1.31.0 · 1.33.0: research:7306f2a7 src/core/browser.ts researchMark (8 hex z id), waitFileBase (strom-<značka>-T…-NNNN), staré jméno jen podle SaveRecord.file · f6de01b7 src/commands/media.ts saveBookOf (kniha bez --recordset), tidyDownloads, TAKEN_KEEP_MS 14 dní · 903ce928 media add --inbox --waiting (zapisované stahování, STROM_DOWNLOAD_WAIT_MS, heldSaves dl.unfinished) · f5339b36 findViewer (OpenSeadragon v kódu stránky), hláška „strom cannot reach it … nothing saved“ · strom help media save · CHANGELOG.cs.md 1.33.0 · 1.37.0: research:66ef4451 src/commands/media.ts media save (--image seznam nebo rozsah, nejvýš 10, --at ke každému nebo {n}; skript pozná snímek podle adresy karty; neotevřená stránka není zadržená), agent strom-image-saver (model.cheap, delegate hook) · 81de7cdb, aae8f1aa src/core/waiting.ts savedByAgentNow, waitOnNow · 1c8a4380 (task wait --images po media save: uložení zahozena, čekání hned člověka) · src/core/ownsave.ts unsavedOwnWait, saveNeverOpened (návrat do fronty s koncem sezení) · CHANGELOG.cs.md 1.37.0 -->
 
@@ -476,6 +490,58 @@ Kacheln eines Bildes Minuten, und das Speichern endet nach 30 s mit „the viewe
 - **Gilt seit:** Forschung 1.32.0
 
 <!-- zdroj: research:75245c94 src/core/browser.ts TILE_WAIT_MIN_S 60, TILE_WAIT_MAX_S 600, TILE_WAIT_SUGGESTED_S 180, TILE_RECENT_MS 10_000, TILE_QUIET_MS 30_000, WAIT_CALL_MS 35_000, CAPTURE_JS ("the viewer's tiles did not all come in 30 s" + věta strom config set browser.tileWait 180; "last frame … s ago"), "strom-wait" · src/core/config.ts browser.tileWait (hidden, tree false, rozsah, hint config unset) · src/commands/media.ts:1686 media save · src/commands/connectors.ts:3152 viewerScript, takeOver (strom-wait nic nepřevezme) · test/cli/connector-mza.test.ts:303 (skryté do nastavení: config where, help config) · CHANGELOG.cs.md 1.32.0 · dirigent:prace/1112-vyzkum-dlazdice-pokrok/karta.md (OSD ~1 dlaždice na snímek; závěr 2: grafická akcelerace, chrome://gpu, neověřeno u reportéra) -->
+
+<a id="R9.5.3"></a>
+### R9.5.3 Das Tempo des Browsers des Agenten
+
+Der Browser des Agenten öffnet die Seiten eines Archivs nur über den Browser eines Menschen (mit der Erlaubnis **über
+den Browser**) im Tempo eines Menschen. strom hält es selbst vor jedem Öffnen einer Seite, nicht nur als Anweisung an
+den Agenten.
+
+| Grenze | Standard | Was sie bedeutet |
+|---|---|---|
+| Abstand | 5 s | mindestens 5 s zwischen zwei Seiten des Archivs, jede Pause zufällig 0–40 % länger (5–7 s) |
+| hintereinander | 20, dann 180 s Pause | nach 20 Seiten hintereinander die nächste erst nach 3 Minuten; hintereinander sind Seiten mit kürzerem Abstand als diese Pause |
+| pro Stunde | 120 | höchstens 120 Seiten des Archivs pro Stunde; jedes Bild ist eine Seite |
+
+- **Prüft der Code (Hook vor dem Öffnen einer Seite):**
+  - die Grenzen gelten für jedes Archiv (jede Website) getrennt und werden auf diesem Computer für alle Sitzungen und
+    Forschungen zusammen gezählt;
+  - nie schneller als das Tempo des Archivs aus der Liste der Archive oder aus seinem Downloader und nie mehr pro
+    Stunde als die Obergrenze des Archivs: es gilt das langsamere von beiden (das Mährische Landesarchiv hat ein
+    Tempo von 4 s, es gelten 5 s; [R9.10.1](#R9.10.1));
+  - die Seite eines Bildes, das strom dem Browser zu speichern gab (`strom media save`) und das noch nicht gespeichert
+    ist, zählt nur in der Stunde des Archivs. In die Grenzen einer Sitzung für die Website (12 und 30 Seiten,
+    `web.perHost`, [R9.3](#R9.3)) zählt sie nicht, sodass der Bereich, den eine Aufgabe braucht, Bild für Bild
+    durchgeht;
+  - wenn die nächste Seite des Archivs erst viel später gehen kann (die Stunde verbraucht, die Pause nach 20
+    hintereinander, das Archiv will langsamer), lehnt der Hook die Seite ab, in einer automatischen Sitzung wie im
+    Chat, und nennt dem Agenten die Zeit, ab der das Archiv wieder Seiten gibt. Bis dahin andere Arbeit, sonst die
+    Aufgabe zurück in die Warteschlange für später (`strom session close --continue`); nie Warten auf den Menschen,
+    denn von ihm wird nichts gebraucht;
+  - aus einem Einstellungsordner, den strom unter einem Agenten nicht als den des Menschen prüfen kann, gilt
+    `browser.pace` nur dort, wo es langsamer ist als der Standard.
+- **Einstellungen (nur der Mensch):**
+  - `strom config set browser.pace "5 120"` oder `"5 120 20 180"`: der Abstand in Sekunden (mindestens 0,25), Seiten
+    pro Stunde, dann die Zahl hintereinander und die Pause danach in Sekunden (mindestens 1). Ohne die letzten zwei
+    Zahlen gelten 20 und 180 s; 0 hintereinander heißt ohne diese Grenze, `auto` die Standardwerte. Gilt für alle
+    Forschungen auf diesem Computer;
+  - für ein Archiv `strom allow host <Website> --pace <s> --per-hour <n> --burst "<n> <s>"`; `--burst none` ist ohne
+    Grenze hintereinander, `--burst auto` kehrt zu `browser.pace` zurück. `--pace` und `--per-hour` gelten auch für
+    den Downloader derselben Website ([R9.2](#R9.2));
+  - beides bestätigt der Mensch in seinem Terminal oder in einem Systemfenster, wenn ein Agent den Befehl startet
+    ([R9.2](#R9.2)). Das Fenster nennt das Tempo in Worten („Tempo, in dem der Browser des Agenten Bilder aus
+    Archiven speichert, die nur der Browser eines Menschen betreten darf … So einstellen?“).
+- **Nur Methodik:** nach der Stundengrenze oder in einer Pause macht der Agent andere Arbeit, sonst beendet er die
+  Sitzung und macht später weiter; das Tempo umgeht er nie auf anderem Weg.
+- **Warum:** die Erlaubnis „über den Browser“ erlaubt, was ein Mensch in seinem Browser täte, in seinem Tempo. Die
+  Zahlen lassen sich anpassen; entscheidend ist das Tempo eines Menschen.
+- **Bedienung:** Terminal: `strom config set browser.pace "…"`, `strom config get browser.pace`,
+  `strom allow host <Website> --pace --per-hour --burst`, `strom help config`.
+- **Gilt seit:** Forschung 1.39.0. Bis dahin galt für den Browser des Agenten das Tempo `archive.pace` (10 s, 120 pro
+  Stunde).
+
+<!-- zdroj: research:e8050986 src/core/net.ts BROWSER_PACE (5000 ms, 120/h, burst 20, burstPauseMs 180000), BROWSER_JITTER 0.4, gapOf (jitter), burstFree, nextAt, paceWithOwn (own.burst, služba nejpomalejší), basePace · src/core/terms.ts browserPace (settingsTrust: neověřené jen pomaleji), parseBrowserPace · src/core/config.ts browser.pace (kind pace, „5 120“ / „5 120 20 180“, ≥ 0,25 s, pauza ≥ 1 s, 0 bez meze, auto) · src/commands/setup.ts setUserSetting browser.pace requireHuman (ui.consent.browser.pace) · src/commands/connectors.ts allow host --burst "<n> <s>"|none|auto · src/core/web.ts answerWeb (ev.browser → browserPace; plannedSave → WEB_IMAGE mimo perHost/soft; browserLateText: odmítnuto i v chatu, session close --continue, nikdy task wait) · src/core/metrics.ts WEB_IMAGE · src/brief/brief.ts browserImagesLine · assets/method/core.md · assets/archives.json mza.cz pace 4000 · CHANGELOG.cs.md 1.39.0 · test/unit/browser-pace.test.ts -->
 
 <a id="R9.6"></a>
 ## R9.6 Warten auf Bilder und Rückkehr der Aufgabe
@@ -615,7 +681,9 @@ laufendem Chrome gemeint.
 | eingeschränkt oder unbekannt | keine | beliebig | Katalog und Seiten; keine Bilder; der Downloader stellt die Frage des Archivs | wartet auf die Erlaubnis ([R6.3.1](R6-awaiting-action.md#R6.3.1)) |
 | eingeschränkt oder unbekannt | langsam | beliebig | Bilder über den Downloader im Tempo eines Menschen | Bilder in der Forschung |
 | eingeschränkt oder unbekannt | über den Browser | Claude + Chrome | Downloader auf dem Weg über den Browser | Bilder in der Forschung |
-| nur über den Browser | über den Browser | Claude + Chrome | `strom media save`, Bild für Bild | Bilder in der Forschung, die Aufgabe kehrt zurück |
+| nur über den Browser | über den Browser | Claude + Chrome | `strom media save`, Bild für Bild, auch der Bereich, den die Aufgabe braucht, im Tempo von [R9.5.3](#R9.5.3) | Bilder in der Forschung, die Aufgabe kehrt zurück |
+| nur über den Browser | über den Browser | Claude Code, kein Browser verbunden | `task wait --browser none` | wartet auf den Browser des Agenten, kehrt von selbst zurück ([R6.2.3](R6-awaiting-action.md#R6.2.3)) |
+| nur über den Browser | über den Browser | Claude Code, mehrere Browser, keiner auf diesem Computer | `task wait --browser "A\|B"` | wartet darauf, dass der Mensch den Browser wählt ([R6.2.3](R6-awaiting-action.md#R6.2.3)) |
 | nur über den Browser | keine | Claude + Chrome | nichts im Archiv; `task wait --images` | wartet auf Bilder; Was wartet bietet die Erlaubnis an |
 | nur über den Browser | beliebig | ein anderer Agent oder ohne Erweiterung | nichts im Archiv; `task wait --images` | wartet auf Bilder, der Mensch speichert sie |
 | nur über den Browser | nur von Hand | beliebig | nichts; `task wait --images` | wartet auf Bilder, der Mensch speichert sie |
@@ -624,7 +692,7 @@ laufendem Chrome gemeint.
 
 - **Grenzen:** der Abruf von Seiten einer Website (Katalog, Beschreibung eines Buches) richtet sich nach
   [R9.3](#R9.3), unabhängig von den Bildern.
-- **Gilt seit:** Forschung 1.27.0
+- **Gilt seit:** Forschung 1.27.0. Zeilen mit `--browser` ab Forschung 1.39.0.
 
 <!-- zdroj: research:src/core/terms.ts:789-803 allows · src/core/webgate.ts webGate, browserGate · src/core/browserhelp.ts agentBrowserAdvice, browserHelps · src/commands/media.ts:1206 media save · src/commands/tasks.ts:1041 task wait -->
 
@@ -705,6 +773,10 @@ Stufen und Grenzen stammen aus der Liste der Archive der Forschung 1.27.0, DigiA
 - Mit Claude Code, der Erweiterung und der Erlaubnis **über den Browser**: der Agent öffnet das Bild und speichert es
   mit `strom media save`, im Tempo eines Menschen (10 s; das Tempo des Archivs von 4 s ist die untere Grenze). Die
   Aufgabe kehrt zurück, sobald sie alle Bilder hat.
+- **Ab Forschung 1.39.0:** auch den Bereich, den die Aufgabe braucht (zum Beispiel 14 Bilder eines Eintrags über
+  mehrere Seiten), speichert der Agent selbst, Bild für Bild: mindestens 5 s zwischen den Bildern mit zufälligem
+  Zuschlag, höchstens 20 hintereinander und dann 3 Minuten Pause, höchstens 120 pro Stunde ([R9.5.3](#R9.5.3)). Nach
+  der Stundengrenze macht der Agent später weiter; die Aufgabe geht nicht an den Menschen.
 - Ohne Erlaubnis oder mit einem anderen Agenten: die Aufgabe wartet auf Bilder; Was wartet sagt, womit der Agent sie
   selbst speichern würde.
 - Einen früher für dieses Archiv gebauten Downloader lehnt strom vor jeder Anfrage ab, auch seinen Test. Eine frühere
@@ -801,7 +873,8 @@ Stufen und Grenzen stammen aus der Liste der Archive der Forschung 1.27.0, DigiA
   Datenbank des Archivs, nie ein ganzes Buch.
 - Aufgabe: die Taufe von Anna Vlková in einem Kirchenbuchduplikat. Mit Claude Code, der Erweiterung und der Erlaubnis
   **über den Browser** öffnet der Agent den Viewer des Buchs, geht zum Bild und speichert das angezeigte mit
-  `strom media save`, im Tempo eines Menschen (10 s). Die Adresse des Viewers nennt das Bild nicht.
+  `strom media save`, im Tempo eines Menschen (10 s; ab Forschung 1.39.0 im Tempo des Browsers des
+  Agenten, [R9.5.3](#R9.5.3)). Die Adresse des Viewers nennt das Bild nicht.
 - Ohne Erlaubnis oder mit einem anderen Agenten: die Aufgabe wartet auf Bilder; Was wartet sagt, womit der Agent sie
   selbst speichern würde.
 - Buch: die Liste hat beim Archiv keine Angabe zum ganzen Buch, daher werden nur die benötigten Bilder angeboten

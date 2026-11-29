@@ -432,7 +432,7 @@ konci. Všechny mají definice ve všech čtyřech jazycích.
 | de | Browser (Claude in Chrome) (terminal) · Browser (app, Dialog **Forschung für diesen Stammbaum**) | Chrome mit der Erweiterung Claude in Chrome, gesteuert von Claude Code. strom prüft jedes Öffnen einer Seite wie einen Webabruf und zählt beide zusammen. Den Browser eines anderen Agenten und die eingebauten Browser der Desktop-Apps überwacht strom nicht und empfiehlt sie nicht: in Archive, die nur im Browser zugänglich sind, geht der Agent damit nicht von sich aus, er nutzt sie nur, wenn ein Mensch ausdrücklich darum bittet. |
 | pl | przeglądarka (Claude in Chrome) (terminal) · Przeglądarka (app, okno **Badanie dla drzewa**) | Chrome z rozszerzeniem Claude in Chrome, sterowany przez Claude Code. strom sprawdza każde otwarcie strony jak pobranie strony i liczy je razem. Przeglądarki innego agenta ani wbudowanych przeglądarek aplikacji desktopowych strom nie śledzi i nie poleca: do archiwów dostępnych tylko przez przeglądarkę agent nie wchodzi z nimi sam, używa ich tylko na wyraźną prośbę człowieka. |
 
-- **Čísla:** [R9.4](cs/R9-archives.md#R9.4), R9.4.1, R9.4.2, R9.4.3, R9.5
+- **Čísla:** [R9.4](cs/R9-archives.md#R9.4), R9.4.1, R9.4.2, R9.4.3, R9.5, R9.5.3, R6.2.3
 
 <a id="jurisdiction"></a>
 ### Příslušnost místa

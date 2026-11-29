@@ -117,7 +117,7 @@ ją tylko człowiek.
 | Sposób (terminal) | Tekst opcji | Co agentowi wolno |
 |---|---|---|
 | `--way slow` | Powoli, w ludzkim tempie | skany przez program pobierający, najwyżej jeden na 10 s i 120 na godzinę |
-| `--way browser` | Przez przeglądarkę na tym komputerze | program pobierający z drogą przez przeglądarkę albo przeglądarka agenta po jednym skanie ([R9.5](#R9.5)) |
+| `--way browser` | Przez przeglądarkę na tym komputerze | program pobierający z drogą przez przeglądarkę albo przeglądarka agenta skan po skanie ([R9.5](#R9.5)) |
 | `--way manual` | Tylko ręcznie – skany zapisuje się do przygotowanego folderu | nic; skany zapisuje człowiek ([R9.6](#R9.6)) |
 
 - **Pilnuje kod:**
@@ -133,6 +133,8 @@ ją tylko człowiek.
     `slow`) zostaje odrzucone, a aplikacja nie proponuje odnośnika **Zgoda…**;
   - tempo człowieka (10 s, 120 na godzinę) można zmienić w ustawieniu `archive.pace` albo `strom allow host --pace
     --per-hour`. Tempo z listy archiwów to dolna granica: strom zawsze stosuje wolniejsze z obu.
+- **Od badania 1.39.0:** przeglądarka agenta ma własne tempo człowieka (5 s, najwyżej 20 pod rząd, 120 na godzinę),
+  ustawienie `browser.pace` ([R9.5.3](#R9.5.3)); `archive.pace` dotyczy programu pobierającego.
 - **Granice:** po decyzji wracają do kolejki zadania czekające na to archiwum we wszystkich badaniach na komputerze.
   Przy opcji **Tylko ręcznie** zadania czekają dalej na ręcznie zapisane skany. Zadanie, którego skany leżą już
   w folderze, nie wraca: skany zostaną przejęte ([R9.6](#R9.6)). Zadanie **witryna do sprawdzenia** nie budzi się
@@ -205,7 +207,8 @@ człowieka. Tak samo pilnuje wbudowanej przeglądarki aplikacji Claude
 
 - **Pilnuje kod (hook przed otwarciem strony):**
   - archiwum tylko przez przeglądarkę człowieka i skany archiwum z ograniczeniem otwierają się tylko za zgodą **przez
-    przeglądarkę**, po jednej stronie, w tempie człowieka. Zakazane ścieżki z listy archiwów zostają zamknięte;
+    przeglądarkę**, po jednej stronie, w tempie człowieka ([R9.5.3](#R9.5.3)). Zakazane ścieżki z listy
+    archiwów zostają zamknięte;
   - archiwum zakazane, witryna, która odrzuciła klienta strom, ścieżka zakazana w robots.txt, skany tylko ręcznie
     i most do aplikacji Strom: odrzucone;
   - każde otwarcie strony zapisuje się, liczy i zwalnia razem z pobraniami tej samej witryny (te same granice co
@@ -221,6 +224,8 @@ człowieka. Tak samo pilnuje wbudowanej przeglądarki aplikacji Claude
   takiego hooka nie ma (sprawdzono 4.11.2026).
 - **Obsługa:** terminal: `strom doctor` (wiersz **przeglądarka (Claude in Chrome)**), `strom agents use claude`.
 - **Obowiązuje od:** badanie 1.27.0
+- **Od badania 1.39.0:** strona skanu, który strom dał przeglądarce agenta do zapisania (`strom media save`), liczy się
+  tylko do godziny archiwum, nie do limitów sesji dla witryny ([R9.5.3](#R9.5.3)).
 
 <!-- zdroj: research:src/core/chromehook.ts:1-25 (navigate, page tools, what the hook cannot see) · src/core/webgate.ts browserGate · src/core/browser.ts CHROME_DENY · src/core/browserhelp.ts GUARDED_BROWSER_AGENTS · assets/lang/cs.json ui.doc.browser · CHANGELOG.cs.md 1.27.0 -->
 
@@ -294,8 +299,8 @@ badanie pracuje:
 <a id="R9.5"></a>
 ## R9.5 Skan przez przeglądarkę agenta
 
-Gdzie człowiek dał archiwum tylko przez przeglądarkę zgodę **przez przeglądarkę**, agent zapisuje skany sam, po
-jednym: otwiera skan w Chrome i zapisuje to, co pokazuje przeglądarka skanów archiwum.
+Gdzie człowiek dał archiwum tylko przez przeglądarkę zgodę **przez przeglądarkę**, agent zapisuje skany sam, skan
+po skanie: otwiera skan w Chrome i zapisuje to, co pokazuje przeglądarka skanów archiwum.
 
 - **Pilnuje kod:**
   - tylko Claude Code z rozszerzeniem Claude in Chrome i ze zgodą **przez przeglądarkę**; w przeciwnym razie
@@ -355,6 +360,16 @@ jednym: otwiera skan w Chrome i zapisuje to, co pokazuje przeglądarka skanów a
   tego samego zadania zapisze sam (`strom task wait --images` po `strom media save`): niedokończone zapisy są
   odrzucane, a zadanie jest od razu w **Co czeka** z jego słowami. Zadanie czekające na skan, którego stronę
   pilnowanie odrzuciło (wyczerpany limit witryny), wraca z końcem sesji do kolejki z notatką, które skany zostały.
+
+- **Od badania 1.39.0 (zakres):**
+  - skany, których zadanie potrzebuje, także cały ich zakres (wpis na kilku stronach, rocznik księgi metrykalnej),
+    agent zapisuje sam, skan po skanie, w tempie, którego pilnuje strom ([R9.5.3](#R9.5.3)). Więcej niż 10 skanów:
+    następne wywołanie zaraz po pierwszym;
+  - ręcznie zapisuje je człowiek tylko wtedy, gdy przeglądarka agenta nie dosięga archiwum. Żadna przeglądarka nie
+    jest połączona albo kilka przeglądarek innego komputera: zadanie czeka na przeglądarkę agenta, nie na ręczne
+    zapisanie ([R6.2.3](R6-awaiting-action.md#R6.2.3));
+  - **tylko metodyka:** nigdy cała księga i nic na zapas; stronę w księdze agent dalej szuka oszczędnie (indeks przez
+    połowienie, wpis ±1).
 
 <!-- zdroj: research:a4a2f6c0 src/core/browser.ts SaveRecord, HELD_AFTER_MS 5000 · src/commands/media.ts heldSaves, heldLine (media add --inbox --waiting) · assets/lang/cs.json browser.wait.held · research:src/commands/media.ts:1206-1294 media save (browserGate, guarded browser, permission browser) · commit dadd91e7 (viewer paged on) · src/core/browserhelp.ts agentBrowserAdvice · src/agents/files.ts:80-95 · CHANGELOG.cs.md 1.27.0 · research:c6b6444d, dee0bb03 src/core/browser.ts VIEWER_HIDDEN_MS = 30_000, CAPTURE_JS (čekání jen na snímky kreslené karty, NOT_SHOWN, „the viewer's tiles did not all come in 30 s“, „the viewer was paged to another image … nothing saved“) · CHANGELOG.cs.md 1.31.0 · 1.33.0: research:7306f2a7 src/core/browser.ts researchMark (8 hex z id), waitFileBase (strom-<značka>-T…-NNNN), staré jméno jen podle SaveRecord.file · f6de01b7 src/commands/media.ts saveBookOf (kniha bez --recordset), tidyDownloads, TAKEN_KEEP_MS 14 dní · 903ce928 media add --inbox --waiting (zapisované stahování, STROM_DOWNLOAD_WAIT_MS, heldSaves dl.unfinished) · f5339b36 findViewer (OpenSeadragon v kódu stránky), hláška „strom cannot reach it … nothing saved“ · strom help media save · CHANGELOG.cs.md 1.33.0 · 1.37.0: research:66ef4451 src/commands/media.ts media save (--image seznam nebo rozsah, nejvýš 10, --at ke každému nebo {n}; skript pozná snímek podle adresy karty; neotevřená stránka není zadržená), agent strom-image-saver (model.cheap, delegate hook) · 81de7cdb, aae8f1aa src/core/waiting.ts savedByAgentNow, waitOnNow · 1c8a4380 (task wait --images po media save: uložení zahozena, čekání hned člověka) · src/core/ownsave.ts unsavedOwnWait, saveNeverOpened (návrat do fronty s koncem sezení) · CHANGELOG.cs.md 1.37.0 -->
 
@@ -447,6 +462,56 @@ in 30 s …”.
 - **Obowiązuje od:** badanie 1.32.0
 
 <!-- zdroj: research:75245c94 src/core/browser.ts TILE_WAIT_MIN_S 60, TILE_WAIT_MAX_S 600, TILE_WAIT_SUGGESTED_S 180, TILE_RECENT_MS 10_000, TILE_QUIET_MS 30_000, WAIT_CALL_MS 35_000, CAPTURE_JS ("the viewer's tiles did not all come in 30 s" + věta strom config set browser.tileWait 180; "last frame … s ago"), "strom-wait" · src/core/config.ts browser.tileWait (hidden, tree false, rozsah, hint config unset) · src/commands/media.ts:1686 media save · src/commands/connectors.ts:3152 viewerScript, takeOver (strom-wait nic nepřevezme) · test/cli/connector-mza.test.ts:303 (skryté do nastavení: config where, help config) · CHANGELOG.cs.md 1.32.0 · dirigent:prace/1112-vyzkum-dlazdice-pokrok/karta.md (OSD ~1 dlaždice na snímek; závěr 2: grafická akcelerace, chrome://gpu, neověřeno u reportéra) -->
+
+<a id="R9.5.3"></a>
+### R9.5.3 Tempo przeglądarki agenta
+
+Przeglądarka agenta otwiera strony archiwum dostępnego tylko przez przeglądarkę człowieka (za zgodą **przez
+przeglądarkę**) w tempie człowieka. Pilnuje go sam strom przed każdym otwarciem strony, nie tylko jako polecenie dla
+agenta.
+
+| Granica | Domyślnie | Co znaczy |
+|---|---|---|
+| odstęp | 5 s | co najmniej 5 s między dwiema stronami archiwum, do każdej przerwy losowo 0–40 % więcej (5–7 s) |
+| pod rząd | 20, potem przerwa 180 s | po 20 stronach pod rząd następna dopiero po 3 minutach; pod rząd są strony z odstępem krótszym niż ta przerwa |
+| na godzinę | 120 | najwyżej 120 stron archiwum na godzinę; każdy skan to jedna strona |
+
+- **Pilnuje kod (hook przed otwarciem strony):**
+  - granice obowiązują dla każdego archiwum (witryny) osobno i liczą się na tym komputerze dla wszystkich sesji i
+    badań razem;
+  - nigdy szybciej niż tempo archiwum z listy archiwów albo z jego programu pobierającego i nigdy więcej na godzinę
+    niż limit archiwum: obowiązuje wolniejsze z obu (Morawskie Archiwum Krajowe ma tempo 4 s, obowiązuje 5 s;
+    [R9.10.1](#R9.10.1));
+  - strona skanu, który strom dał przeglądarce do zapisania (`strom media save`) i który nie jest jeszcze zapisany,
+    liczy się tylko do godziny archiwum. Do limitów sesji dla witryny (12 i 30 stron, `web.perHost`, [R9.3](#R9.3))
+    się nie liczy, więc zakres, którego zadanie potrzebuje, przechodzi skan po skanie;
+  - gdy następna strona archiwum może pójść dopiero za długo (wyczerpana godzina, przerwa po 20 pod rząd, archiwum
+    chce wolniej), hook odrzuca stronę, w sesji automatycznej i w czacie tak samo, i podaje agentowi czas, od którego
+    archiwum znów da strony. Do tego czasu inna praca, inaczej zadanie z powrotem do kolejki na później (`strom
+    session close --continue`); nigdy czekanie na człowieka, bo nic od niego nie jest potrzebne;
+  - z folderu ustawień, którego strom pod agentem nie może zweryfikować jako folderu człowieka, `browser.pace`
+    obowiązuje tylko tam, gdzie jest wolniejsze niż domyślne.
+- **Ustawienia (tylko człowiek):**
+  - `strom config set browser.pace "5 120"` albo `"5 120 20 180"`: odstęp w sekundach (co najmniej 0,25), strony na
+    godzinę, potem liczba pod rząd i przerwa po nich w sekundach (co najmniej 1). Bez dwóch ostatnich liczb
+    obowiązuje 20 i 180 s; 0 pod rząd znaczy bez tej granicy, `auto` wartości domyślne. Obowiązuje dla wszystkich
+    badań na tym komputerze;
+  - dla jednego archiwum `strom allow host <witryna> --pace <s> --per-hour <n> --burst "<n> <s>"`; `--burst none` to
+    bez granicy pod rząd, `--burst auto` wraca do `browser.pace`. `--pace` i `--per-hour` obowiązują także dla
+    programu pobierającego tej samej witryny ([R9.2](#R9.2));
+  - oba potwierdza człowiek w swoim terminalu albo w oknie systemowym, gdy polecenie uruchomi agent ([R9.2](#R9.2)).
+    Okno podaje tempo słowami („Tempo, w jakim przeglądarka agenta zapisuje skany z archiwów dostępnych tylko przez
+    przeglądarkę człowieka … Ustawić tak?”).
+- **Tylko metodyka:** po limicie godzinowym albo w przerwie agent robi inną pracę, inaczej kończy sesję i kontynuuje
+  później; tempa nigdy nie obchodzi inną drogą.
+- **Dlaczego:** zgoda „przez przeglądarkę” pozwala na to, co człowiek zrobiłby w swojej przeglądarce, w jego tempie.
+  Liczby można dostosować; najważniejsze jest tempo człowieka.
+- **Obsługa:** terminal: `strom config set browser.pace "…"`, `strom config get browser.pace`,
+  `strom allow host <witryna> --pace --per-hour --burst`, `strom help config`.
+- **Obowiązuje od:** badanie 1.39.0. Do tego czasu przeglądarka agenta trzymała się tempa `archive.pace` (10 s, 120
+  na godzinę).
+
+<!-- zdroj: research:e8050986 src/core/net.ts BROWSER_PACE (5000 ms, 120/h, burst 20, burstPauseMs 180000), BROWSER_JITTER 0.4, gapOf (jitter), burstFree, nextAt, paceWithOwn (own.burst, služba nejpomalejší), basePace · src/core/terms.ts browserPace (settingsTrust: neověřené jen pomaleji), parseBrowserPace · src/core/config.ts browser.pace (kind pace, „5 120“ / „5 120 20 180“, ≥ 0,25 s, pauza ≥ 1 s, 0 bez meze, auto) · src/commands/setup.ts setUserSetting browser.pace requireHuman (ui.consent.browser.pace) · src/commands/connectors.ts allow host --burst "<n> <s>"|none|auto · src/core/web.ts answerWeb (ev.browser → browserPace; plannedSave → WEB_IMAGE mimo perHost/soft; browserLateText: odmítnuto i v chatu, session close --continue, nikdy task wait) · src/core/metrics.ts WEB_IMAGE · src/brief/brief.ts browserImagesLine · assets/method/core.md · assets/archives.json mza.cz pace 4000 · CHANGELOG.cs.md 1.39.0 · test/unit/browser-pace.test.ts -->
 
 <a id="R9.6"></a>
 ## R9.6 Oczekiwanie na skany i powrót zadania
@@ -571,7 +636,9 @@ mówi „Claude + Chrome”, chodzi o Claude Code z rozszerzeniem Claude in Chro
 | ograniczone lub nieznane | żadna | dowolny | katalog i strony; skanów nie; program pobierający stawia pytanie archiwum | czeka na zgodę ([R6.3.1](R6-awaiting-action.md#R6.3.1)) |
 | ograniczone lub nieznane | powoli | dowolny | skany przez program pobierający w tempie człowieka | skany w badaniu |
 | ograniczone lub nieznane | przez przeglądarkę | Claude + Chrome | program pobierający drogą przez przeglądarkę | skany w badaniu |
-| tylko przez przeglądarkę | przez przeglądarkę | Claude + Chrome | `strom media save`, skan po skanie | skany w badaniu, zadanie wraca |
+| tylko przez przeglądarkę | przez przeglądarkę | Claude + Chrome | `strom media save`, skan po skanie, także zakres, którego zadanie potrzebuje, w tempie [R9.5.3](#R9.5.3) | skany w badaniu, zadanie wraca |
+| tylko przez przeglądarkę | przez przeglądarkę | Claude Code, żadna przeglądarka nie jest połączona | `task wait --browser none` | czeka na przeglądarkę agenta, wraca samo ([R6.2.3](R6-awaiting-action.md#R6.2.3)) |
+| tylko przez przeglądarkę | przez przeglądarkę | Claude Code, kilka przeglądarek, żadna na tym komputerze | `task wait --browser "A\|B"` | czeka, aż człowiek wybierze przeglądarkę ([R6.2.3](R6-awaiting-action.md#R6.2.3)) |
 | tylko przez przeglądarkę | żadna | Claude + Chrome | nic w archiwum; `task wait --images` | czeka na skany; Co czeka proponuje zgodę |
 | tylko przez przeglądarkę | dowolna | inny agent lub bez rozszerzenia | nic w archiwum; `task wait --images` | czeka na skany, zapisuje człowiek |
 | tylko przez przeglądarkę | tylko ręcznie | dowolny | nic; `task wait --images` | czeka na skany, zapisuje człowiek |
@@ -579,7 +646,7 @@ mówi „Claude + Chrome”, chodzi o Claude Code z rozszerzeniem Claude in Chro
 | zakazane, odrzuciło klienta | zgoda nie otwiera | dowolny | tylko strona warunków i robots.txt; inna droga | wyszukiwanie nierozstrzygające; gdy źródło jest konieczne, witryna do sprawdzenia ([R6.2.2](R6-awaiting-action.md#R6.2.2)) |
 
 - **Granice:** pobieranie stron witryny (katalog, opis księgi) kieruje się [R9.3](#R9.3) niezależnie od skanów.
-- **Obowiązuje od:** badanie 1.27.0
+- **Obowiązuje od:** badanie 1.27.0. Wiersze z `--browser` od badania 1.39.0.
 
 <!-- zdroj: research:src/core/terms.ts:789-803 allows · src/core/webgate.ts webGate, browserGate · src/core/browserhelp.ts agentBrowserAdvice, browserHelps · src/commands/media.ts:1206 media save · src/commands/tasks.ts:1041 task wait -->
 
@@ -658,6 +725,10 @@ z badania 1.35.0. Rodzina Horáków jest zmyślona.
   nie dostaną się do archiwum.
 - Z Claude Code, rozszerzeniem i zgodą **przez przeglądarkę**: agent otwiera skan i zapisuje go przez `strom media
   save`, w tempie człowieka (10 s; tempo archiwum 4 s to dolna granica). Zadanie wraca, gdy ma wszystkie skany.
+- **Od badania 1.39.0:** także zakres, którego zadanie potrzebuje (na przykład 14 skanów wpisu na kilku stronach),
+  agent zapisuje sam, skan po skanie: co najmniej 5 s między skanami z losowym dodatkiem, najwyżej 20 pod rząd i
+  potem 3 minuty przerwy, najwyżej 120 na godzinę ([R9.5.3](#R9.5.3)). Po limicie godzinowym agent kontynuuje
+  później; zadanie nie przechodzi na człowieka.
 - Bez zgody lub z innym agentem: zadanie czeka na skany; Co czeka mówi, z czym agent zapisałby je sam.
 - Program pobierający, utworzony wcześniej dla tego archiwum, strom odrzuca przed jakimkolwiek zapytaniem, także jego
   test. Wcześniejsza zgoda „powoli” zostaje zapisana, ale skany przez program pobierający już nie idą.
@@ -750,7 +821,8 @@ z badania 1.35.0. Rodzina Horáków jest zmyślona.
   CC-0. Najwyżej dwa zapytania naraz. Nigdy przeszukiwanie bazy danych archiwum ani cała księga.
 - Zadanie: chrzest Anny Vlkovej w duplikacie księgi metrykalnej. Z Claude Code, rozszerzeniem i zgodą **przez
   przeglądarkę** agent otwiera przeglądarkę księgi, przechodzi do skanu i zapisuje pokazany przez `strom media save`,
-  w tempie człowieka (10 s). Adres przeglądarki nie nazywa skanu.
+  w tempie człowieka (10 s; od badania 1.39.0 w tempie przeglądarki agenta,
+  [R9.5.3](#R9.5.3)). Adres przeglądarki nie nazywa skanu.
 - Bez zgody albo z innym agentem: zadanie czeka na skany; Co czeka mówi, czym agent zapisałby je sam.
 - Księga: lista nie ma przy archiwum informacji o całej księdze, więc oferowane są tylko potrzebne skany
   ([R6.8.1](R6-awaiting-action.md#R6.8.1)).

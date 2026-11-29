@@ -96,6 +96,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R6.2 | R6-awaiting-action.md | výzkum 1.0.0 | platí | Úkol čeká na člověka | A task waits for a person | Eine Aufgabe wartet auf den Menschen | Zadanie czeka na człowieka |
 | R6.2.1 | R6-awaiting-action.md | výzkum 1.0.0 | platí | Snímky uložené ručně | Images saved by hand | Von Hand gespeicherte Bilder | Skany zapisane ręcznie |
 | R6.2.2 | R6-awaiting-action.md | výzkum 1.14.0 | platí | Ověřit web | A site to check | Seite prüfen | Witryna do sprawdzenia |
+| R6.2.3 | R6-awaiting-action.md | výzkum 1.39.0 | platí | Čeká na prohlížeč agenta | Waiting for the agent's browser | Warten auf den Browser des Agenten | Czeka na przeglądarkę agenta |
 | R6.3 | R6-awaiting-action.md | výzkum 1.14.0 | platí | Rozhodnutí | Decisions | Entscheidungen | Decyzje |
 | R6.3.1 | R6-awaiting-action.md | výzkum 1.14.0 | platí | Svolení archivu | An archive's permission | Erlaubnis eines Archivs | Zgoda archiwum |
 | R6.3.2 | R6-awaiting-action.md | výzkum 1.14.0 | platí | Vyprávění ke schválení | A story to approve | Erzählung zur Freigabe | Opowieść do zatwierdzenia |
@@ -180,6 +181,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R9.5 | R9-archives.md | výzkum 1.27.0 | koncept | Snímek přes prohlížeč agenta | An image through the agent's browser | Ein Bild über den Browser des Agenten | Skan przez przeglądarkę agenta |
 | R9.5.1 | R9-archives.md | výzkum 1.33.0 | koncept | Ostřejší kopie snímku | A sharper copy of an image | Eine schärfere Kopie eines Bildes | Ostrzejsza kopia skanu |
 | R9.5.2 | R9-archives.md | výzkum 1.32.0 | koncept | Prohlížeč, který kreslí kartu pomalu | A browser that draws the tab slowly | Ein Browser, der den Tab langsam zeichnet | Przeglądarka, która rysuje kartę powoli |
+| R9.5.3 | R9-archives.md | výzkum 1.39.0 | platí | Tempo prohlížeče agenta | The pace of the agent's browser | Das Tempo des Browsers des Agenten | Tempo przeglądarki agenta |
 | R9.6 | R9-archives.md | výzkum 1.0.0 | koncept | Čekání na snímky a návrat úkolu | Waiting for images and the task's return | Warten auf Bilder und Rückkehr der Aufgabe | Oczekiwanie na skany i powrót zadania |
 | R9.7 | R9-archives.md | výzkum 1.14.0 | koncept | Automatické sezení a chat | An automatic session and a chat | Automatische Sitzung und Chat | Sesja automatyczna i czat |
 | R9.8 | R9-archives.md | výzkum 1.27.0 | koncept | Co se stane s úkolem: tabulka | What happens to a task: a table | Was mit einer Aufgabe geschieht: eine Tabelle | Co dzieje się z zadaniem: tabela |
