@@ -422,24 +422,24 @@ dem Band **Häuser**. Es hat eine Zeile für jedes Haus des Stammbaums, über da
 ### S3.7.3 Was die Forschung weiß gruppieren
 
 Die Widersprüche und Hypothesen im Abschnitt **Was die Forschung weiß** in der **Forschungsübersicht** lassen sich in
-Bänder gruppieren: nach den Linien der Forschung oder danach, ob die Person der Zeile im Stammbaum ist. Die
+Bänder gruppieren: nach den Richtungen der Forschung oder danach, ob die Person der Zeile im Stammbaum ist. Die
 Schaltfläche **Gruppieren:** mit der gewählten Wahl („Gruppieren: Keine ▾“) steht in der Leiste nach den Etiketten
 der Art ([S3.7](#S3.7)); wenn sie daneben keinen Platz hat, bricht sie darunter um.
 
-- **Wahlen:** **Keine** (Standard: eine Liste wie bisher), **Nach Forschungslinie** und **Im Baum und außerhalb**.
+- **Wahlen:** **Keine** (Standard: eine Liste wie bisher), **Nach Richtung** und **Im Baum und außerhalb**.
   Eine Gruppierung auf einmal. Mit einer anderen Wahl als **Keine** ist die Schaltfläche hervorgehoben. Auf dem
   Telefon öffnen sich die Wahlen als Blatt **Gruppieren**.
 - **Wann die Wahl da ist:** in einem aufgeklappten Abschnitt mit mindestens 2 Zeilen von Widersprüchen und
-  Hypothesen (Häuser zählen nicht). **Nach Forschungslinie** nur bei einer Forschung mit Linien. Ein gespeichertes
-  **Nach Forschungslinie** in einem Stammbaum ohne Linien zeigt sich als **Keine**; die gespeicherte Wahl bleibt.
-- **Nach Forschungslinie:**
-  - ein Band für jede Linie der Forschung in der Reihenfolge der Linien der Forschung, mit dem Namen der Linie (ohne
-    Namen „Linie ohne Namen“); eine beendete Linie hat ein Band mit „· beendet“;
-  - eine Zeile gehört zur Linie ihrer Person genauso wie in der Spalte **Forschungslinie** der Tabelle: eine Person
-    in der Linie, der Partner einer Person aus der Linie, ein zur Linie hinzugefügter Seitenzweig
-    ([A6.7.14](A6-views.md#A6.7.14)). Die Zeile einer Person in mehreren Linien steht in jeder davon;
-  - Zeilen ohne Linie (nicht zu einer Linie hinzugefügte Seitenzweige, Personen außerhalb des Stammbaums und die
-    übrigen) stehen im Band **Ohne Linie** am Ende;
+  Hypothesen (Häuser zählen nicht). **Nach Richtung** nur bei einer Forschung mit Richtungen. Ein gespeichertes
+  **Nach Richtung** in einem Stammbaum ohne Richtungen zeigt sich als **Keine**; die gespeicherte Wahl bleibt.
+- **Nach Richtung:**
+  - ein Band für jede Richtung der Forschung in der Reihenfolge der Richtungen der Forschung, mit dem Namen der
+    Richtung (ohne Namen „Richtung ohne Namen“); eine beendete Richtung hat ein Band mit „· beendet“;
+  - eine Zeile gehört zur Richtung ihrer Person genauso wie in der Spalte **Forschungslinie** der Tabelle: eine Person
+    in der Richtung, der Partner einer Person aus der Richtung, ein zur Richtung hinzugefügter Seitenzweig
+    ([A6.7.14](A6-views.md#A6.7.14)). Die Zeile einer Person in mehreren Richtungen steht in jeder davon;
+  - Zeilen ohne Richtung (nicht zu einer Richtung hinzugefügte Seitenzweige, Personen außerhalb des Stammbaums und
+    die übrigen) stehen im Band **Ohne Richtung** am Ende;
   - die Zeile einer Person außerhalb des Stammbaums hat das Etikett „außerhalb des Baums“, das erste nach den
     bernsteinfarbenen Etiketten eines Suchtreffers.
 - **Im Baum und außerhalb:** das Band **Im Baum** und darunter **Außerhalb des Baums**. Zu **Außerhalb des Baums**
@@ -467,4 +467,4 @@ der Art ([S3.7](#S3.7)); wenn sie daneben keinen Platz hat, bricht sie darunter 
 - **Bedienung:** App: **Forschungsübersicht → Was die Forschung weiß → Gruppieren:**.
 - **Gilt seit:** App 3.32.0
 
-<!-- zdroj: app:bd4c02d2, 8513e1b4 src/knows-group.ts knowsGroupOptions (line jen s liniemi), knowsGroupShown (méně než 2 řádky nebo line bez linií = none, uložené se nepřepíše), knowsGroups (linie v pořadí lines, řádek v každé linii osoby, noLine poslední; tree: in, out podle research.island; prázdné vynechány), isKnowsGroup · src/ui/research-overview-ui.ts appendOverviewKnows (offerGroups = rozbaleno a rows ≥ 2, lineModel researchLinesOf, personLineIds, firstOnly = sheet a isMobile, sectionPartOpen, accept.head jednou, štítek knowsIsland jen u groupBy line, pás Domy po skupinách), knowsGroupButton (is-set, openWaitingChoice, sheet na telefonu, SettingsManager.setKnowsGroupForTree), knowsGroupsOpen.clear při zavření · src/section-search-filter.ts sectionPartOpen, toggleSectionPart · src/ui/table-view/table-research.ts personLineIds (line, partner, branch → line) · src/ui/waiting-order-ui.ts groupTitleMoreEl · src/settings.ts getKnowsGroupForTree, setKnowsGroupForTree (readOnly → localKnowsGroups), watchOtherWindows (localKnowsGroups = null), forgetLifelineDefaults (knowsGroupByTree) · src/main.ts setReadOnly (satellite, second-tab) · strings.ts live.knowsGroup, knowsGroupBtn, knowsGroupNone, knowsGroupLine, knowsGroupTree, knowsGroupNoLine, knowsGroupLineUnnamed, knowsGroupIn, knowsGroupOut, knowsIsland, knowsLineEnded, knowsGroupBandAria · strings-pl/part6.ts · e2e/research-knows-group.spec.ts · CHANGELOG.cs.md 3.32.0 · dirigent:spec/140 K1.1–K1.6, K2.1, K2.2, D1–D5, D6 · prace/1124-app-140-u4 -->
+<!-- zdroj: app:bd4c02d2, 8513e1b4, d1b22789 (en/de názvy direction/Richtung) src/knows-group.ts knowsGroupOptions (line jen s liniemi), knowsGroupShown (méně než 2 řádky nebo line bez linií = none, uložené se nepřepíše), knowsGroups (linie v pořadí lines, řádek v každé linii osoby, noLine poslední; tree: in, out podle research.island; prázdné vynechány), isKnowsGroup · src/ui/research-overview-ui.ts appendOverviewKnows (offerGroups = rozbaleno a rows ≥ 2, lineModel researchLinesOf, personLineIds, firstOnly = sheet a isMobile, sectionPartOpen, accept.head jednou, štítek knowsIsland jen u groupBy line, pás Domy po skupinách), knowsGroupButton (is-set, openWaitingChoice, sheet na telefonu, SettingsManager.setKnowsGroupForTree), knowsGroupsOpen.clear při zavření · src/section-search-filter.ts sectionPartOpen, toggleSectionPart · src/ui/table-view/table-research.ts personLineIds (line, partner, branch → line) · src/ui/waiting-order-ui.ts groupTitleMoreEl · src/settings.ts getKnowsGroupForTree, setKnowsGroupForTree (readOnly → localKnowsGroups), watchOtherWindows (localKnowsGroups = null), forgetLifelineDefaults (knowsGroupByTree) · src/main.ts setReadOnly (satellite, second-tab) · strings.ts live.knowsGroup, knowsGroupBtn, knowsGroupNone, knowsGroupLine, knowsGroupTree, knowsGroupNoLine, knowsGroupLineUnnamed, knowsGroupIn, knowsGroupOut, knowsIsland, knowsLineEnded, knowsGroupBandAria · strings-pl/part6.ts · e2e/research-knows-group.spec.ts · CHANGELOG.cs.md 3.32.0 · dirigent:spec/140 K1.1–K1.6, K2.1, K2.2, D1–D5, D6 · prace/1124-app-140-u4 -->

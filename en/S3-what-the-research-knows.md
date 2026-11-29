@@ -392,24 +392,24 @@ band **Houses**. It has a row for each house of the tree the research knows some
 ### S3.7.3 Grouping What the research knows
 
 The conflicts and hypotheses in the section **What the research knows** in the **Research overview** can be grouped
-into bands: by the research's lines, or by whether the person of the row is in the tree. The button **Group:** with
-the choice made (“Group: None ▾”) stands in the bar after the kind chips ([S3.7](#S3.7)); when it does not fit
+into bands: by the research's directions, or by whether the person of the row is in the tree. The button **Group:**
+with the choice made (“Group: None ▾”) stands in the bar after the kind chips ([S3.7](#S3.7)); when it does not fit
 beside them, it wraps under them.
 
-- **Choices:** **None** (the default: one list as before), **By research line** and **In the tree and outside it**.
+- **Choices:** **None** (the default: one list as before), **By direction** and **In the tree and outside it**.
   One grouping at a time. With a choice other than **None** the button is highlighted. On a phone the choices open
   as the sheet **Group**.
 - **When the choice is there:** in an unfolded section with at least 2 rows of conflicts and hypotheses (houses do
-  not count). **By research line** only with a research that has lines. A stored **By research line** in a tree
-  without lines shows as **None**; the stored choice stays.
-- **By research line:**
-  - a band for each line of the research in the research's order of lines, with the line's name (without a name
-    “Unnamed line”); an ended line has a band with “· ended”;
-  - a row belongs to the line of its person just as in the column **Line** of the Table: a person in the line, the
-    partner of a person from the line, a side branch added to the line ([A6.7.14](A6-views.md#A6.7.14)). The row of
-    a person in more lines is in each of them;
-  - rows without a line (side branches not added to a line, people outside the tree and the rest) are in the band
-    **No line** at the end;
+  not count). **By direction** only with a research that has directions. A stored **By direction** in a tree
+  without directions shows as **None**; the stored choice stays.
+- **By direction:**
+  - a band for each direction of the research in the research's order of directions, with the direction's name
+    (without a name “Unnamed direction”); an ended direction has a band with “· ended”;
+  - a row belongs to the direction of its person just as in the column **Line** of the Table: a person in the
+    direction, the partner of a person from the direction, a side branch added to the direction
+    ([A6.7.14](A6-views.md#A6.7.14)). The row of a person in more directions is in each of them;
+  - rows without a direction (side branches not added to a direction, people outside the tree and the rest) are in
+    the band **No direction** at the end;
   - the row of a person outside the tree has the tag “outside the tree”, the first after the amber tags of a search
     match.
 - **In the tree and outside it:** the band **In the tree** and under it **Outside the tree**. **Outside the tree**
@@ -436,4 +436,4 @@ beside them, it wraps under them.
 - **Controls:** app: **Research overview → What the research knows → Group:**.
 - **Since:** app 3.32.0
 
-<!-- zdroj: app:bd4c02d2, 8513e1b4 src/knows-group.ts knowsGroupOptions (line jen s liniemi), knowsGroupShown (méně než 2 řádky nebo line bez linií = none, uložené se nepřepíše), knowsGroups (linie v pořadí lines, řádek v každé linii osoby, noLine poslední; tree: in, out podle research.island; prázdné vynechány), isKnowsGroup · src/ui/research-overview-ui.ts appendOverviewKnows (offerGroups = rozbaleno a rows ≥ 2, lineModel researchLinesOf, personLineIds, firstOnly = sheet a isMobile, sectionPartOpen, accept.head jednou, štítek knowsIsland jen u groupBy line, pás Domy po skupinách), knowsGroupButton (is-set, openWaitingChoice, sheet na telefonu, SettingsManager.setKnowsGroupForTree), knowsGroupsOpen.clear při zavření · src/section-search-filter.ts sectionPartOpen, toggleSectionPart · src/ui/table-view/table-research.ts personLineIds (line, partner, branch → line) · src/ui/waiting-order-ui.ts groupTitleMoreEl · src/settings.ts getKnowsGroupForTree, setKnowsGroupForTree (readOnly → localKnowsGroups), watchOtherWindows (localKnowsGroups = null), forgetLifelineDefaults (knowsGroupByTree) · src/main.ts setReadOnly (satellite, second-tab) · strings.ts live.knowsGroup, knowsGroupBtn, knowsGroupNone, knowsGroupLine, knowsGroupTree, knowsGroupNoLine, knowsGroupLineUnnamed, knowsGroupIn, knowsGroupOut, knowsIsland, knowsLineEnded, knowsGroupBandAria · strings-pl/part6.ts · e2e/research-knows-group.spec.ts · CHANGELOG.cs.md 3.32.0 · dirigent:spec/140 K1.1–K1.6, K2.1, K2.2, D1–D5, D6 · prace/1124-app-140-u4 -->
+<!-- zdroj: app:bd4c02d2, 8513e1b4, d1b22789 (en/de názvy direction/Richtung) src/knows-group.ts knowsGroupOptions (line jen s liniemi), knowsGroupShown (méně než 2 řádky nebo line bez linií = none, uložené se nepřepíše), knowsGroups (linie v pořadí lines, řádek v každé linii osoby, noLine poslední; tree: in, out podle research.island; prázdné vynechány), isKnowsGroup · src/ui/research-overview-ui.ts appendOverviewKnows (offerGroups = rozbaleno a rows ≥ 2, lineModel researchLinesOf, personLineIds, firstOnly = sheet a isMobile, sectionPartOpen, accept.head jednou, štítek knowsIsland jen u groupBy line, pás Domy po skupinách), knowsGroupButton (is-set, openWaitingChoice, sheet na telefonu, SettingsManager.setKnowsGroupForTree), knowsGroupsOpen.clear při zavření · src/section-search-filter.ts sectionPartOpen, toggleSectionPart · src/ui/table-view/table-research.ts personLineIds (line, partner, branch → line) · src/ui/waiting-order-ui.ts groupTitleMoreEl · src/settings.ts getKnowsGroupForTree, setKnowsGroupForTree (readOnly → localKnowsGroups), watchOtherWindows (localKnowsGroups = null), forgetLifelineDefaults (knowsGroupByTree) · src/main.ts setReadOnly (satellite, second-tab) · strings.ts live.knowsGroup, knowsGroupBtn, knowsGroupNone, knowsGroupLine, knowsGroupTree, knowsGroupNoLine, knowsGroupLineUnnamed, knowsGroupIn, knowsGroupOut, knowsIsland, knowsLineEnded, knowsGroupBandAria · strings-pl/part6.ts · e2e/research-knows-group.spec.ts · CHANGELOG.cs.md 3.32.0 · dirigent:spec/140 K1.1–K1.6, K2.1, K2.2, D1–D5, D6 · prace/1124-app-140-u4 -->
