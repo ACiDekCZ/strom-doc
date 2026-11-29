@@ -116,6 +116,19 @@ konci. Všechny mají definice ve všech čtyřech jazycích.
 - **Genealogicky:** místní dějiny (local history) jako kontext.
 - **Čísla:** [R4.7](cs/R4-places.md#R4.7), R4.6, [A6.3.3](cs/A6-views.md#A6.3.3), A7.5.1
 
+<a id="research-diary"></a>
+### Deník výzkumu
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Deník výzkumu (terminal, `strom diary`) · Deník (app, **Přehled výzkumu**) | Co výzkum dělal den po dni: u dne počty a několik vět, pod nimi každé sezení s úkolem, hledáním, novými osobami a údaji, výsledkem a dalším krokem. Skládá se jen ze zapsaných sezení, bez AI. |
+| en | Research diary (terminal, `strom diary`) · Diary (app, **Research overview**) | What the research did day by day: for each day its counts and a few sentences, under them each session with its task, its searches, new people and details, its result and its next step. Made only of the sessions written down, without AI. |
+| de | Forschungstagebuch (terminal, `strom diary`) · Tagebuch (app, **Forschungsübersicht**) | Was die Forschung Tag für Tag getan hat: zu jedem Tag die Zahlen und einige Sätze, darunter jede Sitzung mit Aufgabe, Suchen, neuen Personen und Angaben, Ergebnis und nächstem Schritt. Nur aus den aufgezeichneten Sitzungen, ohne KI. |
+| pl | Dziennik badań (terminal, `strom diary`) · Dziennik (app, **Przegląd badania**) | Co badanie robiło dzień po dniu: przy każdym dniu liczby i kilka zdań, pod nimi każda sesja z zadaniem, wyszukiwaniami, nowymi osobami i danymi, wynikiem i następnym krokiem. Tylko z zapisanych sesji, bez AI. |
+
+- **Genealogicky:** výzkumný deník (research log), tady složený ze zapsaných sezení a hledání.
+- **Čísla:** [R1.11](cs/R1-research-in-brief.md#R1.11), [S4.1.9](cs/S4-research-from-the-app.md#S4.1.9), S4.1.2, S4.1.6
+
 <a id="todays-name"></a>
 ### Dnešní název a starý název
 

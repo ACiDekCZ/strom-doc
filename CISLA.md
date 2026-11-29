@@ -25,6 +25,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R1.9.1 | R1-research-in-brief.md | výzkum 1.32.0 | platí | Vyprávění: `strom query --story` | Stories: `strom query --story` | Erzählungen: `strom query --story` | Opowieści: `strom query --story` |
 | R1.9.2 | R1-research-in-brief.md | výzkum 1.32.0 | platí | Vlastní tvary povolání: `strom occupation` | The research's own forms of occupations: `strom occupation` | Eigene Formen von Berufen: `strom occupation` | Własne formy zawodów: `strom occupation` |
 | R1.10 | R1-research-in-brief.md | výzkum 1.38.0 | platí | Menu výzkumu v terminálu | The research's menu in the terminal | Das Menü der Forschung im Terminal | Menu badania w terminalu |
+| R1.11 | R1-research-in-brief.md | výzkum 1.39.0 | platí | Deník výzkumu: `strom diary` | The research diary: `strom diary` | Forschungstagebuch: `strom diary` | Dziennik badań: `strom diary` |
 | R2 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Linie a fronta | Lines and the queue | Linien und Warteschlange | Linie i kolejka |
 | R2.1 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Linie určuje, co výzkum zkoumá | A line sets what the research investigates | Die Linie bestimmt, was die Forschung untersucht | Linia wyznacza, co badanie bada |
 | R2.1.1 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Druhy linií a meze | Kinds of lines and their limits | Arten von Linien und Grenzen | Rodzaje linii i ograniczenia |
@@ -578,6 +579,7 @@ nenapsáno) · `neplatí od <verze>`.
 | S4.1.6 | S4-research-from-the-app.md | aplikace 3.28.0 | platí | Přehled výzkumu v samostatném okně | The Research overview in a separate window | Forschungsübersicht in einem eigenen Fenster | Przegląd badania w osobnym oknie |
 | S4.1.7 | S4-research-from-the-app.md | aplikace 3.30.0 | platí | Sledovat agenta v dalších oknech | Following the agent in other windows | Dem Agenten in weiteren Fenstern folgen | Śledzenie agenta w innych oknach |
 | S4.1.8 | S4-research-from-the-app.md | aplikace 3.31.0, výzkum 1.36.0 | platí | Teď s více běhy | Now with several runs | Jetzt mit mehreren Läufen | Teraz z kilkoma przebiegami |
+| S4.1.9 | S4-research-from-the-app.md | aplikace 3.34.0, výzkum 1.39.0 | platí | Deník výzkumu | Research diary | Forschungstagebuch | Dziennik badań |
 | S4.2 | S4-research-from-the-app.md | aplikace 3.5.0 | platí | Fronta v aplikaci | The queue in the app | Warteschlange in der App | Kolejka w aplikacji |
 | S4.2.1 | S4-research-from-the-app.md | aplikace 3.28.0 | platí | Hledání ve frontě | Searching the queue | Suche in der Warteschlange | Wyszukiwanie w kolejce |
 | S4.2.2 | S4-research-from-the-app.md | aplikace 3.28.0 | platí | Udělat jako další a Vrátit | Do next and Undo | Als Nächstes erledigen und Rückgängig | Zrób jako następne i Cofnij |
