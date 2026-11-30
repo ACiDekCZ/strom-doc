@@ -468,8 +468,8 @@ odpowiedź człowieka, a zadanie trafia od razu na początek kolejki.
   które służy jako archiwum.
 - **Dlaczego czeka teraz:** przy takim zadaniu badanie podaje powód obecnego czekania, nie tekst zapisany wcześniej:
   wstrzymane pobieranie (ze stroną archiwum), zatrzymane zapisywanie, przeglądarka agenta sięga teraz do archiwum,
-  rozszerzenie Claude in Chrome nie jest podłączone w żadnej przeglądarce albo agent badania jest inny niż Claude
-  Code z rozszerzeniem Claude in Chrome. Zadanie już raz zwrócone, które znów czeka, kończy się „ponowiono 18:40,
+  rozszerzenie Claude in Chrome nie jest podłączone w żadnej przeglądarce albo strom nie pilnuje przeglądarki agenta
+  badania (inny agent niż Claude Code, Codex bez potwierdzonego hooka stroma; [R9.4.3](R9-archives.md#R9.4.3)). Zadanie już raz zwrócone, które znów czeka, kończy się „ponowiono 18:40,
   znów wstrzymane” (albo „znów czeka”); czas starszy niż dzisiejszy jest z dniem. Badanie podaje też liczbę skanów,
   których zadaniu brakuje, gdy ją zna.
 - **Co robi zwrot:**

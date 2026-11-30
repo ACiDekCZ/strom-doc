@@ -25,7 +25,10 @@ Przebieg w skrócie:
 > **Uwaga: gdzie dokładnie obowiązuje przeglądarka agenta.** Przeglądarki agenta strom pilnuje przy **Claude Code**
 > z rozszerzeniem **Claude in Chrome**, we wbudowanej przeglądarce aplikacji Claude
 > ([R12.2](R12-where-the-agent-works.md#R12.2)) i w przeglądarce Codexu w terminalu według adresów w jej kodzie, gdy
-> człowiek potwierdził hook stroma ([R12.5](R12-where-the-agent-works.md#R12.5)). Przeglądarka aplikacji ChatGPT
+> człowiek potwierdził hook stroma ([R12.5](R12-where-the-agent-works.md#R12.5)). Claude in Chrome i przeglądarka
+> Codexu w terminalu z potwierdzonym hookiem stroma to droga stroma do archiwum, do którego wolno tylko przeglądarce
+> człowieka ([R9.5](#R9.5)); w samodzielnym biegu Codexu tylko z osobistymi dodatkami agenta (`agent.addons on`).
+> Przeglądarka aplikacji ChatGPT
 > (Codex) działa przez chmurę ChatGPT i strom jej nie pilnuje ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)).
 > Przeglądarki innego agenta (Antigravity
 > i inne) ani sterowania komputerem żadnego agenta strom pilnować nie potrafi: agent nie wchodzi z nimi sam do
@@ -220,8 +223,9 @@ człowieka. Tak samo pilnuje wbudowanej przeglądarki aplikacji Claude
   Stąd zasada: ze strony na stronę archiwum tylko przez otwarcie adresu, nigdy przez przeklikiwanie szeregu stron.
 - **Tylko metodyka:** sprawdzenia, czy przy komputerze jest człowiek (Altcha, CAPTCHA, kontrola botów), agent nigdy
   nie przechodzi ani nie obchodzi.
-- **Dlaczego:** tylko przy Claude Code strom może uruchomić hook przed otwarciem strony; u pozostałych agentów
-  takiego hooka nie ma (sprawdzono 4.11.2026).
+- **Dlaczego:** hook przed otwarciem strony strom może uruchomić tylko przy Claude Code i od badania 1.29.0 przy
+  Codexie w terminalu, gdy człowiek hook potwierdził ([R12.5](R12-where-the-agent-works.md#R12.5)); u pozostałych
+  agentów takiego hooka nie ma (sprawdzono 4.11.2026).
 - **Obsługa:** terminal: `strom doctor` (wiersz **przeglądarka (Claude in Chrome)**), `strom agents use claude`.
 - **Obowiązuje od:** badanie 1.27.0
 - **Od badania 1.39.0:** strona skanu, który strom dał przeglądarce agenta do zapisania (`strom media save`), liczy się
@@ -253,9 +257,12 @@ człowieka. Tak samo pilnuje wbudowanej przeglądarki aplikacji Claude
   podglądu) strom pilnuje jak Claude in Chrome ([R12.2](R12-where-the-agent-works.md#R12.2)). Przeglądarka aplikacji
   ChatGPT (Codex) działa przez chmurę ChatGPT i strom jej nie pilnuje, niezależnie od tego, czy hook stroma jest
   w Codexie potwierdzony; o stronach decyduje okno dialogowe ChatGPT
-  ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Przeglądarki Codexu w terminalu strom pilnuje według adresów
-  w jej kodzie, gdy człowiek potwierdzi hook stroma ([R12.5](R12-where-the-agent-works.md#R12.5)). Sterowania komputerem aplikacji Claude ani aplikacji ChatGPT strom
-  nie pilnuje ([R12.10](R12-where-the-agent-works.md#R12.10)). Żadnego z nich strom nie poleca.
+  ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Sterowania komputerem aplikacji Claude ani aplikacji ChatGPT
+  strom nie pilnuje ([R12.10](R12-where-the-agent-works.md#R12.10)). Żadnego z nich strom nie poleca.
+- Przeglądarki Codexu w terminalu (narzędzie `js`) strom pilnuje według adresów w jej kodzie, gdy człowiek potwierdzi
+  hook stroma ([R12.5](R12-where-the-agent-works.md#R12.5)). Z potwierdzonym hookiem nie należy do niepolecanych: to
+  droga stroma jak Claude in Chrome ([R9.5](#R9.5)). Bez potwierdzonego hooka i w samodzielnym biegu bez osobistych
+  dodatków agenta (`agent.addons off`, domyślnie) strom jej nie pilnuje, a skany zapisuje człowiek.
 - **Tylko metodyka:** agent nie używa ich sam z siebie: nie wchodzi z nimi do archiwum, do którego wolno tylko
   przeglądarce człowieka, a skany zapisuje człowiek ([R9.6](#R9.6)). Gdy człowiek wyraźnie o nie poprosi, to wybór
   człowieka: agent jednym zdaniem mówi, czy strom tej drogi pilnuje, i co mówią warunki archiwum. Warunków nigdy
@@ -266,7 +273,9 @@ człowieka. Tak samo pilnuje wbudowanej przeglądarki aplikacji Claude
   ([R9.3](#R9.3), [R9.4](#R9.4)).
 - **Obsługa:** terminal: `strom doctor`, wiersz **przeglądarka aplikacji desktopowych**.
 - **Obowiązuje od:** badanie 1.27.0; 1.29.0: wbudowana przeglądarka aplikacji Claude i przeglądarka Codexu pilnowane;
-  1.30.0: przeglądarki aplikacji ChatGPT strom nie pilnuje
+  1.30.0: przeglądarki aplikacji ChatGPT strom nie pilnuje; 1.39.0: samodzielny bieg Codexu bez osobistych dodatków
+  bez przeglądarki, wskazówki stroma dla wszystkich badań wymieniają przeglądarkę Codexu w terminalu z potwierdzonym
+  hookiem jako drogę stroma
 
 <!-- zdroj: research:src/core/browserhelp.ts ON_REQUEST, browserKept · src/core/browser.ts CODEX_BROWSER_SERVERS, Claude_Browser matcher · src/brief/brief.ts · src/commands/guide.ts · src/commands/setup.ts:527 desktop · assets/lang/cs.json ui.doc.desktop.unwatched · CHANGELOG.cs.md 1.27.0, 1.29.0 · research:v1.30.0 (33ac2e38) src/core/browserhelp.ts codexInChatgptApp, browserKept; assets/lang/pl.json ui.doc.desktop.codex; CHANGELOG.pl.md 1.30.0 · dirigent:test/vysledek-062-u4-codex.md · 1.29.0 (53dba68d; dev 6968ab72): agent řekne, zda strom cestu hlídá -->
 
@@ -278,11 +287,15 @@ badanie pracuje:
 
 | Stan | Co mówi wiersz |
 |---|---|
-| inny agent niż Claude Code | tylko przez przeglądarkę człowieka; z Claude Code i rozszerzeniem agent zapisałby skany sam, z tym agentem zapisuje się je ręcznie (rada `strom agents use claude`) |
+| agent, którego przeglądarki strom nie pilnuje (inny niż Claude Code; Codex bez potwierdzonego hooka stroma lub w aplikacji ChatGPT) | tylko przez przeglądarkę człowieka; z Claude Code i rozszerzeniem agent zapisałby skany sam, z tym agentem zapisuje się je ręcznie (rada `strom agents use claude`) |
 | brak rozszerzenia | tylko przez przeglądarkę człowieka; z rozszerzeniem Claude in Chrome agent zapisałby skany sam, do tego czasu ręcznie (z odnośnikiem do rozszerzenia) |
 | brak zgody | ze zgodą „przez przeglądarkę” dla archiwum agent zapisze skany sam |
 | wszystko gotowe | agent zapisuje skany sam przez przeglądarkę |
 
+- Codex w terminalu z potwierdzonym hookiem stroma ma wiersze **brak zgody** i **wszystko gotowe** jak Claude Code
+  z rozszerzeniem. Wiersz dotyczy rozmowy; samodzielny bieg bez osobistych dodatków agenta (`agent.addons off`,
+  domyślnie) wyłącza przeglądarkę Codexu i skany z takiego archiwum zapisuje wtedy człowiek
+  ([R12.5](R12-where-the-agent-works.md#R12.5)).
 - Tę samą radę podaje raz brief agenta i Co czeka ([R9.6](#R9.6)).
 - Aplikacja pokazuje wiersz **Przeglądarka** pod wierszem **Agent** w oknach **Badanie dla drzewa** i **Badanie jest
   gotowe**: **Claude in Chrome połączony.**, z archiwami tylko przez przeglądarkę **… agent pobiera też z archiwów
@@ -290,9 +303,10 @@ badanie pracuje:
   z odnośnikiem **Zgoda…**), **Brak rozszerzenia Claude in Chrome – skany z archiwów dostępnych tylko przez
   przeglądarkę zapisuje człowiek.** albo przy innym agencie **przeglądarki tego agenta Strom nie śledzi**. Przy
   pozycji, która czeka na skany takiego archiwum, stoi ta sama rada jako notatka. Badanie, które służy jako archiwum,
-  tego wiersza nie ma.
+  tego wiersza nie ma. Przy Codexie w terminalu z potwierdzonym hookiem stroma aplikacja pokazuje te same teksty co
+  przy gotowej przeglądarce, także z nazwą Claude in Chrome.
 - **Obsługa:** terminal: `strom doctor`. Aplikacja: okno **Badanie dla drzewa**, Czeka na załatwienie.
-- **Obowiązuje od:** badanie 1.27.0
+- **Obowiązuje od:** badanie 1.27.0; Codex z potwierdzonym hookiem stroma od 1.29.0
 
 <!-- zdroj: research:src/commands/setup.ts:490-516 · src/core/browserhelp.ts browserState, agentBrowserAdvice, personBrowserNote · assets/lang/cs.json ui.doc.browser.archives.* · app:src/research-browser.ts:75-98 browserRow, :170-201 browserNote · src/ui/research-browser-ui.ts:96-144 · src/strings.ts research.browser -->
 
@@ -303,7 +317,9 @@ Gdzie człowiek dał archiwum tylko przez przeglądarkę zgodę **przez przeglą
 po skanie: otwiera skan w Chrome i zapisuje to, co pokazuje przeglądarka skanów archiwum.
 
 - **Pilnuje kod:**
-  - tylko Claude Code z rozszerzeniem Claude in Chrome i ze zgodą **przez przeglądarkę**; w przeciwnym razie
+  - tylko agent, którego przeglądarki strom pilnuje (Claude Code z rozszerzeniem Claude in Chrome; od badania 1.29.0
+    Codex w terminalu z potwierdzonym hookiem stroma, [R12.5](R12-where-the-agent-works.md#R12.5)), i ze zgodą **przez
+    przeglądarkę**; w przeciwnym razie
     polecenie odmawia i mówi, czego brakuje;
   - adres skanu przechodzi kontrolę przeglądarki agenta ([R9.4](#R9.4));
   - zapisuje się tylko skan, który karta pokazuje pod swoim własnym adresem. Przeglądarka przesunięta na inny skan
@@ -636,11 +652,11 @@ mówi „Claude + Chrome”, chodzi o Claude Code z rozszerzeniem Claude in Chro
 | ograniczone lub nieznane | żadna | dowolny | katalog i strony; skanów nie; program pobierający stawia pytanie archiwum | czeka na zgodę ([R6.3.1](R6-awaiting-action.md#R6.3.1)) |
 | ograniczone lub nieznane | powoli | dowolny | skany przez program pobierający w tempie człowieka | skany w badaniu |
 | ograniczone lub nieznane | przez przeglądarkę | Claude + Chrome | program pobierający drogą przez przeglądarkę | skany w badaniu |
-| tylko przez przeglądarkę | przez przeglądarkę | Claude + Chrome | `strom media save`, skan po skanie, także zakres, którego zadanie potrzebuje, w tempie [R9.5.3](#R9.5.3) | skany w badaniu, zadanie wraca |
+| tylko przez przeglądarkę | przez przeglądarkę | Claude + Chrome, albo Codex w terminalu z potwierdzonym hookiem stroma | `strom media save`, skan po skanie, także zakres, którego zadanie potrzebuje, w tempie [R9.5.3](#R9.5.3) | skany w badaniu, zadanie wraca |
 | tylko przez przeglądarkę | przez przeglądarkę | Claude Code, żadna przeglądarka nie jest połączona | `task wait --browser none` | czeka na przeglądarkę agenta, wraca samo ([R6.2.3](R6-awaiting-action.md#R6.2.3)) |
 | tylko przez przeglądarkę | przez przeglądarkę | Claude Code, kilka przeglądarek, żadna na tym komputerze | `task wait --browser "A\|B"` | czeka, aż człowiek wybierze przeglądarkę ([R6.2.3](R6-awaiting-action.md#R6.2.3)) |
-| tylko przez przeglądarkę | żadna | Claude + Chrome | nic w archiwum; `task wait --images` | czeka na skany; Co czeka proponuje zgodę |
-| tylko przez przeglądarkę | dowolna | inny agent lub bez rozszerzenia | nic w archiwum; `task wait --images` | czeka na skany, zapisuje człowiek |
+| tylko przez przeglądarkę | żadna | Claude + Chrome, albo Codex w terminalu z potwierdzonym hookiem stroma | nic w archiwum; `task wait --images` | czeka na skany; Co czeka proponuje zgodę |
+| tylko przez przeglądarkę | dowolna | agent, którego przeglądarki strom nie pilnuje, lub bez rozszerzenia | nic w archiwum; `task wait --images` | czeka na skany, zapisuje człowiek |
 | tylko przez przeglądarkę | tylko ręcznie | dowolny | nic; `task wait --images` | czeka na skany, zapisuje człowiek |
 | tylko ręcznie, zakazana ścieżka `/`, serwer obrazów zamknięty w całości | zgoda nie otwiera | dowolny | nic; `task wait --images` | czeka na skany, zapisuje człowiek |
 | zakazane, odrzuciło klienta | zgoda nie otwiera | dowolny | tylko strona warunków i robots.txt; inna droga | wyszukiwanie nierozstrzygające; gdy źródło jest konieczne, witryna do sprawdzenia ([R6.2.2](R6-awaiting-action.md#R6.2.2)) |
@@ -658,7 +674,8 @@ mówi „Claude + Chrome”, chodzi o Claude Code z rozszerzeniem Claude in Chro
    Koniec.
 3. W przeciwnym razie agent ustawia `strom task wait T… --images B…:40-45`. Zadanie jest w stanie **czeka**, w Co
    czeka pod nazwą archiwum, z folderem w `inbox/`.
-4. Ze zgodą **przez przeglądarkę** i z Claude + Chrome agent zapisuje skany sam ([R9.5](#R9.5)) i je przejmuje. Od
+4. Ze zgodą **przez przeglądarkę** i z Claude + Chrome (albo z Codexem w terminalu z potwierdzonym hookiem stroma,
+   [R12.5](R12-where-the-agent-works.md#R12.5)) agent zapisuje skany sam ([R9.5](#R9.5)) i je przejmuje. Od
    badania 1.37.0 zadanie w tym czasie nie czeka na człowieka ani nie jest w Co czeka; na człowieka przechodzi tylko
    skan zatrzymany przez przeglądarkę albo zapisywanie zatrzymane końcem sesji.
 5. W przeciwnym razie skany zapisuje człowiek do folderu albo wysyła je z aplikacji (**Dodaj skany**)
@@ -686,7 +703,8 @@ Kroki przy zadaniu, które czeka na skany archiwum, do którego agentowi nie wol
 1. **Znaleźć:** aplikacja: **Czeka na załatwienie** (grupa według archiwum). Terminal: menu **Co czeka (n)** lub wiersz
    stanu **Czeka: N**. Pozycja podaje księgę, numery skanów i czego do tego brakuje.
 2. **Wybrać drogę:**
-   - z Claude Code i rozszerzeniem Claude in Chrome można dać archiwum zgodę **przez przeglądarkę** (aplikacja:
+   - z Claude Code i rozszerzeniem Claude in Chrome albo z Codexem w terminalu z potwierdzonym hookiem stroma
+     ([R12.5](R12-where-the-agent-works.md#R12.5)) można dać archiwum zgodę **przez przeglądarkę** (aplikacja:
      odnośnik **Zgoda…** w notatce przy pozycji, terminal `strom allow archive <witryna> --way browser`). Zadanie wraca,
      a agent zapisuje skany sam ([R9.5](#R9.5));
    - w przeciwnym razie, albo przy archiwum tylko ręcznie, zapisać skany ręcznie (kolejne kroki).

@@ -475,8 +475,8 @@ written as the person's answer, and the task goes first in the queue.
   in a research that serves as an archive.
 - **Why it waits now:** for such a task the research says the reason of the current wait, not a text written
   earlier: downloads held back (with the archive's website), saving stopped, the agent's browser reaches the archive
-  now, the Claude in Chrome extension is connected in no browser, or the research's agent is other than Claude Code
-  with the Claude in Chrome extension. A task returned before that waits again ends with "tried again 18:40, held
+  now, the Claude in Chrome extension is connected in no browser, or strom does not watch the browser of the research's
+  agent (an agent other than Claude Code, Codex without strom's hook confirmed; [R9.4.3](R9-archives.md#R9.4.3)). A task returned before that waits again ends with "tried again 18:40, held
   back again" (or "waits again"); a time older than today comes with its day. The research also says the number of
   images the task still misses, when it knows it.
 - **What returning does:**

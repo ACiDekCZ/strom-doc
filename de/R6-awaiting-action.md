@@ -498,7 +498,8 @@ als Antwort des Menschen geschrieben, und die Aufgabe kommt sofort an die Reihe.
 - **Warum es jetzt wartet:** bei einer solchen Aufgabe sagt die Forschung den Grund des jetzigen Wartens, nicht einen
   früher geschriebenen Text: zurückgehaltene Downloads (mit der Website des Archivs), angehaltenes Speichern, der
   Browser des Agenten erreicht das Archiv jetzt, die Erweiterung Claude in Chrome ist in keinem Browser verbunden,
-  oder der Agent der Forschung ist ein anderer als Claude Code mit der Erweiterung Claude in Chrome. Eine schon
+  oder strom überwacht den Browser des Agenten der Forschung nicht (ein anderer Agent als Claude Code, Codex ohne
+  bestätigten Hook von strom; [R9.4.3](R9-archives.md#R9.4.3)). Eine schon
   zurückgegebene Aufgabe, die wieder wartet, endet mit „erneut versucht 18:40, wieder zurückgehalten“ (oder „wartet
   wieder“); eine Zeit vor heute steht mit ihrem Tag. Die Forschung sagt auch die Zahl der Aufnahmen, die der Aufgabe
   noch fehlen, wenn sie sie kennt.
