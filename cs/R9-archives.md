@@ -281,6 +281,24 @@ hlídá i vestavěný prohlížeč aplikace Claude ([R12.2](R12-where-the-agent-
   skill (oprava `strom doc R12.5`), a bez varování, když plugin prohlížeče v Codexu zapnutý není. V obou případech
   se snímky archivu jen přes prohlížeč člověka ukládají ručně.
 - Stejnou radu dá jednou brief agenta a Co čeká ([R9.6](#R9.6)).
+- **Od výzkumu 1.40.0** u Codexu řádek jen řekne fakt: „{archivy}: jen přes prohlížeč člověka – snímky se ukládají
+  ručně“, bez rady přejít na Claude Code ani instalovat rozšíření.
+- **Jeden krok k samostatnému ukládání (od výzkumu 1.40.0):** když úkoly čekají na ruční uložení snímků z archivu
+  jen přes prohlížeč, kde by prohlížeč agenta pomohl, řekne výzkum jediný krok, po kterém by je agent uložil sám:
+  „Acta Publica: snímky čekají na ruční uložení (14 snímků, 2 úkoly). Agent by je uložil sám – {krok}.“ Krok je jeden
+  podle stavu:
+  - Claude Code bez rozšíření: „s nainstalovaným rozšířením Claude in Chrome (odkaz)“;
+  - Claude Code s rozšířením, archiv bez svolení: „se svolením „přes prohlížeč“ pro {archivy}“ (jen archivy bez
+    svolení; ty se svolením ukládá agent sám);
+  - jiný agent, jehož prohlížeč strom nehlídá: „s Claude Code a rozšířením Claude in Chrome (prohlížeč agenta …
+    strom nehlídá)“.
+
+  Krok se neřekne u Codexu, u archivu jen ručně (zakázaný, odmítnutý nebo s „Disallow: /“ v robots.txt), bez
+  zvoleného agenta, u výzkumu, který slouží jako archiv, a když agent snímky ukládá sám. Ovládání počítače ani
+  prohlížeč, který strom nehlídá, krok nikdy nenabídne. Řekne ho **Co čeká** v menu, `strom` a `strom status`
+  (pod čekajícími úkoly) a `strom doctor` (řádek **prohlížeč** s varováním, u instalace s odkazem na rozšíření,
+  u jiného agenta s radou `strom agents use claude`). Nic se nikam neposílá: výzkum krok počítá pokaždé znovu.
+  Výzkum ho dává i mostu pro aplikaci Strom; aplikace 3.35.0 ho zatím neukazuje.
 - Aplikace ukazuje řádek **Prohlížeč** pod řádkem **Agent** v dialogu **Výzkum u stromu** a **Výzkum je připravený**:
   **Claude in Chrome připojen.**, s archivy jen přes prohlížeč **… agent stahuje i z archivů jen přes prohlížeč**
   (bez svolení u některých: **Bez svolení:** první tři archivy, každý s odkazem **Svolení…**), **Rozšíření Claude in
@@ -292,6 +310,7 @@ hlídá i vestavěný prohlížeč aplikace Claude ([R12.2](R12-where-the-agent-
 - **Platí od:** výzkum 1.27.0; Codex s potvrzeným hookem stromu od 1.29.0; jen se skillem pluginu prohlížeče, řádek
   **prohlížeč Codexu (terminál)** a dovětek o samostatné práci od 1.39.0
 
+<!-- zdroj: research:fd3172b6 src/core/browserfix.ts browserFix (K1.1, K1.2: waitsOf, bookBrowserArchive; install-extension, permit, other-agent; NO_BROWSER_ADVICE codex), browserFixWords, hideBrowserFix (.strom/browser-fix.json) · src/commands/setup.ts doctor browser (fix warn, ui.doc.browser.archives.byhand pro Codex) · src/commands/tasks.ts status (fixOf) · src/cli/menu-waiting.ts browserFixHere · src/core/live.ts /status browser.fix, POST browser/fix · assets/lang/cs.json ui.browser.fix, ui.browser.fix.install, .permit, .other, ui.doc.browser.archives.byhand · CHANGELOG.cs.md 1.40.0 „Snímky ukládané ručně“ · dirigent:spec/156 (K2.3/K2.4 odloženo, Milan 1. 12. 2026) -->
 <!-- zdroj: research:8e0271ca src/commands/setup.ts codexbrowser (ui.doc.codexbrowser.noskill warn, .off ok), codexAlone ui.doc.browser.codexaddons (chosen codex, agentAddons off), src/core/browserhelp.ts browserKept codexBrowserSkill · research:src/commands/setup.ts:490-516 · src/core/browserhelp.ts browserState, agentBrowserAdvice, personBrowserNote · assets/lang/cs.json ui.doc.browser.archives.* · app:src/research-browser.ts:75-98 browserRow, :170-201 browserNote · src/ui/research-browser-ui.ts:96-144 · src/strings.ts research.browser -->
 
 <a id="R9.5"></a>

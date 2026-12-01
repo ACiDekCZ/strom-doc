@@ -327,6 +327,8 @@ a bratranců.
   řádku nestojí v něm, ale níž vedle značky.
 - **Platí od:** časová osa aplikace 1.5.0; řádek dějin aplikace 3.19.0, přes celou osu aplikace 3.31.0; značka
   společné události aplikace 3.28.0
+- **Od aplikace 3.35.0:** klik na čáru, jméno nebo tečku otevře detail osoby na ose; osu jde přibližovat a ukazuje
+  čáru času ([A6.3.4](#A6.3.4)).
 - **Od aplikace 3.30.0:** se zapnutým **Značením linií** ([A6.1.5](#A6.1.5)) stojí před jménem osoby znak linie ve
   zvoleném tvaru (osoba v obou liniích dva znaky, u rodičů stejného pohlaví 1 a 2); najetí na znak řekne linii
   slovy. Pruh života má dál barvu pohlaví a nepodbarvuje se. Plakát časové osy kreslí znak stejně.
@@ -417,6 +419,42 @@ v roce události.
 
 <!-- zdroj: app:967b6b97 src/history.ts computeTimelineHistory (place/local → čáry, rok příchodu moved, year2, source) · src/timeline.ts layoutTimelineLocal, timelineLocalX (LOCAL_CLEAR_PX 10, LOCAL_STEP_PX 11), LOCAL_DENSE_PX_PER_YEAR 1.5, timelineLocalOptionState (off/none), timelineHistoryRow (filtr druhů i na čáry) · src/timeline-chart.ts localSvg (jen screen, tl-loc-box, tl-loc-period, title se zdrojem LOCAL_SOURCE_MAX 60, role img mimo Tab) · src/ui/timeline-history-ui.ts openTimelineHistory, showTimelineLocalSheet · src/settings.ts TimelineHistoryOptions.local (výchozí false) · strings.ts history.timelineOptLocal, timelineOptLocalHint, timelineOptLocalOff, timelineOptLocalNone, timelineLocalAria, timelineLocalSource, openInCard · dirigent:spec/121 K2.1–K2.3 -->
 
+<a id="A6.3.4"></a>
+### A6.3.4 Detail osoby na ose, přiblížení a čára času
+
+Klik na čáru života, jméno nebo tečku události otevře detail osoby přímo na časové ose, místo přesunu zaměření. Roky
+osy jde přibližovat a posouvat, čára času ukazuje rok a věk pod ukazatelem.
+
+- **Detail na ose:** řádek osoby se rozevře s jejím životem v měřítku osy, vpravo panel (na telefonu list). Oddíly
+  panelu **Chronologie** (rodina viděná od osoby: „narodil se bratr …“, „zemřela matka …“), **Současníci v rodině**
+  (příbuzní, jejichž život se s jejím potkal, s **Ukázat je na ose**), **Dějiny za života** a **Místa a domy**;
+  rozbalené oddíly si pamatuje zařízení. Akce: **Stránka osoby**, **Větší detail**, **Přiblížit na život**, **Rodina
+  na ose**, **Zaměřit**, **Ukázat ve stromu**, **Na mapě**, v **Další akce** i **Hledat ve výzkumu**.
+  - **Zaměřit** a **Rodina na ose** ukážou nad osou čip „Zaměřeno: …“ nebo „Rodina: …“ s ×; řádek zaměřené osoby
+    zůstává přišpendlený pod pravítkem let;
+  - **Větší detail** je vrstva přes osu s portrétem a znakem linie, dům vede na svou stránku, děti „4 děti ›“;
+    Escape, **← Zpět na osu** nebo × vrátí osu na stejné roky a posun;
+  - žijící osoba v chráněném zobrazení: „Žijící osoba: jen iniciály a rok.“;
+  - Escape nebo × detail zavře; ↑ a ↓ přejdou na sousední řádek, Enter nebo mezerník detail otevře. Stránka osoby
+    otevřená z detailu se vrací na osu, jak stála.
+- **Přiblížení:** − ＋ a **Celá osa** na liště (na telefonu plovoucí sloupec), Ctrl/⌘ + kolečko a sevření na touchpadu
+  kolem ukazatele, tažení po prázdné ploše, Shift + kolečko posouvá, na telefonu dva prsty. Dvojklik na čáru nebo
+  **Přiblížit na život** přiblíží na život osoby. Klávesy + − 0 ← →. Nápověda „Přiblížení: Ctrl + kolečko“.
+  Přiblížení zůstává při přepnutí pohledu, ne při přepnutí stromu.
+- **Čára času:** přerušovaná čára pod ukazatelem s rokem a věkem každé osoby v něm („asi 34“ u odhadnutého narození,
+  † po smrti). Klik na pravítko let připne rok (nejvýš dva, třetí nahradí starší); pás mezi dvěma roky „1880 → 1914 ·
+  34 let“, lišta „V roce 1900 žily 4 ze 12 osob“.
+- **Výřez let:** tažení po pravítku přes aspoň 10 celých let ukáže jen ty roky; Escape ho zruší. Pohyb pod 6 px (dotykem
+  10 px) je klik.
+- **Plakát:** jen při přiblížené ose nabídne **Úsek osy**: **Celá osa** („Celá osa všech let; přiblížení na obrazovce
+  zůstává.“) nebo **Jen výřez 1880–1914** („Jen roky 1880–1914, všechny řádky rozsahu.“). Začíná pokaždé celou osou
+  a nepamatuje se.
+- **Najetí** na řádek po 300 ms ukáže kartičku osoby místo systémového popisku.
+- **Ovládání:** aplikace: pohled **Časová osa**; klik na čáru, jméno nebo tečku; lišta přiblížení; pravítko let.
+- **Platí od:** aplikace 3.35.0
+
+<!-- zdroj: app:a85c48b3 src/ui/timeline-detail-ui.ts (detail na ose, panel, oddíly pamatované zařízením, Větší detail, čipy, HOVER_DELAY 300, přišpendlený řádek) · src/ui/timeline-zoom-ui.ts (přiblížení, čára času, piny, výřez, DRAG_PX_MOUSE 6, DRAG_PX_TOUCH 10) · src/timeline.ts TIMELINE_MIN_SPAN 10 · src/ui/export-image-ui.ts Úsek osy (jen při přiblížení, nepamatuje se) · strings.ts timeline.detail.*, timeline.actions.*, timeline.chips.*, timeline.zoom.*, timeline.time.*, print range.* · CHANGELOG.cs.md 3.35.0 „Časová osa: detail osoby přímo na ose“ · dirigent:spec/128 -->
+
 <a id="A6.4"></a>
 ## A6.4 Vějíř
 
@@ -450,7 +488,13 @@ Vějíř ukazuje předky ústřední osoby v kruhových výsečích, generaci po
   s předky v hlubší generaci se přiblíží dál, až nejužší výseč osoby pojme jeden řádek jména nejmenším písmem (na
   telefonu 10 px): na telefonu tak jdou přečíst i jména ve vnějším kruhu 10 generací. Dvojité klepnutí přiblíží
   dál 2,5×. Stejnou mez mají vějíře na stránkách osob a v uložených stránkách.
+- **Od aplikace 3.35.0:** klik na výseč osoby otevře nabídku osoby (myší u kurzoru jako pravé tlačítko, na dotykové
+  obrazovce a telefonu spodní list): první je **Přecentrovat** (Enter), pak **Detail osoby**, **Stránka osoby**
+  a další. Záhlaví nabídky říká vztah k ústřední osobě, roky a číslo předka. Klik na střed otevře nabídku ústřední
+  osoby se „Zpět: {jméno}“ jako první, když je kam se vrátit. Dvojklik ani tažení nabídku neotevře; Esc nebo klik
+  vedle ji zavře. Enter na výseči z klávesnice přecentruje hned. Do 3.34.0 klik přecentroval rovnou.
 
+<!-- zdroj: app:d7cbf1b1 src/ui/fan-view.ts tap → openMenu (context/sheet), menu: recenter (Enter), back u středu, detail, page, rod, first; sub vztah · roky · číslo (spec 158 P2); stisk zavře nabídku (K1.4) · strings.ts fan.recenter, fan.backTo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
 <!-- zdroj: app:16701971 src/fan-zoom.ts FAN_ZOOM_MAX 8, FAN_DOUBLE_TAP_ZOOM 2.5, fanZoomMax · src/fan-labels.ts fanNameZoomPpu (FAN_ZOOM_FIXED_GENERATIONS, nejhlubší generace s osobou, min písmo fanScreenSizes) · src/ui/fan-view.ts setBounds(b, namePpu) · src/person-page.ts data-fan-zoom-ppu · e2e/fan-zoom-cap.spec.ts · CHANGELOG.md 3.34.0 „Fan“ -->
 <!-- zdroj: app:src/fan-chart.ts FAN_MIN_GENERATIONS, FAN_MAX_GENERATIONS, FAN_DEFAULT_GENERATIONS, parentSlots, repeatOf · strings.ts fan.shapeHalf, fan.shapeFull, fan.shapeTwo, fan.colorGender, fan.colorLine, fan.colorRod, fan.legendRepeats, fan.originPerson, fan.showFirst, fanChart.kekuleHint · settings fanKekule (výchozí false) · spec 029 · CHANGELOG.cs.md 3.20.0 · 3.30.0: app:cecd72a4 src/fan-colors.ts LINE_HUE [258, 232, 352, 5], PARENT_LINE_HUE, DESCENDANT_LINE_HUE 82, parentLineColor, descLineColor (dřív 50/95/215/320, rodiče 70/250, potomci 150) · 3.27.0: app:ad1ca16c src/marriage-order.ts marriageKey (BOUND 0.5, qualifier „<“; bez sňatku min(endDate, narození dětí)), marriageDates, compareMarriages, marriagesInOrder (partneři vedle osoby, značka „1. ∞“) · src/fan-chart.ts familiesOf · CHANGELOG.cs.md 3.27.0 · dirigent:prace/1109-app-tester-vlna1 (T50, T13) -->
 

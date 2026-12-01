@@ -446,11 +446,22 @@ výzkumu** jeden blok na každý běh: běh celé fronty i běh každé linie zv
   - další okna stromu ([S4.1.7](#S4.1.7)) sledují tentýž běh jako hlavní okno.
 - **Telefon:** bloky a stavy stejné, bez **Zastavit**, **Dokončit a skončit** a volby sledovaného běhu; pilulka jen
   říká, který běh se sleduje, a označení jsou jen u lidí sledovaného běhu.
+- **Od aplikace 3.35.0** (s výzkumem 1.40.0) má běh místo **Dokončit a skončit** tlačítko **Ukončit hned** („Agent
+  zapíše, co k úkolu našel, a běh skončí“), přímo přes most, bez terminálu, i na zařízení ([S5.12](S5-phone.md#S5.12)):
+  - u pracujícího běhu, běhu, který čeká na prohlížeč archivu nebo stahování, a běhu, který už má zastavit po
+    dokončení úkolu; i jediný běh celé fronty bez bloků;
+  - napřed se zeptá: „Ukončit běh hned?“ – „Rozpracovaný úkol zůstane čekat ve frontě.“ – **Ukončit hned** nebo
+    **Nechat běžet**;
+  - končící běh řekne, na čem skončí: „Zastaví se po dokončení úkolu T0388 (…)“ po **Zastavit**, „Končí hned; úkol
+    T0388 (…) zůstane ve frontě“ po **Ukončit hned**. Běh, který má zastavit po úkolu, jde ještě ukončit hned;
+  - význam jako `strom run stop <run-…> --finish` ([R7.10.2](R7-when-the-agent-works.md#R7.10.2)); se starším
+    výzkumem zůstává **Dokončit a skončit** přes terminál.
 - **Hranice:** se starším výzkumem nebo s jediným během celé fronty je **Teď** jako dřív.
 - **Ovládání:** aplikace: **Přehled výzkumu → Teď**; pilulka **Sleduje se:** ve stromu. Terminál:
   `strom run stop <run-…> [--finish]`.
-- **Platí od:** aplikace 3.31.0 (výzkum 1.36.0)
+- **Platí od:** aplikace 3.31.0 (výzkum 1.36.0); **Ukončit hned** aplikace 3.35.0 (výzkum 1.40.0)
 
+<!-- zdroj: app:a85c48b3 src/ui/research-overview-ui.ts overviewEndNowButton (finishable, finishing+stop), finishRunNow, runEndsOnText · src/research-runs-write.ts · src/research-link.ts run-finish, RUN_FINISH_FEATURE · src/ui/phone-research-ui.ts · strings.ts live.runEndNow, runEndNowHint, runEndNowAsk, runEndNowText, runEndNowKeep, runStopsAfter, runEndsNow · research:fd3172b6 src/core/live.ts POST runs/stop {finish: true} (run.finish) · src/core/liveruns.ts stop, taskText · dirigent:spec/157 K3.3 -->
 <!-- zdroj: 3.32.0: app:f09e9722 src/research-runs-text.ts runsWaitingText (stateAgentsWaitingAny, když některý běh nečeká na limit) · app:4de0835a src/research-runs.ts (run.lines, RUN_ENDED_MS 60 s, orderRuns obecný první a linie v pořadí, runCount, noteEndedRuns jen v paměti) · src/ui/research-overview-ui.ts vykreslení bloku (runStateWorking/Starting/Limit/Archive/Waiting/WaitingUntil/Browser/Download/Finishing/Ended, runBrowserNote, runSkips, runFinishesThen, runEndedText jen limit|error, runAfterStop), overviewRunActions (Ukázat ve stromu; Sledovat tento běh jen ≥ 2 běhy a sledování, ne telefon; Zastavit s run.stop u working|waiting, ne telefon; Dokončit a skončit finish?run= u working a čekání na prohlížeč nebo stahování) · src/ui/live-follow-ui.ts pilulka followRunPill, followRunMenu, followOff · strings.ts live.nowAgents, stateAgents, stateAgentsWaiting, runWhole, run*, followRun* · app:docs/ZADANI_DEV_beh-po-liniich.md §3, §4, §7, Kolo 2 C2 · dirigent:spec/126 K2.1, K2.2, K2.5, prace/1121-app-126-linie, 1122-app-126-kolo2 · research: /status runs[], runsEnded[] (POST runs/stop) -->
 
 <a id="S4.1.9"></a>
@@ -608,6 +619,14 @@ fronta zůstává ve výzkumu.
     **Pomáhá linii, jak uvádí agent**). Pravidla jsou v [R2.3](R2-lines-and-queue.md#R2.3).
   - Menu úkolu **Možnosti úkolu**: **Odložit** a **Vzdát**; u odloženého úkolu **Vrátit**. Každá z nich otevře
     terminál výzkumu a tam se potvrzuje ([S4.5](#S4.5)).
+  - **Od aplikace 3.35.0** (s výzkumem 1.40.0) zapíšou **Odložit**, **Vzdát** a **Vrátit** úkol přímo přes most, bez
+    terminálu, i na zařízení ([S5.12](S5-phone.md#S5.12)); stejně jako `strom task park`, `drop` a `wake`, s důvodem
+    v jazyce výzkumu, odložení bez data ([R6.7.2](R6-awaiting-action.md#R6.7.2)). Pak oznámení **Odloženo**,
+    **Vyřazeno z fronty** nebo **Zpět ve frontě** s **Zpět** (vrátí, nebo zase odloží). Odmítnutí řekne u úkolu:
+    „Na úkolu agent právě pracuje, odložit ani vyřadit ho nejde, dokud neskončí.“, „Úkol už není tam, kde byl;
+    fronta ukazuje, jak je teď.“, nebo u úkolu odloženého kvůli rozhodnutí o archivu „Odloženo kvůli rozhodnutí
+    o archivu: vrátí se tím rozhodnutím, na počítači s výzkumem.“ Úkol, který čeká na odpověď člověka, se vrací
+    odpovědí v **Co čeká**.
 - **Ovládání:** aplikace: panel, oddíl **Na řadě**; **Přehled výzkumu**, oddíl **Fronta**; u úkolu **⋯**.
 - **Platí od:** aplikace 3.5.0. Poznámky u úkolů mimo linie od 3.21.0 (výzkum 1.25.0).
 - **Od aplikace 3.22.0:** s výzkumem 1.26.0 má každý úkol řádek, proč stojí, kde stojí
@@ -639,6 +658,7 @@ fronta zůstává ve výzkumu.
   fronta ji přeskakuje.“ Práce mimo linie, větve a dějiny zůstávají běhu celé fronty.
   Na telefonu je **Fronta** stejná.
 
+<!-- zdroj: app:a85c48b3 src/ui/research-offline-ui.ts changeTaskState, taskStateRefusedText (queue.doing, queue.state, queue.none, queue.permission), taskStateOffered · src/research-directions-write.ts QUEUE_STATE_FEATURE · strings.ts live.taskStateToast, taskStateDoing, taskStateWas, taskStatePermission, dirUndo · research:fd3172b6 src/core/live.ts queueWrite {do: park|drop|wake} · dirigent:spec/157 K1.4 -->
 <!-- zdroj: app:v3.21.2 src/ui/research-ui.ts:308 queueNoteText, :3373 appendQueueSection · research-overview-ui.ts:311 (20) · strings.ts research.queue, research.park/drop/wake, research.queueMore, research.queueOffLast, research.queueOffNever, research.queueHelps · HEAD src/research-queue-pages.ts:19 QUEUE_PAGE, :28 QUEUE_ROWS_CAP · src/ui/research-ui.ts:3884 taskDoNext/taskDoLast · strings.ts live.taskDoing, live.queueLoadMore, live.queueCapNote, live.branchQueueChip, live.branchQueueChipClear · 3.27.0: app 2ee3718d (queue[].kind ze /status i ze stránek fronty, jiná hodnota zahozena) strings.ts live.queueKind · research 5f48cdaf src/core/queue.ts RUN_TURNS, runOrder (most /status queue[], GET /queue, menu před strom run), kind story|history · 3.28.0: app 4ad34832 src/ui/research-ui.ts appendQueueSection (counted: queueTitleCount místo summary, když je pole nebo akce záhlaví) · spec 052 · 3.31.0 spec 127: app:f89b5166 src/research-holds.ts heldByText, archiveHeldText, queueHoldText (linie vynechána), src/ui/research-ui.ts queueHoldNote · strings.ts live.heldByTask, archiveHeld, archiveHolderOther, archiveHolderFetch, archiveHolderOwn, archiveHolderSession, archiveHeldWaiting · app:docs/ZADANI_VYZKUM_rezervace.md Odpověď aplikace -->
 
 <a id="S4.2.1"></a>
@@ -1215,6 +1235,10 @@ složky knihy čte agent z disku, rychleji a levněji. Nic na ně nečeká, a pr
     odloženo), **Složka**, **Přístup**;
   - knihy nad rámec seznamu jen počtem: „a dalších N knih je ve výzkumu“ (celý seznam v terminálu,
     `strom task books`).
+  - **od aplikace 3.35.0** řádek knihy řekne, jak ji stáhnout: „Stažení: celá kniha najednou · ZIP · po přihlášení“
+    nebo „Stažení: po snímcích“ ([R6.8.1](R6-awaiting-action.md#R6.8.1)). Podrobnosti mají u archivu, který celou
+    knihu nabízí, řádek **Celá kniha**: „je ke stažení“ / „není ke stažení“, s „(podle podmínek archivu)“, když
+    člověk nic nenastavil, a **Nastavení…**, které otevře skupinu **Knihy** ([S4.4.6](#S4.4.6)).
 - **Hranice:**
   - jen s čipem druhu **Vše** a **Snímky**; s hledáním jen knihy, jejichž název nebo archiv odpovídá;
   - prázdný pododdíl se neukáže. Ukáže se i tehdy, když nic nečeká (pod prázdným oddílem);
@@ -1242,12 +1266,30 @@ do výzkumu, takže platí stejně jako v terminálu.
 - **Zápis:** hned po změně „Ukládá se do výzkumu…“, pak „Výzkum potvrdil. Platí i pro změny v terminálu.“
   Zaneprázdněný výzkum: „Výzkum je teď zaneprázdněný, nic se nezměnilo.“ a **Zkusit znovu**. Bez mostu je skupina
   ztlumená. Změna z terminálu dialog překreslí, ale ne pole, do kterého se právě píše.
+- **Celá kniha ke stažení** (od aplikace 3.35.0 s výzkumem 1.40.0): u každého archivu, jehož podmínky celou
+  knihu najednou nabízejí ([R6.8.5](R6-awaiting-action.md#R6.8.5)), volba **Je** | **Není** | **Podle podmínek
+  archivu**. Popis: „Podle podmínek archivu jde celou knihu stáhnout najednou. Když to účet u archivu ještě neumí,
+  „Není“ přepne návod u jeho knih na stažení po snímcích. Platí pro všechny knihy archivu na tomto počítači.“
+  - pod volbou podmínky archivu („Archiv nabízí celou knihu najednou (jeden soubor ZIP, po přihlášení).“) a kdy
+    a kde se volba nastavila („Nastaveno {datum} v aplikaci.“ nebo „v terminálu“);
+  - zapisuje se jen volbou člověka (klik, nebo šipky uvnitř volby);
+  - když čekající úkoly archivu říkají opačný způsob stažení: „2 čekající úkoly archivu říkají opačný způsob
+    stažení.“ a **Opravit úkoly archivu (2)**. Otevře náhled **Co se změní · 2 úkoly** se sloupci **Teď** a **Po
+    opravě** („celá kniha najednou“ nebo „po snímcích: …“), úkoly, které zůstanou, jak jsou, zvlášť (**Co
+    zůstane**), a větou „Původní text úkolu zůstane pod novým řádkem; opravu jde vrátit.“ **Opravit (2)** zapíše
+    („Opraveno: 2 úkoly“); když se úkoly mezitím změnily, náhled se načte znovu a řekne to. Pak **Vrátit opravu
+    (N)** („Oprava je vrácená.“; úkol, který se od opravy změnil, zůstane, jak je);
+  - Escape nebo **Zrušit** náhled zavře bez zápisu; během „Ukládá se do výzkumu…“ jsou tlačítka nedostupná;
+  - jen na počítači s výzkumem: zařízení přepínač ani opravu nemá.
 - **Hranice:** jen s výzkumem, který knihy posílá; ne u Archivu Stromu ani u výzkumu, který čeká na agenta. Když se
-  výzkum mezitím přepne na Archiv Stromu, skupina zmizí.
+  výzkum mezitím přepne na Archiv Stromu, skupina zmizí. **Celá kniha ke stažení** jen s výzkumem, který přepínač
+  zná; jinak se nic nového neukáže.
 - **Ovládání:** aplikace: **Výzkum → Další → Výzkum u tohoto stromu… → Knihy**, nebo **Nastavení…**
-  v **Urychlit stažením** ([S4.4.5](#S4.4.5)). Terminál: [R6.8.3](R6-awaiting-action.md#R6.8.3).
-- **Platí od:** výzkum 1.35.0, aplikace 3.30.0
+  v **Urychlit stažením** ([S4.4.5](#S4.4.5)). Terminál: [R6.8.3](R6-awaiting-action.md#R6.8.3),
+  [R6.8.5](R6-awaiting-action.md#R6.8.5).
+- **Platí od:** výzkum 1.35.0, aplikace 3.30.0; **Celá kniha ke stažení** výzkum 1.40.0, aplikace 3.35.0
 
+<!-- zdroj: app:d3347e3f, 9e638576 src/ui/research-tree-settings-ui.ts (Celá kniha ke stažení, náhled opravy, Escape/Zrušit, razítko, Vrátit opravu), src/ui/books-setting-view.ts (segment, šipky), src/research-link.ts POST books/whole, books/fix, src/history-bridge.ts (books/whole a books/fix jen počítač), src/ui/research-overview-ui.ts (Stažení: …, Celá kniha) · strings.ts researchTree.whole.* (title, desc, yes, no, byTerms, terms, own, fixHint, fix, undo, changes, toWhole, toImages, now, after, remains, note, confirm, fixed, undone, undoChanged, changed), live.books.get, detailWhole, wholeHave · CHANGELOG.cs.md 3.35.0 „Celá kniha archivu“ -->
 <!-- zdroj: app:224a1358 src/ui/books-setting-view.ts (pole, (výchozí), Vrátit výchozí, přepínač) · src/ui/research-tree-settings-ui.ts showResearchTreeSettings group books, booksBody, překreslení mimo fokus · src/research-link.ts booksSettings, POST books (400 books.body, 409 directions.archive → skupina zmizí, 503 research.busy) · strings.ts researchTree.booksGroup, booksSum, minTasks*, sameBook*, resetDefault, booksOk, booksBusyErr, booksRetry · research:b1749433 src/core/live.ts POST /books · ZADANI_DEV_knihy-ukolu.md §4 -->
 
 <a id="S4.4.7"></a>

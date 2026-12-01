@@ -26,6 +26,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R1.9.2 | R1-research-in-brief.md | výzkum 1.32.0 | platí | Vlastní tvary povolání: `strom occupation` | The research's own forms of occupations: `strom occupation` | Eigene Formen von Berufen: `strom occupation` | Własne formy zawodów: `strom occupation` |
 | R1.10 | R1-research-in-brief.md | výzkum 1.38.0 | platí | Menu výzkumu v terminálu | The research's menu in the terminal | Das Menü der Forschung im Terminal | Menu badania w terminalu |
 | R1.11 | R1-research-in-brief.md | výzkum 1.39.0 | platí | Deník výzkumu: `strom diary` | The research diary: `strom diary` | Forschungstagebuch: `strom diary` | Dziennik badań: `strom diary` |
+| R1.12 | R1-research-in-brief.md | výzkum 1.40.0 | platí | Nápověda Stromu v rozhovoru: `strom ask` | Strom's help in a conversation: `strom ask` | Strom-Hilfe im Gespräch: `strom ask` | Pomoc Stromu w rozmowie: `strom ask` |
 | R2 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Linie a fronta | Lines and the queue | Linien und Warteschlange | Linie i kolejka |
 | R2.1 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Linie určuje, co výzkum zkoumá | A line sets what the research investigates | Die Linie bestimmt, was die Forschung untersucht | Linia wyznacza, co badanie bada |
 | R2.1.1 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Druhy linií a meze | Kinds of lines and their limits | Arten von Linien und Grenzen | Rodzaje linii i ograniczenia |
@@ -118,6 +119,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R6.8.2 | R6-awaiting-action.md | výzkum 1.35.0 | platí | Snímky uložené do složky knihy | Images saved to the book's folder | Bilder im Ordner des Buchs | Skany zapisane w folderze księgi |
 | R6.8.3 | R6-awaiting-action.md | výzkum 1.35.0 | platí | Nastavení knih | The books' settings | Einstellungen der Bücher | Ustawienia ksiąg |
 | R6.8.4 | R6-awaiting-action.md | výzkum 1.35.0 | platí | Pod kterou knihou úkol čeká | Which book a task waits under | Unter welchem Buch eine Aufgabe wartet | Pod którą księgą czeka zadanie |
+| R6.8.5 | R6-awaiting-action.md | výzkum 1.40.0 | platí | Celá kniha ke stažení: přepínač člověka a oprava úkolů | Whole book to download: the person's switch and fixing the tasks | Ganzes Buch zum Herunterladen: der Schalter der Person und die Korrektur der Aufgaben | Cała księga do pobrania: przełącznik osoby i poprawka zadań |
 | R6.9 | R6-awaiting-action.md | výzkum 1.35.0 | platí | Kontrola zápisu čekání: `strom task audit` | Checking how waits are written: `strom task audit` | Prüfung, wie das Warten erfasst ist: `strom task audit` | Kontrola zapisu czekania: `strom task audit` |
 | R6.9.1 | R6-awaiting-action.md | výzkum 1.35.0 | platí | Oprava v jednom kroku a cesta zpět | The fix in one step and the way back | Korrektur in einem Schritt und der Weg zurück | Poprawka w jednym kroku i droga z powrotem |
 | R6.9.2 | R6-awaiting-action.md | výzkum 1.35.0 | platí | Čekání se nezapíše špatně a agent se to dozví | A wait is not written wrongly, and the agent learns of it | Das Warten wird nicht falsch geschrieben, und der Agent erfährt es | Czekanie nie zapisze się źle, a agent się o tym dowie |
@@ -368,6 +370,7 @@ nenapsáno) · `neplatí od <verze>`.
 | A6.3.1 | A6-views.md | aplikace 3.31.0 | platí | Řádek dějin přes celou osu | The history row across the whole timeline | Die Zeile der Geschichte über die ganze Zeitleiste | Wiersz historii przez całą oś |
 | A6.3.2 | A6-views.md | aplikace 3.31.0 | platí | Volby dějin: druhy a země | History options: kinds and country | Optionen der Geschichte: Arten und Land | Opcje historii: rodzaje i kraj |
 | A6.3.3 | A6-views.md | aplikace 3.31.0 | platí | Místní dějiny na čarách osob | Local history on the life lines | Ortsgeschichte auf den Lebenslinien | Historia lokalna na liniach życia |
+| A6.3.4 | A6-views.md | aplikace 3.35.0 | platí | Detail osoby na ose, přiblížení a čára času | The person's detail on the axis, zoom and the line of time | Personendetail auf der Achse, Zoom und Zeitlinie | Szczegóły osoby na osi, przybliżenie i linia czasu |
 | A6.4 | A6-views.md | aplikace 1.8.0 | platí | Vějíř | Fan | Fächer | Wachlarz |
 | A6.4.1 | A6-views.md | aplikace 3.30.0 | platí | Barvy rodů a zvýraznění rodu | Family line colours and highlighting a family line | Stammlinienfarben und Hervorheben einer Stammlinie | Kolory rodów i wyróżnienie rodu |
 | A6.4.2 | A6-views.md | aplikace 3.31.0 | platí | Vzhled vějíře | Fan appearance | Darstellung des Fächers | Wygląd wachlarza |
@@ -715,3 +718,4 @@ nenapsáno) · `neplatí od <verze>`.
 | S11.5 | S11-protecting-living-people.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Výstupy pro sebe | Outputs for oneself | Ausgaben für sich selbst | Wyniki dla siebie |
 | S11.6 | S11-protecting-living-people.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Chráněný soubor a jeho import | A protected file and its import | Eine geschützte Datei und ihr Import | Chroniony plik i jego import |
 | S11.7 | S11-protecting-living-people.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Ochrana v souborech výzkumu | Protection in the research's files | Schutz in den Dateien der Forschung | Ochrona w plikach badania |
+| S11.8 | S11-protecting-living-people.md | výzkum 1.40.0 | platí | Rodokmen osoby ze souboru výzkumu | A person's family tree from the research's file | Stammbaum einer Person aus der Datei der Forschung | Rodowód osoby z pliku badania |
