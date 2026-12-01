@@ -325,7 +325,7 @@ konci. Všechny mají definice ve všech čtyřech jazycích.
 | pl | negatywne wyszukiwanie (terminal) | Zapisane wyszukiwanie, które w dokładnie określonym zakresie niczego nie znalazło. Jest wynikiem i chroni przed ponownym szukaniem tego samego. |
 
 - **Genealogicky:** negativní nález (negative search); podklad negativního důkazu.
-- **Čísla:** [R3.6](cs/R3-verification-and-citation.md#R3.6), S3.6, R8.3.3, R8.3.5, R8.6
+- **Čísla:** [R3.6](cs/R3-verification-and-citation.md#R3.6), R3.6.1, S3.6, R8.3.3, R8.3.5, R8.6
 
 <a id="parked-task"></a>
 ### Odložený úkol

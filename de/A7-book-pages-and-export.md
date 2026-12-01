@@ -436,8 +436,18 @@ Die ZIP-Datei `Stammbaum – <Name> – <Jahr>.zip` enthält den Ordner `Stammba
 - **Bedienung:** der Schritt **Inhalt des Pakets**: **Teile des Pakets**, **Fotos** (**Mit Fotos** / **Ohne
   Fotos**), **Inhalt der ZIP-Datei**.
 - **Gilt seit:** App 3.33.0
+- **Ab App 3.35.0 (Häuser, [S10](S10-houses.md)):**
+  - ein Stammbaum mit einem Haus mit Nummer hat mit den Seiten oder dem Buch den Schalter **Erzählungen über Häuser
+    mit lebenden Personen** (standardmäßig aus, wird gemerkt): „Ein: Jede Erzählung über ein Haus kommt hinein. Aus:
+    Eine Erzählung, in der eine lebende Person vorkommt, wird weggelassen.“
+    ([S10.14.2](S10-houses.md#S10.14.2));
+  - die Seiten haben daneben **Seiteneinstellungen…**, wie das Buch **Bucheinstellungen…**;
+  - der Teil **Häuser** und das **Häuserverzeichnis** im Buch: die gemerkte Wahl des Buchs, sonst wie im Dialog des
+    Buchs (an, wenn die Forschung die Geschichte eines Hauses des Pakets abgeschlossen hat);
+  - **Ohne Fotos** lässt auch die Bilder von Häusern und Orten und die Kartenausschnitte weg; die Lage des Hauses
+    bleibt nur als Koordinaten, ohne leeren Platz.
 
-<!-- zdroj: app:src/gift-package.ts giftFileNames (složka, Začít zde, aplikace, stránky, kniha, vějíř na osobu u páru, Pro jiné programy/Rodokmen.ged), buildGiftPackage, estimateGiftSize · src/gift-tree.ts defaultGiftParts · src/filenames.ts unicodeFileName · strings.ts giftTree.files, giftTree.pkg.part, partsH, photosH, bookSettings, fanLook, zipH, zipNote, review.fileName · test/vysledek-1126-app-093.md (ZIP rozbalený ditto, macOS unzip) · dirigent:spec/093 K5.2, K5.3 · režim prohlížení: app:539a937f src/export.ts buildFocusAppBlob viewMode: true, src/ui/gift-tree-ui.ts review.appBrowse, dirigent:spec/153 K2.1 -->
+<!-- zdroj: app:src/gift-package.ts giftFileNames (složka, Začít zde, aplikace, stránky, kniha, vějíř na osobu u páru, Pro jiné programy/Rodokmen.ged), buildGiftPackage, estimateGiftSize · src/gift-tree.ts defaultGiftParts · src/filenames.ts unicodeFileName · strings.ts giftTree.files, giftTree.pkg.part, partsH, photosH, bookSettings, fanLook, zipH, zipNote, review.fileName · test/vysledek-1126-app-093.md (ZIP rozbalený ditto, macOS unzip) · dirigent:spec/093 K5.2, K5.3 · režim prohlížení: app:539a937f src/export.ts buildFocusAppBlob viewMode: true, src/ui/gift-tree-ui.ts review.appBrowse, dirigent:spec/153 K2.1 · 3.35.0: app:d51df223 src/ui/gift-tree-ui.ts gift-house-stories (treeHasHouses, pages nebo book; book.dlg.houseStoriesLiving, houseStoriesLivingHint), pagesSettings → showBookDialog(pages), src/gift-package.ts (settings.photos: bez webových obrázků domů a obcí a bez houseShots; bookHouseDefaults finishedHouses), src/gift-memory.ts houseStoriesLiving · strings.ts gift.pagesSettings · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T8 -->
 
 <a id="A7.9.4"></a>
 ### A7.9.4 Begleitbrief (Hier beginnen)

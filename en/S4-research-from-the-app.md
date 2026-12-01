@@ -124,7 +124,7 @@ the panel and the overview.
   - a click on a section's heading is a lasting choice (expand / collapse);
   - the choice is kept on this device for all trees, nothing is synchronized. An earlier manual folding of sections
     is taken over once;
-  - **Restore defaults** cancels all choices. Restoring the defaults and hiding a section from its menu can be taken
+  - **Reset to default** cancels all choices. Restoring the defaults and hiding a section from its menu can be taken
     back for a while (**Undo**). When all sections are hidden, the panel says **All sections are hidden.**
 - **Awaiting action collapsed or hidden:**
   - a new item does not expand the section. The heading shows the count and **N new**; highlighted when a decision
@@ -150,7 +150,7 @@ the panel and the overview.
     disappears. **Cost** is off by default ("Cost shows only when switched on."). On a phone **This month** is grey
     ("Not shown on the phone."). **Follow in** can be hidden ("Only while following live."); following then runs in
     the view chosen earlier;
-  - the foot: **Restore defaults** restores the sections' states, the order and **At the top** (cost hidden again),
+  - the foot: **Reset to default** restores the sections' states, the order and **At the top** (cost hidden again),
     without a question, with the notice "Defaults restored" and **Undo** for 8 s; **All following settings ›** opens
     Settings. Hiding a section right in the **Customize panel** window is not announced, hiding it from the
     section's menu is ("Section hidden", **Undo**);
@@ -161,7 +161,7 @@ the panel and the overview.
   (**Progress**); opened from the overview and in **Settings → Following research** it has the note "in the panel:
   Diary (latest changes)". Earlier choices are taken over once: the Diary is hidden only when both **Progress** and
   the former **Research diary** were hidden; when only **Progress** was hidden, the Diary has no choice (expanded);
-  otherwise the choice of **Progress** holds. The row **Research diary** leaves the order. **Restore defaults** also
+  otherwise the choice of **Progress** holds. The row **Research diary** leaves the order. **Reset to default** also
   forgets the Diary's default view ([S4.1.11](#S4.1.11)).
 
 <!-- zdroj: 3.34.0: app:1bbfeb5c src/ui/live-section-prefs.ts PREF_KEYS, DEFAULT_ORDER (diary za changes), completeOrder · src/ui/live-section-edit.ts sectionTitle diary → live.diary.editTitle, sectionAlias onlyInOverview · src/ui/research-overview-ui.ts FOLDED_BY_DEFAULT (queue, knows), offeredKeys · strings.ts live.diary.editTitle, live.onlyInOverview · app:3801a9c2 src/ui/live-section-prefs.ts PREF_KEYS (šest, diary → changes), záznam v3 migratedRecord (changes hidden jen s diary hidden, jinak bez volby; diary z pořadí pryč) · src/ui/live-section-edit.ts sectionTitle changes → live.diary.title, panelNote · app:4c12716c resetLiveSections zapomene diaryDefaultRecord · strings.ts live.diary.title, panelNote · CHANGELOG.cs.md 3.34.0 -->
@@ -556,8 +556,24 @@ terminal.
 - **Controls:** app: **Research overview → Diary**; in the small panel **Whole diary in the overview ›**; the section
   can be expanded, collapsed, hidden and moved in **Customize panel** ([S4.1.2](#S4.1.2)). Terminal: `strom diary`.
 - **Since:** app 3.34.0, research 1.39.0
+- **From app 3.35.0 (houses, research 1.40.0, [R1.11](R1-research-in-brief.md#R1.11)):**
+  - **What happened** has the part **Houses**: a house's items found in the period together at the house (first the
+    house with the most items), at each its kind (**house number**, **location**, **holder**, **resident**,
+    **event**, **building**, **map**, **reading room only**, **picture**, **field name**), at an event the date before
+    the text, and where it was found; when all of a house's items were found in the same place, it stands once at
+    the house;
+  - **By person** has the group **Houses**: a house's items, searches in vain and waiting tasks of a session about
+    a house, and stories about a house; none of these stands under **No person**;
+  - **Sessions** shows the session's houses and all its house items, also **not known**, **searched** and **by
+    hand**; **What happened** and **By person** only those found. A house is a link to its page (**Open the house:
+    …**); a house the tree does not have in its houses list: "… is not in the houses list of the tree." The town
+    skeleton has no link;
+  - an item's web address (only http and https) opens in a new window;
+  - without research 1.40.0 the Diary shows no houses, otherwise nothing changes.
+- **From app 3.35.0:** an open Diary shows today's work as soon as the research reports a change through the bridge,
+  also without following.
 
-<!-- zdroj: app:1bbfeb5c, db4f595a src/research-diary.ts (DIARY_FEATURE diary, diaryOffered: features, ne ended, ne lostSince, ne agentless, ne inShowcase; diaryDayLabel; noteDiaryLive DIARY_REFRESH_MS 800) · src/ui/research-diary-ui.ts (DIARY_SESSIONS_SHOWN 10, DIARY_SEARCHES_SHOWN 5, LOADING_SHOWN_MS 150, sessionWhat, sessionState, sessionSpan, diaryCountsText, openByDefault, cena topPrefs month.price a ne sheet, Otevřít úkol researchLinkMark('task') ne sheet, diaryWho notInTree) · app:3801a9c2 jeden oddíl Deník (sections.changes → appendOverviewDiarySection jen !fromTree; bez diaryOffered jen Změny; přepínač pohledů segment, šipky/Home/End; Sezení bez vět dne; Změny = Průběh) · src/research-overview-source.ts afterTurnOnKeys (BRIDGE_ONLY_SECTIONS changes) · app:48420a42, a58d8078 src/research-diary-found.ts diaryFound, appendDiaryFound (Nalezeno, Nové osoby, Doplněno u známých osob, Prameny, Vyprávění, Marně se hledalo 2×, Čeká se, Dál, nothingNew + toSessions; seznamy 12/10, údaje 6/5) · app:95755781 appendDiaryByPerson (Osoby, Bez osoby, pořadí, 10 osob, 5 položek; Sezení po dnech) · app:239481ab where z mostu, partneři, awaits, sources/stories ze sezení · app:78a47820 datum údaje v jazyce aplikace · app:9e11b5d3 · app:4a0a3d93, 42f0ef11, affc8741 úzké rozvržení (NARROW_WINDOW 440, telefon list), e2e/research-diary-phone.spec.ts · strings.ts live.diary.*, live.olderInResearch, live.showChanged, live.afterTurnOn · research:6d54d6b5, 04be7cd0 src/core/live.ts GET diary, AGENT_FEATURES diary · e2e/research-diary*.spec.ts · CHANGELOG.cs.md 3.34.0 „Deník výzkumu“ · dirigent:spec/142 příběhy 5 a 6 -->
+<!-- zdroj: app:1bbfeb5c, db4f595a src/research-diary.ts (DIARY_FEATURE diary, diaryOffered: features, ne ended, ne lostSince, ne agentless, ne inShowcase; diaryDayLabel; noteDiaryLive DIARY_REFRESH_MS 800) · src/ui/research-diary-ui.ts (DIARY_SESSIONS_SHOWN 10, DIARY_SEARCHES_SHOWN 5, LOADING_SHOWN_MS 150, sessionWhat, sessionState, sessionSpan, diaryCountsText, openByDefault, cena topPrefs month.price a ne sheet, Otevřít úkol researchLinkMark('task') ne sheet, diaryWho notInTree) · app:3801a9c2 jeden oddíl Deník (sections.changes → appendOverviewDiarySection jen !fromTree; bez diaryOffered jen Změny; přepínač pohledů segment, šipky/Home/End; Sezení bez vět dne; Změny = Průběh) · src/research-overview-source.ts afterTurnOnKeys (BRIDGE_ONLY_SECTIONS changes) · app:48420a42, a58d8078 src/research-diary-found.ts diaryFound, appendDiaryFound (Nalezeno, Nové osoby, Doplněno u známých osob, Prameny, Vyprávění, Marně se hledalo 2×, Čeká se, Dál, nothingNew + toSessions; seznamy 12/10, údaje 6/5) · app:95755781 appendDiaryByPerson (Osoby, Bez osoby, pořadí, 10 osob, 5 položek; Sezení po dnech) · app:239481ab where z mostu, partneři, awaits, sources/stories ze sezení · app:78a47820 datum údaje v jazyce aplikace · app:9e11b5d3 · app:4a0a3d93, 42f0ef11, affc8741 úzké rozvržení (NARROW_WINDOW 440, telefon list), e2e/research-diary-phone.spec.ts · strings.ts live.diary.*, live.olderInResearch, live.showChanged, live.afterTurnOn · research:6d54d6b5, 04be7cd0 src/core/live.ts GET diary, AGENT_FEATURES diary · e2e/research-diary*.spec.ts · CHANGELOG.cs.md 3.34.0 „Deník výzkumu“ · dirigent:spec/142 příběhy 5 a 6 · 3.35.0: app:d02fbce4, 89b28bff src/research-diary-found.ts, src/research-diary.ts, src/ui/research-diary-ui.ts (diary.houses, kind.houses, housesHead, houseKind, houseOpen, houseMissing; Co se stalo a Podle osob jen nalezené, Sezení vše; adresa ↗ v novém okně jen http/https; kostra obce bez odkazu) · 548a4b2e (dnešek znovu po změně přes most i bez sledování) · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T11 -->
 
 <a id="S4.1.10"></a>
 ### S4.1.10 Diary: period and filters
@@ -589,8 +605,8 @@ and **Today** when the period does not end today. The filters under it narrow ea
 - **Filters:**
   - direction: the chips **All** and the directions with their numbers (**Diary by direction**), only when there are
     at least two;
-  - kind: **People**, **Sources**, **Stories**, **In vain**, **Waiting** with their numbers; several can be on at
-    once, a kind with nothing is dashed;
+  - kind: **People**, **Houses** (from app 3.35.0, research 1.40.0), **Sources**, **Stories**, **In vain**,
+    **Waiting** with their numbers; several can be on at once, a kind with nothing is dashed;
   - **Archive or place ▾**: a menu **Archives**, **Books** and **Places** (in each at most 30), over 12 items **Find
     in the list** (in the names only);
   - person: the name's menu (right click, long press, Shift+F10, the Menu key) has **Show in the tree** and **Only
@@ -613,11 +629,11 @@ The Diary can be searched in the period shown and in the whole research. The vie
   and diacritics. It marks the matches; the count says "Found n of m". Nothing: "Nothing for “…” in …." with
   **Search the whole research** and **Clear search**.
 - **In the whole research:**
-  - with a research that offers the search ([R1.11](R1-research-in-brief.md#R1.11)): **In the whole research** · N,
-    a row with the kind (person, detail, search, task) and the text; a click opens that day with the same search. At
-    most the 50 newest ("The newest 50 shown; more matched."). A new text is searched again after 0.6 s without
-    typing; a text against the rule: "The whole research is searched for a text of 1–200 characters with a letter or
-    a digit.";
+  - with a research that offers the search ([R1.11](R1-research-in-brief.md#R1.11)): **In the whole research** · N, a
+    row with the kind (person, detail, search, task, from app 3.35.0 also house) and the text; a click opens that day
+    with the same search. At most the 50 newest ("The newest 50 shown; more matched."). A new text is searched again
+    after 0.6 s without typing; a text against the rule: "The whole research is searched for a text of 1–200 characters
+    with a letter or a digit.";
   - else **Search names in the whole research**: **Names in the whole research**, at most 8 people, with the note
     "Only names of people (at most 8); searching details, books and tasks of the whole research is not available
     yet.";
@@ -625,7 +641,7 @@ The Diary can be searched in the period shown and in the whole research. The vie
     ([S4.1.6](#S4.1.6)).
 - **Default view:**
   - without a choice **What happened**, **Day**, no filters;
-  - **Set as default** (only when the view shown is not the default) and **Restore default** (only when the one saved
+  - **Set as default** (only when the view shown is not the default) and **Reset to default** (only when the one saved
     differs from the app's default) are in the period menu and in the section's ⋯. There stands "Default: …" or "The
     view shown is the default: …";
   - saving says "Diary default view saved" with **Undo** for 6 s;
@@ -633,11 +649,11 @@ The Diary can be searched in the period shown and in the whole research. The vie
     direction, the person and the archive or place;
   - it is kept on this device, nothing is synchronised nor goes into the tree. A direction gone from the research and
     a person not in the tree are left out quietly. **Since last followed** without following on this device starts as
-    the day. **Restore defaults** in **Customize panel** ([S4.1.2](#S4.1.2)) forgets the default view.
+    the day. **Reset to default** in **Customize panel** ([S4.1.2](#S4.1.2)) forgets the default view.
 - **Controls:** app: **Research overview → Diary**, the search field; the period menu and the section's ⋯.
 - **Since:** app 3.34.0 (the search in the whole research with research 1.39.0)
 
-<!-- zdroj: app:258353f8, e16d0ea5 src/research-diary-search.ts (askWholeSearch, WHOLE_SEARCH_PAUSE_MS 600, wholeQueryOk, diary.search, jinak people.search nejvýš 8, 400 diary.q) · src/ui/research-diary-ui.ts (noteDiarySearch tokenize, diaryHit, markDiaryHits, viewRows → live.sectionSearchFound) · strings.ts live.diary.searchPlaceholder, searchClose, searchNone, searchWhole, searchWholeNames, searchWholeHead, searchWholeNote, searchWholeFound, searchWholeMore, searchWholeNone, searchWholeLoading, searchWholeBad, matchKind, matchOpen · app:4c12716c src/ui/diary-default.ts (APP_DIARY_DEFAULT found/day/bez filtrů, diaryDefault check line/person, setDiaryDefaultForTree), src/ui/live-section-prefs.ts záznam v3 d, resetLiveSections · strings.ts live.diary.setDefault, restoreDefault, defaultIs, defaultShown, defaultSaved, periodLastDays · src/ui/research-diary-ui.ts showToast(defaultSaved, 6000) · e2e/research-diary-search.spec.ts, e2e/research-diary-default.spec.ts · research:c696ed2e src/core/diarysearch.ts DIARY_SEARCH_MAX 50 · CHANGELOG.cs.md 3.34.0 · dirigent:spec/142 §21, §22 -->
+<!-- zdroj: app:258353f8, e16d0ea5 src/research-diary-search.ts (askWholeSearch, WHOLE_SEARCH_PAUSE_MS 600, wholeQueryOk, diary.search, jinak people.search nejvýš 8, 400 diary.q) · src/ui/research-diary-ui.ts (noteDiarySearch tokenize, diaryHit, markDiaryHits, viewRows → live.sectionSearchFound) · strings.ts live.diary.searchPlaceholder, searchClose, searchNone, searchWhole, searchWholeNames, searchWholeHead, searchWholeNote, searchWholeFound, searchWholeMore, searchWholeNone, searchWholeLoading, searchWholeBad, matchKind, matchOpen · app:4c12716c src/ui/diary-default.ts (APP_DIARY_DEFAULT found/day/bez filtrů, diaryDefault check line/person, setDiaryDefaultForTree), src/ui/live-section-prefs.ts záznam v3 d, resetLiveSections · strings.ts live.diary.setDefault, restoreDefault, defaultIs, defaultShown, defaultSaved, periodLastDays · src/ui/research-diary-ui.ts showToast(defaultSaved, 6000) · e2e/research-diary-search.spec.ts, e2e/research-diary-default.spec.ts · research:c696ed2e src/core/diarysearch.ts DIARY_SEARCH_MAX 50 · CHANGELOG.cs.md 3.34.0 · dirigent:spec/142 §21, §22 · 3.35.0: app:d02fbce4 src/research-diary-search.ts, strings.ts matchKind.house -->
 
 <a id="S4.2"></a>
 ## S4.2 The queue in the app
@@ -1348,7 +1364,7 @@ through the bridge into the research, so they hold just as in the terminal.
 - **The group Books** (after **Reading documents**, collapsed with the summary "from 5 tasks · no preference"):
   - **Book offered from this many tasks**: a whole number from 1 to 999. It is saved on leaving the field or with
     Enter. Another value shows "A whole number from 1 to 999." and nothing is sent; an empty field returns the saved
-    value. The default value has "(default)", the link **Restore default (5)** returns it;
+    value. The default value has "(default)", the link **Reset to default (5)** returns it;
   - **Downloaded book first** (a switch): after a task of a book that is on disk the queue takes the next task of the
     same book, at most 5 sessions in a row ([R2.2.4](R2-lines-and-queue.md#R2.2.4)).
 - **Writing:** right after a change "Saving to the research…", then "The research confirmed. Also applies to changes

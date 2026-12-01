@@ -538,8 +538,24 @@ dzień po dniu albo za dłuższy okres ([S4.1.10](#S4.1.10)). Dane przysyła mos
 - **Obsługa:** aplikacja: **Przegląd badania → Dziennik**; w małym panelu **Cały dziennik w przeglądzie ›**; sekcję
   można rozwinąć, zwinąć, ukryć i przesunąć w **Dostosuj panel** ([S4.1.2](#S4.1.2)). Terminal: `strom diary`.
 - **Obowiązuje od:** aplikacja 3.34.0, badanie 1.39.0
+- **Od aplikacji 3.35.0 (domy, badanie 1.40.0, [R1.11](R1-research-in-brief.md#R1.11)):**
+  - **Co się stało** ma część **Domy**: pozycje domu znalezione w okresie razem przy domu (najpierw dom z największą
+    liczbą pozycji), przy każdej rodzaj (**numer domu**, **położenie**, **właściciel**, **mieszkaniec**,
+    **wydarzenie**, **budynek**, **mapa**, **tylko w czytelni**, **obraz**, **nazwa terenowa**), przy wydarzeniu
+    data przed tekstem i gdzie ją znaleziono; gdy wszystkie pozycje domu znaleziono w tym samym miejscu, stoi ono raz
+    przy domu;
+  - **Według osób** ma grupę **Domy**: pozycje domu, wyszukiwania bez skutku i czekające zadania sesji o domu oraz
+    opowieści o domu; nic z tego nie stoi pod **Bez osoby**;
+  - **Sesje** pokazują domy sesji i wszystkie jej pozycje domu, także **nie wiadomo**, **przeszukano** i **ręcznie**;
+    **Co się stało** i **Według osób** tylko znalezione. Dom jest odnośnikiem do swojej strony (**Otwórz dom: …**);
+    dom, którego drzewo nie ma na liście domów: „… nie ma na liście domów drzewa.” Szkielet miejscowości nie ma
+    odnośnika;
+  - adres internetowy pozycji (tylko http i https) otwiera się w nowym oknie;
+  - bez badania 1.40.0 Dziennik nie pokazuje domów, poza tym bez zmian.
+- **Od aplikacji 3.35.0:** otwarty Dziennik pokaże dzisiejszą pracę, gdy tylko badanie zgłosi zmianę przez most,
+  także bez śledzenia.
 
-<!-- zdroj: app:1bbfeb5c, db4f595a src/research-diary.ts (DIARY_FEATURE diary, diaryOffered: features, ne ended, ne lostSince, ne agentless, ne inShowcase; diaryDayLabel; noteDiaryLive DIARY_REFRESH_MS 800) · src/ui/research-diary-ui.ts (DIARY_SESSIONS_SHOWN 10, DIARY_SEARCHES_SHOWN 5, LOADING_SHOWN_MS 150, sessionWhat, sessionState, sessionSpan, diaryCountsText, openByDefault, cena topPrefs month.price a ne sheet, Otevřít úkol researchLinkMark('task') ne sheet, diaryWho notInTree) · app:3801a9c2 jeden oddíl Deník (sections.changes → appendOverviewDiarySection jen !fromTree; bez diaryOffered jen Změny; přepínač pohledů segment, šipky/Home/End; Sezení bez vět dne; Změny = Průběh) · src/research-overview-source.ts afterTurnOnKeys (BRIDGE_ONLY_SECTIONS changes) · app:48420a42, a58d8078 src/research-diary-found.ts diaryFound, appendDiaryFound (Nalezeno, Nové osoby, Doplněno u známých osob, Prameny, Vyprávění, Marně se hledalo 2×, Čeká se, Dál, nothingNew + toSessions; seznamy 12/10, údaje 6/5) · app:95755781 appendDiaryByPerson (Osoby, Bez osoby, pořadí, 10 osob, 5 položek; Sezení po dnech) · app:239481ab where z mostu, partneři, awaits, sources/stories ze sezení · app:78a47820 datum údaje v jazyce aplikace · app:9e11b5d3 · app:4a0a3d93, 42f0ef11, affc8741 úzké rozvržení (NARROW_WINDOW 440, telefon list), e2e/research-diary-phone.spec.ts · strings.ts live.diary.*, live.olderInResearch, live.showChanged, live.afterTurnOn · research:6d54d6b5, 04be7cd0 src/core/live.ts GET diary, AGENT_FEATURES diary · e2e/research-diary*.spec.ts · CHANGELOG.cs.md 3.34.0 „Deník výzkumu“ · dirigent:spec/142 příběhy 5 a 6 -->
+<!-- zdroj: app:1bbfeb5c, db4f595a src/research-diary.ts (DIARY_FEATURE diary, diaryOffered: features, ne ended, ne lostSince, ne agentless, ne inShowcase; diaryDayLabel; noteDiaryLive DIARY_REFRESH_MS 800) · src/ui/research-diary-ui.ts (DIARY_SESSIONS_SHOWN 10, DIARY_SEARCHES_SHOWN 5, LOADING_SHOWN_MS 150, sessionWhat, sessionState, sessionSpan, diaryCountsText, openByDefault, cena topPrefs month.price a ne sheet, Otevřít úkol researchLinkMark('task') ne sheet, diaryWho notInTree) · app:3801a9c2 jeden oddíl Deník (sections.changes → appendOverviewDiarySection jen !fromTree; bez diaryOffered jen Změny; přepínač pohledů segment, šipky/Home/End; Sezení bez vět dne; Změny = Průběh) · src/research-overview-source.ts afterTurnOnKeys (BRIDGE_ONLY_SECTIONS changes) · app:48420a42, a58d8078 src/research-diary-found.ts diaryFound, appendDiaryFound (Nalezeno, Nové osoby, Doplněno u známých osob, Prameny, Vyprávění, Marně se hledalo 2×, Čeká se, Dál, nothingNew + toSessions; seznamy 12/10, údaje 6/5) · app:95755781 appendDiaryByPerson (Osoby, Bez osoby, pořadí, 10 osob, 5 položek; Sezení po dnech) · app:239481ab where z mostu, partneři, awaits, sources/stories ze sezení · app:78a47820 datum údaje v jazyce aplikace · app:9e11b5d3 · app:4a0a3d93, 42f0ef11, affc8741 úzké rozvržení (NARROW_WINDOW 440, telefon list), e2e/research-diary-phone.spec.ts · strings.ts live.diary.*, live.olderInResearch, live.showChanged, live.afterTurnOn · research:6d54d6b5, 04be7cd0 src/core/live.ts GET diary, AGENT_FEATURES diary · e2e/research-diary*.spec.ts · CHANGELOG.cs.md 3.34.0 „Deník výzkumu“ · dirigent:spec/142 příběhy 5 a 6 · 3.35.0: app:d02fbce4, 89b28bff src/research-diary-found.ts, src/research-diary.ts, src/ui/research-diary-ui.ts (diary.houses, kind.houses, housesHead, houseKind, houseOpen, houseMissing; Co se stalo a Podle osob jen nalezené, Sezení vše; adresa ↗ v novém okně jen http/https; kostra obce bez odkazu) · 548a4b2e (dnešek znovu po změně přes most i bez sledování) · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T11 -->
 
 <a id="S4.1.10"></a>
 ### S4.1.10 Dziennik: okres i filtry
@@ -570,8 +586,8 @@ i **Dzisiaj**, gdy okres nie kończy się dzisiaj. Filtry pod nim zawężają ka
   Badanie, które ich nie podaje, ma nad **Zmianami** „Zmiany od … – badanie podaje ostatnie 500.”
 - **Filtry:**
   - linia: chipy **Wszystko** i linii z liczbami (**Dziennik według linii**), tylko gdy są co najmniej dwie;
-  - rodzaj: **Osoby**, **Źródła**, **Opowieści**, **Bez skutku**, **Oczekuje** z liczbami; włączyć można kilka
-    naraz, rodzaj bez niczego jest przerywany;
+  - rodzaj: **Osoby**, **Domy** (od aplikacji 3.35.0, badanie 1.40.0), **Źródła**, **Opowieści**, **Bez skutku**,
+    **Oczekuje** z liczbami; włączyć można kilka naraz, rodzaj bez niczego jest przerywany;
   - **Archiwum lub miejsce ▾**: menu **Archiwa**, **Księgi** i **Miejsca** (w każdym najwyżej 30), powyżej 12 pozycji
     **Szukaj na liście** (tylko w nazwach);
   - osoba: menu imienia (prawy przycisk, długie naciśnięcie, Shift+F10, klawisz Menu) ma **Pokaż w drzewie**
@@ -594,11 +610,11 @@ Dziennik można przeszukać w pokazanym okresie i w całym badaniu. Widok, z kt�
   wielkość liter i znaki diakrytyczne. Zaznacza trafienia; liczba mówi „Znaleziono n z m”. Nic: „Nic dla „…”
   w ….” z **Szukaj w całym badaniu** i **Wyczyść wyszukiwanie**.
 - **W całym badaniu:**
-  - z badaniem, które oferuje wyszukiwanie ([R1.11](R1-research-in-brief.md#R1.11)): **W całym badaniu** · N, wiersz
-    z rodzajem (osoba, dane, wyszukiwanie, zadanie) i tekstem; kliknięcie otwiera ten dzień z tym samym
-    wyszukiwaniem. Najwyżej 50 najnowszych („Pokazano najnowsze 50; trafień było więcej.”). Nowy tekst szuka się
-    ponownie po 0,6 s bez pisania; tekst wbrew regule: „W całym badaniu szuka się tekstu o długości 1–200 znaków
-    z literą lub cyfrą.”;
+  - z badaniem, które oferuje wyszukiwanie ([R1.11](R1-research-in-brief.md#R1.11)): **W całym badaniu** · N, wiersz z
+    rodzajem (osoba, dane, wyszukiwanie, zadanie, od aplikacji 3.35.0 także dom) i tekstem; kliknięcie otwiera ten dzień
+    z tym samym wyszukiwaniem. Najwyżej 50 najnowszych („Pokazano najnowsze 50; trafień było więcej.”). Nowy tekst szuka
+    się ponownie po 0,6 s bez pisania; tekst wbrew regule: „W całym badaniu szuka się tekstu o długości 1–200 znaków z
+    literą lub cyfrą.”;
   - w innym razie **Szukaj imion w całym badaniu**: **Imiona w całym badaniu**, najwyżej 8 osób, z uwagą „Tylko
     imiona osób (najwyżej 8); wyszukiwania w danych, księgach i zadaniach całego badania jeszcze nie ma.”;
   - nic: „Także w całym badaniu nic dla „…”.” Okno Przeglądu zleca wyszukiwanie oknu głównemu
@@ -618,7 +634,7 @@ Dziennik można przeszukać w pokazanym okresie i w całym badaniu. Widok, z kt�
 - **Obsługa:** aplikacja: **Przegląd badania → Dziennik**, pole wyszukiwania; menu okresu i ⋯ sekcji.
 - **Obowiązuje od:** aplikacja 3.34.0 (wyszukiwanie w całym badaniu z badaniem 1.39.0)
 
-<!-- zdroj: app:258353f8, e16d0ea5 src/research-diary-search.ts (askWholeSearch, WHOLE_SEARCH_PAUSE_MS 600, wholeQueryOk, diary.search, jinak people.search nejvýš 8, 400 diary.q) · src/ui/research-diary-ui.ts (noteDiarySearch tokenize, diaryHit, markDiaryHits, viewRows → live.sectionSearchFound) · strings.ts live.diary.searchPlaceholder, searchClose, searchNone, searchWhole, searchWholeNames, searchWholeHead, searchWholeNote, searchWholeFound, searchWholeMore, searchWholeNone, searchWholeLoading, searchWholeBad, matchKind, matchOpen · app:4c12716c src/ui/diary-default.ts (APP_DIARY_DEFAULT found/day/bez filtrů, diaryDefault check line/person, setDiaryDefaultForTree), src/ui/live-section-prefs.ts záznam v3 d, resetLiveSections · strings.ts live.diary.setDefault, restoreDefault, defaultIs, defaultShown, defaultSaved, periodLastDays · src/ui/research-diary-ui.ts showToast(defaultSaved, 6000) · e2e/research-diary-search.spec.ts, e2e/research-diary-default.spec.ts · research:c696ed2e src/core/diarysearch.ts DIARY_SEARCH_MAX 50 · CHANGELOG.cs.md 3.34.0 · dirigent:spec/142 §21, §22 -->
+<!-- zdroj: app:258353f8, e16d0ea5 src/research-diary-search.ts (askWholeSearch, WHOLE_SEARCH_PAUSE_MS 600, wholeQueryOk, diary.search, jinak people.search nejvýš 8, 400 diary.q) · src/ui/research-diary-ui.ts (noteDiarySearch tokenize, diaryHit, markDiaryHits, viewRows → live.sectionSearchFound) · strings.ts live.diary.searchPlaceholder, searchClose, searchNone, searchWhole, searchWholeNames, searchWholeHead, searchWholeNote, searchWholeFound, searchWholeMore, searchWholeNone, searchWholeLoading, searchWholeBad, matchKind, matchOpen · app:4c12716c src/ui/diary-default.ts (APP_DIARY_DEFAULT found/day/bez filtrů, diaryDefault check line/person, setDiaryDefaultForTree), src/ui/live-section-prefs.ts záznam v3 d, resetLiveSections · strings.ts live.diary.setDefault, restoreDefault, defaultIs, defaultShown, defaultSaved, periodLastDays · src/ui/research-diary-ui.ts showToast(defaultSaved, 6000) · e2e/research-diary-search.spec.ts, e2e/research-diary-default.spec.ts · research:c696ed2e src/core/diarysearch.ts DIARY_SEARCH_MAX 50 · CHANGELOG.cs.md 3.34.0 · dirigent:spec/142 §21, §22 · 3.35.0: app:d02fbce4 src/research-diary-search.ts, strings.ts matchKind.house -->
 
 <a id="S4.2"></a>
 ## S4.2 Kolejka w aplikacji

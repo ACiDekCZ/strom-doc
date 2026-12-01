@@ -619,7 +619,7 @@ schreibgeschützten Stammbaum, beim Verfolgen einer Forschung und in der gespeic
   Eine niedrigere Ebene überschreibt nie eine höhere, nur **Als Standard speichern**.
 <!-- zdroj 3.32.0: app:a938802d, bcdcab9e, f229be62 src/fan-chart.ts FAN_PORTRAIT_MIN_PX 32, portraitOf (každý prstenec předků i potomků, dPx < portraitMin → nic, fotka se pak ani nežádá; text výseče jako bez portrétu), opts.portrait jen pro výseče v pohledu, ne chráněná osoba · strings.ts fanLook.portraits, portraitsSub · CHANGELOG.cs.md 3.32.0 · dirigent:spec/118 K2.7, K2.8 -->
 - **Fuß des Bereichs:** weicht die Darstellung vom Standard ab, „Weicht von der Standarddarstellung ab.“ mit **Als
-  Standard speichern** („Als Standarddarstellung des Fächers gespeichert.“) und **Auf Standard zurücksetzen**; die
+  Standard speichern** („Als Standarddarstellung des Fächers gespeichert.“) und **Standard wiederherstellen**; die
   Schaltfläche **Darstellung** trägt dann einen Punkt. Sonst „Standarddarstellung · änderbar in den Einstellungen“;
   der Link öffnet die Einstellungen bei der Gruppe **Fächer**.
 - Ein weiteres Fenster ([A6.8](#A6.8)) beginnt mit der aktuellen Darstellung des Hauptfensters und behält seine
@@ -680,6 +680,11 @@ Der Dialog **Als Poster exportieren** (Menü **Poster exportieren**: SVG, PNG, D
   - **Druck / PDF**, **PNG** und **Vorschau** geben nur die Namen, die bei 6 pt passen. Der Fächer im Geschenk hat
     auch eine PNG-Datei, aus dieser SVG-Datei gezeichnet;
   - die Namen entlang des Bogens in den ersten drei Ringen lesen auch ältere SVG-Betrachter (SVG 1.1).
+- **Ab App 3.35.0:** in der Form **Beidseitig** hat auch das Band eines Partners, das waagrecht oder für seinen Bogen
+  zu schmal ist, einen Namen: entlang des Bogens oder, nach dem Vergrößern, entlang des Radius, gekürzt wie in den
+  übrigen Segmenten. Das gilt auf dem Bildschirm, im gespeicherten Fächer und auf dem Plakat.
+
+<!-- zdroj 3.35.0: app:3cc07145 src/fan-chart.ts (pás partnera vedle vodorovného nebo úzkého: jméno po oblouku nebo po poloměru, žebříček zkrácení) · CHANGELOG.cs.md 3.35.0 „Vějíř“ -->
 
 <!-- zdroj 3.33.0 SVG: app:a02dcb8a src/fan-chart.ts FAN_SVG_TEXT_FLOOR_PX 1, FanSvgOptions.textFloor (partner row lo), buildFanPosterSvg xlink:href · src/fan-labels.ts fanPrintSizes (min 6 pt), fitBelowMin (BELOW_MIN_STEP 0.9, level ≤ 6 = křestní a iniciála příjmení) · src/ui/export-image-ui.ts buildPosterOutput(look, file) jen u SVG · src/gift-package.ts giftFanPoster textFloor, PNG z téhož SVG (env.png(svg)) · src/__tests__/gift-package.test.ts (10 prstenců, 2046 výsečí se jménem) · CHANGELOG.cs.md 3.33.0 Opravy · dirigent:prace/1129-app-vejir-svg-jmena -->
 

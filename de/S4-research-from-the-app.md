@@ -290,7 +290,7 @@ zeigt, hängt davon ab, ob die Brücke der Forschung antwortet.
 - **Gilt seit:** App 3.27.0
 - **Ab App 3.28.0:** wenn die Brücke antwortet, ändert **⋯** bei einer Aufgabe in der **Warteschlange** ihre Stelle
   wie beim Verfolgen: **Als Nächstes erledigen** mit **Rückgängig** ([S4.2.2](#S4.2.2)) und, wo die Forschung sie
-  anbietet, **Ans Ende** und **Auf Standard zurücksetzen** ([S4.2](#S4.2)). Ebenso in den Ergebnissen der Suche
+  anbietet, **Ans Ende** und **Standard wiederherstellen** ([S4.2](#S4.2)). Ebenso in den Ergebnissen der Suche
   ([S4.2.1](#S4.2.1)) und im eigenen Fenster der Übersicht ([S4.1.6](#S4.1.6)), wo es das Hauptfenster ausführt. Es
   schreibt die Brücke der Forschung; das Verfolgen beginnt nicht, der Stammbaum wechselt nicht und lässt sich weiter
   bearbeiten. Die Warteschlange wird gleich danach aus der Forschung gelesen, ohne auf die regelmäßige Abfrage zu
@@ -597,8 +597,24 @@ liest nur, ohne KI und ohne Terminal.
   der Abschnitt lässt sich in **Panel anpassen** auf- und zuklappen, ausblenden und verschieben
   ([S4.1.2](#S4.1.2)). Terminal: `strom diary`.
 - **Gilt seit:** App 3.34.0, Forschung 1.39.0
+- **Ab App 3.35.0 (Häuser, Forschung 1.40.0, [R1.11](R1-research-in-brief.md#R1.11)):**
+  - **Was geschah** hat den Teil **Häuser**: die im Zeitraum gefundenen Einträge des Hauses beisammen beim Haus
+    (zuerst das Haus mit den meisten Einträgen), bei jedem die Art (**Hausnummer**, **Lage**, **Besitzer**,
+    **Bewohner**, **Ereignis**, **Gebäude**, **Karte**, **nur im Lesesaal**, **Bild**, **Flurname**), bei einem
+    Ereignis das Datum vor dem Text und wo es gefunden wurde; haben alle Einträge eines Hauses denselben Fundort,
+    steht er einmal beim Haus;
+  - **Nach Personen** hat die Gruppe **Häuser**: die Einträge des Hauses, die vergeblichen Suchen und wartenden
+    Aufgaben der Sitzungen zu einem Haus und die Erzählungen über ein Haus; nichts davon steht unter **Ohne Person**;
+  - **Sitzungen** zeigt die Häuser der Sitzung und alle ihre Einträge des Hauses, auch **nicht bekannt**,
+    **durchsucht** und **von Hand**; **Was geschah** und **Nach Personen** nur die gefundenen. Ein Haus ist ein Link
+    auf seine Seite (**Haus öffnen: …**); ein Haus, das der Stammbaum in der Liste der Häuser nicht hat: „… ist nicht
+    in der Häuserliste des Stammbaums.“ Das Ortsgerüst hat keinen Link;
+  - die Adresse eines Eintrags im Web (nur http und https) öffnet sich in einem neuen Fenster;
+  - ohne Forschung 1.40.0 zeigt das Tagebuch keine Häuser, sonst unverändert.
+- **Ab App 3.35.0:** ein offenes Tagebuch zeigt die Arbeit von heute, sobald die Forschung über die Brücke eine
+  Änderung meldet, auch ohne Verfolgen.
 
-<!-- zdroj: app:1bbfeb5c, db4f595a src/research-diary.ts (DIARY_FEATURE diary, diaryOffered: features, ne ended, ne lostSince, ne agentless, ne inShowcase; diaryDayLabel; noteDiaryLive DIARY_REFRESH_MS 800) · src/ui/research-diary-ui.ts (DIARY_SESSIONS_SHOWN 10, DIARY_SEARCHES_SHOWN 5, LOADING_SHOWN_MS 150, sessionWhat, sessionState, sessionSpan, diaryCountsText, openByDefault, cena topPrefs month.price a ne sheet, Otevřít úkol researchLinkMark('task') ne sheet, diaryWho notInTree) · app:3801a9c2 jeden oddíl Deník (sections.changes → appendOverviewDiarySection jen !fromTree; bez diaryOffered jen Změny; přepínač pohledů segment, šipky/Home/End; Sezení bez vět dne; Změny = Průběh) · src/research-overview-source.ts afterTurnOnKeys (BRIDGE_ONLY_SECTIONS changes) · app:48420a42, a58d8078 src/research-diary-found.ts diaryFound, appendDiaryFound (Nalezeno, Nové osoby, Doplněno u známých osob, Prameny, Vyprávění, Marně se hledalo 2×, Čeká se, Dál, nothingNew + toSessions; seznamy 12/10, údaje 6/5) · app:95755781 appendDiaryByPerson (Osoby, Bez osoby, pořadí, 10 osob, 5 položek; Sezení po dnech) · app:239481ab where z mostu, partneři, awaits, sources/stories ze sezení · app:78a47820 datum údaje v jazyce aplikace · app:9e11b5d3 · app:4a0a3d93, 42f0ef11, affc8741 úzké rozvržení (NARROW_WINDOW 440, telefon list), e2e/research-diary-phone.spec.ts · strings.ts live.diary.*, live.olderInResearch, live.showChanged, live.afterTurnOn · research:6d54d6b5, 04be7cd0 src/core/live.ts GET diary, AGENT_FEATURES diary · e2e/research-diary*.spec.ts · CHANGELOG.cs.md 3.34.0 „Deník výzkumu“ · dirigent:spec/142 příběhy 5 a 6 -->
+<!-- zdroj: app:1bbfeb5c, db4f595a src/research-diary.ts (DIARY_FEATURE diary, diaryOffered: features, ne ended, ne lostSince, ne agentless, ne inShowcase; diaryDayLabel; noteDiaryLive DIARY_REFRESH_MS 800) · src/ui/research-diary-ui.ts (DIARY_SESSIONS_SHOWN 10, DIARY_SEARCHES_SHOWN 5, LOADING_SHOWN_MS 150, sessionWhat, sessionState, sessionSpan, diaryCountsText, openByDefault, cena topPrefs month.price a ne sheet, Otevřít úkol researchLinkMark('task') ne sheet, diaryWho notInTree) · app:3801a9c2 jeden oddíl Deník (sections.changes → appendOverviewDiarySection jen !fromTree; bez diaryOffered jen Změny; přepínač pohledů segment, šipky/Home/End; Sezení bez vět dne; Změny = Průběh) · src/research-overview-source.ts afterTurnOnKeys (BRIDGE_ONLY_SECTIONS changes) · app:48420a42, a58d8078 src/research-diary-found.ts diaryFound, appendDiaryFound (Nalezeno, Nové osoby, Doplněno u známých osob, Prameny, Vyprávění, Marně se hledalo 2×, Čeká se, Dál, nothingNew + toSessions; seznamy 12/10, údaje 6/5) · app:95755781 appendDiaryByPerson (Osoby, Bez osoby, pořadí, 10 osob, 5 položek; Sezení po dnech) · app:239481ab where z mostu, partneři, awaits, sources/stories ze sezení · app:78a47820 datum údaje v jazyce aplikace · app:9e11b5d3 · app:4a0a3d93, 42f0ef11, affc8741 úzké rozvržení (NARROW_WINDOW 440, telefon list), e2e/research-diary-phone.spec.ts · strings.ts live.diary.*, live.olderInResearch, live.showChanged, live.afterTurnOn · research:6d54d6b5, 04be7cd0 src/core/live.ts GET diary, AGENT_FEATURES diary · e2e/research-diary*.spec.ts · CHANGELOG.cs.md 3.34.0 „Deník výzkumu“ · dirigent:spec/142 příběhy 5 a 6 · 3.35.0: app:d02fbce4, 89b28bff src/research-diary-found.ts, src/research-diary.ts, src/ui/research-diary-ui.ts (diary.houses, kind.houses, housesHead, houseKind, houseOpen, houseMissing; Co se stalo a Podle osob jen nalezené, Sezení vše; adresa ↗ v novém okně jen http/https; kostra obce bez odkazu) · 548a4b2e (dnešek znovu po změně přes most i bez sledování) · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T11 -->
 
 <a id="S4.1.10"></a>
 ### S4.1.10 Tagebuch: Zeitraum und Filter
@@ -635,8 +651,8 @@ beschränken jede der vier Ansichten.
 - **Filter:**
   - Richtung: die Chips **Alle** und die der Richtungen mit ihren Zahlen (**Tagebuch nach Richtung**), nur wenn es
     mindestens zwei gibt;
-  - Art: **Personen**, **Quellen**, **Erzählungen**, **Vergeblich**, **Es wird gewartet** mit ihren Zahlen; mehrere
-    zugleich sind möglich, eine Art ohne Einträge ist gestrichelt;
+  - Art: **Personen**, **Häuser** (ab App 3.35.0, Forschung 1.40.0), **Quellen**, **Erzählungen**, **Vergeblich**,
+    **Es wird gewartet** mit ihren Zahlen; mehrere zugleich sind möglich, eine Art ohne Einträge ist gestrichelt;
   - **Archiv oder Ort ▾**: ein Menü **Archive**, **Bücher** und **Orte** (in jedem höchstens 30), über 12 Einträge
     **In der Liste suchen** (nur in den Namen);
   - Person: das Menü des Namens (Rechtsklick, langes Drücken, Shift+F10, Menütaste) hat **Im Stammbaum zeigen** und
@@ -661,10 +677,10 @@ Tagebuch öffnet, lässt sich speichern.
   „n von m gefunden“. Nichts: „Nichts für „…“ in ….“ mit **In der ganzen Forschung suchen** und **Suche aufheben**.
 - **In der ganzen Forschung:**
   - mit einer Forschung, die die Suche anbietet ([R1.11](R1-research-in-brief.md#R1.11)): **In der ganzen
-    Forschung** · N, eine Zeile mit der Art (Person, Angabe, Suche, Aufgabe) und dem Text; ein Klick öffnet diesen
-    Tag mit derselben Suche. Höchstens die 50 neuesten („Die neuesten 50 gezeigt; es gab mehr Treffer.“). Ein neuer
-    Text wird nach 0,6 s ohne Tippen erneut gesucht; ein Text gegen die Regel: „In der ganzen Forschung wird ein Text
-    von 1–200 Zeichen mit einem Buchstaben oder einer Ziffer gesucht.“;
+    Forschung** · N, eine Zeile mit der Art (Person, Angabe, Suche, Aufgabe, ab App 3.35.0 auch Haus) und dem Text;
+    ein Klick öffnet diesen Tag mit derselben Suche. Höchstens die 50 neuesten („Die neuesten 50 gezeigt; es gab mehr
+    Treffer.“). Ein neuer Text wird nach 0,6 s ohne Tippen erneut gesucht; ein Text gegen die Regel: „In der ganzen
+    Forschung wird ein Text von 1–200 Zeichen mit einem Buchstaben oder einer Ziffer gesucht.“;
   - sonst **Namen in der ganzen Forschung suchen**: **Namen in der ganzen Forschung**, höchstens 8 Personen, mit dem
     Hinweis „Nur Namen von Personen (höchstens 8); die Suche in Angaben, Büchern und Aufgaben der ganzen Forschung
     gibt es noch nicht.“;
@@ -686,7 +702,7 @@ Tagebuch öffnet, lässt sich speichern.
   Abschnitts.
 - **Gilt seit:** App 3.34.0 (die Suche in der ganzen Forschung mit Forschung 1.39.0)
 
-<!-- zdroj: app:258353f8, e16d0ea5 src/research-diary-search.ts (askWholeSearch, WHOLE_SEARCH_PAUSE_MS 600, wholeQueryOk, diary.search, jinak people.search nejvýš 8, 400 diary.q) · src/ui/research-diary-ui.ts (noteDiarySearch tokenize, diaryHit, markDiaryHits, viewRows → live.sectionSearchFound) · strings.ts live.diary.searchPlaceholder, searchClose, searchNone, searchWhole, searchWholeNames, searchWholeHead, searchWholeNote, searchWholeFound, searchWholeMore, searchWholeNone, searchWholeLoading, searchWholeBad, matchKind, matchOpen · app:4c12716c src/ui/diary-default.ts (APP_DIARY_DEFAULT found/day/bez filtrů, diaryDefault check line/person, setDiaryDefaultForTree), src/ui/live-section-prefs.ts záznam v3 d, resetLiveSections · strings.ts live.diary.setDefault, restoreDefault, defaultIs, defaultShown, defaultSaved, periodLastDays · src/ui/research-diary-ui.ts showToast(defaultSaved, 6000) · e2e/research-diary-search.spec.ts, e2e/research-diary-default.spec.ts · research:c696ed2e src/core/diarysearch.ts DIARY_SEARCH_MAX 50 · CHANGELOG.cs.md 3.34.0 · dirigent:spec/142 §21, §22 -->
+<!-- zdroj: app:258353f8, e16d0ea5 src/research-diary-search.ts (askWholeSearch, WHOLE_SEARCH_PAUSE_MS 600, wholeQueryOk, diary.search, jinak people.search nejvýš 8, 400 diary.q) · src/ui/research-diary-ui.ts (noteDiarySearch tokenize, diaryHit, markDiaryHits, viewRows → live.sectionSearchFound) · strings.ts live.diary.searchPlaceholder, searchClose, searchNone, searchWhole, searchWholeNames, searchWholeHead, searchWholeNote, searchWholeFound, searchWholeMore, searchWholeNone, searchWholeLoading, searchWholeBad, matchKind, matchOpen · app:4c12716c src/ui/diary-default.ts (APP_DIARY_DEFAULT found/day/bez filtrů, diaryDefault check line/person, setDiaryDefaultForTree), src/ui/live-section-prefs.ts záznam v3 d, resetLiveSections · strings.ts live.diary.setDefault, restoreDefault, defaultIs, defaultShown, defaultSaved, periodLastDays · src/ui/research-diary-ui.ts showToast(defaultSaved, 6000) · e2e/research-diary-search.spec.ts, e2e/research-diary-default.spec.ts · research:c696ed2e src/core/diarysearch.ts DIARY_SEARCH_MAX 50 · CHANGELOG.cs.md 3.34.0 · dirigent:spec/142 §21, §22 · 3.35.0: app:d02fbce4 src/research-diary-search.ts, strings.ts matchKind.house -->
 
 <a id="S4.2"></a>
 ## S4.2 Warteschlange in der App
@@ -710,7 +726,7 @@ Die App zeigt den Anfang der Warteschlange der Forschung in der Reihenfolge, in 
 - **Gilt seit:** App 3.5.0. Notizen bei Aufgaben außerhalb der Linien seit 3.21.0 (Forschung 1.25.0).
 - **Ab App 3.22.0:** mit der Forschung 1.26.0 hat jede Aufgabe eine Zeile, warum sie steht, wo sie steht
   ([R2.4](R2-lines-and-queue.md#R2.4)).
-  **Als Nächstes** und **Ans Ende** (und **Auf Standard zurücksetzen**) ändern den Platz der Aufgabe direkt aus der
+  **Als Nächstes** und **Ans Ende** (und **Standard wiederherstellen**) ändern den Platz der Aufgabe direkt aus der
   App, ohne Terminal ([R2.3.1](R2-lines-and-queue.md#R2.3.1)); bei einer Aufgabe, an der der Agent arbeitet, geht
   das nicht. Die Warteschlange wird seitenweise gelesen: **Weitere laden** fügt 50 Aufgaben hinzu, die Liste hält
   höchstens 300, den Rest grenzt der Filter einer Linie oder eines Zweigs ein.

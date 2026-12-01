@@ -391,8 +391,17 @@ ZIP `Rodokmen – <jméno> – <rok>.zip` má uvnitř složku `Rodokmen – <jm�
 - **Ovládání:** krok **Co v balíčku bude**: **Části balíčku**, **Fotky** (**S fotkami** / **Bez fotek**), **Obsah
   souboru ZIP**.
 - **Platí od:** aplikace 3.33.0
+- **Od aplikace 3.35.0 (domy, [S10](S10-houses.md)):**
+  - strom s domem s číslem má se stránkami nebo knihou přepínač **Vyprávění o domech se žijícími osobami**
+    (výchozí vypnutý, pamatuje se): „Zapnuto: vloží se každé vyprávění o domě. Vypnuto: vyprávění, ve kterém
+    vystupuje žijící osoba, se vynechá.“ ([S10.14.2](S10-houses.md#S10.14.2));
+  - stránky mají vedle sebe **Nastavení stránek…**, jako kniha **Nastavení knihy…**;
+  - kapitola **Domy** a **Rejstřík domů** v knize: zapamatovaná volba knihy, jinak jako v dialogu knihy (zapnuté,
+    když výzkum dokončil historii některého domu balíčku);
+  - **Bez fotek** vynechá i obrázky domů a obcí a výřezy mapy; poloha domu zůstane jen souřadnicemi, bez prázdného
+    místa.
 
-<!-- zdroj: app:src/gift-package.ts giftFileNames (složka, Začít zde, aplikace, stránky, kniha, vějíř na osobu u páru, Pro jiné programy/Rodokmen.ged), buildGiftPackage, estimateGiftSize · src/gift-tree.ts defaultGiftParts · src/filenames.ts unicodeFileName · strings.ts giftTree.files, giftTree.pkg.part, partsH, photosH, bookSettings, fanLook, zipH, zipNote, review.fileName · test/vysledek-1126-app-093.md (ZIP rozbalený ditto, macOS unzip) · dirigent:spec/093 K5.2, K5.3 · režim prohlížení: app:539a937f src/export.ts buildFocusAppBlob viewMode: true, src/ui/gift-tree-ui.ts review.appBrowse, dirigent:spec/153 K2.1 -->
+<!-- zdroj: app:src/gift-package.ts giftFileNames (složka, Začít zde, aplikace, stránky, kniha, vějíř na osobu u páru, Pro jiné programy/Rodokmen.ged), buildGiftPackage, estimateGiftSize · src/gift-tree.ts defaultGiftParts · src/filenames.ts unicodeFileName · strings.ts giftTree.files, giftTree.pkg.part, partsH, photosH, bookSettings, fanLook, zipH, zipNote, review.fileName · test/vysledek-1126-app-093.md (ZIP rozbalený ditto, macOS unzip) · dirigent:spec/093 K5.2, K5.3 · režim prohlížení: app:539a937f src/export.ts buildFocusAppBlob viewMode: true, src/ui/gift-tree-ui.ts review.appBrowse, dirigent:spec/153 K2.1 · 3.35.0: app:d51df223 src/ui/gift-tree-ui.ts gift-house-stories (treeHasHouses, pages nebo book; book.dlg.houseStoriesLiving, houseStoriesLivingHint), pagesSettings → showBookDialog(pages), src/gift-package.ts (settings.photos: bez webových obrázků domů a obcí a bez houseShots; bookHouseDefaults finishedHouses), src/gift-memory.ts houseStoriesLiving · strings.ts gift.pagesSettings · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T8 -->
 
 <a id="A7.9.4"></a>
 ### A7.9.4 Průvodní list (Začít zde)

@@ -584,7 +584,7 @@ page.
   A lower level never overwrites a higher one; only **Save as default** does.
 <!-- zdroj 3.32.0: app:a938802d, bcdcab9e, f229be62 src/fan-chart.ts FAN_PORTRAIT_MIN_PX 32, portraitOf (každý prstenec předků i potomků, dPx < portraitMin → nic, fotka se pak ani nežádá; text výseče jako bez portrétu), opts.portrait jen pro výseče v pohledu, ne chráněná osoba · strings.ts fanLook.portraits, portraitsSub · CHANGELOG.cs.md 3.32.0 · dirigent:spec/118 K2.7, K2.8 -->
 - **Panel footer:** when the appearance differs from the default, "Differs from the default appearance." with **Save
-  as default** ("Saved as the default fan appearance.") and **Back to default**; the button **Appearance** then
+  as default** ("Saved as the default fan appearance.") and **Reset to default**; the button **Appearance** then
   carries a dot. Otherwise "Default appearance · can be changed in Settings"; the link opens Settings at the group
   **Fan**.
 - Another window ([A6.8](#A6.8)) starts from the current appearance of the main window and keeps its changes to
@@ -640,6 +640,11 @@ appearance** with the same options as the panel **Appearance** ([A6.4.2](#A6.4.2
   - **Print / PDF**, **PNG** and **Preview** give only the names that fit at 6 pt. The fan in the gift also has a PNG
     file drawn from that SVG file;
   - the names along the arc in the first three rings are read by older SVG viewers too (SVG 1.1).
+- **From app 3.35.0:** in the shape **Two-way** a partner's band that is horizontal or too narrow for its arc also
+  has a name: along the arc or, after zooming in, along the radius, shortened as in the other sectors. This holds on
+  the screen, in the saved fan and on the poster.
+
+<!-- zdroj 3.35.0: app:3cc07145 src/fan-chart.ts (pás partnera vedle vodorovného nebo úzkého: jméno po oblouku nebo po poloměru, žebříček zkrácení) · CHANGELOG.cs.md 3.35.0 „Vějíř“ -->
 
 <!-- zdroj 3.33.0 SVG: app:a02dcb8a src/fan-chart.ts FAN_SVG_TEXT_FLOOR_PX 1, FanSvgOptions.textFloor (partner row lo), buildFanPosterSvg xlink:href · src/fan-labels.ts fanPrintSizes (min 6 pt), fitBelowMin (BELOW_MIN_STEP 0.9, level ≤ 6 = křestní a iniciála příjmení) · src/ui/export-image-ui.ts buildPosterOutput(look, file) jen u SVG · src/gift-package.ts giftFanPoster textFloor, PNG z téhož SVG (env.png(svg)) · src/__tests__/gift-package.test.ts (10 prstenců, 2046 výsečí se jménem) · CHANGELOG.cs.md 3.33.0 Opravy · dirigent:prace/1129-app-vejir-svg-jmena -->
 

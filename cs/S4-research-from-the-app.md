@@ -504,8 +504,21 @@ za delší období ([S4.1.10](#S4.1.10)). Data posílá most výzkumu, jako `str
 - **Ovládání:** aplikace: **Přehled výzkumu → Deník**; v malém panelu **Celý deník v přehledu ›**; oddíl jde
   rozbalit, sbalit, skrýt a posunout v **Upravit panel** ([S4.1.2](#S4.1.2)). Terminál: `strom diary`.
 - **Platí od:** aplikace 3.34.0, výzkum 1.39.0
+- **Od aplikace 3.35.0 (domy, výzkum 1.40.0, [R1.11](R1-research-in-brief.md#R1.11)):**
+  - **Co se stalo** má oddíl **Domy**: položky domu nalezené v období pohromadě u domu (nejdřív dům s nejvíc
+    položkami), u každé druh (**číslo domu**, **poloha**, **držitel**, **obyvatel**, **událost**, **stavba**,
+    **mapa**, **jen v badatelně**, **obrázek**, **pomístní jméno**), u události datum před textem a kde se
+    našla; mají-li všechny položky domu stejné místo nálezu, stojí jednou u domu;
+  - **Podle osob** má skupinu **Domy**: položky domu, marná hledání a čekající úkoly sezení o domě a vyprávění
+    o domě; nic z toho nestojí pod **Bez osoby**;
+  - **Sezení** ukáže domy sezení a všechny jeho položky domu, i **nevíme**, **prošlo se** a **ručně**; **Co se
+    stalo** a **Podle osob** jen nalezené. Dům je odkaz na jeho stránku (**Otevřít dům: …**); dům, který strom
+    v seznamu domů nemá: „… není v seznamu domů stromu.“ Kostra obce odkaz nemá;
+  - webová adresa položky (jen http a https) se otevře v novém okně;
+  - bez výzkumu 1.40.0 Deník domy neukazuje, jinak beze změny.
+- **Od aplikace 3.35.0:** otevřený Deník ukáže dnešní práci, jakmile výzkum přes most ohlásí změnu, i bez sledování.
 
-<!-- zdroj: app:1bbfeb5c, db4f595a src/research-diary.ts (DIARY_FEATURE diary, diaryOffered: features, ne ended, ne lostSince, ne agentless, ne inShowcase; diaryDayLabel; noteDiaryLive DIARY_REFRESH_MS 800) · src/ui/research-diary-ui.ts (DIARY_SESSIONS_SHOWN 10, DIARY_SEARCHES_SHOWN 5, LOADING_SHOWN_MS 150, sessionWhat, sessionState, sessionSpan, diaryCountsText, openByDefault, cena topPrefs month.price a ne sheet, Otevřít úkol researchLinkMark('task') ne sheet, diaryWho notInTree) · app:3801a9c2 jeden oddíl Deník (sections.changes → appendOverviewDiarySection jen !fromTree; bez diaryOffered jen Změny; přepínač pohledů segment, šipky/Home/End; Sezení bez vět dne; Změny = Průběh) · src/research-overview-source.ts afterTurnOnKeys (BRIDGE_ONLY_SECTIONS changes) · app:48420a42, a58d8078 src/research-diary-found.ts diaryFound, appendDiaryFound (Nalezeno, Nové osoby, Doplněno u známých osob, Prameny, Vyprávění, Marně se hledalo 2×, Čeká se, Dál, nothingNew + toSessions; seznamy 12/10, údaje 6/5) · app:95755781 appendDiaryByPerson (Osoby, Bez osoby, pořadí, 10 osob, 5 položek; Sezení po dnech) · app:239481ab where z mostu, partneři, awaits, sources/stories ze sezení · app:78a47820 datum údaje v jazyce aplikace · app:9e11b5d3 · app:4a0a3d93, 42f0ef11, affc8741 úzké rozvržení (NARROW_WINDOW 440, telefon list), e2e/research-diary-phone.spec.ts · strings.ts live.diary.*, live.olderInResearch, live.showChanged, live.afterTurnOn · research:6d54d6b5, 04be7cd0 src/core/live.ts GET diary, AGENT_FEATURES diary · e2e/research-diary*.spec.ts · CHANGELOG.cs.md 3.34.0 „Deník výzkumu“ · dirigent:spec/142 příběhy 5 a 6 -->
+<!-- zdroj: app:1bbfeb5c, db4f595a src/research-diary.ts (DIARY_FEATURE diary, diaryOffered: features, ne ended, ne lostSince, ne agentless, ne inShowcase; diaryDayLabel; noteDiaryLive DIARY_REFRESH_MS 800) · src/ui/research-diary-ui.ts (DIARY_SESSIONS_SHOWN 10, DIARY_SEARCHES_SHOWN 5, LOADING_SHOWN_MS 150, sessionWhat, sessionState, sessionSpan, diaryCountsText, openByDefault, cena topPrefs month.price a ne sheet, Otevřít úkol researchLinkMark('task') ne sheet, diaryWho notInTree) · app:3801a9c2 jeden oddíl Deník (sections.changes → appendOverviewDiarySection jen !fromTree; bez diaryOffered jen Změny; přepínač pohledů segment, šipky/Home/End; Sezení bez vět dne; Změny = Průběh) · src/research-overview-source.ts afterTurnOnKeys (BRIDGE_ONLY_SECTIONS changes) · app:48420a42, a58d8078 src/research-diary-found.ts diaryFound, appendDiaryFound (Nalezeno, Nové osoby, Doplněno u známých osob, Prameny, Vyprávění, Marně se hledalo 2×, Čeká se, Dál, nothingNew + toSessions; seznamy 12/10, údaje 6/5) · app:95755781 appendDiaryByPerson (Osoby, Bez osoby, pořadí, 10 osob, 5 položek; Sezení po dnech) · app:239481ab where z mostu, partneři, awaits, sources/stories ze sezení · app:78a47820 datum údaje v jazyce aplikace · app:9e11b5d3 · app:4a0a3d93, 42f0ef11, affc8741 úzké rozvržení (NARROW_WINDOW 440, telefon list), e2e/research-diary-phone.spec.ts · strings.ts live.diary.*, live.olderInResearch, live.showChanged, live.afterTurnOn · research:6d54d6b5, 04be7cd0 src/core/live.ts GET diary, AGENT_FEATURES diary · e2e/research-diary*.spec.ts · CHANGELOG.cs.md 3.34.0 „Deník výzkumu“ · dirigent:spec/142 příběhy 5 a 6 · 3.35.0: app:d02fbce4, 89b28bff src/research-diary-found.ts, src/research-diary.ts, src/ui/research-diary-ui.ts (diary.houses, kind.houses, housesHead, houseKind, houseOpen, houseMissing; Co se stalo a Podle osob jen nalezené, Sezení vše; adresa ↗ v novém okně jen http/https; kostra obce bez odkazu) · 548a4b2e (dnešek znovu po změně přes most i bez sledování) · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T11 -->
 
 <a id="S4.1.10"></a>
 ### S4.1.10 Deník: období a filtry
@@ -534,8 +547,8 @@ když období nekončí dneškem. Filtry pod ním zúží každý ze čtyř pohl
   výzkum jich dává posledních 500.“
 - **Filtry:**
   - linie: čipy **Vše** a linií s počty (**Deník podle linie**), jen když jsou aspoň dvě;
-  - druh: **Osoby**, **Prameny**, **Vyprávění**, **Marně**, **Čeká se** s počty; zapnout jde víc najednou, druh
-    bez ničeho je čárkovaný;
+  - druh: **Osoby**, **Domy** (od aplikace 3.35.0, výzkum 1.40.0), **Prameny**, **Vyprávění**, **Marně**,
+    **Čeká se** s počty; zapnout jde víc najednou, druh bez ničeho je čárkovaný;
   - **Archiv nebo místo ▾**: nabídka **Archivy**, **Knihy** a **Místa** (v každé nejvýš 30), nad 12 položek
     **Hledat v seznamu** (jen v názvech);
   - osoba: nabídka jména (pravé tlačítko, dlouhý stisk, Shift+F10, klávesa Menu) má **Ukázat ve stromu** a **Jen
@@ -557,16 +570,16 @@ Deník jde prohledat v ukázaném období i v celém výzkumu. Pohled, se který
   Shody označí, počet řekne „Nalezeno n z m“. Nic: „Za … nic pro „…“.“ s **Hledat v celém výzkumu** a **Zrušit
   hledání**.
 - **V celém výzkumu:**
-  - s výzkumem, který hledání nabízí ([R1.11](R1-research-in-brief.md#R1.11)): **V celém výzkumu** · N, řádek
-    s druhem (osoba, údaj, hledání, úkol) a textem; klik otevře ten den se stejným hledáním. Nejvýš 50
-    nejnovějších („Ukázáno nejnovějších 50, shod bylo víc.“). Nový text se hledá znovu po 0,6 s bez psaní; text
-    mimo pravidlo: „V celém výzkumu se hledá text o 1–200 znacích s písmenem nebo číslicí.“;
+  - s výzkumem, který hledání nabízí ([R1.11](R1-research-in-brief.md#R1.11)): **V celém výzkumu** · N, řádek s druhem
+    (osoba, údaj, hledání, úkol, od aplikace 3.35.0 i dům) a textem; klik otevře ten den se stejným hledáním. Nejvýš 50
+    nejnovějších („Ukázáno nejnovějších 50, shod bylo víc.“). Nový text se hledá znovu po 0,6 s bez psaní; text mimo
+    pravidlo: „V celém výzkumu se hledá text o 1–200 znacích s písmenem nebo číslicí.“;
   - jinak **Hledat jméno v celém výzkumu**: **Jména v celém výzkumu**, nejvýš 8 osob, s poznámkou „Jen jména osob
     (nejvýš 8); hledání v údajích, knihách a úkolech celého výzkumu zatím není.“;
   - nic: „Ani v celém výzkumu nic pro „…“.“ Okno Přehledu nechá hledat hlavní okno ([S4.1.6](#S4.1.6)).
 - **Výchozí pohled:**
   - bez volby **Co se stalo**, **Den**, bez filtrů;
-  - **Nastavit jako výchozí** (jen když ukázaný pohled výchozí není) a **Obnovit výchozí** (jen když je uložený
+  - **Nastavit jako výchozí** (jen když ukázaný pohled výchozí není) a **Vrátit výchozí** (jen když je uložený
     jiný než výchozí aplikace) jsou v nabídce období i v ⋯ oddílu. Tam stojí „Výchozí: …“ nebo „Zobrazený pohled je
     výchozí: …“;
   - uložení oznámí „Výchozí pohled deníku uložen“ s **Vrátit** na 6 s;
@@ -578,7 +591,7 @@ Deník jde prohledat v ukázaném období i v celém výzkumu. Pohled, se který
 - **Ovládání:** aplikace: **Přehled výzkumu → Deník**, pole hledání; nabídka období a ⋯ oddílu.
 - **Platí od:** aplikace 3.34.0 (hledání v celém výzkumu s výzkumem 1.39.0)
 
-<!-- zdroj: app:258353f8, e16d0ea5 src/research-diary-search.ts (askWholeSearch, WHOLE_SEARCH_PAUSE_MS 600, wholeQueryOk, diary.search, jinak people.search nejvýš 8, 400 diary.q) · src/ui/research-diary-ui.ts (noteDiarySearch tokenize, diaryHit, markDiaryHits, viewRows → live.sectionSearchFound) · strings.ts live.diary.searchPlaceholder, searchClose, searchNone, searchWhole, searchWholeNames, searchWholeHead, searchWholeNote, searchWholeFound, searchWholeMore, searchWholeNone, searchWholeLoading, searchWholeBad, matchKind, matchOpen · app:4c12716c src/ui/diary-default.ts (APP_DIARY_DEFAULT found/day/bez filtrů, diaryDefault check line/person, setDiaryDefaultForTree), src/ui/live-section-prefs.ts záznam v3 d, resetLiveSections · strings.ts live.diary.setDefault, restoreDefault, defaultIs, defaultShown, defaultSaved, periodLastDays · src/ui/research-diary-ui.ts showToast(defaultSaved, 6000) · e2e/research-diary-search.spec.ts, e2e/research-diary-default.spec.ts · research:c696ed2e src/core/diarysearch.ts DIARY_SEARCH_MAX 50 · CHANGELOG.cs.md 3.34.0 · dirigent:spec/142 §21, §22 -->
+<!-- zdroj: app:258353f8, e16d0ea5 src/research-diary-search.ts (askWholeSearch, WHOLE_SEARCH_PAUSE_MS 600, wholeQueryOk, diary.search, jinak people.search nejvýš 8, 400 diary.q) · src/ui/research-diary-ui.ts (noteDiarySearch tokenize, diaryHit, markDiaryHits, viewRows → live.sectionSearchFound) · strings.ts live.diary.searchPlaceholder, searchClose, searchNone, searchWhole, searchWholeNames, searchWholeHead, searchWholeNote, searchWholeFound, searchWholeMore, searchWholeNone, searchWholeLoading, searchWholeBad, matchKind, matchOpen · app:4c12716c src/ui/diary-default.ts (APP_DIARY_DEFAULT found/day/bez filtrů, diaryDefault check line/person, setDiaryDefaultForTree), src/ui/live-section-prefs.ts záznam v3 d, resetLiveSections · strings.ts live.diary.setDefault, restoreDefault, defaultIs, defaultShown, defaultSaved, periodLastDays · src/ui/research-diary-ui.ts showToast(defaultSaved, 6000) · e2e/research-diary-search.spec.ts, e2e/research-diary-default.spec.ts · research:c696ed2e src/core/diarysearch.ts DIARY_SEARCH_MAX 50 · CHANGELOG.cs.md 3.34.0 · dirigent:spec/142 §21, §22 · 3.35.0: app:d02fbce4 src/research-diary-search.ts, strings.ts matchKind.house -->
 
 <a id="S4.2"></a>
 ## S4.2 Fronta v aplikaci

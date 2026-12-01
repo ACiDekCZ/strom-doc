@@ -60,6 +60,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R3.5.1 | R3-verification-and-citation.md | výzkum 1.12.0, aplikace 3.9.0 | platí | Přepisy a čtení z aplikace | Transcriptions and readings from the app | Abschriften und Lesungen aus der App | Transkrypcje i odczyty z aplikacji |
 | R3.5.2 | R3-verification-and-citation.md | výzkum 1.29.0, aplikace 3.25.0 | platí | Kdy pramen přečetl uživatel | When the user has read a source | Wann der Benutzer eine Quelle gelesen hat | Kiedy źródło przeczytał użytkownik |
 | R3.6 | R3-verification-and-citation.md | výzkum 1.0.0 | platí | Negativní hledání | A negative search | Negative Suche | Negatywne wyszukiwanie |
+| R3.6.1 | R3-verification-and-citation.md | výzkum 1.36.0 | platí | Pokrytí let kolem data odhadnutého z věku | Years covered around a date estimated from an age | Abgedeckte Jahre um ein aus dem Alter geschätztes Datum | Pokrycie lat wokół daty oszacowanej z wieku |
 | R3.7 | R3-verification-and-citation.md | výzkum 1.0.0 | platí | Kdy se agent ptá člověka | When the agent asks a person | Wann der Agent den Menschen fragt | Kiedy agent pyta człowieka |
 | R3.8 | R3-verification-and-citation.md | aplikace 3.5.0 | platí | Jak doložení ukazuje aplikace | How the app shows evidence | Wie die App Belege zeigt | Jak udokumentowanie pokazuje aplikacja |
 | R3.8.1 | R3-verification-and-citation.md | aplikace 3.5.0 | platí | Úroveň doložení osoby | The documentation level of a person | Belegstufe einer Person | Poziom udokumentowania osoby |

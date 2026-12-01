@@ -535,7 +535,7 @@ vypadá, ne strom: funguje i ve stromu jen ke čtení, při sledování výzkumu
   Nižší úroveň nikdy nepřepíše vyšší, jen **Uložit jako výchozí**.
 <!-- zdroj 3.32.0: app:a938802d, bcdcab9e, f229be62 src/fan-chart.ts FAN_PORTRAIT_MIN_PX 32, portraitOf (každý prstenec předků i potomků, dPx < portraitMin → nic, fotka se pak ani nežádá; text výseče jako bez portrétu), opts.portrait jen pro výseče v pohledu, ne chráněná osoba · strings.ts fanLook.portraits, portraitsSub · CHANGELOG.cs.md 3.32.0 · dirigent:spec/118 K2.7, K2.8 -->
 - **Patička panelu:** když se vzhled liší od výchozího, „Liší se od výchozího vzhledu.“ s **Uložit jako výchozí**
-  („Uloženo jako výchozí vzhled vějíře.“) a **Vrátit na výchozí**; tlačítko **Vzhled** pak nese tečku. Jinak
+  („Uloženo jako výchozí vzhled vějíře.“) a **Vrátit výchozí**; tlačítko **Vzhled** pak nese tečku. Jinak
   „Výchozí vzhled · lze změnit v Nastavení“; odkaz otevře Nastavení u skupiny **Vějíř**.
 - Další okno ([A6.8](#A6.8)) začne z aktuálního vzhledu hlavního okna a své změny drží jen u sebe.
 - **Telefon:** **Barvy** a **Vzhled** jsou záložky jednoho listu zespodu; list se otevře na naposledy použité.
@@ -583,6 +583,11 @@ plakátu** se stejnými volbami jako panel **Vzhled** ([A6.4.2](#A6.4.2)) a s **
   - **Tisk / PDF**, **PNG** a **Náhled** dají jen jména, která se vejdou při 6 pt. Vějíř v dárku má i soubor PNG
     nakreslený z toho souboru SVG;
   - jména po oblouku v prvních třech prstencích čtou i starší prohlížeče SVG (SVG 1.1).
+- **Od aplikace 3.35.0:** v tvaru **Oboustranný** má jméno i pás partnera, který je vodorovný nebo na svůj oblouk
+  příliš úzký: po oblouku, nebo po přiblížení podél poloměru, zkrácené jako v ostatních výsečích. Platí na
+  obrazovce, v uloženém vějíři i na plakátu.
+
+<!-- zdroj 3.35.0: app:3cc07145 src/fan-chart.ts (pás partnera vedle vodorovného nebo úzkého: jméno po oblouku nebo po poloměru, žebříček zkrácení) · CHANGELOG.cs.md 3.35.0 „Vějíř“ -->
 
 <!-- zdroj 3.33.0 SVG: app:a02dcb8a src/fan-chart.ts FAN_SVG_TEXT_FLOOR_PX 1, FanSvgOptions.textFloor (partner row lo), buildFanPosterSvg xlink:href · src/fan-labels.ts fanPrintSizes (min 6 pt), fitBelowMin (BELOW_MIN_STEP 0.9, level ≤ 6 = křestní a iniciála příjmení) · src/ui/export-image-ui.ts buildPosterOutput(look, file) jen u SVG · src/gift-package.ts giftFanPoster textFloor, PNG z téhož SVG (env.png(svg)) · src/__tests__/gift-package.test.ts (10 prstenců, 2046 výsečí se jménem) · CHANGELOG.cs.md 3.33.0 Opravy · dirigent:prace/1129-app-vejir-svg-jmena -->
 
@@ -1121,7 +1126,7 @@ Sloupce jsou ve skupinách. Které jsou vidět a v jakém pořadí, je část po
   ukotvené jméno užší a hlavičku jde jen číst, ne měnit.
 - **Ovládání:**
   - panel **Sloupce** („12 z 58“): **Hledat sloupec**, skupiny se zaškrtávátkem **vše**, přetažení pořadí,
-    **Řádek pokrytí**, **Obnovit výchozí**, **Hotovo**;
+    **Řádek pokrytí**, **Vrátit výchozí**, **Hotovo**;
   - nabídka v hlavičce sloupce: **Řadit vzestupně**, **Řadit sestupně**, **Přidat k řazení** (Shift + klik),
     **Filtr…**, **Ukotvit vlevo** / **Uvolnit**, **Posunout vlevo** / **Posunout vpravo**, **Skrýt sloupec**,
     **Sbalit skupinu …** / **Rozbalit skupinu …**; u dopočteného sloupce „Vypočteno z: …“;

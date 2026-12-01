@@ -405,6 +405,9 @@ U pramene výzkum drží, kdo ho přečetl: výzkum (model sezení, čtenáři d
 - **Hranice:**
   - import, převod starého výzkumu, dávka, skript ani agent, kterého strom nepozná, čtenářem uživatele neudělá,
     i když zapisují jménem uživatele. GEDCOM z jiného programu (`strom import`) dá údaje jako Vodítko;
+  - vlastní soubor výzkumu pro aplikaci Strom (`strom export gedcom --for strom`) načtený zpět (`strom intake`,
+    `strom sync`) nechá stupně údajů i čtenáře pramenů, jak jsou. Starý soubor z doby před opravou
+    ([R3.2.2](#R3.2.2)) Doložené bez původního záznamu nevrátí; Doložené na originálu zůstane;
   - potvrzení platí pro znění přepisu, které uživatel viděl. Když výzkum přepis potom změní, potvrzení se nepočítá
     (zůstane v historii) a potvrdit jde nové znění;
   - potvrzení samo stupeň žádného údaje nemění. Je-li pramen původní záznam s primární informací, může na něm údaj
@@ -419,7 +422,7 @@ U pramene výzkum drží, kdo ho přečetl: výzkum (model sezení, čtenáři d
   terminál: `strom fixes show readers`, `strom fixes undo readers`.
 - **Platí od:** výzkum 1.29.0, aplikace 3.25.0
 
-<!-- zdroj: research:v1.35.0 src/core/readers.ts (komentář: čtení uživatele jen app.read, Source.reading, POST /sources/confirm, read.user z terminálu; userReading jen pro aktuální transcriptMark) · src/core/readerfix.ts (READERS_SINCE 1.29.0, bulkWrites, how "earlier", undo) · src/commands/fixchecks.ts READERS (paid false) · src/core/confirm.ts confirmCheck (confirm.archive/none/merged/retracted/reader/changed), shrnutí „original … primary may make a fact proven; of anything else at most probable“ · src/commands/sources.ts source confirm (STROM_FOR_APP, ne agent: confirm.app) · src/core/import.ts (status lead) · CHANGELOG.cs.md 1.29.0 · app:v3.30.0 src/source-confirm.ts · CHANGELOG 3.25.0 -->
+<!-- zdroj: research:v1.35.0 src/core/readers.ts (komentář: čtení uživatele jen app.read, Source.reading, POST /sources/confirm, read.user z terminálu; userReading jen pro aktuální transcriptMark) · src/core/readerfix.ts (READERS_SINCE 1.29.0, bulkWrites, how "earlier", undo) · src/commands/fixchecks.ts READERS (paid false) · src/core/confirm.ts confirmCheck (confirm.archive/none/merged/retracted/reader/changed), shrnutí „original … primary may make a fact proven; of anything else at most probable“ · src/commands/sources.ts source confirm (STROM_FOR_APP, ne agent: confirm.app) · src/core/import.ts (status lead) · CHANGELOG.cs.md 1.29.0 · app:v3.30.0 src/source-confirm.ts · CHANGELOG 3.25.0 · vlastní soubor načtený zpět: research:53dba68d test/cli/readers-proven.test.ts „K2b.5 b, c“ (intake a sync starého souboru --for strom: stupně a čtenář beze změny, staré proven bez originálu zůstane probable, proven na originálu zůstane), src/core/import.ts (vlastní záznamy výzkumu podle REFN) · dirigent:spec/022 K2b.5 b -->
 
 <a id="R3.6"></a>
 ## R3.6 Negativní hledání
@@ -450,6 +453,36 @@ prohledat stejnou knihu dvakrát.
   `search edit --drop-found|--no-found` a `--by agent` 1.33.0
 
 <!-- zdroj: research:assets/method/core.md:22-25 · reading.md:22-30, :70-84 · src/commands/analysis.ts:208-268 · src/core/model.ts:484-485 · src/commands/readings.ts:347-380 openUnclear, :414 refuseNegativeOverUnclear · src/core/evidence.ts:21 searchedAs · src/commands/tasks.ts:348-351 · 1.33.0: research:7bdba196 search add (search.found.first), search edit --drop-found/--no-found (search.found.none|empty|not|which), strom help search edit · c50f80f5 --by agent (= main) · CHANGELOG.cs.md 1.33.0 -->
+
+<a id="R3.6.1"></a>
+### R3.6.1 Pokrytí let kolem data odhadnutého z věku
+
+Marné nebo neúplné hledání má pokrýt roky, které hledalo, a roky kolem data osoby úkolu odhadnutého z věku (např.
+narození `ABT 1761` podle věku při úmrtí). Když prohledané snímky knihy takové roky nepokrývají, výzkum to agentovi
+řekne. Zápis neodmítne a nic nezapíše; negativní výsledek tam ještě není podložený.
+
+- **Okno:** `--years` hledání a u osob úkolu data odhadnutá z věku u událostí, které kniha obsahuje (narození,
+  sňatek, úmrtí): `ABT`, `EST`, `CAL` rok ± okraj, `BET a AND b` od a − okraj do b + okraj. Datum, jak stojí v záznamu,
+  ani otevřené datum (`BEF`, `AFT`) okno nedá. Okraj je nastavení `search.ageMargin`: výchozí 5 let, celé číslo
+  1–30; u starších knih, kde se věk uváděl volně, větší.
+- **Které roky snímky drží:** jen podle hledání v téže knize s jedním rozsahem `--pages` a s `--years`, metodou
+  `page-by-page` nebo `index`: uvnitř rozsahu podle polohy snímku, mezi dvěma takovými hledáními vzdálenými nejvýš
+  10 snímků roky mezi nimi. Hledání s `--years` bez `--pages` (rejstřík, katalog) se počítá jako prohledané roky.
+- **Kdy to řekne:**
+  - `strom search add` a `strom search edit` u hledání s výsledkem jiným než `found` a s `--pages`: v každé knize
+    první okno, které pokryté není;
+  - `strom session close` (i `--done`, ne při přerušení) a `strom task done`: v knihách hledání úkolu jen okna dat
+    odhadnutých z věku, každá kniha jednou za sezení.
+- **Hranice:**
+  - když si hledání odporují, roky snímku nejdou poznat nebo chybějící roky leží mimo roky knihy, výzkum mlčí;
+  - hláška jmenuje, co chybí a kde kniha pokračuje („1756–1757 not searched — the book continues before image 66“),
+    i vynechané snímky mezi dvěma prohledanými úseky; `--json` ji nese v `coverage`;
+  - je jen pro agenta: návratový kód nemění, v menu ani v aplikaci není.
+- **Ovládání:** terminál: `strom config set search.ageMargin <1–30> [--for-tree]`, výchozí `strom config unset
+  search.ageMargin`, platnou hodnotu ukáže `strom config where`.
+- **Platí od:** výzkum 1.36.0
+
+<!-- zdroj: research:src/core/coverage.ts (estimateWindow ABT/EST/CAL ± margin, BET a AND b; ANCHOR_METHODS page-by-page, index; anchorsOf: jeden rozsah --pages a --years, rozpor → undefined; yearsAt, INTERPOLATE_MAX 10; bookCoverage: --years bez --pages = prohledané roky, mimo roky knihy nic, vynechané snímky mezi úseky; coverageLine; searchCoverage: ne found, s --pages, první nepokryté okno v knize; closeCoverage: jen personWindows, jednou za sezení a knihu .strom/clock/<N…>.coverage) · src/core/config.ts AGE_MARGIN 5, AGE_MARGIN_MAX 30, search.ageMargin (tree: true, popis) · src/commands/analysis.ts search add/edit (popis, coverage v --json) · src/commands/tasks.ts:1316 task done · src/commands/session.ts:430 session close (ne interrupted) · CHANGELOG.cs.md 1.36.0 · dirigent:spec/131 K1.1–K1.4, U2 -->
 
 <a id="R3.7"></a>
 ## R3.7 Kdy se agent ptá člověka

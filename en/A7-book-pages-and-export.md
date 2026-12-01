@@ -418,8 +418,17 @@ The ZIP `Family tree – <name> – <year>.zip` holds the folder `Family tree �
 - **Controls:** the step **What the package holds**: **Parts of the package**, **Photos** (**With photos** /
   **Without photos**), **Contents of the ZIP file**.
 - **Since:** app 3.33.0
+- **From app 3.35.0 (houses, [S10](S10-houses.md)):**
+  - a tree with a house with a number has, with the pages or the book, the switch **Stories of houses with living
+    people** (off by default, remembered): "On: every story of a house goes in. Off: a story in which a living person
+    appears is left out." ([S10.14.2](S10-houses.md#S10.14.2));
+  - the pages have beside them **Pages settings…**, like the book **Book settings…**;
+  - the chapter **Houses** and the **Index of houses** in the book: the remembered choice of the book, otherwise as
+    in the book's dialog (on when the research has finished the history of some house of the package);
+  - **Without photos** also leaves out the pictures of houses and towns and the map cuts; a house's location stays
+    only as coordinates, without an empty space.
 
-<!-- zdroj: app:src/gift-package.ts giftFileNames (složka, Začít zde, aplikace, stránky, kniha, vějíř na osobu u páru, Pro jiné programy/Rodokmen.ged), buildGiftPackage, estimateGiftSize · src/gift-tree.ts defaultGiftParts · src/filenames.ts unicodeFileName · strings.ts giftTree.files, giftTree.pkg.part, partsH, photosH, bookSettings, fanLook, zipH, zipNote, review.fileName · test/vysledek-1126-app-093.md (ZIP rozbalený ditto, macOS unzip) · dirigent:spec/093 K5.2, K5.3 · režim prohlížení: app:539a937f src/export.ts buildFocusAppBlob viewMode: true, src/ui/gift-tree-ui.ts review.appBrowse, dirigent:spec/153 K2.1 -->
+<!-- zdroj: app:src/gift-package.ts giftFileNames (složka, Začít zde, aplikace, stránky, kniha, vějíř na osobu u páru, Pro jiné programy/Rodokmen.ged), buildGiftPackage, estimateGiftSize · src/gift-tree.ts defaultGiftParts · src/filenames.ts unicodeFileName · strings.ts giftTree.files, giftTree.pkg.part, partsH, photosH, bookSettings, fanLook, zipH, zipNote, review.fileName · test/vysledek-1126-app-093.md (ZIP rozbalený ditto, macOS unzip) · dirigent:spec/093 K5.2, K5.3 · režim prohlížení: app:539a937f src/export.ts buildFocusAppBlob viewMode: true, src/ui/gift-tree-ui.ts review.appBrowse, dirigent:spec/153 K2.1 · 3.35.0: app:d51df223 src/ui/gift-tree-ui.ts gift-house-stories (treeHasHouses, pages nebo book; book.dlg.houseStoriesLiving, houseStoriesLivingHint), pagesSettings → showBookDialog(pages), src/gift-package.ts (settings.photos: bez webových obrázků domů a obcí a bez houseShots; bookHouseDefaults finishedHouses), src/gift-memory.ts houseStoriesLiving · strings.ts gift.pagesSettings · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T8 -->
 
 <a id="A7.9.4"></a>
 ### A7.9.4 Cover letter (Start here)

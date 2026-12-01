@@ -60,8 +60,11 @@ Numer domu bierze się z miejsca faktu i pola numeru domu lub adresu. Oznaczenia
 - **Obowiązuje od:** aplikacja 3.33.0, badanie 1.38.0
 - **Od badania 1.38.0:** domy zapisane wcześniej na dwa sposoby porządkuje `strom fixes house-numbers`
   ([S10.12](#S10.12)).
+- **Od badania 1.40.0:** adres z drzewa aplikacji przejęty do badania czyta także „dom nr 31”, „No 31” i „№ 31” jako
+  dom 31, nie jako kolejny dom obok niego. „No” i „Nr” bez kropki są oznaczeniem tylko przed numerem („Nordweg 5”
+  zostaje ulicą).
 
-<!-- zdroj: app:src/places.ts townOfPlace, houseKey, houseOrder, compareHouses (466–545) · research:src/core/house.ts houseKey, HOUSE_WORDS · nález: ev. č. bez vlastní řady (app), „12a“ ≠ „12 a“ -->
+<!-- zdroj: app:src/places.ts townOfPlace, houseKey, houseOrder, compareHouses (466–545) · research:src/core/house.ts houseKey, HOUSE_WORDS · 1.40.0: research:c3f8ab81 src/core/import.ts houseOf (dom nr, No/Nr bez tečky jen před číslem, №), test/unit/import-house-of.test.ts · nález: ev. č. bez vlastní řady (app), „12a“ ≠ „12 a“ -->
 
 <a id="S10.1.2"></a>
 ### S10.1.2 Numery w czasie, połączenie i nazwa domu
@@ -87,8 +90,10 @@ pokazywany w nawiasie („(dawniej 12)”). Zapisy sprzed potwierdzonej zmiany n
   **Połącz z innym domem…**, **To inny dom…**, **Nazwa domu…**. Terminal:
   `strom house confirm <dom> renumber|location|not-same`.
 - **Obowiązuje od:** aplikacja 3.33.0, badanie 1.38.0
+- **Od aplikacji 3.35.0:** okno **Domy** pokazuje „(dawniej …)” tylko przy numerze, który różni się od dzisiejszego.
+  Numer, który badanie pisze bez ulicy („2” przy domu „Pivovarská 2”), to ten sam numer.
 
-<!-- zdroj: app:src/houses.ts withResearchNumbers · src/ui/houses-ui.ts merge, split (houses.splitSend jen s house.confirm) · DataManager.setHousesUserData (Zpět, záznam změn) · src/ui/house-page-ui.ts startHouseNameEdit (80 znaků) · src/ged-houses.ts keepHouses · strings.ts houses.was, merge, mergeNote, split, splitSend, farmName · research:src/core/houses.ts confirmHouse (HOUSE_CONFIRMS renumber, location, notSame), replaceHouseItem (house.confirmed) · src/commands/house.ts confirm (člověk, STROM_FOR_APP) · commit app 94ed2240 -->
+<!-- zdroj: app:src/houses.ts withResearchNumbers · src/ui/houses-ui.ts merge, split (houses.splitSend jen s house.confirm) · DataManager.setHousesUserData (Zpět, záznam změn) · src/ui/house-page-ui.ts startHouseNameEdit (80 znaků) · 3.35.0: app:07f6de9e src/places.ts sameHouseNumber, src/houses.ts, src/houses-view.ts · src/ged-houses.ts keepHouses · strings.ts houses.was, merge, mergeNote, split, splitSend, farmName · research:src/core/houses.ts confirmHouse (HOUSE_CONFIRMS renumber, location, notSame), replaceHouseItem (house.confirmed) · src/commands/house.ts confirm (člověk, STROM_FOR_APP) · commit app 94ed2240 -->
 
 <a id="S10.2"></a>
 ## S10.2 Okno Domy
@@ -281,8 +286,10 @@ wyniki chronią dalej ([S10.3.2](#S10.3.2)).
     drugim.
   - Księga (także księga w prezencie) daje tylko dzisiejszą mapę i nie dzieli wycinka między strony. Odnośniki
     **Otwórz gdzie indziej** są tylko na ekranie, w druku nie.
-  - Prezent robi wycinki z danych paczki. W drzewie położenie ma tylko dom, którego punkt ustawił lub potwierdził
-    człowiek; położenie tylko z badania nie trafia ani do prezentu, ani do eksportu HTML.
+  - Prezent robi wycinki z danych paczki i z wyników domów z badania, które odczyta przez most ([S10.10](#S10.10));
+    bez mostu położenie ma tylko dom, którego punkt ustawił lub potwierdził człowiek. Położenie tylko z badania nie
+    trafia do eksportu HTML. Od aplikacji 3.35.0 prezent z **Bez zdjęć** nie robi wycinków mapy: położenie tylko
+    współrzędnymi, bez pustego miejsca.
 - **Bez sieci:** wycinek powstaje raz i aplikacja zachowuje go w tej przeglądarce; kolejna księga, PDF czy prezent
   bierze zachowany. Bez sieci i bez zachowanego wycinka albo dopóki mapa nie jest dozwolona (**Pokaż mapę**), wynik
   daje tylko współrzędne i pewność, bez błędu. Na jeden obraz czeka się najwyżej 10 s.
@@ -291,16 +298,19 @@ wyniki chronią dalej ([S10.3.2](#S10.3.2)).
   i **Pokaż położenie w wynikach**. Jedno i drugie to jeden krok **Cofnij**.
 - **Granice:**
   - ręczne ukrycie przy domu wygrywa zawsze, także gdy przełącznik wyniku jest włączony;
-  - **Udostępnij** nie ma przełącznika i nie czyta Ustawień; plik JSON i kopia zapasowa niosą dane drzewa takie, jakie
-    są;
+  - **Wyślij rodzinie** nie ma przełącznika i nie czyta Ustawień; kopia zapasowa i eksport JSON bez ochrony niosą dane
+    drzewa takie, jakie są;
   - ręczne ukrycie jest tylko w drzewie aplikacji (plik JSON), nie trafia do badania ani do GEDCOM;
   - drzewo tylko do odczytu pokazuje tylko stan, bez przycisku.
 - **Obsługa:** aplikacja: **Ustawienia → Dane i prywatność → Położenie domów w wynikach**; strona domu → **Mapa** →
   **Ukryj położenie w wynikach** / **Pokaż położenie w wynikach**; **Zapisz stronę domu** → **Położenie i mapa
   domu**; **Księga i strony**, **Podarować rodowód** i eksport HTML → **Położenie i mapa domów**.
 - **Obowiązuje od:** aplikacja 3.33.0
+- **Od aplikacji 3.35.0:** dom z ręcznie ukrytym położeniem nie przekazuje go ani w eksporcie JSON lub HTML z ochroną
+  żyjących (każdy wybór ochrony poza pełnymi danymi), ani w **Wyślij rodzinie** i jego paczce zmian, także z pełnymi
+  danymi. Kopia zapasowa i eksport pełnych danych dla siebie zachowują położenie.
 
-<!-- zdroj: app:438de916 src/house-privacy.ts houseOutputFilter (do 3.33.0 před T10 location jen bez recentPeople; locationBy recent|manual; locationSure confirmed: user.location nebo research.location.confirmed), src/house-map-shot.ts (HOUSE_SHOT_TIMEOUT_MS 10 000, today = OSM dlaždice, vrstvy výzkumu jen HTML, ShotCache), src/ui/house-map-shots.ts (IndexedDB strom-map-shots, tilesAllowed: isMapTilesAcknowledged), src/book-houses.ts (figure, houseCoordsText, houseSureText), src/book-options.ts bookHouseMaps (výchozí zapnuto), src/book-memory.ts houseMaps, src/ui/book-ui.ts book-house-maps, src/types.ts HouseUserData.hideLocation (ne v ged-houses.ts) · strings.ts houses.page.map.outShown, outHidden, hideOut, showOut, sureConfirmed, sureAssumed, osmAttribution; book.dlg.houseMaps, houseMapsHint; book.houseChapterProtected; map.tilesNoticeOk · dirigent:spec/145 T3 · prace/1127-app-145-vypraveni-poloha Výsledek · T10: app:51223455 src/house-privacy.ts houseOutputFilter (locationBy manual|output, HouseOutputChoice.location; „Not personal data“), src/settings.ts isOutputHouseLocation/setOutputHouseLocation (výchozí !== false), index.html output-house-location-setting, src/ui/book-ui.ts sw houseMaps outputHouseLocation.housesSwitch/housesSwitchHint (bookHouseMapsState shown; stránky: housesWithLocation u domů jako stránky; opts.houseMaps z book-memory, jinak isOutputHouseLocation), src/ui/gift-tree-ui.ts gift-house-location (jen dům s location a bez hideLocation, dataSwitchHint, giftRestart → Nastavení), src/gift-memory.ts houseLocations, src/ui/encryption-ui.ts setupExportHouseLocation (jen html, ne rychlý export; vždy z Nastavení), src/ui/house-page-ui.ts showHouseSaveDialog house-location · app:6ec8204e src/gift-package.ts houseShots (stránky a kniha daru, ne při houseLocations false; kniha houseMaps podle přepínače balíčku), src/ui/gift-tree-ui.ts giftHouseShots (vrstvy z houseStatus), src/book-css.ts (Otevřít jinde jen na obrazovce) · app:4c403da2 · src/house-map.ts HOUSE_SHOT_SWITCH_MAX 8, src/house-page-css.ts .hmap-sw (:has, bez skriptu) · strings.ts outputHouseLocation.*, houses.page.map.outShown, houses.hiddenSummary, book.houseChapterProtected · CHANGELOG.cs.md 3.33.0 -->
+<!-- zdroj: app:438de916 src/house-privacy.ts houseOutputFilter (do 3.33.0 před T10 location jen bez recentPeople; locationBy recent|manual; locationSure confirmed: user.location nebo research.location.confirmed), src/house-map-shot.ts (HOUSE_SHOT_TIMEOUT_MS 10 000, today = OSM dlaždice, vrstvy výzkumu jen HTML, ShotCache), src/ui/house-map-shots.ts (IndexedDB strom-map-shots, tilesAllowed: isMapTilesAcknowledged), src/book-houses.ts (figure, houseCoordsText, houseSureText), src/book-options.ts bookHouseMaps (výchozí zapnuto), src/book-memory.ts houseMaps, src/ui/book-ui.ts book-house-maps, src/types.ts HouseUserData.hideLocation (ne v ged-houses.ts) · strings.ts houses.page.map.outShown, outHidden, hideOut, showOut, sureConfirmed, sureAssumed, osmAttribution; book.dlg.houseMaps, houseMapsHint; book.houseChapterProtected; map.tilesNoticeOk · 3.35.0: app:2352da98 src/privacy.ts applyLivingPrivacy (mode !== 'full' || gift || options.shared → applyHouseLocations), applyOutputPrivacy opts.shared, src/export.ts share.shared, src/ui/share-ui.ts shared: true, src/__tests__/house-location-outputs.test.ts · dirigent:spec/145 T10 · dirigent:spec/145 T3 · prace/1127-app-145-vypraveni-poloha Výsledek · T10: app:51223455 src/house-privacy.ts houseOutputFilter (locationBy manual|output, HouseOutputChoice.location; „Not personal data“), src/settings.ts isOutputHouseLocation/setOutputHouseLocation (výchozí !== false), index.html output-house-location-setting, src/ui/book-ui.ts sw houseMaps outputHouseLocation.housesSwitch/housesSwitchHint (bookHouseMapsState shown; stránky: housesWithLocation u domů jako stránky; opts.houseMaps z book-memory, jinak isOutputHouseLocation), src/ui/gift-tree-ui.ts gift-house-location (jen dům s location a bez hideLocation, dataSwitchHint, giftRestart → Nastavení), src/gift-memory.ts houseLocations, src/ui/encryption-ui.ts setupExportHouseLocation (jen html, ne rychlý export; vždy z Nastavení), src/ui/house-page-ui.ts showHouseSaveDialog house-location · app:6ec8204e src/gift-package.ts houseShots (stránky a kniha daru, ne při houseLocations false; kniha houseMaps podle přepínače balíčku), src/ui/gift-tree-ui.ts giftHouseShots (vrstvy z houseStatus), src/book-css.ts (Otevřít jinde jen na obrazovce) · app:4c403da2 · src/house-map.ts HOUSE_SHOT_SWITCH_MAX 8, src/house-page-css.ts .hmap-sw (:has, bez skriptu) · strings.ts outputHouseLocation.*, houses.page.map.outShown, houses.hiddenSummary, book.houseChapterProtected · CHANGELOG.cs.md 3.33.0 -->
 
 <a id="S10.4"></a>
 ## S10.4 Zamówić historię domu
@@ -545,7 +555,9 @@ budynek, albo **automatycznie nic więcej**.
   domu z licencją i obrazy miejscowości według ustawienia **Zdjęcia z internetu w wynikach**: osadzone w pliku,
   wczytane z internetu albo tylko podpis z linkiem ([S10.7.1](#S10.7.1)).
 - **Granice:**
-  - zadanie wyglądu po zamówionym domu jest też zamówione (nie jest odkładane), ale nie idzie na początek kolejki;
+  - zadanie wyglądu po zamówionym domu jest też zamówione (nie jest odkładane), ale nie idzie na początek kolejki; od
+    badania 1.40.0 wygląd domu, który człowiek wysłał na początek kolejki ([S10.4](#S10.4)), przychodzi zaraz po nim,
+    na jego miejsce;
   - z wyłączonym Wyglądem domów zostaje tylko krótki wygląd;
   - **Dołącz materiał…** pod nieznanym wyglądem tylko w drzewie, które można edytować.
 - **Obsługa:** aplikacja: strona domu → **Wygląd domu**; terminal: `strom house show <dom>` (**Wygląd**, **Więcej
@@ -554,7 +566,7 @@ budynek, albo **automatycznie nic więcej**.
 - **Pilnuje kod:** zadanie wyglądu tylko tam, gdzie jest co znaleźć, licencje obrazów, jedno „automatycznie więcej się
   nie da”.
 
-<!-- zdroj: research:src/core/houseauto.ts houseTaskDone 334, createLookTask (asked bez top), houseTaskForMaterial 484 (house.look.material) · src/commands/house.ts look, look-check (--next material|picture|source|none, house.look.unknown), picture, field-name · cs.json ui.house.look, lookCheck, lookNext.*, pictures, fieldNames, house.look.what/why/done · assets/method/house.md house-look · app:src/house-page.ts sec.look, lookUnknown · strings.ts houses.st.queuedLook · commity research 8561e5b1, 202c0927, 9242429a, app 21584d89 · dirigent:spec/145 T1 · nález: úkol podoby vyžádaný, ale ne na vršek -->
+<!-- zdroj: research:src/core/houseauto.ts houseTaskDone 334, createLookTask (asked bez top; 1.40.0 b6ca9b0b: queueAt next v místě historie, když historie byla vyžádaná jako další), houseTaskForMaterial 484 (house.look.material) · src/commands/house.ts look, look-check (--next material|picture|source|none, house.look.unknown), picture, field-name · cs.json ui.house.look, lookCheck, lookNext.*, pictures, fieldNames, house.look.what/why/done · assets/method/house.md house-look · app:src/house-page.ts sec.look, lookUnknown · strings.ts houses.st.queuedLook · commity research 8561e5b1, 202c0927, 9242429a, app 21584d89 · dirigent:spec/145 T1 · nález: úkol podoby vyžádaný, ale ne na vršek -->
 
 <a id="S10.7.1"></a>
 ### S10.7.1 Zdjęcia domu i miejscowości w wynikach
@@ -591,8 +603,9 @@ ma podpis: co przedstawia (przy obrazie miejscowości), autor, licencja i link d
 - **Bez sieci** obraz z internetu w pliku nie zajmuje miejsca i zostaje podpis z linkiem.
 - **Granice:**
   - wybór zapisany wcześniej jako **Wczytaj z internetu** zostaje **Wczytaj z internetu**;
-  - prezent ([A7.9](A7-book-pages-and-export.md#A7.9)) nie niesie zdjęć domów z internetu: nie czyta wyników badania
-    domów ([S10.10](#S10.10));
+  - prezent ([A7.9](A7-book-pages-and-export.md#A7.9)) bierze wyniki domów z badania przez most i zdjęcia domów
+    z internetu według tego Ustawienia, także **Osadź w pliku** ([S10.10](#S10.10)); od aplikacji 3.35.0 z **Bez
+    zdjęć** żadnych obrazów domów ani miejscowości;
   - obraz domu tylko z licencją; obrazy domu i miejscowości tylko z adresem `http` lub `https`;
   - księga daje każdy obraz raz: obraz miejscowości, który już stoi przy wcześniejszym domu rozdziału, się nie
     powtarza;
@@ -698,17 +711,20 @@ o nie poprosi.
   - strony biorą domy z historią według progu ([S10.1](#S10.1)), księga także domy z gotową historią z badania;
   - wybór **Dom** tylko w drzewie z domem z numerem i tylko dla księgi; prezent
     ([A7.9](A7-book-pages-and-export.md#A7.9)) ani obraz go nie mają;
-  - strony i księga w prezencie biorą domy według zapamiętanego wyboru księgi i stron, bez wyników badania domów
-    (także bez zdjęć domów z internetu, [S10.7.1](#S10.7.1));
-    położenie i mapę domów dają według przełącznika prezentu **Położenie i mapa domów**, nie według wyboru księgi
-    ([S10.3.4](#S10.3.4)).
+  - strony i księga w prezencie biorą domy według zapamiętanego wyboru księgi i stron, a z mostem do badania także
+    wyniki domów z badania (wygląd, obrazy, zdjęcia z internetu, [S10.7.1](#S10.7.1)); położenie i mapę domów dają
+    według przełącznika prezentu **Położenie i mapa domów**, nie według wyboru księgi ([S10.3.4](#S10.3.4));
+  - od aplikacji 3.35.0 księga w prezencie bez zapamiętanego wyboru ma rozdział **Domy** i **Indeks domów** jak okno
+    księgi: włączone, gdy badanie ukończyło historię któregoś domu paczki. Opowieściami o domach rządzi przełącznik
+    prezentu ([S10.14.2](#S10.14.2)).
 - **Obsługa:** aplikacja: eksport **Księga rodu** → **Dom**, część **Domy**, **Indeks domów**, **Położenie i mapa
   domów**, **Zdjęcia domów z internetu**, **Opowieści o domach z żyjącymi osobami**; Strony rodu i Strony drzewa →
   **Domy**, **Położenie i mapa domów**, **Zdjęcia domów z internetu**, **Opowieści o domach z żyjącymi osobami**;
-  **Podarować rodowód** → **Położenie i mapa domów**.
+  **Podarować rodowód** → **Położenie i mapa domów**, **Opowieści o domach z żyjącymi osobami**, **Ustawienia
+  księgi…**, **Ustawienia stron…**.
 - **Obowiązuje od:** aplikacja 3.33.0
 
-<!-- zdroj: app:src/book-options.ts (book.dlg.kind.house, kindHint.house, chooseHouse, housesHistory, housesOther, dlg.houseScope, houseRecent, bookHouseRecent, parts.houses, parts.houseIndex, bookHouseDefaults, unavailable.houses, unavailable.houseIndexChapter, unavailable.houseIndex), src/book-houses.ts, src/book.ts houseOutputFilter, book.houseIndexProtected, src/lineage.ts case 'house' · src/family-pages.ts 709 outputHouses (overThreshold), src/ui/book-ui.ts 521 familyPages.housesRow, housesOpt.pages/mention/none · page.openInBook · commity 26a28e96, ffc93153, a9f8f9cd, d7db62b4, 5b4d880a, 230afefd, f5b46c5b, 8d93f0d5 · dirigent:spec/145 T6 · T3 poloha v knize: app:438de916 (book.houseChapterProtected) · T4 vyprávění v knize: app:d7f65e13 src/book-houses.ts · T8 koncept a fotky: app:45d99711 src/book-houses.ts picturesHtml, src/book.ts webPhotos, src/family-pages.ts webPhotos · nález N10 (výstupy podle prahu × kniha i s hotovou historií) · 1128: app:28099151 src/book.ts houseStoryForOutput (houseStoriesLiving), src/family-pages-html.ts setStoryHouses, src/ui/book-ui.ts book-house-stories · T10: app:51223455 src/ui/book-ui.ts book-house-maps (outputHouseLocation.housesSwitch; kniha bookHouseMapsState, stránky housesWithLocation), src/house-privacy.ts houseOutputFilter (locationBy manual|output), book.houseChapterProtected · app:6ec8204e src/gift-package.ts (env.pages, env.book z paměti knihy, houseMaps: settings.houseLocations), src/ui/gift-tree-ui.ts giftHouseShots (houseResearch () => null) -->
+<!-- zdroj: app:src/book-options.ts (book.dlg.kind.house, kindHint.house, chooseHouse, housesHistory, housesOther, dlg.houseScope, houseRecent, bookHouseRecent, parts.houses, parts.houseIndex, bookHouseDefaults, unavailable.houses, unavailable.houseIndexChapter, unavailable.houseIndex), src/book-houses.ts, src/book.ts houseOutputFilter, book.houseIndexProtected, src/lineage.ts case 'house' · src/family-pages.ts 709 outputHouses (overThreshold), src/ui/book-ui.ts 521 familyPages.housesRow, housesOpt.pages/mention/none · page.openInBook · commity 26a28e96, ffc93153, a9f8f9cd, d7db62b4, 5b4d880a, 230afefd, f5b46c5b, 8d93f0d5 · dirigent:spec/145 T6 · T3 poloha v knize: app:438de916 (book.houseChapterProtected) · T4 vyprávění v knize: app:d7f65e13 src/book-houses.ts · T8 koncept a fotky: app:45d99711 src/book-houses.ts picturesHtml, src/book.ts webPhotos, src/family-pages.ts webPhotos · nález N10 (výstupy podle prahu × kniha i s hotovou historií) · 1128: app:28099151 src/book.ts houseStoryForOutput (houseStoriesLiving), src/family-pages-html.ts setStoryHouses, src/ui/book-ui.ts book-house-stories · T10: app:51223455 src/ui/book-ui.ts book-house-maps (outputHouseLocation.housesSwitch; kniha bookHouseMapsState, stránky housesWithLocation), src/house-privacy.ts houseOutputFilter (locationBy manual|output), book.houseChapterProtected · app:6ec8204e src/gift-package.ts (env.pages, env.book z paměti knihy, houseMaps: settings.houseLocations), src/ui/gift-tree-ui.ts giftHouseShots (houseResearch () => null) · 3.33.0: app:a2df1910 src/gift-package.ts houseResearch (most, loadBookHouseResearch), houseShots s výsledky výzkumu (houseOutputFilter: user.location, jinak research.location), webPhotos a embedWeb podle Nastavení, houseStoriesLiving false · 3.35.0: app:d51df223 src/gift-package.ts (settings.photos: bez webových obrázků a výřezů; houseStoriesLiving z GiftSettings; kniha bookHouseDefaults finishedHouses), src/ui/gift-tree-ui.ts gift-house-stories (treeHasHouses, pages nebo book), pagesSettings, src/gift-memory.ts, src/__tests__/gift-houses-outputs.test.ts · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T8 -->
 
 <a id="S10.11"></a>
 ## S10.11 Domy w innych miejscach aplikacji
@@ -884,12 +900,15 @@ badanie ustaliło o domu i jego miejscowości; niczego nie szuka od nowa. Tak ja
     strony rodu: przy opcji **Domy**, tylko z **W stronach rodzinnych, powiązane z osobami**;
   - jest proponowany tylko wtedy, gdy dom wyboru ma opowieść, w której występuje żyjąca osoba. Wyniki domów z badania
     okno wczytuje zaraz po otwarciu.
-- **Prezent** ([A7.9](A7-book-pages-and-export.md#A7.9)) nie zawiera opowieści o domach: nie czyta wyników domów
-  z badania.
+- **Prezent** ([A7.9](A7-book-pages-and-export.md#A7.9)) bierze opowieści o domach z wyników domów z badania przez
+  most; opowieść, w której występuje żyjąca osoba, pomija.
+- **Od aplikacji 3.35.0:** w prezencie decyduje o tym przełącznik **Opowieści o domach z żyjącymi osobami** w kroku 4
+  (domyślnie wyłączony, zapamiętywany). Pojawia się przy drzewie z domem z numerem, gdy paczka ma strony albo księgę.
 - Link **Dom <numer> ›** z opowieści osoby do domu jest w księdze i na stronach rodu tylko wtedy, gdy wynik pokazuje
   opowieść domu, także gdy jest to szkic.
 - **Obsługa:** aplikacja: eksport **Księga rodu** → część **Domy**, **Opowieści o domach z żyjącymi osobami**; strona
-  domu → **Zapisz HTML** → **Zapisz stronę domu**; strony rodu → **Domy**, **Opowieści o domach z żyjącymi osobami**.
+  domu → **Zapisz HTML** → **Zapisz stronę domu**; strony rodu → **Domy**, **Opowieści o domach z żyjącymi osobami**;
+  **Podarować rodowód** → **Co będzie w paczce** → **Opowieści o domach z żyjącymi osobami**.
 - **Obowiązuje od:** aplikacja 3.33.0
 
-<!-- zdroj: app:3473602e src/house-privacy.ts houseStoryForOutput · app:d7f65e13 src/book-houses.ts (vyprávění před oddíly, prameny v poznámkách kapitoly) · app:3080a121 src/family-pages-html.ts setStoryHouses · research:src/core/housestory.ts houseStoryView people {id, died} · T8: app:45d99711 src/house-privacy.ts houseStoryForOutput (nová verze vedle final → final) · 1128: app:28099151 src/house-privacy.ts houseStoryForOutput (bez recent, osob bez úmrtí a skrytých položek; leaveOutLiving), houseStoryNamesLiving (personOfRef a ctx.living, osoba mimo strom ne), src/book-houses.ts (bez book-house-story-tag), src/house-page.ts storyHtml (štítek a Schválit jen c.app), shownStory (storyLiving), src/book.ts (opts.houseStoriesLiving), src/book-options.ts housesStoryWithLiving, bookHouseStoriesLiving (výchozí zapnuto), src/book-memory.ts houseStoriesLiving (kniha i PagesChoices), src/ui/book-ui.ts book-house-stories (kniha: parts.houses a chapterHouses; stránky: houses pages), readDialogHouses, src/family-pages-html.ts setStoryHouses (houseStoriesLiving) · strings.ts book.dlg.houseStoriesLiving, houseStoriesLivingHint · src/gift-package.ts (bez houseResearch) · dirigent:prace/1128-app-dum-vypraveni-ochrana Výsledek (dárek vyprávění domů nenese; osoba mimo strom bez úmrtí není žijící) -->
+<!-- zdroj: app:3473602e src/house-privacy.ts houseStoryForOutput · app:d7f65e13 src/book-houses.ts (vyprávění před oddíly, prameny v poznámkách kapitoly) · app:3080a121 src/family-pages-html.ts setStoryHouses · research:src/core/housestory.ts houseStoryView people {id, died} · T8: app:45d99711 src/house-privacy.ts houseStoryForOutput (nová verze vedle final → final) · 1128: app:28099151 src/house-privacy.ts houseStoryForOutput (bez recent, osob bez úmrtí a skrytých položek; leaveOutLiving), houseStoryNamesLiving (personOfRef a ctx.living, osoba mimo strom ne), src/book-houses.ts (bez book-house-story-tag), src/house-page.ts storyHtml (štítek a Schválit jen c.app), shownStory (storyLiving), src/book.ts (opts.houseStoriesLiving), src/book-options.ts housesStoryWithLiving, bookHouseStoriesLiving (výchozí zapnuto), src/book-memory.ts houseStoriesLiving (kniha i PagesChoices), src/ui/book-ui.ts book-house-stories (kniha: parts.houses a chapterHouses; stránky: houses pages), readDialogHouses, src/family-pages-html.ts setStoryHouses (houseStoriesLiving) · strings.ts book.dlg.houseStoriesLiving, houseStoriesLivingHint · src/gift-package.ts (bez houseResearch) · dirigent:prace/1128-app-dum-vypraveni-ochrana Výsledek (dárek vyprávění domů nenese; osoba mimo strom bez úmrtí není žijící) · 3.33.0: app:a2df1910 src/gift-package.ts houseResearch (most, loadBookHouseResearch), houseShots s výsledky výzkumu (houseOutputFilter: user.location, jinak research.location), webPhotos a embedWeb podle Nastavení, houseStoriesLiving false · 3.35.0: app:d51df223 src/gift-package.ts (settings.photos: bez webových obrázků a výřezů; houseStoriesLiving z GiftSettings; kniha bookHouseDefaults finishedHouses), src/ui/gift-tree-ui.ts gift-house-stories (treeHasHouses, pages nebo book), pagesSettings, src/gift-memory.ts, src/__tests__/gift-houses-outputs.test.ts · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T8 -->

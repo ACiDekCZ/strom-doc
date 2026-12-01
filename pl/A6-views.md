@@ -626,6 +626,11 @@ plakatu** z tymi samymi opcjami co panel **Wygląd** ([A6.4.2](#A6.4.2)) i z **P
   - **Druk / PDF**, **PNG** i **Podgląd** dają tylko imiona, które mieszczą się przy 6 pt. Wachlarz w prezencie ma też
     plik PNG narysowany z tego pliku SVG;
   - imiona wzdłuż łuku w pierwszych trzech pierścieniach czytają też starsze przeglądarki SVG (SVG 1.1).
+- **Od aplikacji 3.35.0:** w kształcie **Dwustronny** imię ma też pas partnera, który jest poziomy albo na swój łuk
+  za wąski: wzdłuż łuku albo, po powiększeniu, wzdłuż promienia, skrócone jak w pozostałych wycinkach. Dotyczy
+  ekranu, zapisanego wachlarza i plakatu.
+
+<!-- zdroj 3.35.0: app:3cc07145 src/fan-chart.ts (pás partnera vedle vodorovného nebo úzkého: jméno po oblouku nebo po poloměru, žebříček zkrácení) · CHANGELOG.cs.md 3.35.0 „Vějíř“ -->
 
 <!-- zdroj 3.33.0 SVG: app:a02dcb8a src/fan-chart.ts FAN_SVG_TEXT_FLOOR_PX 1, FanSvgOptions.textFloor (partner row lo), buildFanPosterSvg xlink:href · src/fan-labels.ts fanPrintSizes (min 6 pt), fitBelowMin (BELOW_MIN_STEP 0.9, level ≤ 6 = křestní a iniciála příjmení) · src/ui/export-image-ui.ts buildPosterOutput(look, file) jen u SVG · src/gift-package.ts giftFanPoster textFloor, PNG z téhož SVG (env.png(svg)) · src/__tests__/gift-package.test.ts (10 prstenců, 2046 výsečí se jménem) · CHANGELOG.cs.md 3.33.0 Opravy · dirigent:prace/1129-app-vejir-svg-jmena -->
 

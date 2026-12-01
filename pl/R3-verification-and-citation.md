@@ -437,6 +437,9 @@ nie proponuje do ponownego odczytu.
   - import, przekształcenie starego badania, partia, skrypt ani agent, którego strom nie rozpozna, nie uczynią
     użytkownika czytelnikiem, nawet gdy zapisują w imieniu użytkownika. GEDCOM z innego programu (`strom import`)
     daje dane jako Wskazówkę;
+  - własny plik badania dla aplikacji Strom (`strom export gedcom --for strom`) wczytany z powrotem (`strom intake`,
+    `strom sync`) zostawia stopnie danych i czytelników źródeł bez zmian. Stary plik sprzed poprawki
+    ([R3.2.2](#R3.2.2)) nie przywraca Udokumentowanych bez aktu oryginalnego; Udokumentowane na oryginale zostaje;
   - potwierdzenie obowiązuje dla brzmienia transkrypcji, które użytkownik widział. Gdy badanie potem transkrypcję
     zmieni, potwierdzenie przestaje się liczyć (zostaje w historii) i można potwierdzić nowe brzmienie;
   - samo potwierdzenie nie zmienia stopnia żadnej danej. Jeśli źródło jest aktem oryginalnym z informacją
@@ -452,7 +455,7 @@ nie proponuje do ponownego odczytu.
   ([A3.1.3](A3-evidence-in-the-app.md#A3.1.3)); terminal: `strom fixes show readers`, `strom fixes undo readers`.
 - **Obowiązuje od:** badanie 1.29.0, aplikacja 3.25.0
 
-<!-- zdroj: research:v1.35.0 src/core/readers.ts (komentář: čtení uživatele jen app.read, Source.reading, POST /sources/confirm, read.user z terminálu; userReading jen pro aktuální transcriptMark) · src/core/readerfix.ts (READERS_SINCE 1.29.0, bulkWrites, how "earlier", undo) · src/commands/fixchecks.ts READERS (paid false) · src/core/confirm.ts confirmCheck (confirm.archive/none/merged/retracted/reader/changed), shrnutí „original … primary may make a fact proven; of anything else at most probable“ · src/commands/sources.ts source confirm (STROM_FOR_APP, ne agent: confirm.app) · src/core/import.ts (status lead) · CHANGELOG.cs.md 1.29.0 · app:v3.30.0 src/source-confirm.ts · CHANGELOG 3.25.0 -->
+<!-- zdroj: research:v1.35.0 src/core/readers.ts (komentář: čtení uživatele jen app.read, Source.reading, POST /sources/confirm, read.user z terminálu; userReading jen pro aktuální transcriptMark) · src/core/readerfix.ts (READERS_SINCE 1.29.0, bulkWrites, how "earlier", undo) · src/commands/fixchecks.ts READERS (paid false) · src/core/confirm.ts confirmCheck (confirm.archive/none/merged/retracted/reader/changed), shrnutí „original … primary may make a fact proven; of anything else at most probable“ · src/commands/sources.ts source confirm (STROM_FOR_APP, ne agent: confirm.app) · src/core/import.ts (status lead) · CHANGELOG.cs.md 1.29.0 · app:v3.30.0 src/source-confirm.ts · CHANGELOG 3.25.0 · vlastní soubor načtený zpět: research:53dba68d test/cli/readers-proven.test.ts „K2b.5 b, c“ (intake a sync starého souboru --for strom: stupně a čtenář beze změny, staré proven bez originálu zůstane probable, proven na originálu zůstane), src/core/import.ts (vlastní záznamy výzkumu podle REFN) · dirigent:spec/022 K2b.5 b -->
 
 <a id="R3.6"></a>
 ## R3.6 Negatywne wyszukiwanie
@@ -484,6 +487,39 @@ objęło. Najdroższy błąd to przeszukać tę samą księgę dwa razy.
   źródłem, `search edit --drop-found|--no-found` i `--by agent` 1.33.0
 
 <!-- zdroj: research:assets/method/core.md:22-25 · reading.md:22-30, :70-84 · src/commands/analysis.ts:208-268 · src/core/model.ts:484-485 · src/commands/readings.ts:347-380 openUnclear, :414 refuseNegativeOverUnclear · src/core/evidence.ts:21 searchedAs · src/commands/tasks.ts:348-351 · 1.33.0: research:7bdba196 search add (search.found.first), search edit --drop-found/--no-found (search.found.none|empty|not|which), strom help search edit · c50f80f5 --by agent (= main) · CHANGELOG.cs.md 1.33.0 -->
+
+<a id="R3.6.1"></a>
+### R3.6.1 Pokrycie lat wokół daty oszacowanej z wieku
+
+Daremne lub częściowe wyszukiwanie powinno objąć lata, których szukało, i lata wokół daty osoby zadania oszacowanej
+z wieku (np. urodzenie `ABT 1761` według wieku przy zgonie). Gdy przeszukane skany księgi takich lat nie obejmują,
+badanie mówi to agentowi. Zapisu nie odrzuca i niczego nie zapisuje; negatywny wynik nie jest tam jeszcze uzasadniony.
+
+- **Okno:** `--years` wyszukiwania oraz przy osobach zadania daty oszacowane z wieku przy wydarzeniach, które księga
+  zawiera (urodzenie, ślub, zgon): `ABT`, `EST`, `CAL` rok ± margines, `BET a AND b` od a − margines do b + margines.
+  Data taka, jak stoi w zapisie, ani data otwarta (`BEF`, `AFT`) okna nie daje. Margines to ustawienie
+  `search.ageMargin`: domyślnie 5 lat, liczba całkowita 1–30; przy starszych księgach, gdzie wiek podawano luźno,
+  większy.
+- **Które lata zawierają skany:** tylko według wyszukiwań w tej samej księdze z jednym zakresem `--pages` i z `--years`,
+  metodą `page-by-page` lub `index`: wewnątrz zakresu według położenia skanu, między dwoma takimi wyszukiwaniami
+  oddalonymi o najwyżej 10 skanów lata pomiędzy nimi. Wyszukiwanie z `--years` bez `--pages` (indeks, katalog)
+  liczy się jako przeszukane lata.
+- **Kiedy to mówi:**
+  - `strom search add` i `strom search edit` przy wyszukiwaniu z wynikiem innym niż `found` i z `--pages`: w każdej
+    księdze pierwsze okno, które nie jest pokryte;
+  - `strom session close` (także `--done`, nie przy przerwaniu) i `strom task done`: w księgach wyszukiwań zadania
+    tylko okna dat oszacowanych z wieku, każda księga raz na sesję.
+- **Granice:**
+  - gdy wyszukiwania sobie przeczą, lat skanu nie da się poznać albo brakujące lata leżą poza latami księgi, badanie
+    milczy;
+  - komunikat wymienia, czego brakuje i gdzie księga ciągnie się dalej („1756–1757 not searched — the book continues
+    before image 66”), także pominięte skany między dwoma przeszukanymi odcinkami; `--json` niesie go w `coverage`;
+  - jest tylko dla agenta: nie zmienia kodu wyjścia, nie ma go w menu ani w aplikacji.
+- **Obsługa:** terminal: `strom config set search.ageMargin <1–30> [--for-tree]`, domyślna wartość `strom config
+  unset search.ageMargin`, obowiązującą wartość pokazuje `strom config where`.
+- **Obowiązuje od:** badanie 1.36.0
+
+<!-- zdroj: research:src/core/coverage.ts (estimateWindow ABT/EST/CAL ± margin, BET a AND b; ANCHOR_METHODS page-by-page, index; anchorsOf: jeden rozsah --pages a --years, rozpor → undefined; yearsAt, INTERPOLATE_MAX 10; bookCoverage: --years bez --pages = prohledané roky, mimo roky knihy nic, vynechané snímky mezi úseky; coverageLine; searchCoverage: ne found, s --pages, první nepokryté okno v knize; closeCoverage: jen personWindows, jednou za sezení a knihu .strom/clock/<N…>.coverage) · src/core/config.ts AGE_MARGIN 5, AGE_MARGIN_MAX 30, search.ageMargin (tree: true, popis) · src/commands/analysis.ts search add/edit (popis, coverage v --json) · src/commands/tasks.ts:1316 task done · src/commands/session.ts:430 session close (ne interrupted) · CHANGELOG.cs.md 1.36.0 · dirigent:spec/131 K1.1–K1.4, U2 -->
 
 <a id="R3.7"></a>
 ## R3.7 Kiedy agent pyta człowieka
