@@ -490,11 +490,23 @@ separately. Each run can be followed and stopped on its own.
   - other windows of the tree ([S4.1.7](#S4.1.7)) follow the same run as the main window.
 - **Phone:** the blocks and states are the same, without **Stop**, **Finish and stop** and the choice of the followed
   run; the pill only says which run is followed, and only the people of the followed run are marked.
+- **From app 3.35.0** (with research 1.40.0) a run has the button **End now** (“The agent writes up what it found for
+  the task, and the run ends”) in place of **Finish and stop**, right through the bridge, without a terminal, on
+  a device too ([S5.12](S5-phone.md#S5.12)):
+  - at a working run, a run waiting for the archive browser or a download, and a run that is already to stop after
+    finishing its task; also the single run of the whole queue without blocks;
+  - it asks first: “End the run now?” – “The task in progress stays waiting in the queue.” – **End now** or **Keep
+    running**;
+  - an ending run says where it ends: “Stops after finishing task T0388 (…)” after **Stop**, “Ending now; task T0388
+    (…) stays in the queue” after **End now**. A run that is to stop after its task can still be ended now;
+  - the meaning is that of `strom run stop <run-…> --finish` ([R7.10.2](R7-when-the-agent-works.md#R7.10.2)); with
+    an older research **Finish and stop** through the terminal stays.
 - **Limits:** with an older research or with a single run of the whole queue, **Now** is as before.
 - **Controls:** app: **Research overview → Now**; the pill **Following:** in the tree. Terminal:
   `strom run stop <run-…> [--finish]`.
-- **Since:** app 3.31.0 (research 1.36.0)
+- **Since:** app 3.31.0 (research 1.36.0); **End now** app 3.35.0 (research 1.40.0)
 
+<!-- zdroj: app:a85c48b3 src/ui/research-overview-ui.ts overviewEndNowButton (finishable, finishing+stop), finishRunNow, runEndsOnText · src/research-runs-write.ts · src/research-link.ts run-finish, RUN_FINISH_FEATURE · src/ui/phone-research-ui.ts · strings.ts live.runEndNow, runEndNowHint, runEndNowAsk, runEndNowText, runEndNowKeep, runStopsAfter, runEndsNow · research:fd3172b6 src/core/live.ts POST runs/stop {finish: true} (run.finish) · src/core/liveruns.ts stop, taskText · dirigent:spec/157 K3.3 -->
 <!-- zdroj: 3.32.0: app:f09e9722 src/research-runs-text.ts runsWaitingText (stateAgentsWaitingAny, když některý běh nečeká na limit) · app:4de0835a src/research-runs.ts (run.lines, RUN_ENDED_MS 60 s, orderRuns obecný první a linie v pořadí, runCount, noteEndedRuns jen v paměti) · src/ui/research-overview-ui.ts vykreslení bloku (runStateWorking/Starting/Limit/Archive/Waiting/WaitingUntil/Browser/Download/Finishing/Ended, runBrowserNote, runSkips, runFinishesThen, runEndedText jen limit|error, runAfterStop), overviewRunActions (Ukázat ve stromu; Sledovat tento běh jen ≥ 2 běhy a sledování, ne telefon; Zastavit s run.stop u working|waiting, ne telefon; Dokončit a skončit finish?run= u working a čekání na prohlížeč nebo stahování) · src/ui/live-follow-ui.ts pilulka followRunPill, followRunMenu, followOff · strings.ts live.nowAgents, stateAgents, stateAgentsWaiting, runWhole, run*, followRun* · app:docs/ZADANI_DEV_beh-po-liniich.md §3, §4, §7, Kolo 2 C2 · dirigent:spec/126 K2.1, K2.2, K2.5, prace/1121-app-126-linie, 1122-app-126-kolo2 · research: /status runs[], runsEnded[] (POST runs/stop) -->
 
 <a id="S4.1.9"></a>
@@ -671,6 +683,15 @@ The app shows the beginning of the research's queue in the order in which the ag
     agent states**). The rules are in [R2.3](R2-lines-and-queue.md#R2.3).
   - Task menu **Task options**: **Park** and **Drop**; for a parked task **Resume**. Each of them opens the research's
     terminal and is confirmed there ([S4.5](#S4.5)).
+  - **From app 3.35.0** (with research 1.40.0) **Park**, **Drop** and **Resume** write the task right through the
+    bridge, without a terminal, on a device too ([S5.12](S5-phone.md#S5.12)); the same as `strom task park`, `drop`
+    and `wake`, with the reason in the research's language, parked without a date
+    ([R6.7.2](R6-awaiting-action.md#R6.7.2)). Then the notice **Set aside**, **Dropped from the queue** or **Back in
+    the queue** with **Undo** (resumes it, or parks it again). A refusal says at the task: "The agent is working on
+    this task now; it cannot be set aside or dropped until it finishes.", "The task is no longer where it was; the
+    queue shows how it stands now.", or at a task parked for a decision about an archive "Set aside for a decision
+    about an archive: it comes back with that decision, on the computer with the research." A task waiting for
+    a person's answer comes back by the answer in **Awaiting action**.
 - **Controls:** app: the panel, section **Up next**; **Research overview**, section **Queue**; at a task **⋯**.
 - **Since:** app 3.5.0. Notes at tasks outside the directions from 3.21.0 (research 1.25.0).
 - **From app 3.22.0:** with research 1.26.0 each task has a line saying why it stands where it stands
@@ -709,6 +730,7 @@ The app shows the beginning of the research's queue in the order in which the ag
   and local history stay with the run of the whole queue.
   On a phone the **Queue** is the same.
 
+<!-- zdroj: app:a85c48b3 src/ui/research-offline-ui.ts changeTaskState, taskStateRefusedText (queue.doing, queue.state, queue.none, queue.permission), taskStateOffered · src/research-directions-write.ts QUEUE_STATE_FEATURE · strings.ts live.taskStateToast, taskStateDoing, taskStateWas, taskStatePermission, dirUndo · research:fd3172b6 src/core/live.ts queueWrite {do: park|drop|wake} · dirigent:spec/157 K1.4 -->
 <!-- zdroj: app:v3.21.2 src/ui/research-ui.ts:308 queueNoteText, :3373 appendQueueSection · research-overview-ui.ts:311 (20) · strings.ts research.queue, research.park/drop/wake, research.queueMore, research.queueOffLast, research.queueOffNever, research.queueHelps · HEAD src/research-queue-pages.ts:19 QUEUE_PAGE, :28 QUEUE_ROWS_CAP · src/ui/research-ui.ts:3884 taskDoNext/taskDoLast · strings.ts live.taskDoing, live.queueLoadMore, live.queueCapNote, live.branchQueueChip, live.branchQueueChipClear · 3.27.0: app 2ee3718d (queue[].kind ze /status i ze stránek fronty, jiná hodnota zahozena) strings.ts live.queueKind · research 5f48cdaf src/core/queue.ts RUN_TURNS, runOrder (most /status queue[], GET /queue, menu před strom run), kind story|history · 3.28.0: app 4ad34832 src/ui/research-ui.ts appendQueueSection (counted: queueTitleCount místo summary, když je pole nebo akce záhlaví) · spec 052 · 3.31.0 spec 127: app:f89b5166 src/research-holds.ts heldByText, archiveHeldText, queueHoldText (linie vynechána), src/ui/research-ui.ts queueHoldNote · strings.ts live.heldByTask, archiveHeld, archiveHolderOther, archiveHolderFetch, archiveHolderOwn, archiveHolderSession, archiveHeldWaiting · app:docs/ZADANI_VYZKUM_rezervace.md Odpověď aplikace -->
 
 <a id="S4.2.1"></a>
@@ -1343,6 +1365,11 @@ counted among the items.
     (of these parked), **Folder**, **Access**;
   - books beyond the list only as a count: "and N more books are in the research" (the whole list in the terminal,
     `strom task books`).
+  - **from app 3.35.0** a book's row says how to download it: "Download: whole book at once · ZIP · after signing in"
+    or "Download: image by image" ([R6.8.1](R6-awaiting-action.md#R6.8.1)). At an archive that offers the whole
+    book, the details have the row **Whole book**: "can be downloaded" / "cannot be downloaded", with "(as the
+    archive's terms say)" when a person has set nothing, and **Settings…**, which opens the group **Books**
+    ([S4.4.6](#S4.4.6)).
 - **Limits:**
   - only with the kind chip **All** and **Images**; with a search only books whose title or archive matches;
   - an empty subsection is not shown. It shows also when nothing waits (under the empty section);
@@ -1370,12 +1397,32 @@ through the bridge into the research, so they hold just as in the terminal.
 - **Writing:** right after a change "Saving to the research…", then "The research confirmed. Also applies to changes
   in the terminal." A busy research: "The research is busy right now; nothing changed." and **Try again**. Without
   the bridge the group is dimmed. A change from the terminal redraws the dialog, but not the field being typed into.
+- **Whole book to download** (from app 3.35.0 with research 1.40.0): at each archive whose terms offer the whole
+  book at once ([R6.8.5](R6-awaiting-action.md#R6.8.5)), the choice **Yes** | **No** | **As the archive's terms
+  say**. The description: "The archive's terms offer the whole book at once. When the account at the archive cannot
+  do that yet, 'No' makes the instructions of its books say image by image. Applies to every book of the archive on
+  this computer."
+  - under the choice the archive's terms ("The archive offers the whole book at once (one ZIP file, after signing
+    in).") and when and where the choice was set ("Set on {date} in the app." or "in the terminal");
+  - it is written only by a person's choice (a click, or the arrows inside the choice);
+  - when waiting tasks of the archive say the other way of downloading: "2 waiting tasks of the archive say the other
+    way of downloading." and **Fix the archive's tasks (2)**. It opens the preview **What changes · 2 tasks** with the
+    columns **Now** and **After the fix** ("whole book at once" or "image by image: …"), the tasks that stay as they
+    are apart (**What remains**), and the sentence "The task's own text stays under the new line; the fix can be
+    undone." **Fix (2)** writes it ("Fixed: 2 tasks"); when the tasks changed meanwhile, the preview is loaded again
+    and says so. Then **Undo the fix (N)** ("The fix was undone."; a task that changed since the fix stays as it is);
+  - Escape or **Cancel** closes the preview without writing; during "Saving to the research…" the buttons are
+    unavailable;
+  - only on the computer with the research: a device has neither the switch nor the fix.
 - **Limits:** only with a research that sends books; not in a Strom archive or a research waiting for an agent. When
-  the research meanwhile switches to a Strom archive, the group disappears.
+  the research meanwhile switches to a Strom archive, the group disappears. **Whole book to download** only with
+  a research that knows the switch; otherwise nothing new is shown.
 - **Controls:** app: **Research → Other actions → Research for this tree… → Books**, or **Settings…** in **Faster by
-  downloading** ([S4.4.5](#S4.4.5)). Terminal: [R6.8.3](R6-awaiting-action.md#R6.8.3).
-- **Since:** research 1.35.0, app 3.30.0
+  downloading** ([S4.4.5](#S4.4.5)). Terminal: [R6.8.3](R6-awaiting-action.md#R6.8.3),
+  [R6.8.5](R6-awaiting-action.md#R6.8.5).
+- **Since:** research 1.35.0, app 3.30.0; **Whole book to download** research 1.40.0, app 3.35.0
 
+<!-- zdroj: app:d3347e3f, 9e638576 src/ui/research-tree-settings-ui.ts (Celá kniha ke stažení, náhled opravy, Escape/Zrušit, razítko, Vrátit opravu), src/ui/books-setting-view.ts (segment, šipky), src/research-link.ts POST books/whole, books/fix, src/history-bridge.ts (books/whole a books/fix jen počítač), src/ui/research-overview-ui.ts (Stažení: …, Celá kniha) · strings.ts researchTree.whole.* (title, desc, yes, no, byTerms, terms, own, fixHint, fix, undo, changes, toWhole, toImages, now, after, remains, note, confirm, fixed, undone, undoChanged, changed), live.books.get, detailWhole, wholeHave · CHANGELOG.cs.md 3.35.0 „Celá kniha archivu“ -->
 <!-- zdroj: app:224a1358 src/ui/books-setting-view.ts (pole, (výchozí), Vrátit výchozí, přepínač) · src/ui/research-tree-settings-ui.ts showResearchTreeSettings group books, booksBody, překreslení mimo fokus · src/research-link.ts booksSettings, POST books (400 books.body, 409 directions.archive → skupina zmizí, 503 research.busy) · strings.ts researchTree.booksGroup, booksSum, minTasks*, sameBook*, resetDefault, booksOk, booksBusyErr, booksRetry · research:b1749433 src/core/live.ts POST /books · ZADANI_DEV_knihy-ukolu.md §4 -->
 
 <a id="S4.4.7"></a>

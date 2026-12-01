@@ -326,6 +326,28 @@ arbeitet:
   eingeschaltet ist. In beiden Fällen werden die Bilder eines Archivs nur über den Browser eines Menschen von Hand
   gespeichert.
 - Denselben Rat geben einmal der Auftrag des Agenten und Was wartet ([R9.6](#R9.6)).
+- **Ab Forschung 1.40.0** sagt die Zeile bei Codex nur die Tatsache: „{Archive}: nur über den Browser eines Menschen
+  – die Bilder werden von Hand gespeichert“, ohne Rat, zu Claude Code zu wechseln oder die Erweiterung zu
+  installieren.
+- **Ein Schritt zum selbstständigen Speichern (ab Forschung 1.40.0):** warten Aufgaben darauf, dass Bilder aus einem
+  Archiv nur über den Browser von Hand gespeichert werden, wo der Browser des Agenten helfen würde, nennt die
+  Forschung den einzigen Schritt, nach dem der Agent sie selbst speichern würde: „Acta Publica: Bilder warten darauf,
+  von Hand gespeichert zu werden (14 Bilder, 2 Aufgaben). Der Agent würde sie selbst speichern – {Schritt}.“ Der
+  Schritt ist einer, je nach Stand:
+  - Claude Code ohne die Erweiterung: „mit installierter Erweiterung Claude in Chrome (Link)“;
+  - Claude Code mit der Erweiterung, ein Archiv ohne Erlaubnis: „mit der Erlaubnis „über den Browser“ für {Archive}“
+    (nur die Archive ohne Erlaubnis; die mit Erlaubnis speichert der Agent selbst);
+  - ein anderer Agent, dessen Browser strom nicht überwacht: „mit Claude Code und der Erweiterung Claude in Chrome
+    (den Browser von … überwacht strom nicht)“.
+
+  Der Schritt wird nicht genannt bei Codex, bei einem Archiv nur von Hand (verboten, abgelehnt oder mit
+  „Disallow: /“ in robots.txt), ohne gewählten Agenten, bei einer Forschung, die als Archiv dient, und wenn der
+  Agent die Bilder selbst speichert. Die Steuerung des Computers oder einen Browser, den strom nicht überwacht,
+  bietet der Schritt nie an. Ihn nennen **Was wartet** im Menü, `strom` und `strom status` (unter den wartenden
+  Aufgaben) und `strom doctor` (die Zeile **Browser (Claude in Chrome)** mit einer Warnung, bei der Installation mit
+  dem Link zur Erweiterung, bei einem anderen Agenten mit dem Rat `strom agents use claude`). Nichts wird irgendwohin
+  gesendet: die Forschung berechnet den Schritt jedes Mal neu. Die Forschung gibt ihn auch der Brücke für die App
+  Strom; die App 3.35.0 zeigt ihn noch nicht.
 - Die App zeigt die Zeile **Browser** unter der Zeile **Agent** in den Dialogen **Forschung für diesen Stammbaum** und
   **Die Forschung ist bereit**: **Claude in Chrome verbunden.**, mit Archiven, die nur im Browser zugänglich sind,
   **… der Agent lädt auch aus Archiven, die nur im Browser zugänglich sind** (ohne Erlaubnis bei einigen: **Ohne
@@ -339,6 +361,7 @@ arbeitet:
 - **Gilt seit:** Forschung 1.27.0; Codex mit bestätigtem Hook von strom seit 1.29.0; nur mit dem Skill seines
   Browser-Plugins, die Zeile **Browser von Codex (Terminal)** und der Zusatz zum selbstständigen Arbeiten seit 1.39.0
 
+<!-- zdroj: research:fd3172b6 src/core/browserfix.ts browserFix (K1.1, K1.2: waitsOf, bookBrowserArchive; install-extension, permit, other-agent; NO_BROWSER_ADVICE codex), browserFixWords, hideBrowserFix (.strom/browser-fix.json) · src/commands/setup.ts doctor browser (fix warn, ui.doc.browser.archives.byhand pro Codex) · src/commands/tasks.ts status (fixOf) · src/cli/menu-waiting.ts browserFixHere · src/core/live.ts /status browser.fix, POST browser/fix · assets/lang/cs.json ui.browser.fix, ui.browser.fix.install, .permit, .other, ui.doc.browser.archives.byhand · CHANGELOG.cs.md 1.40.0 „Snímky ukládané ručně“ · dirigent:spec/156 (K2.3/K2.4 odloženo, Milan 1. 12. 2026) -->
 <!-- zdroj: research:8e0271ca src/commands/setup.ts codexbrowser (ui.doc.codexbrowser.noskill warn, .off ok), codexAlone ui.doc.browser.codexaddons (chosen codex, agentAddons off), src/core/browserhelp.ts browserKept codexBrowserSkill · research:src/commands/setup.ts:490-516 · src/core/browserhelp.ts browserState, agentBrowserAdvice, personBrowserNote · assets/lang/cs.json ui.doc.browser.archives.* · app:src/research-browser.ts:75-98 browserRow, :170-201 browserNote · src/ui/research-browser-ui.ts:96-144 · src/strings.ts research.browser -->
 
 <a id="R9.5"></a>

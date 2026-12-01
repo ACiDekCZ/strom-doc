@@ -308,6 +308,25 @@ works with:
   the terminal (fix `strom doc R12.5`), and no warning when no browser plugin is turned on in Codex. Either way the
   images of an archive only a person's browser goes to are saved by hand.
 - The agent's brief and What waits give the same advice once ([R9.6](#R9.6)).
+- **From research 1.40.0** at Codex the row only states the fact: "{archives}: only through a person's browser – the
+  images are saved by hand", without advice to switch to Claude Code or to install the extension.
+- **One step to saving by itself (from research 1.40.0):** when tasks wait for images of an archive only through the
+  browser to be saved by hand, where the agent's browser would help, the research says the single step after which
+  the agent would save them itself: "Acta Publica: images wait to be saved by hand (14 images, 2 tasks). The agent
+  would save them itself – {step}." The step is one, by the state:
+  - Claude Code without the extension: "with the Claude in Chrome extension installed (link)";
+  - Claude Code with the extension, an archive without permission: "with the permission “through the browser” for
+    {archives}" (only the archives without permission; those with it the agent saves itself);
+  - another agent whose browser strom does not watch: "with Claude Code and the Claude in Chrome extension (strom
+    does not watch the browser of …)".
+
+  The step is not said at Codex, at an archive only by hand (forbidden, refused or with "Disallow: /" in robots.txt),
+  without a chosen agent, at a research that serves as an archive, and when the agent saves the images itself.
+  Controlling the computer or a browser strom does not watch is never offered as the step. It is said by **What
+  waits** in the menu, `strom` and `strom status` (under the waiting tasks) and `strom doctor` (the row **browser
+  (Claude in Chrome)** with a warning, at installing with the link to the extension, at another agent with the advice
+  `strom agents use claude`). Nothing is sent anywhere: the research works the step out anew each time. The research
+  also gives it to the bridge for the Strom app; app 3.35.0 does not show it yet.
 - The app shows the row **Browser** under the row **Agent** in the dialogs **Research for this tree** and **The
   research is ready**: **Claude in Chrome connected.**, with browser-only archives **… the agent also downloads from
   browser-only archives** (without permission for some: **No permission yet:** the first three archives, each with
@@ -320,6 +339,7 @@ works with:
 - **Since:** research 1.27.0; Codex with strom's hook confirmed since 1.29.0; only with its browser plugin's skill,
   the row **Codex's browser (terminal)** and the addendum on working alone since 1.39.0
 
+<!-- zdroj: research:fd3172b6 src/core/browserfix.ts browserFix (K1.1, K1.2: waitsOf, bookBrowserArchive; install-extension, permit, other-agent; NO_BROWSER_ADVICE codex), browserFixWords, hideBrowserFix (.strom/browser-fix.json) · src/commands/setup.ts doctor browser (fix warn, ui.doc.browser.archives.byhand pro Codex) · src/commands/tasks.ts status (fixOf) · src/cli/menu-waiting.ts browserFixHere · src/core/live.ts /status browser.fix, POST browser/fix · assets/lang/cs.json ui.browser.fix, ui.browser.fix.install, .permit, .other, ui.doc.browser.archives.byhand · CHANGELOG.cs.md 1.40.0 „Snímky ukládané ručně“ · dirigent:spec/156 (K2.3/K2.4 odloženo, Milan 1. 12. 2026) -->
 <!-- zdroj: research:8e0271ca src/commands/setup.ts codexbrowser (ui.doc.codexbrowser.noskill warn, .off ok), codexAlone ui.doc.browser.codexaddons (chosen codex, agentAddons off), src/core/browserhelp.ts browserKept codexBrowserSkill · research:src/commands/setup.ts:490-516 · src/core/browserhelp.ts browserState, agentBrowserAdvice, personBrowserNote · assets/lang/cs.json ui.doc.browser.archives.* · app:src/research-browser.ts:75-98 browserRow, :170-201 browserNote · src/ui/research-browser-ui.ts:96-144 · src/strings.ts research.browser -->
 
 <a id="R9.5"></a>

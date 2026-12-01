@@ -308,6 +308,25 @@ badanie pracuje:
   wtyczka przeglądarki. W obu przypadkach skany archiwum dostępnego tylko przez przeglądarkę człowieka zapisuje się
   ręcznie.
 - Tę samą radę podaje raz brief agenta i Co czeka ([R9.6](#R9.6)).
+- **Od badania 1.40.0** przy Codexie wiersz podaje tylko fakt: „{archiwa}: tylko przez przeglądarkę człowieka – skany
+  zapisuje się ręcznie”, bez rady, by przejść na Claude Code albo zainstalować rozszerzenie.
+- **Jeden krok do samodzielnego zapisywania (od badania 1.40.0):** gdy zadania czekają na ręczne zapisanie skanów
+  z archiwum tylko przez przeglądarkę, gdzie pomogłaby przeglądarka agenta, badanie podaje jedyny krok, po którym
+  agent zapisałby je sam: „Acta Publica: skany czekają na ręczne zapisanie (14 skanów, 2 zadania). Agent zapisałby je
+  sam – {krok}.” Krok jest jeden, zależnie od stanu:
+  - Claude Code bez rozszerzenia: „z zainstalowanym rozszerzeniem Claude in Chrome (odnośnik)”;
+  - Claude Code z rozszerzeniem, archiwum bez zgody: „ze zgodą „przez przeglądarkę” dla {archiwa}” (tylko archiwa
+    bez zgody; te ze zgodą agent zapisuje sam);
+  - inny agent, którego przeglądarki strom nie pilnuje: „z Claude Code i rozszerzeniem Claude in Chrome (strom nie
+    pilnuje przeglądarki agenta …)”.
+
+  Kroku nie podaje się przy Codexie, przy archiwum tylko ręcznie (zakazanym, odrzuconym albo z „Disallow: /”
+  w robots.txt), bez wybranego agenta, przy badaniu, które służy jako archiwum, i gdy agent zapisuje skany sam.
+  Sterowania komputerem ani przeglądarki, której strom nie pilnuje, krok nigdy nie proponuje. Podaje go **Co czeka**
+  w menu, `strom` i `strom status` (pod czekającymi zadaniami) oraz `strom doctor` (wiersz **przeglądarka (Claude in
+  Chrome)** z ostrzeżeniem, przy instalacji z odnośnikiem do rozszerzenia, przy innym agencie z radą
+  `strom agents use claude`). Nic nigdzie się nie wysyła: badanie liczy krok za każdym razem od nowa. Badanie podaje
+  go też mostowi dla aplikacji Strom; aplikacja 3.35.0 jeszcze go nie pokazuje.
 - Aplikacja pokazuje wiersz **Przeglądarka** pod wierszem **Agent** w oknach **Badanie dla drzewa** i **Badanie jest
   gotowe**: **Claude in Chrome połączony.**, z archiwami tylko przez przeglądarkę **… agent pobiera też z archiwów
   dostępnych tylko przez przeglądarkę** (gdy przy niektórych brak zgody: **Bez zgody:** pierwsze trzy archiwa, każde
@@ -321,6 +340,7 @@ badanie pracuje:
 - **Obowiązuje od:** badanie 1.27.0; Codex z potwierdzonym hookiem stroma od 1.29.0; tylko ze skillem wtyczki
   przeglądarki, wiersz **przeglądarka Codexa (terminal)** i dopisek o pracy samodzielnej od 1.39.0
 
+<!-- zdroj: research:fd3172b6 src/core/browserfix.ts browserFix (K1.1, K1.2: waitsOf, bookBrowserArchive; install-extension, permit, other-agent; NO_BROWSER_ADVICE codex), browserFixWords, hideBrowserFix (.strom/browser-fix.json) · src/commands/setup.ts doctor browser (fix warn, ui.doc.browser.archives.byhand pro Codex) · src/commands/tasks.ts status (fixOf) · src/cli/menu-waiting.ts browserFixHere · src/core/live.ts /status browser.fix, POST browser/fix · assets/lang/cs.json ui.browser.fix, ui.browser.fix.install, .permit, .other, ui.doc.browser.archives.byhand · CHANGELOG.cs.md 1.40.0 „Snímky ukládané ručně“ · dirigent:spec/156 (K2.3/K2.4 odloženo, Milan 1. 12. 2026) -->
 <!-- zdroj: research:8e0271ca src/commands/setup.ts codexbrowser (ui.doc.codexbrowser.noskill warn, .off ok), codexAlone ui.doc.browser.codexaddons (chosen codex, agentAddons off), src/core/browserhelp.ts browserKept codexBrowserSkill · research:src/commands/setup.ts:490-516 · src/core/browserhelp.ts browserState, agentBrowserAdvice, personBrowserNote · assets/lang/cs.json ui.doc.browser.archives.* · app:src/research-browser.ts:75-98 browserRow, :170-201 browserNote · src/ui/research-browser-ui.ts:96-144 · src/strings.ts research.browser -->
 
 <a id="R9.5"></a>

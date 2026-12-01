@@ -356,6 +356,8 @@ The Timeline shows the people of the view as life bars on an axis of years.
   of a mark from the first row does not stand in it but lower, beside the mark.
 - **Since:** timeline app 1.5.0; the history row app 3.19.0, across the whole timeline app 3.31.0; the mark of a
   shared event app 3.28.0
+- **From app 3.35.0:** a click on the life bar, the name or a dot opens the person's detail on the axis; the axis can
+  be zoomed and shows the line of time ([A6.3.4](#A6.3.4)).
 - **From app 3.30.0:** with the **Lineage markers** on ([A6.1.5](#A6.1.5)) a lineage sign in the chosen shape stands
   before the person's name (a person in both lineages two signs, with parents of the same sex 1 and 2); hovering over
   the sign says the lineage in words. The life bar keeps the gender colour and is not tinted. The timeline poster
@@ -453,6 +455,45 @@ on the person's life bar, in the year of the event.
 
 <!-- zdroj: app:967b6b97 src/history.ts computeTimelineHistory (place/local → čáry, rok příchodu moved, year2, source) · src/timeline.ts layoutTimelineLocal, timelineLocalX (LOCAL_CLEAR_PX 10, LOCAL_STEP_PX 11), LOCAL_DENSE_PX_PER_YEAR 1.5, timelineLocalOptionState (off/none), timelineHistoryRow (filtr druhů i na čáry) · src/timeline-chart.ts localSvg (jen screen, tl-loc-box, tl-loc-period, title se zdrojem LOCAL_SOURCE_MAX 60, role img mimo Tab) · src/ui/timeline-history-ui.ts openTimelineHistory, showTimelineLocalSheet · src/settings.ts TimelineHistoryOptions.local (výchozí false) · strings.ts history.timelineOptLocal, timelineOptLocalHint, timelineOptLocalOff, timelineOptLocalNone, timelineLocalAria, timelineLocalSource, openInCard · dirigent:spec/121 K2.1–K2.3 -->
 
+<a id="A6.3.4"></a>
+### A6.3.4 The person's detail on the axis, zoom and the line of time
+
+A click on the life bar, the name or an event's dot opens the person's detail right on the timeline, instead of
+moving the focus. The years of the axis can be zoomed and moved, the line of time shows the year and the age under the
+pointer.
+
+- **Detail on the axis:** the person's row opens with their life at the scale of the axis, on the right a panel (on
+  a phone a sheet). The panel's sections **Chronology** (the family seen from the person: "brother … born", "mother …
+  died"), **Contemporaries in the family** (relatives whose lives met theirs, with **Show them on the axis**),
+  **History during the life** and **Places and houses**; the device remembers the unfolded sections. Actions: **Person
+  page**, **Larger detail**, **Zoom to the life**, **Family on the axis**, **Focus**, **Show in the tree**, **On the
+  map**, in **More actions** also **Search in the research**.
+  - **Focus** and **Family on the axis** show the chip "Focused: …" or "Family: …" with × above the axis; the row of
+    the focused person stays pinned under the ruler of years;
+  - **Larger detail** is a layer over the axis with the portrait and the lineage sign, a house leads to its page,
+    children "4 children ›"; Escape, **← Back to the axis** or × return the axis to the same years and position;
+  - a living person in a protected view: "Living person: initials and year only.";
+  - Escape or × closes the detail; ↑ and ↓ move to the neighbouring row, Enter or Space opens the detail. A person
+    page opened from the detail returns to the axis as it stood.
+- **Zoom:** − ＋ and **Whole axis** on the bar (on a phone a floating column), Ctrl/⌘ + wheel and a pinch on the
+  touchpad around the pointer, dragging over an empty area, Shift + wheel moves, on a phone two fingers. A double
+  click on the bar or **Zoom to the life** zooms to the person's life. Keys + − 0 ← →. The hint "Zoom: Ctrl + wheel".
+  The zoom stays when the view is switched, not when the tree is switched.
+- **Line of time:** a dashed line under the pointer with the year and the age of each person in it ("about 34" for an
+  estimated birth, † after death). A click on the ruler of years pins a year (at most two, a third replaces the older
+  one); the band between two years "1880 → 1914 · 34 years", the bar "In 1900, 4 of 12 people alive".
+- **Slice of years:** dragging along the ruler over at least 10 whole years shows only those years; Escape cancels it.
+  A movement under 6 px (10 px by touch) is a click.
+- **Poster:** only with a zoomed axis it offers **Span of the axis**: **Whole axis** ("The whole axis of all years;
+  the zoom on the screen stays.") or **Only the slice 1880–1914** ("Only the years 1880–1914, all rows of the
+  scope."). It starts with the whole axis every time and is not remembered.
+- **Hovering** over a row for 300 ms shows the person's card instead of the system tooltip.
+- **Controls:** app: the view **Timeline**; a click on the life bar, the name or a dot; the zoom bar; the ruler of
+  years.
+- **Since:** app 3.35.0
+
+<!-- zdroj: app:a85c48b3 src/ui/timeline-detail-ui.ts (detail na ose, panel, oddíly pamatované zařízením, Větší detail, čipy, HOVER_DELAY 300, přišpendlený řádek) · src/ui/timeline-zoom-ui.ts (přiblížení, čára času, piny, výřez, DRAG_PX_MOUSE 6, DRAG_PX_TOUCH 10) · src/timeline.ts TIMELINE_MIN_SPAN 10 · src/ui/export-image-ui.ts Úsek osy (jen při přiblížení, nepamatuje se) · strings.ts timeline.detail.*, timeline.actions.*, timeline.chips.*, timeline.zoom.*, timeline.time.*, print range.* · CHANGELOG.cs.md 3.35.0 „Časová osa: detail osoby přímo na ose“ · dirigent:spec/128 -->
+
 <a id="A6.4"></a>
 ## A6.4 Fan
 
@@ -470,7 +511,7 @@ The Fan shows the central person's ancestors in circular segments, generation by
 - Descendants (shape Two-way): unions in the order of marriages (date of marriage, then the order in the data),
   children by birth. An unknown partner gathers the children without a second parent. A union without children is
   shown only for the central person.
-- **Colours:** **Gender** · **Lines** (the four lines of the grandparents: father's father, father's mother, mother's
+- **Colours:** **Sex** · **Lines** (the four lines of the grandparents: father's father, father's mother, mother's
   father, mother's mother) · **Family lines** ([A4](A4-surnames-and-families.md)).
   - **From app 3.30.0:** **Lines** in the colours of the **Lineage markers** ([A6.1.5](#A6.1.5)): the father's side
     blue (father's father blue, father's mother teal), the mother's side pink (mother's father pink, mother's mother
@@ -490,7 +531,14 @@ The Fan shows the central person's ancestors in circular segments, generation by
   in a deeper generation zooms in further, until the narrowest sector of a person holds one row of a name in the
   smallest font (10 px on a phone): on a phone the names in the outermost ring of 10 generations can be read too. A
   double tap zooms in 2.5× further. The fans on person pages and in saved pages have the same limit.
+- **From app 3.35.0:** a click on a person's sector opens the person's menu (with a mouse at the cursor like the right
+  button, on a touch screen and a phone a bottom sheet): first is **Re-centre** (Enter), then **Person details**,
+  **Person page** and others. The menu's header says the relationship to the central person, the years and the
+  ancestor's number. A click on the centre opens the central person's menu with "Back: {name}" first, when there is
+  somewhere to go back to. Neither a double click nor dragging opens the menu; Esc or a click beside it closes it.
+  Enter on a sector from the keyboard re-centres at once. Up to 3.34.0 a click re-centred straight away.
 
+<!-- zdroj: app:d7cbf1b1 src/ui/fan-view.ts tap → openMenu (context/sheet), menu: recenter (Enter), back u středu, detail, page, rod, first; sub vztah · roky · číslo (spec 158 P2); stisk zavře nabídku (K1.4) · strings.ts fan.recenter, fan.backTo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
 <!-- zdroj: app:16701971 src/fan-zoom.ts FAN_ZOOM_MAX 8, FAN_DOUBLE_TAP_ZOOM 2.5, fanZoomMax · src/fan-labels.ts fanNameZoomPpu (FAN_ZOOM_FIXED_GENERATIONS, nejhlubší generace s osobou, min písmo fanScreenSizes) · src/ui/fan-view.ts setBounds(b, namePpu) · src/person-page.ts data-fan-zoom-ppu · e2e/fan-zoom-cap.spec.ts · CHANGELOG.md 3.34.0 „Fan“ -->
 <!-- zdroj: app:src/fan-chart.ts FAN_MIN_GENERATIONS, FAN_MAX_GENERATIONS, FAN_DEFAULT_GENERATIONS, parentSlots, repeatOf · strings.ts fan.shapeHalf, fan.shapeFull, fan.shapeTwo, fan.colorGender, fan.colorLine, fan.colorRod, fan.legendRepeats, fan.originPerson, fan.showFirst, fanChart.kekuleHint · settings fanKekule (výchozí false) · spec 029 · CHANGELOG.cs.md 3.20.0 · 3.30.0: app:cecd72a4 src/fan-colors.ts LINE_HUE [258, 232, 352, 5], PARENT_LINE_HUE, DESCENDANT_LINE_HUE 82, parentLineColor, descLineColor (dřív 50/95/215/320, rodiče 70/250, potomci 150) · 3.27.0: app:ad1ca16c src/marriage-order.ts marriageKey (BOUND 0.5, qualifier „<“; bez sňatku min(endDate, narození dětí)), marriageDates, compareMarriages, marriagesInOrder (partneři vedle osoby, značka „1. ∞“) · src/fan-chart.ts familiesOf · CHANGELOG.cs.md 3.27.0 · dirigent:prace/1109-app-tester-vlna1 (T50, T13) -->
 

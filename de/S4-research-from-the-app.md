@@ -526,12 +526,25 @@ jeder Richtung einzeln. Jeder Lauf lässt sich einzeln verfolgen und anhalten.
 - **Telefon:** Blöcke und Zustände sind gleich, ohne **Stoppen**, **Abschließen und beenden** und die Wahl des
   verfolgten Laufs; die Marke sagt nur, welcher Lauf verfolgt wird, und markiert sind nur die Personen des verfolgten
   Laufs.
+- **Ab App 3.35.0** (mit Forschung 1.40.0) hat ein Lauf statt **Abschließen und beenden** die Schaltfläche **Sofort
+  beenden** („Der Agent schreibt auf, was er zur Aufgabe gefunden hat, und der Lauf endet“), direkt über die Brücke,
+  ohne Terminal, auch auf dem Gerät ([S5.12](S5-phone.md#S5.12)):
+  - bei einem arbeitenden Lauf, einem Lauf, der auf den Archiv-Browser oder einen Download wartet, und einem Lauf,
+    der schon nach Abschluss der Aufgabe stoppen soll; auch beim einzigen Lauf der ganzen Warteschlange ohne Blöcke;
+  - zuerst fragt sie: „Lauf sofort beenden?“ – „Die begonnene Aufgabe bleibt in der Warteschlange.“ – **Sofort
+    beenden** oder **Weiterlaufen lassen**;
+  - ein endender Lauf sagt, wo er endet: „Stoppt nach Abschluss der Aufgabe T0388 (…)“ nach **Stoppen**, „Endet
+    sofort; die Aufgabe T0388 (…) bleibt in der Warteschlange“ nach **Sofort beenden**. Ein Lauf, der nach der
+    Aufgabe stoppen soll, lässt sich noch sofort beenden;
+  - die Bedeutung ist die von `strom run stop <run-…> --finish` ([R7.10.2](R7-when-the-agent-works.md#R7.10.2)); mit
+    einer älteren Forschung bleibt **Abschließen und beenden** über das Terminal.
 - **Grenzen:** bei einer älteren Forschung oder bei einem einzigen Lauf der ganzen Warteschlange ist **Jetzt** wie
   bisher.
 - **Bedienung:** App: **Forschungsübersicht → Jetzt**; Marke **Verfolgt:** im Stammbaum. Terminal:
   `strom run stop <run-…> [--finish]`.
-- **Gilt seit:** App 3.31.0 (Forschung 1.36.0)
+- **Gilt seit:** App 3.31.0 (Forschung 1.36.0); **Sofort beenden** App 3.35.0 (Forschung 1.40.0)
 
+<!-- zdroj: app:a85c48b3 src/ui/research-overview-ui.ts overviewEndNowButton (finishable, finishing+stop), finishRunNow, runEndsOnText · src/research-runs-write.ts · src/research-link.ts run-finish, RUN_FINISH_FEATURE · src/ui/phone-research-ui.ts · strings.ts live.runEndNow, runEndNowHint, runEndNowAsk, runEndNowText, runEndNowKeep, runStopsAfter, runEndsNow · research:fd3172b6 src/core/live.ts POST runs/stop {finish: true} (run.finish) · src/core/liveruns.ts stop, taskText · dirigent:spec/157 K3.3 -->
 <!-- zdroj: 3.32.0: app:f09e9722 src/research-runs-text.ts runsWaitingText (stateAgentsWaitingAny, když některý běh nečeká na limit) · app:4de0835a src/research-runs.ts (run.lines, RUN_ENDED_MS 60 s, orderRuns obecný první a linie v pořadí, runCount, noteEndedRuns jen v paměti) · src/ui/research-overview-ui.ts vykreslení bloku (runStateWorking/Starting/Limit/Archive/Waiting/WaitingUntil/Browser/Download/Finishing/Ended, runBrowserNote, runSkips, runFinishesThen, runEndedText jen limit|error, runAfterStop), overviewRunActions (Ukázat ve stromu; Sledovat tento běh jen ≥ 2 běhy a sledování, ne telefon; Zastavit s run.stop u working|waiting, ne telefon; Dokončit a skončit finish?run= u working a čekání na prohlížeč nebo stahování) · src/ui/live-follow-ui.ts pilulka followRunPill, followRunMenu, followOff · strings.ts live.nowAgents, stateAgents, stateAgentsWaiting, runWhole, run*, followRun* · app:docs/ZADANI_DEV_beh-po-liniich.md §3, §4, §7, Kolo 2 C2 · dirigent:spec/126 K2.1, K2.2, K2.5, prace/1121-app-126-linie, 1122-app-126-kolo2 · research: /status runs[], runsEnded[] (POST runs/stop) -->
 
 <a id="S4.1.9"></a>
@@ -721,6 +734,17 @@ Die App zeigt den Anfang der Warteschlange der Forschung in der Reihenfolge, in 
     [R2.3](R2-lines-and-queue.md#R2.3).
   - Menü der Aufgabe **Aufgabenoptionen**: **Zurückstellen** und **Aufgeben**; bei einer zurückgestellten Aufgabe
     **Fortsetzen**. Jede davon öffnet das Terminal der Forschung, und dort wird bestätigt ([S4.5](#S4.5)).
+  - **Ab App 3.35.0** (mit Forschung 1.40.0) schreiben **Zurückstellen**, **Aufgeben** und **Fortsetzen** die Aufgabe
+    direkt über die Brücke, ohne Terminal, auch auf dem Gerät ([S5.12](S5-phone.md#S5.12)); genauso wie
+    `strom task park`, `drop` und `wake`, mit der Begründung in der Sprache der Forschung, zurückgestellt ohne Datum
+    ([R6.7.2](R6-awaiting-action.md#R6.7.2)). Danach die Meldung **Zurückgestellt**, **Aus der Warteschlange
+    genommen** oder **Wieder in der Warteschlange** mit **Rückgängig** (setzt sie fort oder stellt sie wieder
+    zurück). Eine Ablehnung sagt bei der Aufgabe: „Der Agent arbeitet gerade an dieser Aufgabe; zurückstellen oder
+    herausnehmen geht erst, wenn er fertig ist.“, „Die Aufgabe steht nicht mehr, wo sie war; die Warteschlange zeigt
+    den jetzigen Stand.“ oder bei einer Aufgabe, die wegen einer Entscheidung über ein Archiv zurückgestellt ist,
+    „Zurückgestellt wegen einer Entscheidung über ein Archiv: die Aufgabe kommt mit dieser Entscheidung zurück, am
+    Computer mit der Recherche.“ Eine Aufgabe, die auf die Antwort eines Menschen wartet, kommt mit der Antwort in
+    **Wartet auf Bearbeitung** zurück.
 - **Bedienung:** App: Panel, Abschnitt **Als Nächstes**; **Forschungsübersicht**, Abschnitt **Warteschlange**; bei
   der Aufgabe **⋯**.
 - **Gilt seit:** App 3.5.0. Notizen bei Aufgaben außerhalb der Linien seit 3.21.0 (Forschung 1.25.0).
@@ -761,6 +785,7 @@ Die App zeigt den Anfang der Warteschlange der Forschung in der Reihenfolge, in 
   Die ganze Warteschlange überspringt sie.“ Die Arbeit außerhalb der Richtungen, die Zweige und die Ortsgeschichte
   bleiben beim Lauf der ganzen Warteschlange. Auf dem Telefon ist die **Warteschlange** gleich.
 
+<!-- zdroj: app:a85c48b3 src/ui/research-offline-ui.ts changeTaskState, taskStateRefusedText (queue.doing, queue.state, queue.none, queue.permission), taskStateOffered · src/research-directions-write.ts QUEUE_STATE_FEATURE · strings.ts live.taskStateToast, taskStateDoing, taskStateWas, taskStatePermission, dirUndo · research:fd3172b6 src/core/live.ts queueWrite {do: park|drop|wake} · dirigent:spec/157 K1.4 -->
 <!-- zdroj: app:v3.21.2 src/ui/research-ui.ts:308 queueNoteText, :3373 appendQueueSection · research-overview-ui.ts:311 (20) · strings.ts research.queue, research.park/drop/wake, research.queueMore, research.queueOffLast, research.queueOffNever, research.queueHelps · HEAD src/research-queue-pages.ts:19 QUEUE_PAGE, :28 QUEUE_ROWS_CAP · src/ui/research-ui.ts:3884 taskDoNext/taskDoLast · strings.ts live.taskDoing, live.queueLoadMore, live.queueCapNote, live.branchQueueChip, live.branchQueueChipClear · 3.27.0: app 2ee3718d (queue[].kind ze /status i ze stránek fronty, jiná hodnota zahozena) strings.ts live.queueKind · research 5f48cdaf src/core/queue.ts RUN_TURNS, runOrder (most /status queue[], GET /queue, menu před strom run), kind story|history · 3.28.0: app 4ad34832 src/ui/research-ui.ts appendQueueSection (counted: queueTitleCount místo summary, když je pole nebo akce záhlaví) · spec 052 · 3.31.0 spec 127: app:f89b5166 src/research-holds.ts heldByText, archiveHeldText, queueHoldText (linie vynechána), src/ui/research-ui.ts queueHoldNote · strings.ts live.heldByTask, archiveHeld, archiveHolderOther, archiveHolderFetch, archiveHolderOwn, archiveHolderSession, archiveHeldWaiting · app:docs/ZADANI_VYZKUM_rezervace.md Odpověď aplikace -->
 
 <a id="S4.2.1"></a>
@@ -1445,6 +1470,11 @@ zählen sie nicht zu den Einträgen.
     klappt die Einzelheiten auf: **Aufgaben** (davon zurückgestellt), **Ordner**, **Zugang**;
   - Bücher über die Liste hinaus nur als Zahl: „und N weitere Bücher sind in der Forschung“ (die ganze Liste im
     Terminal, `strom task books`).
+  - **ab App 3.35.0** sagt die Zeile eines Buchs, wie es sich herunterladen lässt: „Download: ganzes Buch auf einmal ·
+    ZIP · nach der Anmeldung“ oder „Download: Bild für Bild“ ([R6.8.1](R6-awaiting-action.md#R6.8.1)). Bei einem
+    Archiv, das das ganze Buch anbietet, haben die Einzelheiten die Zeile **Ganzes Buch**: „herunterladbar“ /
+    „nicht herunterladbar“, mit „(laut Archivbedingungen)“, wenn ein Mensch nichts eingestellt hat, und
+    **Einstellungen…**, das die Gruppe **Bücher** öffnet ([S4.4.6](#S4.4.6)).
 - **Grenzen:**
   - nur mit dem Chip der Art **Alle** und **Bilder**; mit einer Suche nur Bücher, deren Titel oder Archiv passt;
   - ein leerer Unterabschnitt erscheint nicht. Er erscheint auch, wenn nichts wartet (unter dem leeren Abschnitt);
@@ -1475,13 +1505,35 @@ Die Einstellungen der Bücher der Forschung ([R6.8.3](R6-awaiting-action.md#R6.8
   Gilt auch für Änderungen im Terminal.“ Eine beschäftigte Forschung: „Die Forschung ist gerade beschäftigt, nichts
   wurde geändert.“ und **Erneut versuchen**. Ohne Brücke ist die Gruppe gedämpft. Eine Änderung aus dem Terminal
   zeichnet den Dialog neu, aber nicht das Feld, in das gerade geschrieben wird.
+- **Ganzes Buch zum Herunterladen** (ab App 3.35.0 mit Forschung 1.40.0): bei jedem Archiv, dessen Bedingungen das
+  ganze Buch auf einmal anbieten ([R6.8.5](R6-awaiting-action.md#R6.8.5)), die Wahl **Ja** | **Nein** | **Laut
+  Archivbedingungen**. Beschreibung: „Laut den Bedingungen des Archivs lässt sich das ganze Buch auf einmal
+  herunterladen. Kann das Konto beim Archiv das noch nicht, stellt ‚Nein‘ die Anleitung seiner Bücher auf Bild für
+  Bild um. Gilt für alle Bücher des Archivs auf diesem Computer.“
+  - unter der Wahl die Bedingungen des Archivs („Das Archiv bietet das ganze Buch auf einmal an (eine ZIP-Datei, nach
+    der Anmeldung).“) und wann und wo die Wahl eingestellt wurde („Eingestellt am {Datum} in der App.“ oder „im
+    Terminal“);
+  - geschrieben wird nur durch die Wahl eines Menschen (Klick oder Pfeiltasten innerhalb der Wahl);
+  - wenn wartende Aufgaben des Archivs die andere Art des Herunterladens nennen: „2 wartende Aufgaben des Archivs
+    nennen die andere Art des Herunterladens.“ und **Aufgaben des Archivs korrigieren (2)**. Das öffnet die Vorschau
+    **Was sich ändert · 2 Aufgaben** mit den Spalten **Jetzt** und **Nach der Korrektur** („ganzes Buch auf einmal“
+    oder „Bild für Bild: …“), die Aufgaben, die bleiben, wie sie sind, gesondert (**Was bleibt**), und den Satz „Der
+    ursprüngliche Text der Aufgabe bleibt unter der neuen Zeile; die Korrektur lässt sich zurücknehmen.“
+    **Korrigieren (2)** schreibt („Korrigiert: 2 Aufgaben“); haben sich die Aufgaben inzwischen geändert, wird die
+    Vorschau neu geladen und sagt es. Danach **Korrektur zurücknehmen (N)** („Die Korrektur ist zurückgenommen.“;
+    eine Aufgabe, die sich seit der Korrektur geändert hat, bleibt, wie sie ist);
+  - Escape oder **Abbrechen** schließt die Vorschau ohne Schreiben; während „Wird in der Forschung gespeichert…“ sind
+    die Schaltflächen nicht verfügbar;
+  - nur am Computer mit der Forschung: das Gerät hat weder den Schalter noch die Korrektur.
 - **Grenzen:** nur mit einer Forschung, die Bücher schickt; nicht im Strom-Archiv oder in einer Forschung, die auf
   einen Agenten wartet. Wird die Forschung inzwischen auf das Strom-Archiv umgestellt, verschwindet die Gruppe.
+  **Ganzes Buch zum Herunterladen** nur mit einer Forschung, die den Schalter kennt; sonst erscheint nichts Neues.
 - **Bedienung:** App: **Forschung → Weitere Aktionen → Forschung für diesen Stammbaum… → Bücher**, oder
   **Einstellungen…** in **Schneller durch Herunterladen** ([S4.4.5](#S4.4.5)). Terminal:
-  [R6.8.3](R6-awaiting-action.md#R6.8.3).
-- **Gilt seit:** Forschung 1.35.0, App 3.30.0
+  [R6.8.3](R6-awaiting-action.md#R6.8.3), [R6.8.5](R6-awaiting-action.md#R6.8.5).
+- **Gilt seit:** Forschung 1.35.0, App 3.30.0; **Ganzes Buch zum Herunterladen** Forschung 1.40.0, App 3.35.0
 
+<!-- zdroj: app:d3347e3f, 9e638576 src/ui/research-tree-settings-ui.ts (Celá kniha ke stažení, náhled opravy, Escape/Zrušit, razítko, Vrátit opravu), src/ui/books-setting-view.ts (segment, šipky), src/research-link.ts POST books/whole, books/fix, src/history-bridge.ts (books/whole a books/fix jen počítač), src/ui/research-overview-ui.ts (Stažení: …, Celá kniha) · strings.ts researchTree.whole.* (title, desc, yes, no, byTerms, terms, own, fixHint, fix, undo, changes, toWhole, toImages, now, after, remains, note, confirm, fixed, undone, undoChanged, changed), live.books.get, detailWhole, wholeHave · CHANGELOG.cs.md 3.35.0 „Celá kniha archivu“ -->
 <!-- zdroj: app:224a1358 src/ui/books-setting-view.ts (pole, (výchozí), Vrátit výchozí, přepínač) · src/ui/research-tree-settings-ui.ts showResearchTreeSettings group books, booksBody, překreslení mimo fokus · src/research-link.ts booksSettings, POST books (400 books.body, 409 directions.archive → skupina zmizí, 503 research.busy) · strings.ts researchTree.booksGroup, booksSum, minTasks*, sameBook*, resetDefault, booksOk, booksBusyErr, booksRetry · research:b1749433 src/core/live.ts POST /books · ZADANI_DEV_knihy-ukolu.md §4 -->
 
 <a id="S4.4.7"></a>

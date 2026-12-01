@@ -346,6 +346,8 @@ Oś czasu pokazuje osoby widoku jako paski życia na osi lat.
   etykieta znacznika z pierwszego wiersza nie stoi w nim, lecz niżej obok znacznika.
 - **Obowiązuje od:** oś czasu aplikacja 1.5.0; wiersz historii aplikacja 3.19.0, przez całą oś aplikacja 3.31.0;
   znacznik wspólnego wydarzenia aplikacja 3.28.0
+- **Od aplikacji 3.35.0:** kliknięcie w pasek życia, imię lub kropkę otwiera szczegóły osoby na osi; oś można
+  przybliżać i pokazuje linię czasu ([A6.3.4](#A6.3.4)).
 - **Od aplikacji 3.30.0:** przy włączonym **Oznaczeniu linii** ([A6.1.5](#A6.1.5)) przed imieniem osoby stoi znak
   linii w wybranym kształcie (osoba w obu liniach dwa znaki, przy rodzicach tej samej płci 1 i 2); najechanie na znak
   podaje linię słowami. Pasek życia ma nadal kolor płci i nie jest podbarwiany. Plakat osi czasu rysuje znak tak samo.
@@ -442,6 +444,44 @@ Opcja **Historia lokalna na liniach życia** rysuje historię miejsca i znalezis
 
 <!-- zdroj: app:967b6b97 src/history.ts computeTimelineHistory (place/local → čáry, rok příchodu moved, year2, source) · src/timeline.ts layoutTimelineLocal, timelineLocalX (LOCAL_CLEAR_PX 10, LOCAL_STEP_PX 11), LOCAL_DENSE_PX_PER_YEAR 1.5, timelineLocalOptionState (off/none), timelineHistoryRow (filtr druhů i na čáry) · src/timeline-chart.ts localSvg (jen screen, tl-loc-box, tl-loc-period, title se zdrojem LOCAL_SOURCE_MAX 60, role img mimo Tab) · src/ui/timeline-history-ui.ts openTimelineHistory, showTimelineLocalSheet · src/settings.ts TimelineHistoryOptions.local (výchozí false) · strings.ts history.timelineOptLocal, timelineOptLocalHint, timelineOptLocalOff, timelineOptLocalNone, timelineLocalAria, timelineLocalSource, openInCard · dirigent:spec/121 K2.1–K2.3 -->
 
+<a id="A6.3.4"></a>
+### A6.3.4 Szczegóły osoby na osi, przybliżenie i linia czasu
+
+Kliknięcie w pasek życia, imię lub kropkę wydarzenia otwiera szczegóły osoby wprost na osi czasu, zamiast przesuwać
+centrum. Lata osi można przybliżać i przesuwać, linia czasu pokazuje rok i wiek pod wskaźnikiem.
+
+- **Szczegóły na osi:** wiersz osoby rozwija się z jej życiem w skali osi, po prawej panel (na telefonie arkusz).
+  Sekcje panelu **Chronologia** (rodzina widziana od osoby: „urodził się brat …”, „zmarła matka …”), **Współcześni
+  w rodzinie** (krewni, których życie zetknęło się z jej życiem, z **Pokaż ich na osi**), **Historia za życia**
+  i **Miejsca i domy**; rozwinięte sekcje pamięta urządzenie. Działania: **Strona osoby**, **Większe szczegóły**,
+  **Przybliż na życie**, **Rodzina na osi**, **Ustaw w centrum**, **Pokaż w drzewie**, **Na mapie**, w **Więcej
+  działań** także **Szukaj w badaniu**.
+  - **Ustaw w centrum** i **Rodzina na osi** pokazują nad osią chip „W centrum: …” albo „Rodzina: …” z ×; wiersz
+    osoby w centrum zostaje przypięty pod linijką lat;
+  - **Większe szczegóły** to warstwa nad osią z portretem i znakiem linii, dom prowadzi na swoją stronę, dzieci
+    „4 dzieci ›”; Escape, **← Wróć do osi** albo × przywracają oś do tych samych lat i przesunięcia;
+  - osoba żyjąca w chronionym widoku: „Osoba żyjąca: tylko inicjały i rok.”;
+  - Escape albo × zamyka szczegóły; ↑ i ↓ przechodzą na sąsiedni wiersz, Enter albo spacja otwiera szczegóły. Strona
+    osoby otwarta ze szczegółów wraca do osi w takim stanie, w jakim była.
+- **Przybliżenie:** − ＋ i **Cała oś** na pasku (na telefonie pływająca kolumna), Ctrl/⌘ + kółko i ściśnięcie na
+  touchpadzie wokół wskaźnika, przeciąganie po pustej powierzchni, Shift + kółko przesuwa, na telefonie dwa palce.
+  Dwuklik na pasek życia albo **Przybliż na życie** przybliża na życie osoby. Klawisze + − 0 ← →. Podpowiedź
+  „Powiększenie: Ctrl + kółko”. Przybliżenie zostaje przy przełączeniu widoku, nie przy przełączeniu drzewa.
+- **Linia czasu:** przerywana linia pod wskaźnikiem z rokiem i wiekiem każdej osoby w nim („ok. 34” przy szacowanym
+  urodzeniu, † po śmierci). Kliknięcie w linijkę lat przypina rok (najwyżej dwa, trzeci zastępuje starszy); pas
+  między dwoma latami „1880 → 1914 · 34 lata”, pasek „W roku 1900 żyły 4 z 12 osób”.
+- **Wycinek lat:** przeciągnięcie po linijce przez co najmniej 10 pełnych lat pokazuje tylko te lata; Escape go
+  usuwa. Ruch poniżej 6 px (dotykiem 10 px) to kliknięcie.
+- **Plakat:** tylko przy przybliżonej osi proponuje **Zakres osi**: **Cała oś** („Cała oś wszystkich lat;
+  powiększenie na ekranie zostaje.”) albo **Tylko wycinek 1880–1914** („Tylko lata 1880–1914, wszystkie wiersze
+  zakresu.”). Zaczyna za każdym razem od całej osi i się nie zapamiętuje.
+- **Najechanie** na wiersz po 300 ms pokazuje kartkę osoby zamiast systemowego opisu.
+- **Obsługa:** aplikacja: widok **Oś czasu**; kliknięcie w pasek życia, imię lub kropkę; pasek przybliżenia; linijka
+  lat.
+- **Obowiązuje od:** aplikacja 3.35.0
+
+<!-- zdroj: app:a85c48b3 src/ui/timeline-detail-ui.ts (detail na ose, panel, oddíly pamatované zařízením, Větší detail, čipy, HOVER_DELAY 300, přišpendlený řádek) · src/ui/timeline-zoom-ui.ts (přiblížení, čára času, piny, výřez, DRAG_PX_MOUSE 6, DRAG_PX_TOUCH 10) · src/timeline.ts TIMELINE_MIN_SPAN 10 · src/ui/export-image-ui.ts Úsek osy (jen při přiblížení, nepamatuje se) · strings.ts timeline.detail.*, timeline.actions.*, timeline.chips.*, timeline.zoom.*, timeline.time.*, print range.* · CHANGELOG.cs.md 3.35.0 „Časová osa: detail osoby přímo na ose“ · dirigent:spec/128 -->
+
 <a id="A6.4"></a>
 ## A6.4 Wachlarz
 
@@ -480,7 +520,14 @@ Wachlarz pokazuje przodków osoby w centrum w wycinkach koła, pokolenie po poko
   imienia najmniejszą czcionką (na telefonie 10 px): na telefonie da się więc przeczytać także imiona w zewnętrznym
   kręgu 10 pokoleń. Podwójne stuknięcie przybliża dalej 2,5×. Wachlarze na stronach osób i w zapisanych stronach
   mają tę samą granicę.
+- **Od aplikacji 3.35.0:** kliknięcie w wycinek osoby otwiera menu osoby (myszą przy kursorze jak prawy przycisk, na
+  ekranie dotykowym i telefonie dolny arkusz): pierwsze jest **Wyśrodkuj ponownie** (Enter), potem **Szczegóły
+  osoby**, **Strona osoby** i dalsze. Nagłówek menu podaje pokrewieństwo z osobą centralną, lata i numer przodka.
+  Kliknięcie w środek otwiera menu osoby centralnej z „Wstecz: {imię}” na pierwszym miejscu, gdy jest dokąd wrócić.
+  Ani dwuklik, ani przeciąganie menu nie otwiera; Esc albo kliknięcie obok je zamyka. Enter na wycinku z klawiatury
+  wyśrodkowuje od razu. Do 3.34.0 kliknięcie wyśrodkowywało od razu.
 
+<!-- zdroj: app:d7cbf1b1 src/ui/fan-view.ts tap → openMenu (context/sheet), menu: recenter (Enter), back u středu, detail, page, rod, first; sub vztah · roky · číslo (spec 158 P2); stisk zavře nabídku (K1.4) · strings.ts fan.recenter, fan.backTo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
 <!-- zdroj: app:16701971 src/fan-zoom.ts FAN_ZOOM_MAX 8, FAN_DOUBLE_TAP_ZOOM 2.5, fanZoomMax · src/fan-labels.ts fanNameZoomPpu (FAN_ZOOM_FIXED_GENERATIONS, nejhlubší generace s osobou, min písmo fanScreenSizes) · src/ui/fan-view.ts setBounds(b, namePpu) · src/person-page.ts data-fan-zoom-ppu · e2e/fan-zoom-cap.spec.ts · CHANGELOG.md 3.34.0 „Fan“ -->
 <!-- zdroj: app:src/fan-chart.ts FAN_MIN_GENERATIONS, FAN_MAX_GENERATIONS, FAN_DEFAULT_GENERATIONS, parentSlots, repeatOf · strings.ts fan.shapeHalf, fan.shapeFull, fan.shapeTwo, fan.colorGender, fan.colorLine, fan.colorRod, fan.legendRepeats, fan.originPerson, fan.showFirst, fanChart.kekuleHint · settings fanKekule (výchozí false) · spec 029 · CHANGELOG.cs.md 3.20.0 · 3.30.0: app:cecd72a4 src/fan-colors.ts LINE_HUE [258, 232, 352, 5], PARENT_LINE_HUE, DESCENDANT_LINE_HUE 82, parentLineColor, descLineColor (dřív 50/95/215/320, rodiče 70/250, potomci 150) · 3.27.0: app:ad1ca16c src/marriage-order.ts marriageKey (BOUND 0.5, qualifier „<“; bez sňatku min(endDate, narození dětí)), marriageDates, compareMarriages, marriagesInOrder (partneři vedle osoby, značka „1. ∞“) · src/fan-chart.ts familiesOf · CHANGELOG.cs.md 3.27.0 · dirigent:prace/1109-app-tester-vlna1 (T50, T13) -->
 

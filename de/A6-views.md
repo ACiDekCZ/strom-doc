@@ -375,6 +375,8 @@ Die Zeitleiste zeigt die Personen der Ansicht als Lebensbalken auf einer Jahresa
   tiefer neben der Markierung.
 - **Gilt seit:** Zeitleiste App 1.5.0; Zeile der Geschichte App 3.19.0, über die ganze Zeitleiste App 3.31.0;
   Markierung eines gemeinsamen Ereignisses App 3.28.0
+- **Ab App 3.35.0:** ein Klick auf den Lebensbalken, den Namen oder einen Punkt öffnet das Personendetail auf der
+  Achse; die Achse lässt sich zoomen und zeigt die Zeitlinie ([A6.3.4](#A6.3.4)).
 - **Ab App 3.30.0:** mit eingeschalteter **Linienmarkierung** ([A6.1.5](#A6.1.5)) steht vor dem Namen der Person ein
   Linienzeichen in der gewählten Form (eine Person in beiden Linien zwei Zeichen, bei Eltern gleichen Geschlechts 1
   und 2); Überfahren des Zeichens nennt die Linie in Worten. Der Lebensbalken behält die Farbe des Geschlechts und
@@ -480,6 +482,49 @@ Quellen direkt auf den Lebensbalken der Person, im Jahr des Ereignisses.
 
 <!-- zdroj: app:967b6b97 src/history.ts computeTimelineHistory (place/local → čáry, rok příchodu moved, year2, source) · src/timeline.ts layoutTimelineLocal, timelineLocalX (LOCAL_CLEAR_PX 10, LOCAL_STEP_PX 11), LOCAL_DENSE_PX_PER_YEAR 1.5, timelineLocalOptionState (off/none), timelineHistoryRow (filtr druhů i na čáry) · src/timeline-chart.ts localSvg (jen screen, tl-loc-box, tl-loc-period, title se zdrojem LOCAL_SOURCE_MAX 60, role img mimo Tab) · src/ui/timeline-history-ui.ts openTimelineHistory, showTimelineLocalSheet · src/settings.ts TimelineHistoryOptions.local (výchozí false) · strings.ts history.timelineOptLocal, timelineOptLocalHint, timelineOptLocalOff, timelineOptLocalNone, timelineLocalAria, timelineLocalSource, openInCard · dirigent:spec/121 K2.1–K2.3 -->
 
+<a id="A6.3.4"></a>
+### A6.3.4 Personendetail auf der Achse, Zoom und Zeitlinie
+
+Ein Klick auf den Lebensbalken, den Namen oder den Punkt eines Ereignisses öffnet das Personendetail direkt auf der
+Zeitleiste, statt den Fokus zu verschieben. Die Jahre der Achse lassen sich zoomen und verschieben, die Zeitlinie zeigt
+Jahr und Alter unter dem Zeiger.
+
+- **Detail auf der Achse:** die Zeile der Person öffnet sich mit ihrem Leben im Maßstab der Achse, rechts ein Panel
+  (auf dem Telefon ein Blatt). Abschnitte des Panels **Chronologie** (die Familie von der Person aus gesehen: „Bruder
+  … geboren“, „Mutter … gestorben“), **Zeitgenossen in der Familie** (Verwandte, deren Leben sich mit ihrem berührt
+  hat, mit **Auf der Achse zeigen**), **Geschichte zu Lebzeiten** und **Orte und Häuser**; die aufgeklappten
+  Abschnitte merkt sich das Gerät. Aktionen: **Personenseite**, **Größeres Detail**, **Auf das Leben zoomen**,
+  **Familie auf der Achse**, **Fokussieren**, **Im Stammbaum zeigen**, **Auf der Karte**, in **Weitere Aktionen**
+  auch **In der Forschung suchen**.
+  - **Fokussieren** und **Familie auf der Achse** zeigen über der Achse den Chip „Fokus: …“ oder „Familie: …“ mit ×;
+    die Zeile der fokussierten Person bleibt unter dem Jahreslineal angeheftet;
+  - **Größeres Detail** ist eine Ebene über der Achse mit Porträt und Linienzeichen, ein Haus führt zu seiner Seite,
+    Kinder „4 Kinder ›“; Escape, **← Zurück zur Achse** oder × bringen die Achse auf dieselben Jahre und dieselbe
+    Verschiebung zurück;
+  - eine lebende Person in geschützter Ansicht: „Lebende Person: nur Initialen und Jahr.“;
+  - Escape oder × schließt das Detail; ↑ und ↓ gehen zur Nachbarzeile, Enter oder Leertaste öffnet das Detail. Eine
+    aus dem Detail geöffnete Personenseite kehrt zur Achse zurück, wie sie stand.
+- **Zoom:** − ＋ und **Ganze Zeitleiste** in der Leiste (auf dem Telefon eine schwebende Spalte), Strg/⌘ + Mausrad und
+  Zusammenziehen auf dem Touchpad um den Zeiger, Ziehen auf einer leeren Fläche, Umschalt + Mausrad verschiebt, auf
+  dem Telefon zwei Finger. Ein Doppelklick auf den Balken oder **Auf das Leben zoomen** zoomt auf das Leben der
+  Person. Tasten + − 0 ← →. Der Hinweis „Zoom: Ctrl + Mausrad“. Der Zoom bleibt beim Wechsel der Ansicht, nicht
+  beim Wechsel des Stammbaums.
+- **Zeitlinie:** eine gestrichelte Linie unter dem Zeiger mit dem Jahr und dem Alter jeder Person darin („etwa 34“
+  bei geschätzter Geburt, † nach dem Tod). Ein Klick auf das Jahreslineal heftet ein Jahr an (höchstens zwei, ein
+  drittes ersetzt das ältere); das Band zwischen zwei Jahren „1880 → 1914 · 34 Jahre“, die Leiste „1900 lebten 4 von
+  12 Personen“.
+- **Ausschnitt der Jahre:** Ziehen auf dem Lineal über mindestens 10 ganze Jahre zeigt nur diese Jahre; Escape hebt
+  ihn auf. Eine Bewegung unter 6 px (mit Berührung 10 px) ist ein Klick.
+- **Plakat:** nur bei gezoomter Achse bietet es **Zeitraum der Zeitleiste** an: **Ganze Zeitleiste** („Die ganze
+  Zeitleiste aller Jahre; der Zoom am Bildschirm bleibt.“) oder **Nur Ausschnitt 1880–1914** („Nur die Jahre
+  1880–1914, alle Zeilen des Umfangs.“). Es beginnt jedes Mal mit der ganzen Zeitleiste und merkt sich nichts.
+- **Überfahren** einer Zeile zeigt nach 300 ms die Karte der Person statt der Systembeschriftung.
+- **Bedienung:** App: Ansicht **Zeitleiste**; Klick auf den Lebensbalken, den Namen oder einen Punkt; Leiste des
+  Zooms; Jahreslineal.
+- **Gilt seit:** App 3.35.0
+
+<!-- zdroj: app:a85c48b3 src/ui/timeline-detail-ui.ts (detail na ose, panel, oddíly pamatované zařízením, Větší detail, čipy, HOVER_DELAY 300, přišpendlený řádek) · src/ui/timeline-zoom-ui.ts (přiblížení, čára času, piny, výřez, DRAG_PX_MOUSE 6, DRAG_PX_TOUCH 10) · src/timeline.ts TIMELINE_MIN_SPAN 10 · src/ui/export-image-ui.ts Úsek osy (jen při přiblížení, nepamatuje se) · strings.ts timeline.detail.*, timeline.actions.*, timeline.chips.*, timeline.zoom.*, timeline.time.*, print range.* · CHANGELOG.cs.md 3.35.0 „Časová osa: detail osoby přímo na ose“ · dirigent:spec/128 -->
+
 <a id="A6.4"></a>
 ## A6.4 Fächer
 
@@ -519,7 +564,15 @@ Der Fächer zeigt die Vorfahren der zentralen Person in Kreissegmenten, Generati
   Namens in der kleinsten Schrift fasst (auf dem Telefon 10 px): so sind auf dem Telefon auch die Namen im äußersten
   Ring von 10 Generationen lesbar. Doppeltippen zoomt 2,5× weiter. Fächer auf Personenseiten und in gespeicherten
   Seiten haben dieselbe Grenze.
+- **Ab App 3.35.0:** ein Klick auf den Sektor einer Person öffnet das Menü der Person (mit der Maus am Zeiger wie die
+  rechte Taste, auf einem Touchscreen und dem Telefon ein unteres Blatt): zuerst **Zentrieren** (Enter), dann
+  **Personendetails**, **Personenseite** und weitere. Der Kopf des Menüs nennt die Beziehung zur zentralen Person,
+  die Jahre und die Nummer des Vorfahren. Ein Klick auf die Mitte öffnet das Menü der zentralen Person mit „Zurück:
+  {Name}“ an erster Stelle, wenn es ein Zurück gibt. Weder Doppelklick noch Ziehen öffnet das Menü; Esc oder ein
+  Klick daneben schließt es. Enter auf einem Sektor über die Tastatur zentriert sofort. Bis 3.34.0 zentrierte ein
+  Klick direkt.
 
+<!-- zdroj: app:d7cbf1b1 src/ui/fan-view.ts tap → openMenu (context/sheet), menu: recenter (Enter), back u středu, detail, page, rod, first; sub vztah · roky · číslo (spec 158 P2); stisk zavře nabídku (K1.4) · strings.ts fan.recenter, fan.backTo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
 <!-- zdroj: app:16701971 src/fan-zoom.ts FAN_ZOOM_MAX 8, FAN_DOUBLE_TAP_ZOOM 2.5, fanZoomMax · src/fan-labels.ts fanNameZoomPpu (FAN_ZOOM_FIXED_GENERATIONS, nejhlubší generace s osobou, min písmo fanScreenSizes) · src/ui/fan-view.ts setBounds(b, namePpu) · src/person-page.ts data-fan-zoom-ppu · e2e/fan-zoom-cap.spec.ts · CHANGELOG.md 3.34.0 „Fan“ -->
 <!-- zdroj: app:src/fan-chart.ts FAN_MIN_GENERATIONS, FAN_MAX_GENERATIONS, FAN_DEFAULT_GENERATIONS, parentSlots, repeatOf · strings.ts fan.shapeHalf, fan.shapeFull, fan.shapeTwo, fan.colorGender, fan.colorLine, fan.colorRod, fan.legendRepeats, fan.originPerson, fan.showFirst, fanChart.kekuleHint · settings fanKekule (výchozí false) · spec 029 · CHANGELOG.cs.md 3.20.0 · 3.30.0: app:cecd72a4 src/fan-colors.ts LINE_HUE [258, 232, 352, 5], PARENT_LINE_HUE, DESCENDANT_LINE_HUE 82, parentLineColor, descLineColor (dřív 50/95/215/320, rodiče 70/250, potomci 150) · 3.27.0: app:ad1ca16c src/marriage-order.ts marriageKey (BOUND 0.5, qualifier „<“; bez sňatku min(endDate, narození dětí)), marriageDates, compareMarriages, marriagesInOrder (partneři vedle osoby, značka „1. ∞“) · src/fan-chart.ts familiesOf · CHANGELOG.cs.md 3.27.0 · dirigent:prace/1109-app-tester-vlna1 (T50, T13) -->
 

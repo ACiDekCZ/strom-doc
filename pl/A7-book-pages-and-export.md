@@ -216,9 +216,17 @@ miejsca życia na mapie, oś życia z historią, wycinki z ksiąg metrykalnych i
 - **Od aplikacji 3.33.0:** w trybie przeglądania stronę otwiera przycisk **Strona osoby** w szczególe osoby do
   czytania; strona jest bez edycji, działań badania i kontroli osoby, zapis i druk zostają
   ([A9.9.1](A9-using-the-app.md#A9.9.1)).
+- **Od aplikacji 3.35.0:** osoba z dziećmi ma na stronie osoby dwustronny wachlarz z najwyżej 3 pokoleniami potomków,
+  sekcję **Przodkowie i potomkowie** („5 pokoleń przodków · 3 pokolenia potomków · 63 osoby”). Domyślne kolory są
+  według linii, gdy wachlarz pokazuje co najmniej dwie linie, w przeciwnym razie według płci; legenda linii stoi pod
+  nim. Przełączniki **Kształt wachlarza** (**Przodkowie** · **Dwustronny**) i kolorów (**Rody**, tylko przy co
+  najmniej dwóch rodach · **Płeć** · **Linie**) pamięta urządzenie; zapisana strona i wydruk rysują wybrany wachlarz
+  bez przełączników. Te same domyślne kolory ma zapisana strona i wachlarz w prezencie. Stuknięcie osoby w wachlarzu
+  pokazuje menu z jej stroną ([A6.4](A6-views.md#A6.4)).
 - **Obsługa:** menu karty osoby, **Strona osoby**; także z wachlarza.
 - **Obowiązuje od:** aplikacja 3.18.0
 
+<!-- zdroj: app:5cdc90b1, d57576c1 src/person-page.ts (vějíř: linie při ≥ 2 liniích, jinak pohlaví; oboustranný s ≤ 3 generacemi potomků u osoby s dětmi; přepínač tvaru a barev pamatovaný zařízením, uložená stránka bez přepínače) · strings.ts personPage.ancestors.titleTwo, metaTwo, shapeLabel, tapHintTwo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
 <!-- zdroj: app:src/person-page.ts · strings.ts personPage.save, fan.personPage · CHANGELOG.cs.md 3.18.0 · 3.28.0: app:src/person-page-map.ts pp-map-path (jen mode app), src/ui/person-page-ui.ts personPageMapPath, commit 34e82d43 · mapPathRowHtml (bez oddílu Místa života), commit caea192a · 3.33.0: app:28099151 src/person-page.ts storyDraftTagged (c.app a links app), draftTag, coupleChapterHtml draftTag, coupleChapterLinkTip · app:43794e42 src/__tests__/couple-story-chapter.test.ts · app:d3e9cdfd e2e/person-page.spec.ts · ochrana: app:355a550d src/ui/person-page-ui.ts:718 (getPersonPageExport, jinak Nastavení), pv-compact, src/person-page.ts personPageExportPrivacy, strings.ts privacy.windowLine, personPage.privacyWho · 0ad8f5e9 windowPrintFooterCss · režim prohlížení: app:73ab67d1 src/person-page.ts ctx.browse, src/ui/person-read-ui.ts (Stránka osoby) -->
 
 <a id="A7.7"></a>

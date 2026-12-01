@@ -230,9 +230,18 @@ den Abschnitt **Für Forschende**.
 - **Ab App 3.33.0:** im Ansichtsmodus öffnet sich die Seite mit der Schaltfläche **Personenseite** im Lesedetail der
   Person und ist ohne Bearbeiten, Aktionen der Forschung und Prüfung der Person; Speichern und Drucken bleiben
   ([A9.9.1](A9-using-the-app.md#A9.9.1)).
+- **Ab App 3.35.0:** eine Person mit Kindern hat auf der Personenseite einen beidseitigen Fächer mit höchstens 3
+  Generationen Nachkommen, den Abschnitt **Vorfahren und Nachkommen** („5 Generationen Vorfahren · 3 Generationen
+  Nachkommen · 63 Personen“). Die Standardfarben sind nach Linien, wenn der Fächer mindestens zwei Linien zeigt, sonst
+  nach Geschlecht; die Legende der Linien steht darunter. Die Schalter **Form des Fächers** (**Vorfahren** ·
+  **Beidseitig**) und der Farben (**Stammlinien**, nur bei mindestens zwei Stammlinien · **Geschlecht** · **Linien**)
+  merkt sich das Gerät; die gespeicherte Seite und der Druck zeichnen den gewählten Fächer ohne Schalter. Dieselben
+  Standardfarben haben die gespeicherte Seite und der Fächer im Geschenk. Ein Tippen auf eine Person im Fächer zeigt
+  ein Menü mit ihrer Seite ([A6.4](A6-views.md#A6.4)).
 - **Bedienung:** Angebot der Personenkarte, **Personenseite**; auch aus dem Fächer.
 - **Gilt seit:** App 3.18.0
 
+<!-- zdroj: app:5cdc90b1, d57576c1 src/person-page.ts (vějíř: linie při ≥ 2 liniích, jinak pohlaví; oboustranný s ≤ 3 generacemi potomků u osoby s dětmi; přepínač tvaru a barev pamatovaný zařízením, uložená stránka bez přepínače) · strings.ts personPage.ancestors.titleTwo, metaTwo, shapeLabel, tapHintTwo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
 <!-- zdroj: app:src/person-page.ts · strings.ts personPage.save, fan.personPage · CHANGELOG.cs.md 3.18.0 · 3.28.0: app:src/person-page-map.ts pp-map-path (jen mode app), src/ui/person-page-ui.ts personPageMapPath, commit 34e82d43 · mapPathRowHtml (bez oddílu Místa života), commit caea192a · 3.33.0: app:28099151 src/person-page.ts storyDraftTagged (c.app a links app), draftTag, coupleChapterHtml draftTag, coupleChapterLinkTip · app:43794e42 src/__tests__/couple-story-chapter.test.ts · app:d3e9cdfd e2e/person-page.spec.ts · ochrana: app:355a550d src/ui/person-page-ui.ts:718 (getPersonPageExport, jinak Nastavení), pv-compact, src/person-page.ts personPageExportPrivacy, strings.ts privacy.windowLine, personPage.privacyWho · 0ad8f5e9 windowPrintFooterCss · režim prohlížení: app:73ab67d1 src/person-page.ts ctx.browse, src/ui/person-read-ui.ts (Stránka osoby) -->
 
 <a id="A7.7"></a>

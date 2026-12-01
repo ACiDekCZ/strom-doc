@@ -474,11 +474,24 @@ osobno. Każdy przebieg można śledzić i zatrzymać osobno.
   - inne okna drzewa ([S4.1.7](#S4.1.7)) śledzą ten sam przebieg co okno główne.
 - **Telefon:** bloki i stany są takie same, bez **Zatrzymaj**, **Dokończ i zakończ** i wyboru śledzonego przebiegu;
   pigułka mówi tylko, który przebieg jest śledzony, i oznaczone są tylko osoby śledzonego przebiegu.
+- **Od aplikacji 3.35.0** (z badaniem 1.40.0) przebieg ma zamiast **Dokończ i zakończ** przycisk **Zakończ teraz**
+  („Agent zapisze, co znalazł do zadania, i przebieg się zakończy”), od razu przez most, bez terminala, także na
+  urządzeniu ([S5.12](S5-phone.md#S5.12)):
+  - przy pracującym przebiegu, przebiegu czekającym na przeglądarkę archiwum albo pobieranie i przebiegu, który ma
+    już zatrzymać się po dokończeniu zadania; także przy jedynym przebiegu całej kolejki bez bloków;
+  - najpierw pyta: „Zakończyć przebieg teraz?” – „Rozpoczęte zadanie zostanie w kolejce.” – **Zakończ teraz** albo
+    **Niech działa dalej**;
+  - kończący się przebieg mówi, na czym się zakończy: „Zatrzyma się po zakończeniu zadania T0388 (…)” po
+    **Zatrzymaj**, „Kończy teraz; zadanie T0388 (…) zostaje w kolejce” po **Zakończ teraz**. Przebieg, który ma
+    zatrzymać się po zadaniu, można jeszcze zakończyć od razu;
+  - znaczenie jest takie jak `strom run stop <run-…> --finish` ([R7.10.2](R7-when-the-agent-works.md#R7.10.2)); ze
+    starszym badaniem zostaje **Dokończ i zakończ** przez terminal.
 - **Granice:** przy starszym badaniu albo przy jedynym przebiegu całej kolejki **Teraz** jest jak dotąd.
 - **Obsługa:** aplikacja: **Przegląd badania → Teraz**; pigułka **Śledzony:** w drzewie. Terminal:
   `strom run stop <run-…> [--finish]`.
-- **Obowiązuje od:** aplikacja 3.31.0 (badanie 1.36.0)
+- **Obowiązuje od:** aplikacja 3.31.0 (badanie 1.36.0); **Zakończ teraz** aplikacja 3.35.0 (badanie 1.40.0)
 
+<!-- zdroj: app:a85c48b3 src/ui/research-overview-ui.ts overviewEndNowButton (finishable, finishing+stop), finishRunNow, runEndsOnText · src/research-runs-write.ts · src/research-link.ts run-finish, RUN_FINISH_FEATURE · src/ui/phone-research-ui.ts · strings.ts live.runEndNow, runEndNowHint, runEndNowAsk, runEndNowText, runEndNowKeep, runStopsAfter, runEndsNow · research:fd3172b6 src/core/live.ts POST runs/stop {finish: true} (run.finish) · src/core/liveruns.ts stop, taskText · dirigent:spec/157 K3.3 -->
 <!-- zdroj: 3.32.0: app:f09e9722 src/research-runs-text.ts runsWaitingText (stateAgentsWaitingAny, když některý běh nečeká na limit) · app:4de0835a src/research-runs.ts (run.lines, RUN_ENDED_MS 60 s, orderRuns obecný první a linie v pořadí, runCount, noteEndedRuns jen v paměti) · src/ui/research-overview-ui.ts vykreslení bloku (runStateWorking/Starting/Limit/Archive/Waiting/WaitingUntil/Browser/Download/Finishing/Ended, runBrowserNote, runSkips, runFinishesThen, runEndedText jen limit|error, runAfterStop), overviewRunActions (Ukázat ve stromu; Sledovat tento běh jen ≥ 2 běhy a sledování, ne telefon; Zastavit s run.stop u working|waiting, ne telefon; Dokončit a skončit finish?run= u working a čekání na prohlížeč nebo stahování) · src/ui/live-follow-ui.ts pilulka followRunPill, followRunMenu, followOff · strings.ts live.nowAgents, stateAgents, stateAgentsWaiting, runWhole, run*, followRun* · app:docs/ZADANI_DEV_beh-po-liniich.md §3, §4, §7, Kolo 2 C2 · dirigent:spec/126 K2.1, K2.2, K2.5, prace/1121-app-126-linie, 1122-app-126-kolo2 · research: /status runs[], runsEnded[] (POST runs/stop) -->
 
 <a id="S4.1.9"></a>
@@ -652,6 +665,15 @@ Aplikacja pokazuje początek kolejki badania w kolejności, w jakiej bierze ją 
     [R2.3](R2-lines-and-queue.md#R2.3).
   - Menu zadania **Opcje zadania**: **Odłóż** i **Porzuć**; przy odłożonym zadaniu **Przywróć**. Każda z nich otwiera
     terminal badania i tam się potwierdza ([S4.5](#S4.5)).
+  - **Od aplikacji 3.35.0** (z badaniem 1.40.0) **Odłóż**, **Porzuć** i **Przywróć** zapisują zadanie od razu przez
+    most, bez terminala, także na urządzeniu ([S5.12](S5-phone.md#S5.12)); tak samo jak `strom task park`, `drop`
+    i `wake`, z uzasadnieniem w języku badania, odłożenie bez daty ([R6.7.2](R6-awaiting-action.md#R6.7.2)). Potem
+    powiadomienie **Odłożono**, **Usunięto z kolejki** albo **Z powrotem w kolejce** z **Cofnij** (przywraca albo
+    znowu odkłada). Odmowa mówi przy zadaniu: „Agent właśnie pracuje nad tym zadaniem; odłożyć ani usunąć go nie
+    można, dopóki nie skończy.”, „Zadanie nie jest już tam, gdzie było; kolejka pokazuje obecny stan.” albo przy
+    zadaniu odłożonym z powodu decyzji o archiwum „Odłożono z powodu decyzji o archiwum: wróci wraz z tą decyzją, na
+    komputerze z badaniem.” Zadanie, które czeka na odpowiedź człowieka, wraca odpowiedzią w **Czeka na
+    załatwienie**.
 - **Obsługa:** aplikacja: panel, sekcja **W kolejce**; **Przegląd badania**, sekcja **Kolejka**; przy zadaniu **⋯**.
 - **Obowiązuje od:** aplikacja 3.5.0. Uwagi przy zadaniach poza liniami od 3.21.0 (badanie 1.25.0).
 - **Od aplikacji 3.22.0:** z badaniem 1.26.0 każde zadanie ma wiersz, dlaczego stoi tam, gdzie stoi
@@ -686,6 +708,7 @@ Aplikacja pokazuje początek kolejki badania w kolejności, w jakiej bierze ją 
   ją pomija.” Praca poza liniami, gałęzie i historia miejsc zostają przy przebiegu całej kolejki. Na telefonie
   **Kolejka** jest taka sama.
 
+<!-- zdroj: app:a85c48b3 src/ui/research-offline-ui.ts changeTaskState, taskStateRefusedText (queue.doing, queue.state, queue.none, queue.permission), taskStateOffered · src/research-directions-write.ts QUEUE_STATE_FEATURE · strings.ts live.taskStateToast, taskStateDoing, taskStateWas, taskStatePermission, dirUndo · research:fd3172b6 src/core/live.ts queueWrite {do: park|drop|wake} · dirigent:spec/157 K1.4 -->
 <!-- zdroj: app:v3.21.2 src/ui/research-ui.ts:308 queueNoteText, :3373 appendQueueSection · research-overview-ui.ts:311 (20) · strings.ts research.queue, research.park/drop/wake, research.queueMore, research.queueOffLast, research.queueOffNever, research.queueHelps · HEAD src/research-queue-pages.ts:19 QUEUE_PAGE, :28 QUEUE_ROWS_CAP · src/ui/research-ui.ts:3884 taskDoNext/taskDoLast · strings.ts live.taskDoing, live.queueLoadMore, live.queueCapNote, live.branchQueueChip, live.branchQueueChipClear · 3.27.0: app 2ee3718d (queue[].kind ze /status i ze stránek fronty, jiná hodnota zahozena) strings.ts live.queueKind · research 5f48cdaf src/core/queue.ts RUN_TURNS, runOrder (most /status queue[], GET /queue, menu před strom run), kind story|history · 3.28.0: app 4ad34832 src/ui/research-ui.ts appendQueueSection (counted: queueTitleCount místo summary, když je pole nebo akce záhlaví) · spec 052 · 3.31.0 spec 127: app:f89b5166 src/research-holds.ts heldByText, archiveHeldText, queueHoldText (linie vynechána), src/ui/research-ui.ts queueHoldNote · strings.ts live.heldByTask, archiveHeld, archiveHolderOther, archiveHolderFetch, archiveHolderOwn, archiveHolderSession, archiveHeldWaiting · app:docs/ZADANI_VYZKUM_rezervace.md Odpověď aplikace -->
 
 <a id="S4.2.1"></a>
@@ -1318,6 +1341,11 @@ pozycji.
     odłożone), **Folder**, **Dostęp**;
   - księgi ponad listę tylko liczbą: „i N kolejnych ksiąg jest w badaniu” (cała lista w terminalu,
     `strom task books`).
+  - **od aplikacji 3.35.0** wiersz księgi mówi, jak ją pobrać: „Pobieranie: cała księga naraz · ZIP · po
+    zalogowaniu” albo „Pobieranie: skan po skanie” ([R6.8.1](R6-awaiting-action.md#R6.8.1)). Przy archiwum, które
+    oferuje całą księgę, szczegóły mają wiersz **Cała księga**: „do pobrania” / „nie do pobrania”, z „(według
+    warunków archiwum)”, gdy człowiek nic nie ustawił, i **Ustawienia…**, które otwierają grupę **Księgi**
+    ([S4.4.6](#S4.4.6)).
 - **Granice:**
   - tylko z chipem rodzaju **Wszystko** i **Obrazy**; z wyszukiwaniem tylko księgi, których tytuł lub archiwum się
     zgadza;
@@ -1346,12 +1374,32 @@ przez most do badania, więc obowiązują tak samo jak w terminalu.
 - **Zapis:** od razu po zmianie „Zapisywanie w badaniu…”, potem „Badanie potwierdziło. Dotyczy też zmian
   w terminalu.” Zajęte badanie: „Badanie jest teraz zajęte, nic się nie zmieniło.” i **Spróbuj ponownie**. Bez mostu
   grupa jest wyciszona. Zmiana z terminala przerysowuje okno, ale nie pole, w które właśnie się pisze.
+- **Cała księga do pobrania** (od aplikacji 3.35.0 z badaniem 1.40.0): przy każdym archiwum, którego warunki oferują
+  całą księgę naraz ([R6.8.5](R6-awaiting-action.md#R6.8.5)), wybór **Tak** | **Nie** | **Według warunków
+  archiwum**. Opis: „Według warunków archiwum całą księgę można pobrać naraz. Gdy konto w archiwum jeszcze tego nie
+  umożliwia, ‚Nie’ przełącza instrukcje jego ksiąg na pobieranie skan po skanie. Dotyczy wszystkich ksiąg archiwum
+  na tym komputerze.”
+  - pod wyborem warunki archiwum („Archiwum oferuje całą księgę naraz (jeden plik ZIP, po zalogowaniu).”) oraz kiedy
+    i gdzie wybór ustawiono („Ustawiono {data} w aplikacji.” albo „w terminalu”);
+  - zapisuje się tylko wyborem człowieka (kliknięcie albo strzałki wewnątrz wyboru);
+  - gdy oczekujące zadania archiwum podają odwrotny sposób pobierania: „2 oczekujące zadania archiwum podają odwrotny
+    sposób pobierania.” i **Poprawić zadania archiwum (2)**. Otwiera podgląd **Co się zmieni · 2 zadania** z kolumnami
+    **Teraz** i **Po poprawce** („cała księga naraz” albo „skan po skanie: …”), zadania, które zostają bez zmian,
+    osobno (**Co zostaje**), i zdaniem „Pierwotny tekst zadania zostaje pod nowym wierszem; poprawkę można cofnąć.”
+    **Poprawić (2)** zapisuje („Poprawiono: 2 zadania”); gdy zadania w międzyczasie się zmieniły, podgląd wczytuje się
+    ponownie i to mówi. Potem **Cofnąć poprawkę (N)** („Poprawka została cofnięta.”; zadanie, które zmieniło się od
+    poprawki, zostaje bez zmian);
+  - Escape albo **Anuluj** zamyka podgląd bez zapisu; podczas „Zapisywanie w badaniu…” przyciski są niedostępne;
+  - tylko na komputerze z badaniem: urządzenie nie ma ani przełącznika, ani poprawki.
 - **Granice:** tylko z badaniem, które wysyła księgi; nie w Archiwum Strom ani w badaniu, które czeka na agenta. Gdy
-  badanie w międzyczasie przełączy się na Archiwum Strom, grupa znika.
+  badanie w międzyczasie przełączy się na Archiwum Strom, grupa znika. **Cała księga do pobrania** tylko z badaniem,
+  które zna przełącznik; w przeciwnym razie nic nowego się nie pokazuje.
 - **Obsługa:** aplikacja: **Badanie → Więcej → Badanie dla tego drzewa… → Księgi**, albo **Ustawienia…**
-  w **Szybciej dzięki pobraniu** ([S4.4.5](#S4.4.5)). Terminal: [R6.8.3](R6-awaiting-action.md#R6.8.3).
-- **Obowiązuje od:** badanie 1.35.0, aplikacja 3.30.0
+  w **Szybciej dzięki pobraniu** ([S4.4.5](#S4.4.5)). Terminal: [R6.8.3](R6-awaiting-action.md#R6.8.3),
+  [R6.8.5](R6-awaiting-action.md#R6.8.5).
+- **Obowiązuje od:** badanie 1.35.0, aplikacja 3.30.0; **Cała księga do pobrania** badanie 1.40.0, aplikacja 3.35.0
 
+<!-- zdroj: app:d3347e3f, 9e638576 src/ui/research-tree-settings-ui.ts (Celá kniha ke stažení, náhled opravy, Escape/Zrušit, razítko, Vrátit opravu), src/ui/books-setting-view.ts (segment, šipky), src/research-link.ts POST books/whole, books/fix, src/history-bridge.ts (books/whole a books/fix jen počítač), src/ui/research-overview-ui.ts (Stažení: …, Celá kniha) · strings.ts researchTree.whole.* (title, desc, yes, no, byTerms, terms, own, fixHint, fix, undo, changes, toWhole, toImages, now, after, remains, note, confirm, fixed, undone, undoChanged, changed), live.books.get, detailWhole, wholeHave · CHANGELOG.cs.md 3.35.0 „Celá kniha archivu“ -->
 <!-- zdroj: app:224a1358 src/ui/books-setting-view.ts (pole, (výchozí), Vrátit výchozí, přepínač) · src/ui/research-tree-settings-ui.ts showResearchTreeSettings group books, booksBody, překreslení mimo fokus · src/research-link.ts booksSettings, POST books (400 books.body, 409 directions.archive → skupina zmizí, 503 research.busy) · strings.ts researchTree.booksGroup, booksSum, minTasks*, sameBook*, resetDefault, booksOk, booksBusyErr, booksRetry · research:b1749433 src/core/live.ts POST /books · ZADANI_DEV_knihy-ukolu.md §4 -->
 
 <a id="S4.4.7"></a>

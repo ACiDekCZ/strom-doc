@@ -207,12 +207,12 @@ na mapě, osu života s dějinami, výřezy z matrik a prameny a oddíl **Pro ba
   daty ([S11.4](S11-protecting-living-people.md#S11.4)).
 - **Od aplikace 3.33.0:** v režimu prohlížení se stránka otevře tlačítkem **Stránka osoby** ve čtecím detailu osoby
   a je bez úprav, akcí výzkumu a kontroly osoby; uložení a tisk zůstávají ([A9.9.1](A9-using-the-app.md#A9.9.1)).
-- **Od aplikace 3.35.0:** osoba s dětmi má na stránce osoby oboustranný vějíř s nejvýš 3 generacemi
-  potomků, oddíl **Předci a potomci** („5 generací předků · 3 generace potomků · 63 osob“). Výchozí barvy jsou
-  po liniích, když vějíř ukazuje aspoň dvě linie, jinak podle pohlaví; legenda linií stojí pod ním. Přepínače **Tvar
-  vějíře** (**Předci** · **Oboustranný**) a barev (**Linie** · **Pohlaví** · **Rody**) si pamatuje zařízení; uložená
-  stránka a tisk kreslí zvolený vějíř bez přepínačů. Stejné výchozí barvy má uložená stránka a vějíř v daru. Klepnutí
-  na osobu ve vějíři ukáže nabídku s její stránkou ([A6.4](A6-views.md#A6.4)).
+- **Od aplikace 3.35.0:** osoba s dětmi má na stránce osoby oboustranný vějíř s nejvýš 3 generacemi potomků, oddíl
+  **Předci a potomci** („5 generací předků · 3 generace potomků · 63 osob“). Výchozí barvy jsou po liniích, když vějíř
+  ukazuje aspoň dvě linie, jinak podle pohlaví; legenda linií stojí pod ním. Přepínače **Tvar vějíře** (**Předci** ·
+  **Oboustranný**) a barev (**Rody**, jen při aspoň dvou rodech · **Pohlaví** · **Linie**) si pamatuje zařízení;
+  uložená stránka a tisk kreslí zvolený vějíř bez přepínačů. Stejné výchozí barvy má uložená stránka a vějíř v daru.
+  Klepnutí na osobu ve vějíři ukáže nabídku s její stránkou ([A6.4](A6-views.md#A6.4)).
 - **Ovládání:** nabídka karty osoby, **Stránka osoby**; také z vějíře.
 - **Platí od:** aplikace 3.18.0
 
