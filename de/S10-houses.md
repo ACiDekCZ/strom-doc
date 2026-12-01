@@ -100,7 +100,7 @@ bestätigten Umnummerierung sind nur wahrscheinlich.
   `strom house confirm <Haus> renumber|location|not-same`.
 - **Gilt seit:** App 3.33.0, Forschung 1.38.0
 - **Ab App 3.35.0:** das Fenster **Häuser** zeigt „(früher …)“ nur bei einer Nummer, die sich von der heutigen
-  unterscheidet. Eine Nummer, die die Forschung ohne Straße schreibt („2“ beim Haus „Pivovarská 2“), ist dieselbe
+  unterscheidet. Eine Nummer, die die Forschung ohne Straße schreibt („2“ beim Haus „Jalovcová 2“), ist dieselbe
   Nummer.
 
 <!-- zdroj: app:src/houses.ts withResearchNumbers · src/ui/houses-ui.ts merge, split (houses.splitSend jen s house.confirm) · DataManager.setHousesUserData (Zpět, záznam změn) · src/ui/house-page-ui.ts startHouseNameEdit (80 znaků) · 3.35.0: app:07f6de9e src/places.ts sameHouseNumber, src/houses.ts, src/houses-view.ts · src/ged-houses.ts keepHouses · strings.ts houses.was, merge, mergeNote, split, splitSend, farmName · research:src/core/houses.ts confirmHouse (HOUSE_CONFIRMS renumber, location, notSame), replaceHouseItem (house.confirmed) · src/commands/house.ts confirm (člověk, STROM_FOR_APP) · commit app 94ed2240 -->

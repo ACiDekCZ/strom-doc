@@ -91,7 +91,7 @@ pokazywany w nawiasie („(dawniej 12)”). Zapisy sprzed potwierdzonej zmiany n
   `strom house confirm <dom> renumber|location|not-same`.
 - **Obowiązuje od:** aplikacja 3.33.0, badanie 1.38.0
 - **Od aplikacji 3.35.0:** okno **Domy** pokazuje „(dawniej …)” tylko przy numerze, który różni się od dzisiejszego.
-  Numer, który badanie pisze bez ulicy („2” przy domu „Pivovarská 2”), to ten sam numer.
+  Numer, który badanie pisze bez ulicy („2” przy domu „Jalovcová 2”), to ten sam numer.
 
 <!-- zdroj: app:src/houses.ts withResearchNumbers · src/ui/houses-ui.ts merge, split (houses.splitSend jen s house.confirm) · DataManager.setHousesUserData (Zpět, záznam změn) · src/ui/house-page-ui.ts startHouseNameEdit (80 znaků) · 3.35.0: app:07f6de9e src/places.ts sameHouseNumber, src/houses.ts, src/houses-view.ts · src/ged-houses.ts keepHouses · strings.ts houses.was, merge, mergeNote, split, splitSend, farmName · research:src/core/houses.ts confirmHouse (HOUSE_CONFIRMS renumber, location, notSame), replaceHouseItem (house.confirmed) · src/commands/house.ts confirm (člověk, STROM_FOR_APP) · commit app 94ed2240 -->
 

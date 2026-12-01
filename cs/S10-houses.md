@@ -88,7 +88,7 @@ v závorce („(dříve 12)“). Zápisy z doby před potvrzeným přečíslová
   `strom house confirm <dům> renumber|location|not-same`.
 - **Platí od:** aplikace 3.33.0, výzkum 1.38.0
 - **Od aplikace 3.35.0:** okno **Domy** ukáže „(dříve …)“ jen u čísla, které se od dnešního liší. Číslo, které výzkum
-  píše bez ulice („2“ u domu „Pivovarská 2“), je totéž číslo.
+  píše bez ulice („2“ u domu „Jalovcová 2“), je totéž číslo.
 
 <!-- zdroj: app:src/houses.ts withResearchNumbers · src/ui/houses-ui.ts merge, split (houses.splitSend jen s house.confirm) · DataManager.setHousesUserData (Zpět, záznam změn) · src/ui/house-page-ui.ts startHouseNameEdit (80 znaků) · 3.35.0: app:07f6de9e src/places.ts sameHouseNumber, src/houses.ts, src/houses-view.ts · src/ged-houses.ts keepHouses · strings.ts houses.was, merge, mergeNote, split, splitSend, farmName · research:src/core/houses.ts confirmHouse (HOUSE_CONFIRMS renumber, location, notSame), replaceHouseItem (house.confirmed) · src/commands/house.ts confirm (člověk, STROM_FOR_APP) · commit app 94ed2240 -->
 

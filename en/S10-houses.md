@@ -95,7 +95,7 @@ probable.
   `strom house confirm <house> renumber|location|not-same`.
 - **Since:** app 3.33.0, research 1.38.0
 - **From app 3.35.0:** the **Houses** window shows “(formerly …)” only at a number that differs from today's. A
-  number the research writes without the street (“2” at the house “Pivovarská 2”) is the same number.
+  number the research writes without the street (“2” at the house “Jalovcová 2”) is the same number.
 
 <!-- zdroj: app:src/houses.ts withResearchNumbers · src/ui/houses-ui.ts merge, split (houses.splitSend jen s house.confirm) · DataManager.setHousesUserData (Zpět, záznam změn) · src/ui/house-page-ui.ts startHouseNameEdit (80 znaků) · 3.35.0: app:07f6de9e src/places.ts sameHouseNumber, src/houses.ts, src/houses-view.ts · src/ged-houses.ts keepHouses · strings.ts houses.was, merge, mergeNote, split, splitSend, farmName · research:src/core/houses.ts confirmHouse (HOUSE_CONFIRMS renumber, location, notSame), replaceHouseItem (house.confirmed) · src/commands/house.ts confirm (člověk, STROM_FOR_APP) · commit app 94ed2240 -->
 
