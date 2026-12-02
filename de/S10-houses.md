@@ -839,6 +839,16 @@ legt eine Folgeaufgabe nur an, wenn ein Mensch darum bittet.
 
 - **Verweis auf ein Haus:** `A0001`, der Schlüssel (`lhota|16`), `L12 16` oder `Lhota 16`. Einen mehrdeutigen Verweis
   lehnt die Forschung ab.
+- **Erzählung und Aussehen in der Liste** (`strom house list --json`, für die App auch die Brücke `GET /houses`;
+  ab Forschung 1.40.0):
+  - jedes Haus hat `story`: die Erzählung freigegeben (`final`), ein Entwurf (`draft`, auch eine neue Version neben
+    der freigegebenen) oder keine (`null`);
+  - und `look`: das Aussehen bekannt (`known`), nicht bekannt (`unknown`: die Forschung oder der Mensch hat
+    geschrieben, dass es nicht bekannt ist) oder nichts (`null`);
+  - bei beiden die Aufgabe (`task`), solange sie lebt: in der Warteschlange (`queued`), läuft (`running`), wartet auf
+    den Menschen (`waiting`), zurückgestellt (`held`). Ein Haus nur aus den Angaben des Stammbaums hat beides
+    `null`; ein Strom-Archiv zeigt nur den Stand, keine Aufgabe;
+  - die Ausgabe ohne `--json` hat sie nicht. Die App zeigt sie in der Liste **Häuser** noch nicht.
 - **Quelle** eines Eintrags: `--source S… --locator … --url … --from I…`; `--replaces <id>` ersetzt nur einen Eintrag
   der Forschung.
 - **`strom fixes house-numbers`** bringt Häuser in Ordnung, die vor Forschung 1.38.0 so geschrieben wurden, dass aus
@@ -851,7 +861,7 @@ legt eine Folgeaufgabe nur an, wenn ein Mensch darum bittet.
   Zusammenfassung, Bild, Flurname; Zusammenfassung, Bild und Flurname nur beim Ort.
 - **Gilt seit:** Forschung 1.38.0
 
-<!-- zdroj: research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
+<!-- zdroj: research:762a82f2, 7b7548b9 src/core/houses.ts HouseRow story/look, HouseStoryState, HouseLookState, taskState (stateOf: doing → running, waiting, open → queued, parked/held → held), houseRows (příběhy jedním průchodem fronty), listRow (bez záznamu null), archiveRow (jen status) · src/core/live.ts GET /houses, BRIDGE_FEATURES house.storyState · app 88c0ac68 house.storyState nepoužívá · research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
 
 <a id="S10.13"></a>
 ## S10.13 Schreibgeschützter Stammbaum und Beispiel

@@ -799,6 +799,16 @@ follow-up task only when a person asks for one.
 
 - **Reference to a house:** `A0001`, the key (`lhota|16`), `L12 16` or `Lhota 16`. The research refuses an ambiguous
   reference.
+- **Story and look in the list** (`strom house list --json`, for the app also the bridge's `GET /houses`; from
+  research 1.40.0):
+  - each house has `story`: the story approved (`final`), a draft (`draft`, also a new version beside the approved
+    one) or none (`null`);
+  - and `look`: the look known (`known`), not known (`unknown`: the research or the person wrote that it is not
+    known) or nothing (`null`);
+  - for both the task (`task`) while it is alive: in the queue (`queued`), running (`running`), waiting for the
+    person (`waiting`), put aside (`held`). A house only from the tree's facts has both `null`; a Strom archive shows
+    only the state, no task;
+  - the listing without `--json` does not have them. The app does not show them in the **Houses** list yet.
 - **Source** of an entry: `--source S… --locator … --url … --from I…`; `--replaces <id>` replaces only an item of the
   research.
 - **`strom fixes house-numbers`** sets right houses written before research 1.38.0 in such a way that one house became
@@ -810,7 +820,7 @@ follow-up task only when a person asks for one.
   map, summary, picture, field name; summary, picture and field name only for a town.
 - **Since:** research 1.38.0
 
-<!-- zdroj: research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
+<!-- zdroj: research:762a82f2, 7b7548b9 src/core/houses.ts HouseRow story/look, HouseStoryState, HouseLookState, taskState (stateOf: doing → running, waiting, open → queued, parked/held → held), houseRows (příběhy jedním průchodem fronty), listRow (bez záznamu null), archiveRow (jen status) · src/core/live.ts GET /houses, BRIDGE_FEATURES house.storyState · app 88c0ac68 house.storyState nepoužívá · research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
 
 <a id="S10.13"></a>
 ## S10.13 A read-only tree and the sample

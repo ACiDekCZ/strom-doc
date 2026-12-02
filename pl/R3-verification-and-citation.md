@@ -645,6 +645,9 @@ genealogicznego, które dostaje aplikacja, a `strom source restore` przywraca je
   - cytaty źródła zdejmuje się z danych, imion i rodzin i przechowuje w źródle. Wartości danych zostają;
   - dana, której stanu pozostałe cytaty nie uniosą jako pewnego, zostaje obniżona. Cytat główny źródła znika i inny
     nie zostaje wybrany na jego miejsce;
+  - tak samo zostaje obniżony stan imienia, który nadało mu badanie (od badania 1.40.0). Imię od człowieka (z
+    importu albo jego własne) i imię, które człowiek potwierdził, zostają, jakie są. `--dry-run` podaje obniżone imię
+    wśród mniej pewnych;
   - zadanie, które pracuje tylko z tym źródłem, zostaje porzucone; zadanie z innymi miejscami toczy się dalej bez
     niego;
   - sprzeczność, która opiera się na źródle, dostaje znacznik do przejrzenia, a jej stan zostaje. Znacznik zdejmuje
@@ -653,8 +656,8 @@ genealogicznego, które dostaje aplikacja, a `strom source restore` przywraca je
 - **Przywrócenie** (`strom source restore`): źródło dostaje z powrotem to samo ID, a każdy cytat wraca do danej,
   przy której był (przy osobie w międzyczasie scalonej do tej, do której weszła), o ile dana jeszcze jest, a źródło
   jej już nie cytuje. Cytat główny wraca tylko tam, gdzie w międzyczasie główny nie stał się inny; obniżony stan
-  wraca tylko tam, gdzie w międzyczasie nikt go nie zmienił; zadania tylko tam, gdzie się nie zmieniły. Znaczniki
-  do przejrzenia znikają.
+  danej albo imienia wraca tylko tam, gdzie w międzyczasie nikt go nie zmienił (stan imienia ponadto tylko tam,
+  gdzie uniosą go przywrócone cytaty); zadania tylko tam, gdzie się nie zmieniły. Znaczniki do przejrzenia znikają.
 - **Co mówi badanie:**
   - `strom source show S…` przy usuniętym źródle mówi, kiedy człowiek je usunął i gdzie (w terminalu albo
     w aplikacji Strom), ile cytatów jest w nim przechowanych i jak je przywrócić;
@@ -683,9 +686,9 @@ genealogicznego, które dostaje aplikacja, a `strom source restore` przywraca je
 - **Obsługa:** terminal: `strom source retract S… [--dry-run] [--reason "…"] [--sources-from <plik>]`,
   `strom source restore S…`, `strom source list --retracted`, `strom conflict keep X…`; aplikacja: **Usuń
   źródło…** przez most ([A3.1.2](A3-evidence-in-the-app.md#A3.1.2)).
-- **Obowiązuje od:** badanie 1.36.0
+- **Obowiązuje od:** badanie 1.36.0; stan imienia 1.40.0
 
-<!-- zdroj: research:e6bbfb40 src/core/sourceretract.ts (hlavička; DELETED, RETRACT_MOST 50, RETRACT_CONFIRM_MS 15 min, REVIEW_RETRACTED, ACTIVE open/doing/parked/waiting) · src/commands/sourceretract.ts source retract (description, agentMay --dry-run, source.agent, source.retract-changed, requireHumanYes), source restore (description, source.notRetracted, source.notRestorable), ui.source.restore.skipped · src/commands/analysis.ts conflict keep (conflict.notMarked, agent jen říká) · src/commands/sources.ts source list --retracted, source show RETRACTED … the person puts it back · src/core/sync.ts withholdDeleted (spec 117 J6) · assets/lang/cs.json ui.consent.retract, ui.source.retract.would · CHANGELOG.cs.md 1.36.0 · spec 117 K1.1–K1.7, J3 (záloha = historie + citace v prameni) -->
+<!-- zdroj: research:1f7a4acd src/core/sourceretract.ts plan (jméno: n.status, ne origin, ne confirmed; carriedStatus; lowered fact NAME; SourceDeletion.names), restoreSources (d.names: stav l.to, ne origin/confirmed, carriedStatus z citací → l.from) · CHANGELOG.cs.md 1.40.0 Drobnosti · research:e6bbfb40 src/core/sourceretract.ts (hlavička; DELETED, RETRACT_MOST 50, RETRACT_CONFIRM_MS 15 min, REVIEW_RETRACTED, ACTIVE open/doing/parked/waiting) · src/commands/sourceretract.ts source retract (description, agentMay --dry-run, source.agent, source.retract-changed, requireHumanYes), source restore (description, source.notRetracted, source.notRestorable), ui.source.restore.skipped · src/commands/analysis.ts conflict keep (conflict.notMarked, agent jen říká) · src/commands/sources.ts source list --retracted, source show RETRACTED … the person puts it back · src/core/sync.ts withholdDeleted (spec 117 J6) · assets/lang/cs.json ui.consent.retract, ui.source.retract.would · CHANGELOG.cs.md 1.36.0 · spec 117 K1.1–K1.7, J3 (záloha = historie + citace v prameni) -->
 
 <a id="R3.11"></a>
 ## R3.11 Wyznanie jako fakt

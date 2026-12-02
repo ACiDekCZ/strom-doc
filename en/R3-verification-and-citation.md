@@ -650,6 +650,9 @@ the family tree the app gets, and `strom source restore` brings it back together
     stay;
   - a fact whose status the remaining citations cannot carry as certain is lowered. The source's main citation
     disappears and no other one is chosen in its place;
+  - the status of a name the research gave it is lowered the same way (from research 1.40.0). A name from the
+    person (from an import or their own) and a name the person confirmed stay as they are. `--dry-run` lists a
+    lowered name among the less certain ones;
   - a task that works only with this source is given up; a task with other places goes on without it;
   - a conflict that rests on the source gets a review mark and its status stays. The mark is taken off by
     `strom conflict keep` (the decision stands) or by a new decision of the conflict;
@@ -657,8 +660,8 @@ the family tree the app gets, and `strom source restore` brings it back together
 - **Restoring** (`strom source restore`): the source gets back the same ID and each citation returns to the fact it
   was at (for a person merged meanwhile, to the one it went into), if the fact still exists and the source does not
   cite it already. The main citation returns only where no other one has become the main one meanwhile; a lowered
-  status returns only where nobody has changed it meanwhile; tasks only where they have not changed. The review
-  marks disappear.
+  status of a fact or a name returns only where nobody has changed it meanwhile (a name's also only where the
+  restored citations carry it); tasks only where they have not changed. The review marks disappear.
 - **What the research says:**
   - `strom source show S…` at a deleted source says when the person deleted it and where (in the terminal or in the
     Strom app), how many citations are kept in it and how to bring it back;
@@ -687,9 +690,9 @@ the family tree the app gets, and `strom source restore` brings it back together
 - **Controls:** terminal: `strom source retract S… [--dry-run] [--reason "…"] [--sources-from <file>]`,
   `strom source restore S…`, `strom source list --retracted`, `strom conflict keep X…`; app: **Delete source…**
   through the bridge ([A3.1.2](A3-evidence-in-the-app.md#A3.1.2)).
-- **Since:** research 1.36.0
+- **Since:** research 1.36.0; the status of a name 1.40.0
 
-<!-- zdroj: research:e6bbfb40 src/core/sourceretract.ts (hlavička; DELETED, RETRACT_MOST 50, RETRACT_CONFIRM_MS 15 min, REVIEW_RETRACTED, ACTIVE open/doing/parked/waiting) · src/commands/sourceretract.ts source retract (description, agentMay --dry-run, source.agent, source.retract-changed, requireHumanYes), source restore (description, source.notRetracted, source.notRestorable), ui.source.restore.skipped · src/commands/analysis.ts conflict keep (conflict.notMarked, agent jen říká) · src/commands/sources.ts source list --retracted, source show RETRACTED … the person puts it back · src/core/sync.ts withholdDeleted (spec 117 J6) · assets/lang/cs.json ui.consent.retract, ui.source.retract.would · CHANGELOG.cs.md 1.36.0 · spec 117 K1.1–K1.7, J3 (záloha = historie + citace v prameni) -->
+<!-- zdroj: research:1f7a4acd src/core/sourceretract.ts plan (jméno: n.status, ne origin, ne confirmed; carriedStatus; lowered fact NAME; SourceDeletion.names), restoreSources (d.names: stav l.to, ne origin/confirmed, carriedStatus z citací → l.from) · CHANGELOG.cs.md 1.40.0 Drobnosti · research:e6bbfb40 src/core/sourceretract.ts (hlavička; DELETED, RETRACT_MOST 50, RETRACT_CONFIRM_MS 15 min, REVIEW_RETRACTED, ACTIVE open/doing/parked/waiting) · src/commands/sourceretract.ts source retract (description, agentMay --dry-run, source.agent, source.retract-changed, requireHumanYes), source restore (description, source.notRetracted, source.notRestorable), ui.source.restore.skipped · src/commands/analysis.ts conflict keep (conflict.notMarked, agent jen říká) · src/commands/sources.ts source list --retracted, source show RETRACTED … the person puts it back · src/core/sync.ts withholdDeleted (spec 117 J6) · assets/lang/cs.json ui.consent.retract, ui.source.retract.would · CHANGELOG.cs.md 1.36.0 · spec 117 K1.1–K1.7, J3 (záloha = historie + citace v prameni) -->
 
 <a id="R3.11"></a>
 ## R3.11 Religion as a fact

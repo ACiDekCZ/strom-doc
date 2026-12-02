@@ -602,14 +602,17 @@ aplikace, a `strom source restore` ho vrátí i s citacemi.
   - citace pramene se odeberou z údajů, jmen a rodin a uchovají se v prameni. Hodnoty údajů zůstanou;
   - údaj, jehož stav zbylé citace neunesou jako jistý, se sníží. Hlavní citace pramene zmizí a jiná se místo ní
     nevybere;
+  - stejně se sníží stav jména, které mu dal výzkum (od výzkumu 1.40.0). Jméno od člověka (z importu nebo jeho
+    vlastní) a jméno, které člověk potvrdil, zůstane, jak je. `--dry-run` snížené jméno uvede mezi méně jistými;
   - úkol, který pracuje jen s tímto pramenem, se vzdá; úkol s dalšími místy pokračuje bez něj;
   - rozpor, který na prameni stojí, dostane značku přezkoumání a jeho stav zůstane. Značku sundá
     `strom conflict keep` (rozhodnutí platí) nebo nové rozhodnutí rozporu;
   - text vyprávění se nikdy nemění; pramen jen vypadne z jeho seznamu pramenů.
 - **Obnovení** (`strom source restore`): pramen dostane zpět stejné ID a každá citace se vrátí k údaji, u kterého
   byla (u osoby sloučené mezitím k té, do které šla), pokud údaj ještě je a pramen už necituje. Hlavní citace se
-  vrátí jen tam, kde se mezitím hlavní nestala jiná; snížený stav se vrátí jen tam, kde ho mezitím nikdo nezměnil;
-  úkoly jen tam, kde se nezměnily. Značky přezkoumání zmizí.
+  vrátí jen tam, kde se mezitím hlavní nestala jiná; snížený stav údaje i jména se vrátí jen tam, kde ho mezitím nikdo
+  nezměnil (u jména navíc jen tam, kde ho vrácené citace unesou); úkoly jen tam, kde se nezměnily. Značky
+  přezkoumání zmizí.
 - **Co výzkum řekne:**
   - `strom source show S…` u smazaného pramene řekne, kdy ho člověk smazal a kde (v terminálu, nebo v aplikaci
     Strom), kolik citací je v něm uloženo a jak ho vrátit;
@@ -636,9 +639,9 @@ aplikace, a `strom source restore` ho vrátí i s citacemi.
 - **Ovládání:** terminál: `strom source retract S… [--dry-run] [--reason "…"] [--sources-from <soubor>]`,
   `strom source restore S…`, `strom source list --retracted`, `strom conflict keep X…`; aplikace: **Smazat
   pramen…** přes most ([A3.1.2](A3-evidence-in-the-app.md#A3.1.2)).
-- **Platí od:** výzkum 1.36.0
+- **Platí od:** výzkum 1.36.0; stav jména 1.40.0
 
-<!-- zdroj: research:e6bbfb40 src/core/sourceretract.ts (hlavička; DELETED, RETRACT_MOST 50, RETRACT_CONFIRM_MS 15 min, REVIEW_RETRACTED, ACTIVE open/doing/parked/waiting) · src/commands/sourceretract.ts source retract (description, agentMay --dry-run, source.agent, source.retract-changed, requireHumanYes), source restore (description, source.notRetracted, source.notRestorable), ui.source.restore.skipped · src/commands/analysis.ts conflict keep (conflict.notMarked, agent jen říká) · src/commands/sources.ts source list --retracted, source show RETRACTED … the person puts it back · src/core/sync.ts withholdDeleted (spec 117 J6) · assets/lang/cs.json ui.consent.retract, ui.source.retract.would · CHANGELOG.cs.md 1.36.0 · spec 117 K1.1–K1.7, J3 (záloha = historie + citace v prameni) -->
+<!-- zdroj: research:1f7a4acd src/core/sourceretract.ts plan (jméno: n.status, ne origin, ne confirmed; carriedStatus; lowered fact NAME; SourceDeletion.names), restoreSources (d.names: stav l.to, ne origin/confirmed, carriedStatus z citací → l.from) · CHANGELOG.cs.md 1.40.0 Drobnosti · research:e6bbfb40 src/core/sourceretract.ts (hlavička; DELETED, RETRACT_MOST 50, RETRACT_CONFIRM_MS 15 min, REVIEW_RETRACTED, ACTIVE open/doing/parked/waiting) · src/commands/sourceretract.ts source retract (description, agentMay --dry-run, source.agent, source.retract-changed, requireHumanYes), source restore (description, source.notRetracted, source.notRestorable), ui.source.restore.skipped · src/commands/analysis.ts conflict keep (conflict.notMarked, agent jen říká) · src/commands/sources.ts source list --retracted, source show RETRACTED … the person puts it back · src/core/sync.ts withholdDeleted (spec 117 J6) · assets/lang/cs.json ui.consent.retract, ui.source.retract.would · CHANGELOG.cs.md 1.36.0 · spec 117 K1.1–K1.7, J3 (záloha = historie + citace v prameni) -->
 
 <a id="R3.11"></a>
 ## R3.11 Náboženství jako údaj

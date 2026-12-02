@@ -429,6 +429,13 @@ Aplikaci Strom pro zařízení stahuje počítač s výzkumem a posílá ji zař
 jednou za 24 h a hned, když aplikace na počítači ohlásí novější verzi. Otevřená stránka na zařízení se sama
 nepřenačte: novou verzi ukáže až po obnovení stránky nebo novém otevření.
 
+- **Od výzkumu 1.40.0:** kopie se obnoví hned, jak vyjde nová aplikace Strom, ne až jednou za den:
+  - novější verzi stačí, že je aplikace na počítači otevřená a připojená k výzkumu (není třeba otevřít
+    **Zařízení**). Výzkum ji vezme jen od aplikace Strom a jen vyšší, než zná; starší otevřené okno nic nezmění;
+  - kopii obnoví i hned po aktualizaci výzkumu (nový start mostu se webu zeptá hned, nejvýš jednou za 5 minut);
+  - se zařízeními vypnutými se nic nestáhne; most se k ohlášené verzi vrátí za minutu, takže po zapnutí zařízení
+    kopii obnoví.
+
 - **Hranice:**
   - kopie je z webu, ze kterého běží aplikace na počítači (stromapp.info); po chybě se zkouší znovu za hodinu;
     dokud web dává starší verzi, než hlásí aplikace na počítači, nejvýš jednou za 5 minut;
@@ -441,7 +448,7 @@ nepřenačte: novou verzi ukáže až po obnovení stránky nebo novém otevřen
 - **Ovládání:** zařízení: obnovit stránku v prohlížeči, nebo ji zavřít a znovu otevřít.
 - **Platí od:** výzkum 1.38.0, aplikace 3.33.0
 
-<!-- zdroj: research:1.38.0 src/core/deviceapp.ts DEVICE_APP_EVERY_MS, DEVICE_APP_RETRY_MS, DEVICE_APP_BEHIND_MS, noteDeviceAppSource, serveApp (no-cache, ETag) · src/core/stromapp.ts APP_DEVICE_MODE · src/core/tidy.ts (2 verze) · src/core/device-gateway.ts PREPARING · app:3.33.0 src/pwa.ts appModeFor (embedded bez service workeru) · src/device/gateway-client.ts X-Strom-App-Version · strings.ts device.homeNote -->
+<!-- zdroj: research:1.40.0 45d1864a, 91ea7e4e src/core/deviceapp.ts noteDeviceAppVersion (origin aplikace, isAppVersion, jen vyšší; appSaid až po zápisu a se zapnutými zařízeními, jinak znovu za minutu), ensureDeviceApp start (ETag, DEVICE_APP_BEHIND_MS) · CHANGELOG.cs.md 1.40.0 Zařízení jako počítač · research:1.38.0 src/core/deviceapp.ts DEVICE_APP_EVERY_MS, DEVICE_APP_RETRY_MS, DEVICE_APP_BEHIND_MS, noteDeviceAppSource, serveApp (no-cache, ETag) · src/core/stromapp.ts APP_DEVICE_MODE · src/core/tidy.ts (2 verze) · src/core/device-gateway.ts PREPARING · app:3.33.0 src/pwa.ts appModeFor (embedded bez service workeru) · src/device/gateway-client.ts X-Strom-App-Version · strings.ts device.homeNote -->
 
 <a id="S5.17"></a>
 ## S5.17 Vše zůstává v domácí síti a je šifrované

@@ -736,6 +736,14 @@ domu a seznam pramenů; zapisuje jen to, co zjistí, s pramenem, a navazující 
 | `strom fixes house-numbers` | domy zapsané dvojím způsobem |
 
 - **Odkaz na dům:** `A0001`, klíč (`lhota|16`), `L12 16` nebo `Lhota 16`. Nejednoznačný odkaz výzkum odmítne.
+- **Vyprávění a podoba v seznamu** (`strom house list --json`, pro aplikaci i most `GET /houses`; od výzkumu 1.40.0):
+  - u každého domu `story`: vyprávění schválené (`final`), koncept (`draft`, i nová verze vedle schváleného) nebo
+    žádné (`null`);
+  - a `look`: podoba známá (`known`), neznámá (`unknown`: výzkum nebo člověk zapsal, že ji nezná) nebo nic
+    (`null`);
+  - u obojího úkol (`task`), dokud žije: ve frontě (`queued`), běží (`running`), čeká na člověka (`waiting`),
+    odložený (`held`). Dům jen z údajů stromu má obojí `null`; Archiv Stromu ukáže jen stav, bez úkolu;
+  - výpis bez `--json` tyto údaje nemá. Aplikace je v seznamu **Domy** zatím neukazuje.
 - **Pramen** zápisu: `--source S… --locator … --url … --from I…`; `--replaces <id>` nahradí jen položku výzkumu.
 - **`strom fixes house-numbers`** srovná domy zapsané před výzkumem 1.38.0 tak, že z jednoho domu byly dva:
   poznámka, která je jen číslem domu („čp. 13“), jde do pole domu (poznámka zůstane); značka před číslem
@@ -746,7 +754,7 @@ domu a seznam pramenů; zapisuje jen to, co zjistí, s pramenem, a navazující 
   obrázek, pomístní jméno; shrnutí, obrázek a pomístní jméno jen u obce.
 - **Platí od:** výzkum 1.38.0
 
-<!-- zdroj: research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
+<!-- zdroj: research:762a82f2, 7b7548b9 src/core/houses.ts HouseRow story/look, HouseStoryState, HouseLookState, taskState (stateOf: doing → running, waiting, open → queued, parked/held → held), houseRows (příběhy jedním průchodem fronty), listRow (bez záznamu null), archiveRow (jen status) · src/core/live.ts GET /houses, BRIDGE_FEATURES house.storyState · app 88c0ac68 house.storyState nepoužívá · research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
 
 <a id="S10.13"></a>
 ## S10.13 Strom jen ke čtení a ukázka

@@ -457,6 +457,15 @@ network. The computer renews the copy at most once in 24 h, and at once when the
 version. An open page on a device does not reload by itself: it shows a new version only after the page is reloaded
 or opened again.
 
+- **From research 1.40.0:** the copy is renewed as soon as a new Strom app is out, not only once a day:
+  - for a newer version it is enough that the app on the computer is open and connected to the research (there is
+    no need to open **Devices**). The research takes it only from the Strom app and only higher than it knows; an
+    older open window changes nothing;
+  - it renews the copy at once after the research is updated too (a new start of the bridge asks the web at once, at
+    most once in 5 minutes);
+  - with the devices off nothing is downloaded; the bridge comes back to the reported version a minute later, so
+    after the devices are turned on it renews the copy.
+
 - **Limits:**
   - the copy comes from the web the app on the computer runs from (stromapp.info); after an error it is tried again in
     an hour; while the web gives an older version than the app on the computer reports, at most once in 5 minutes;
@@ -469,7 +478,7 @@ or opened again.
 - **Controls:** device: reload the page in the browser, or close it and open it again.
 - **Since:** research 1.38.0, app 3.33.0
 
-<!-- zdroj: research:1.38.0 src/core/deviceapp.ts DEVICE_APP_EVERY_MS, DEVICE_APP_RETRY_MS, DEVICE_APP_BEHIND_MS, noteDeviceAppSource, serveApp (no-cache, ETag) · src/core/stromapp.ts APP_DEVICE_MODE · src/core/tidy.ts (2 verze) · src/core/device-gateway.ts PREPARING · app:3.33.0 src/pwa.ts appModeFor (embedded bez service workeru) · src/device/gateway-client.ts X-Strom-App-Version · strings.ts device.homeNote -->
+<!-- zdroj: research:1.40.0 45d1864a, 91ea7e4e src/core/deviceapp.ts noteDeviceAppVersion (origin aplikace, isAppVersion, jen vyšší; appSaid až po zápisu a se zapnutými zařízeními, jinak znovu za minutu), ensureDeviceApp start (ETag, DEVICE_APP_BEHIND_MS) · CHANGELOG.cs.md 1.40.0 Zařízení jako počítač · research:1.38.0 src/core/deviceapp.ts DEVICE_APP_EVERY_MS, DEVICE_APP_RETRY_MS, DEVICE_APP_BEHIND_MS, noteDeviceAppSource, serveApp (no-cache, ETag) · src/core/stromapp.ts APP_DEVICE_MODE · src/core/tidy.ts (2 verze) · src/core/device-gateway.ts PREPARING · app:3.33.0 src/pwa.ts appModeFor (embedded bez service workeru) · src/device/gateway-client.ts X-Strom-App-Version · strings.ts device.homeNote -->
 
 <a id="S5.17"></a>
 ## S5.17 Everything stays on the home network and is encrypted

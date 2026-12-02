@@ -687,6 +687,9 @@ verschwindet aus dem Stammbaum, den die App bekommt, und `strom source restore` 
     der Angaben bleiben;
   - eine Angabe, deren Status die übrigen Zitate nicht als sicher tragen, wird herabgesetzt. Das Hauptzitat der
     Quelle verschwindet, und an seiner Stelle wird kein anderes gewählt;
+  - ebenso wird der Status eines Namens herabgesetzt, den ihm die Forschung gab (ab Forschung 1.40.0). Ein Name vom
+    Menschen (aus einem Import oder sein eigener) und ein Name, den der Mensch bestätigt hat, bleiben, wie sie sind.
+    `--dry-run` nennt einen herabgesetzten Namen unter den weniger sicheren;
   - eine Aufgabe, die nur mit dieser Quelle arbeitet, wird aufgegeben; eine Aufgabe mit weiteren Stellen geht ohne
     sie weiter;
   - ein Widerspruch, der auf der Quelle steht, bekommt eine Prüfmarke, und sein Status bleibt. Die Marke nimmt
@@ -695,8 +698,9 @@ verschwindet aus dem Stammbaum, den die App bekommt, und `strom source restore` 
 - **Wiederherstellen** (`strom source restore`): die Quelle bekommt dieselbe ID zurück, und jedes Zitat kehrt zu der
   Angabe zurück, bei der es war (bei einer inzwischen zusammengeführten Person zu der, in die sie einging), wenn es
   die Angabe noch gibt und die Quelle sie nicht schon zitiert. Das Hauptzitat kehrt nur dorthin zurück, wo
-  inzwischen kein anderes zum Hauptzitat wurde; ein herabgesetzter Status nur dorthin, wo ihn inzwischen niemand
-  geändert hat; Aufgaben nur dorthin, wo sie sich nicht geändert haben. Die Prüfmarken verschwinden.
+  inzwischen kein anderes zum Hauptzitat wurde; ein herabgesetzter Status einer Angabe oder eines Namens nur dorthin,
+  wo ihn inzwischen niemand geändert hat (der eines Namens außerdem nur dorthin, wo ihn die zurückgekehrten Zitate
+  tragen); Aufgaben nur dorthin, wo sie sich nicht geändert haben. Die Prüfmarken verschwinden.
 - **Was die Forschung sagt:**
   - `strom source show S…` sagt bei einer gelöschten Quelle, wann der Mensch sie gelöscht hat und wo (im Terminal
     oder in der App Strom), wie viele Zitate in ihr aufbewahrt sind und wie sie sich zurückholen lässt;
@@ -726,9 +730,9 @@ verschwindet aus dem Stammbaum, den die App bekommt, und `strom source restore` 
 - **Bedienung:** Terminal: `strom source retract S… [--dry-run] [--reason "…"] [--sources-from <Datei>]`,
   `strom source restore S…`, `strom source list --retracted`, `strom conflict keep X…`; App: **Quelle löschen…**
   über die Brücke ([A3.1.2](A3-evidence-in-the-app.md#A3.1.2)).
-- **Gilt seit:** Forschung 1.36.0
+- **Gilt seit:** Forschung 1.36.0; Status eines Namens 1.40.0
 
-<!-- zdroj: research:e6bbfb40 src/core/sourceretract.ts (hlavička; DELETED, RETRACT_MOST 50, RETRACT_CONFIRM_MS 15 min, REVIEW_RETRACTED, ACTIVE open/doing/parked/waiting) · src/commands/sourceretract.ts source retract (description, agentMay --dry-run, source.agent, source.retract-changed, requireHumanYes), source restore (description, source.notRetracted, source.notRestorable), ui.source.restore.skipped · src/commands/analysis.ts conflict keep (conflict.notMarked, agent jen říká) · src/commands/sources.ts source list --retracted, source show RETRACTED … the person puts it back · src/core/sync.ts withholdDeleted (spec 117 J6) · assets/lang/cs.json ui.consent.retract, ui.source.retract.would · CHANGELOG.cs.md 1.36.0 · spec 117 K1.1–K1.7, J3 (záloha = historie + citace v prameni) -->
+<!-- zdroj: research:1f7a4acd src/core/sourceretract.ts plan (jméno: n.status, ne origin, ne confirmed; carriedStatus; lowered fact NAME; SourceDeletion.names), restoreSources (d.names: stav l.to, ne origin/confirmed, carriedStatus z citací → l.from) · CHANGELOG.cs.md 1.40.0 Drobnosti · research:e6bbfb40 src/core/sourceretract.ts (hlavička; DELETED, RETRACT_MOST 50, RETRACT_CONFIRM_MS 15 min, REVIEW_RETRACTED, ACTIVE open/doing/parked/waiting) · src/commands/sourceretract.ts source retract (description, agentMay --dry-run, source.agent, source.retract-changed, requireHumanYes), source restore (description, source.notRetracted, source.notRestorable), ui.source.restore.skipped · src/commands/analysis.ts conflict keep (conflict.notMarked, agent jen říká) · src/commands/sources.ts source list --retracted, source show RETRACTED … the person puts it back · src/core/sync.ts withholdDeleted (spec 117 J6) · assets/lang/cs.json ui.consent.retract, ui.source.retract.would · CHANGELOG.cs.md 1.36.0 · spec 117 K1.1–K1.7, J3 (záloha = historie + citace v prameni) -->
 
 <a id="R3.11"></a>
 ## R3.11 Religion als Angabe
