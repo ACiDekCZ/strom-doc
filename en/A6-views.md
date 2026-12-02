@@ -2184,6 +2184,10 @@ from it.
   window's strip says how the window follows, instead of "Read-only · the main window is following research"
   ([S4.1.7](S4-research-from-the-app.md#S4.1.7)). The Table in a window shows the research as in the main window
   ([A6.7.18](#A6.7.18)).
+- **From app 3.35.0:** ⧉ in the window's header opens a menu with **Open another window** and **Remember this
+  window**; for a tree with remembered windows the main window's ⧉ menu has the group **Window layout** under **Open
+  windows** ([A6.8.5](#A6.8.5)). A window of a remembered kind opens at its place, on another screen too
+  ([A6.8.6](#A6.8.6)).
 
 <!-- zdroj: app:4b1373a7 src/windows/window-open.ts isDesktopSystem, windowsOffered (role main, ne isViewMode, > MOBILE_MAX 640, ne isPhoneBar), openInNewWindow · src/windows/window-controls.ts openWindow (BLOCKED_TOAST_MS 10 s, win.retry; MANY_WINDOWS 5, manyWindows), INDICATOR_TEXT_MIN_WIDTH 1280, renderMenu (6 pohledů, thisView, overview jen UI.canOpenResearchOverview), wireTabs (ctrl/meta click, auxclick button 1, contextmenu, Shift+F10 / ContextMenu) · src/windows/view-window-state.ts (přenos stavu, F5 satelitu) · src/windows/sat-header.ts · src/windows/satellite.ts readOnly (live, locked) · src/windows/sat-states.ts (live strip readOnlyLive, goToMain; CONFLICT_TOAST_MS) · src/windows/window-drafts.ts (draftKept) · src/windows/window-research-menu.ts (researchInMain) · src/windows/window-title.ts · index.html html.window-satellite .toolbar skryto · strings.ts win.* · CHANGELOG.cs.md 3.28.0 · spec 079 K1.1–K1.4, K1.7 · prace/1112-app-okna-zaklad, 1112-app-okna-pohledy -->
 
@@ -2317,3 +2321,96 @@ heading of the other window.
 - **Since:** app 3.30.0
 
 <!-- zdroj: app:e7d3bb11 src/windows/follow-mode.ts SendMode mark|focus, SENDING table/timeline/map, sendModeKey (sessionStorage okna), getSendModeChoice · src/windows/sat-header.ts followControlParts (FOLLOW_LABEL_MIN_WIDTH 1280, FOLLOW_BOTH_MIN_WIDTH 1100), followSendGroupState (off, no-main, agent), sendModeName = contextMenu.focus malým písmenem, followControlAria · src/windows/satellite.ts sendMode (followSelection && sendModeAvailable), post select intent, seq · app:edaec740 src/windows/window-focus.ts WINDOW_FOCUS_DELAY_MS 200, take (seq), fire (deleted, hidden, followingAgent, focusId), run push/replace, endRun · src/windows/window-selection.ts wireMainSelection (markNotice not-in-view, VIEW_STEP_EVENT, onSendEnded), src/windows/window-start.ts mainFocusDeps (hidden: () => false, drawn family/descendants/fan) · src/ui/window-notice.ts PLAIN_NOTICE_MS 6000 · strings.ts satFollow.*, mainNotice.* · CHANGELOG.cs.md 3.30.0 · dirigent:spec/110 (rozhodnutí 18. 11. 17:35 a 17:45: „Zaměřit“ = nový střed) · app:docs/ZADANI_DEV_vyber-z-okna.md §1–§7 · app:6be873dc src/windows/follow-mode.ts defaultSendMode (table → focus, jinak mark), parseSendMode, setSendMode (ukládá focus i mark) · app:4927ccab src/ui/table-view/table-ui.ts tableHidesPerson (filtr, hledání, seznam; ne pinOutside, tempShown, sources), src/windows/window-start.ts mainFocusDeps hidden, src/windows/window-focus.ts { kind: 'hidden' }, strings.ts mainNotice (skrytá osoba), e2e/windows-send-focus.spec.ts -->
+
+<a id="A6.8.5"></a>
+### A6.8.5 Remembered windows
+
+The app remembers another window ([A6.8](#A6.8)), the Research overview's window
+([S4.1.6](S4-research-from-the-app.md#S4.1.6)) and a section's window
+([S4.1.12](S4-research-from-the-app.md#S4.1.12)) for a tree when asked. A remembered window comes back to its place
+after the app starts and after a switch to that tree. Nothing is kept by itself.
+
+- **Remember:** ⧉ in the window's header (**Window menu**) offers **Open another window** (in a view's window)
+  and **Remember this window**. Kept are the window's kind (a view, the Research overview, a section), its place, size
+  and screen ([A6.8.6](#A6.8.6)), for the tree the window shows. The window's content (person, zoom, the Table's
+  filters) is not kept: the window gets it from the main window as after ⧉ ([A6.8](#A6.8)). Notice "Window
+  remembered".
+- **Again and forget:** a remembered window has **Remember this window again** in its menu (kept as the window stands
+  now) and **Forget this window** ("Window forgotten"). A move or a resize after remembering is not kept.
+- **One per kind:** a tree remembers at most one window of each view, one overview window and one window of each
+  section; remembering the same kind again replaces the old one.
+- **Opening in its place:** a window of a remembered kind opens at the remembered place however it is opened (⧉,
+  Ctrl+click, another window's menu), whole on the screen. When one such window runs already, the next stands 30 px
+  lower and to the right.
+- **After the start and after a switch of the tree:** the app waits 2 s for the running windows to say hello and
+  brings back the tree's remembered windows that are missing:
+  - when the browser allows the site's pop-ups, it opens them all by itself;
+  - otherwise it shows the bar "Remembered windows: Table, Map" (at most three names, then "+ N") with **Restore
+    windows (N)**. The browser opens only one window per click; the bar then offers **Restore next window (N left)**
+    with the note "The browser opens only one window per click. It opens them all at once when pop-ups are allowed
+    for this site (icon next to the address).";
+  - the bar goes on × (**Hide the restore offer**), Esc, when a window is opened another way and after 60 s. It is
+    offered once per run of the app and tree;
+  - the overview's and sections' windows come back only for a tree that can open the Research overview (a tree from
+    a research).
+- **The overview brings its sections:** the Research overview opened (in the main window or in a window) opens the
+  remembered sections that do not run too, as many as the click allows; the bar offers the rest.
+- **A window closed on its own:** a remembered window closed while the main window runs on is back in the main
+  window: it is not restored after the next start and the bar does not count it. Its place, size and screen stay; ⧉
+  opens it at its place and from then on it is restored again. A window closed with the main window (closing,
+  reloading the page, quitting the browser) and a reload of the window itself do not count: after the start the
+  window comes back.
+- **Window layout:** for a tree with remembered windows the main window's ⧉ menu has, under **Open windows**, the
+  group **Window layout**: a list ("Table, Map · 2 windows"), **Restore windows (N)** (when some are missing; opens
+  them in the click like the bar) and **Forget the layout**. That forgets all of the tree's remembered windows;
+  notice "Window layout forgotten" with **Undo**.
+- **Limits:**
+  - the layout belongs to the tree: another tree has its own, or none. It is kept in this browser on this computer,
+    for at most 20 trees (the tree written longest ago goes); nothing goes into the tree or the research;
+  - without the main window a window cannot be remembered: the items are greyed out with the reason "The window
+    cannot be remembered without the main window.";
+  - phone, tablet, a window narrower than 640 px and the exported app (HTML file) do not offer windows
+    ([A6.8](#A6.8)), so no layout either.
+- **Controls:** app: ⧉ in the header of another window, the overview's window and a section's window → **Remember
+  this window**, **Remember this window again**, **Forget this window**; the main window's ⧉ → **Window layout** →
+  **Restore windows (N)**, **Forget the layout**; the bar **Restore windows (N)** after the start.
+- **Since:** app 3.35.0
+
+<!-- zdroj: app:d2281cb1 (3.35.0, commity dd4e6dfd, 5aa47a33) src/windows/window-layout.ts (LAYOUT_KEY localStorage, MAX_LAYOUT_TREES 20, LAYOUT_LIST_NAMES 3, layoutKey druh/sekce, rememberWindow nahradí, inMain, missingWindows, forgetLayout/restoreLayout) · src/windows/window-menu.ts windowMenuItems (another, remember, again, forget; rememberNoMain) · src/windows/window-restore.ts (RESTORE_WAIT_MS 2000, RESTORE_OFFER_MS 60 000, offered jednou za běh a strom, první okno bez klepnutí, continueRun, openSections, otherOpened, canOverview) · src/windows/window-registry.ts placeOf (zapamatované místo, +30 px u dalšího téhož druhu), IN_MAIN_DELAY_MS 1500, markInMain/clearInMain, leave (pagehide) · src/windows/window-controls.ts layoutSection (layoutGroup, layoutSummary, restoreWindows, forgetLayout, layoutForgotten s undo), restore.start po spuštění a změně stromu, onResearchOverviewOpened · src/main.ts overviewWindowMenuButton (isDesktopSystem) · src/ui/research-overview-ui.ts windowMenu v hlavičce okna a sekce · strings.ts win.rememberWindow, rememberAgain, forgetWindow, windowRemembered, windowForgotten, rememberNoMain, windowMenu, openAnother, restoreWindows, restoreNext, restoreLead, restoreMore, restoreOnePerClick, restoreHide, layoutGroup, layoutSummary, forgetLayout, layoutForgotten · e2e/windows-layout.spec.ts · CHANGELOG.cs.md 3.35.0 „Okna“ · dirigent:spec/162 (Otevřené 2. 12.: ručně „Pamatovat si toto okno“; Rozhodnutí: vrácené okno) · prace/1202-app-162-okna, 1202-app-162-monitor -->
+
+<a id="A6.8.6"></a>
+### A6.8.6 A remembered window on another screen
+
+The app knows a remembered window's screen only with the browser's window management permission. It never asks for
+it by itself: only after a click and the sentence "The browser will now ask for window management permission. The
+app needs it only to place windows on the second screen." with **Continue** and **Cancel**. **Continue** puts the
+browser's question; the person grants it.
+
+| State | Where the window opens |
+|---|---|
+| remembered on the main window's screen | there, whole on it |
+| on another screen, permission granted | on that screen (by its name, else by its place), whole on it |
+| that screen not connected | on the main window's screen; after the restore "The second screen is not connected: 1 window opened on this one." |
+| on another screen, permission not chosen yet | first the sentence with **Continue** and **Cancel**; granted on its screen, after **Cancel** on the main window's screen |
+| permission denied | on the main window's screen with a sentence where it is allowed (below) |
+| a browser without window management (Firefox, Safari) | on the main window's screen, without a sentence |
+
+- **Remember this window** in a window off the main screen asks the same way while the permission is not chosen.
+  Granted, the screen is kept too; after **Cancel** the window is kept without it. With the permission denied:
+  "Window remembered without its screen: without window management permission, it opens on the main screen. It can
+  be allowed via the icon next to the address › Site settings."
+- **⧉ at a window from another screen** with the permission denied: "Without window management permission, the window
+  opened on this screen. It can be allowed via the icon next to the address › Site settings." When the browser no
+  longer opens the window after its question (the click ran out meanwhile): "The browser did not open the window
+  after its question: one more click opens it." with **Open window**.
+- **The restore after the start:** the app does not open a window from another screen without a click while the
+  permission is not chosen; the bar offers it and the click shows the sentence before the question. With the
+  permission denied the bar says once "Window management permission was denied. It can be allowed via the icon next
+  to the address › Site settings.", or after the restore "Without window management permission, 1 window from the
+  second screen opened on this one." with the sentence where window management is allowed.
+- **Limits:** the main window is not remembered; the app does not change its size or place.
+- **Controls:** browser: icon next to the address › **Site settings** › window management; app: **Continue**,
+  **Cancel**, **Open window**.
+- **Since:** app 3.35.0
+
+<!-- zdroj: app:d2281cb1 src/windows/window-screens.ts placeRemembered (here, other, missing, ask, denied, silent: bez API), findScreen podle label, clampToScreen, rememberScreenStep, offPrimaryScreen, currentScreenOf (jen granted) · src/windows/window-screen-ask.ts askScreenFirst (screenPermission, continue, cancel; SCREEN_ASK_MS 60 s), openWithScreenAsk (screenDeniedOne, screenOpenClick, openWindowNow; SCREEN_SAY_MS 10 s) · src/windows/window-restore.ts placeOf, showAsk, finish (screenMissing, screenNotAllowed + screenAllowHow), showBar (screenDenied místo restoreOnePerClick) · src/windows/window-menu.ts rememberDeps (rememberedNoScreen) · strings.ts win.screenPermission, continue, screenDenied, screenMissing, screenNotAllowed, screenAllowHow, screenDeniedOne, rememberedNoScreen, screenOpenClick, openWindowNow · e2e/windows-layout.spec.ts (dva podvržené monitory) · dirigent:spec/162 Omezení prohlížeče, Rozhodnutí 2. 12. (monitor) · prace/1202-app-162-monitor -->

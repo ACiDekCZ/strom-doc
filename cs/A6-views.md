@@ -1991,6 +1991,10 @@ okno zůstane na svém pohledu. Ukládá jen hlavní okno; ostatní okna mu úpr
 - **Od aplikace 3.30.0:** při živém sledování výzkumu sleduje agenta každé okno ve svém pohledu a pruh okna říká,
   jak okno sleduje, místo „Jen ke čtení · hlavní okno sleduje výzkum“ ([S4.1.7](S4-research-from-the-app.md#S4.1.7)).
   Tabulka v okně ukazuje výzkum jako v hlavním okně ([A6.7.18](#A6.7.18)).
+- **Od aplikace 3.35.0:** ⧉ v hlavičce okna otevře nabídku s **Otevřít další okno** a **Pamatovat si toto okno**;
+  nabídka ⧉ hlavního okna má u stromu se zapamatovanými okny pod **Otevřená okna** skupinu **Rozložení oken**
+  ([A6.8.5](#A6.8.5)). Okno zapamatovaného druhu se otevře na svém místě, i na jiné obrazovce
+  ([A6.8.6](#A6.8.6)).
 
 <!-- zdroj: app:4b1373a7 src/windows/window-open.ts isDesktopSystem, windowsOffered (role main, ne isViewMode, > MOBILE_MAX 640, ne isPhoneBar), openInNewWindow · src/windows/window-controls.ts openWindow (BLOCKED_TOAST_MS 10 s, win.retry; MANY_WINDOWS 5, manyWindows), INDICATOR_TEXT_MIN_WIDTH 1280, renderMenu (6 pohledů, thisView, overview jen UI.canOpenResearchOverview), wireTabs (ctrl/meta click, auxclick button 1, contextmenu, Shift+F10 / ContextMenu) · src/windows/view-window-state.ts (přenos stavu, F5 satelitu) · src/windows/sat-header.ts · src/windows/satellite.ts readOnly (live, locked) · src/windows/sat-states.ts (live strip readOnlyLive, goToMain; CONFLICT_TOAST_MS) · src/windows/window-drafts.ts (draftKept) · src/windows/window-research-menu.ts (researchInMain) · src/windows/window-title.ts · index.html html.window-satellite .toolbar skryto · strings.ts win.* · CHANGELOG.cs.md 3.28.0 · spec 079 K1.1–K1.4, K1.7 · prace/1112-app-okna-zaklad, 1112-app-okna-pohledy -->
 
@@ -2115,3 +2119,88 @@ dalšího okna.
 - **Platí od:** aplikace 3.30.0
 
 <!-- zdroj: app:e7d3bb11 src/windows/follow-mode.ts SendMode mark|focus, SENDING table/timeline/map, sendModeKey (sessionStorage okna), getSendModeChoice · src/windows/sat-header.ts followControlParts (FOLLOW_LABEL_MIN_WIDTH 1280, FOLLOW_BOTH_MIN_WIDTH 1100), followSendGroupState (off, no-main, agent), sendModeName = contextMenu.focus malým písmenem, followControlAria · src/windows/satellite.ts sendMode (followSelection && sendModeAvailable), post select intent, seq · app:edaec740 src/windows/window-focus.ts WINDOW_FOCUS_DELAY_MS 200, take (seq), fire (deleted, hidden, followingAgent, focusId), run push/replace, endRun · src/windows/window-selection.ts wireMainSelection (markNotice not-in-view, VIEW_STEP_EVENT, onSendEnded), src/windows/window-start.ts mainFocusDeps (hidden: () => false, drawn family/descendants/fan) · src/ui/window-notice.ts PLAIN_NOTICE_MS 6000 · strings.ts satFollow.*, mainNotice.* · CHANGELOG.cs.md 3.30.0 · dirigent:spec/110 (rozhodnutí 18. 11. 17:35 a 17:45: „Zaměřit“ = nový střed) · app:docs/ZADANI_DEV_vyber-z-okna.md §1–§7 · app:6be873dc src/windows/follow-mode.ts defaultSendMode (table → focus, jinak mark), parseSendMode, setSendMode (ukládá focus i mark) · app:4927ccab src/ui/table-view/table-ui.ts tableHidesPerson (filtr, hledání, seznam; ne pinOutside, tempShown, sources), src/windows/window-start.ts mainFocusDeps hidden, src/windows/window-focus.ts { kind: 'hidden' }, strings.ts mainNotice (skrytá osoba), e2e/windows-send-focus.spec.ts -->
+
+<a id="A6.8.5"></a>
+### A6.8.5 Zapamatovaná okna
+
+Další okno ([A6.8](#A6.8)), okno Přehledu výzkumu ([S4.1.6](S4-research-from-the-app.md#S4.1.6)) i okno sekce
+Přehledu ([S4.1.12](S4-research-from-the-app.md#S4.1.12)) si aplikace na požádání zapamatuje pro strom. Zapamatované
+okno se po spuštění aplikace a po přepnutí na ten strom vrátí na své místo. Samo se nic neukládá.
+
+- **Zapamatovat:** ⧉ v hlavičce okna (**Nabídka okna**) nabízí **Otevřít další okno** (v okně pohledu)
+  a **Pamatovat si toto okno**. Uloží se druh okna (pohled, Přehled výzkumu, sekce), místo, velikost a obrazovka
+  ([A6.8.6](#A6.8.6)), pro strom, který okno ukazuje. Obsah okna (osoba, přiblížení, filtry Tabulky) se neukládá:
+  okno ho dostane z hlavního okna jako po ⧉ ([A6.8](#A6.8)). Oznámení „Okno zapamatováno“.
+- **Znovu a zapomenout:** zapamatované okno má v nabídce **Pamatovat si toto okno znovu** (uloží, jak okno stojí teď)
+  a **Zapomenout toto okno** („Okno zapomenuto“). Posun nebo změna velikosti po zapamatování se neukládá.
+- **Jedno na druh:** pro strom je zapamatované nejvýš jedno okno každého pohledu, jedno okno Přehledu a jedno okno
+  každé sekce; nové zapamatování téhož druhu nahradí staré.
+- **Otevření na místě:** okno zapamatovaného druhu se otevře na zapamatovaném místě, ať se otevře jakkoli (⧉,
+  Ctrl+klik, nabídka dalšího okna), celé na obrazovce. Když už jedno takové okno běží, další stojí o 30 px níž
+  a vpravo.
+- **Po spuštění a po přepnutí stromu:** aplikace počká 2 s, až se ozvou okna, která běží, a vrátí zapamatovaná okna
+  stromu, která chybějí:
+  - když prohlížeč stránce povoluje vyskakovací okna, otevře je všechna sama;
+  - jinak ukáže lištu „Zapamatovaná okna: Tabulka, Mapa“ (nejvýš tři názvy, pak „+ N“) s **Obnovit okna (N)**. Na
+    jedno klepnutí otevře prohlížeč jen jedno okno; lišta pak nabízí **Obnovit další okno (zbývá N)** s poznámkou
+    „Prohlížeč otevře na jedno klepnutí jen jedno okno. Všechna najednou je otevře, když má tato stránka povolená
+    vyskakovací okna (ikona vedle adresy).“;
+  - lišta zmizí po × (**Skrýt nabídku obnovení**), Esc, po otevření okna jinou cestou a po 60 s. Nabízí se jednou za
+    běh aplikace a strom;
+  - okna Přehledu a sekcí se vrátí jen u stromu, který Přehled výzkumu otevřít může (strom z výzkumu).
+- **Přehled přinese své sekce:** otevřený Přehled výzkumu (v hlavním okně i v okně) otevře i zapamatované sekce, které
+  neběží, kolik klepnutí dovolí; zbytek nabídne lišta.
+- **Okno zavřené zvlášť:** zapamatované okno zavřené, zatímco hlavní okno běží dál, se vrátilo do hlavního okna: po
+  dalším spuštění se neobnoví a lišta ho nepočítá. Místo, velikost a obrazovka zůstanou; ⧉ ho otevře na jeho místě
+  a od té chvíle se zase obnovuje. Okno zavřené s hlavním oknem (zavření, obnovení stránky, ukončení prohlížeče)
+  a obnovení samotného okna se nepočítají: po spuštění se okno vrátí.
+- **Rozložení oken:** nabídka ⧉ hlavního okna má u stromu se zapamatovanými okny pod **Otevřená okna** skupinu
+  **Rozložení oken**: výčet („Tabulka, Mapa · 2 okna“), **Obnovit okna (N)** (když některé chybí; otevře je v klepnutí
+  jako lišta) a **Zapomenout rozložení**. To zapomene všechna zapamatovaná okna stromu; oznámení „Rozložení oken
+  zapomenuto“ s **Vrátit**.
+- **Hranice:**
+  - rozložení patří ke stromu: jiný strom má své, nebo žádné. Drží se v tomto prohlížeči na tomto počítači, nejvýš
+    pro 20 stromů (odejde strom zapsaný nejdávněji); nic nejde do stromu ani do výzkumu;
+  - bez hlavního okna se okno zapamatovat nedá: položky jsou zašedlé s důvodem „Bez hlavního okna se okno zapamatovat
+    nedá.“;
+  - telefon, tablet, okno užší než 640 px a exportovaná aplikace (soubor HTML) okna nenabízejí ([A6.8](#A6.8)),
+    a tedy ani rozložení.
+- **Ovládání:** aplikace: ⧉ v hlavičce dalšího okna, okna Přehledu a okna sekce → **Pamatovat si toto okno**,
+  **Pamatovat si toto okno znovu**, **Zapomenout toto okno**; ⧉ hlavního okna → **Rozložení oken** → **Obnovit okna
+  (N)**, **Zapomenout rozložení**; lišta **Obnovit okna (N)** po spuštění.
+- **Platí od:** aplikace 3.35.0
+
+<!-- zdroj: app:d2281cb1 (3.35.0, commity dd4e6dfd, 5aa47a33) src/windows/window-layout.ts (LAYOUT_KEY localStorage, MAX_LAYOUT_TREES 20, LAYOUT_LIST_NAMES 3, layoutKey druh/sekce, rememberWindow nahradí, inMain, missingWindows, forgetLayout/restoreLayout) · src/windows/window-menu.ts windowMenuItems (another, remember, again, forget; rememberNoMain) · src/windows/window-restore.ts (RESTORE_WAIT_MS 2000, RESTORE_OFFER_MS 60 000, offered jednou za běh a strom, první okno bez klepnutí, continueRun, openSections, otherOpened, canOverview) · src/windows/window-registry.ts placeOf (zapamatované místo, +30 px u dalšího téhož druhu), IN_MAIN_DELAY_MS 1500, markInMain/clearInMain, leave (pagehide) · src/windows/window-controls.ts layoutSection (layoutGroup, layoutSummary, restoreWindows, forgetLayout, layoutForgotten s undo), restore.start po spuštění a změně stromu, onResearchOverviewOpened · src/main.ts overviewWindowMenuButton (isDesktopSystem) · src/ui/research-overview-ui.ts windowMenu v hlavičce okna a sekce · strings.ts win.rememberWindow, rememberAgain, forgetWindow, windowRemembered, windowForgotten, rememberNoMain, windowMenu, openAnother, restoreWindows, restoreNext, restoreLead, restoreMore, restoreOnePerClick, restoreHide, layoutGroup, layoutSummary, forgetLayout, layoutForgotten · e2e/windows-layout.spec.ts · CHANGELOG.cs.md 3.35.0 „Okna“ · dirigent:spec/162 (Otevřené 2. 12.: ručně „Pamatovat si toto okno“; Rozhodnutí: vrácené okno) · prace/1202-app-162-okna, 1202-app-162-monitor -->
+
+<a id="A6.8.6"></a>
+### A6.8.6 Zapamatované okno na jiné obrazovce
+
+Obrazovku zapamatovaného okna aplikace zná jen s oprávněním prohlížeče ke správě oken. Sama o ně nikdy nežádá: jen
+po klepnutí a větě „Prohlížeč se teď zeptá na oprávnění ke správě oken. Aplikace ho potřebuje jen k umístění okna na
+druhou obrazovku.“ s **Pokračovat** a **Zrušit**. **Pokračovat** položí otázku prohlížeče, povolení dává člověk.
+
+| Stav | Kam se okno otevře |
+|---|---|
+| zapamatované na obrazovce hlavního okna | tam, celé na ní |
+| na jiné obrazovce, oprávnění povolené | na té obrazovce (podle jejího názvu, jinak podle místa), celé na ní |
+| ta obrazovka není připojená | na obrazovce hlavního okna; po obnovení „Druhá obrazovka není připojená: 1 okno se otevřelo na této.“ |
+| na jiné obrazovce, oprávnění ještě nezvolené | nejdřív věta s **Pokračovat** a **Zrušit**; po povolení na své obrazovce, po **Zrušit** na obrazovce hlavního okna |
+| oprávnění odmítnuté | na obrazovce hlavního okna s větou, kde se povoluje (níž) |
+| prohlížeč bez správy oken (Firefox, Safari) | na obrazovce hlavního okna, bez věty |
+
+- **Pamatovat si toto okno** v okně mimo hlavní obrazovku se při nezvoleném oprávnění zeptá stejně. Po povolení se
+  uloží i obrazovka; po **Zrušit** se okno uloží bez ní. Při odmítnutém oprávnění: „Okno zapamatováno bez obrazovky:
+  bez oprávnění ke správě oken se otevře na hlavní. Povolit ho lze přes ikonu vedle adresy › Nastavení webu.“
+- **⧉ u okna z jiné obrazovky** s odmítnutým oprávněním: „Bez oprávnění ke správě oken se okno otevřelo na této
+  obrazovce. Povolit ho lze přes ikonu vedle adresy › Nastavení webu.“ Když prohlížeč po své otázce okno už neotevře
+  (klepnutí mezitím vypršelo): „Prohlížeč po své otázce okno neotevřel: otevře ho další klepnutí.“ s **Otevřít okno**.
+- **Obnovení po spuštění:** okno z jiné obrazovky s nezvoleným oprávněním neotevře aplikace bez klepnutí; lišta ho
+  nabídne a klepnutí ukáže větu před otázkou. S odmítnutým oprávněním řekne lišta jednou „Oprávnění ke správě oken je
+  odmítnuté. Povolit ho lze přes ikonu vedle adresy › Nastavení webu.“, nebo po obnovení „Bez oprávnění ke správě
+  oken se 1 okno z druhé obrazovky otevřelo na této.“ s větou, kde se správa oken povoluje.
+- **Hranice:** hlavní okno se nezapamatuje; jeho velikost a místo aplikace nemění.
+- **Ovládání:** prohlížeč: ikona vedle adresy › **Nastavení webu** › správa oken; aplikace: **Pokračovat**,
+  **Zrušit**, **Otevřít okno**.
+- **Platí od:** aplikace 3.35.0
+
+<!-- zdroj: app:d2281cb1 src/windows/window-screens.ts placeRemembered (here, other, missing, ask, denied, silent: bez API), findScreen podle label, clampToScreen, rememberScreenStep, offPrimaryScreen, currentScreenOf (jen granted) · src/windows/window-screen-ask.ts askScreenFirst (screenPermission, continue, cancel; SCREEN_ASK_MS 60 s), openWithScreenAsk (screenDeniedOne, screenOpenClick, openWindowNow; SCREEN_SAY_MS 10 s) · src/windows/window-restore.ts placeOf, showAsk, finish (screenMissing, screenNotAllowed + screenAllowHow), showBar (screenDenied místo restoreOnePerClick) · src/windows/window-menu.ts rememberDeps (rememberedNoScreen) · strings.ts win.screenPermission, continue, screenDenied, screenMissing, screenNotAllowed, screenAllowHow, screenDeniedOne, rememberedNoScreen, screenOpenClick, openWindowNow · e2e/windows-layout.spec.ts (dva podvržené monitory) · dirigent:spec/162 Omezení prohlížeče, Rozhodnutí 2. 12. (monitor) · prace/1202-app-162-monitor -->

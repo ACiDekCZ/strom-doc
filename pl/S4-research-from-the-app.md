@@ -355,6 +355,9 @@ okno nie rozmawia.
   czyta główne okno ze swojego mostu i wysyła je do okna. Kliknięcie osoby pokaże ją w drzewie w głównym oknie. Okno
   węższe niż 440 px pokazuje Dziennik wąsko jak telefon ([S4.1.9](#S4.1.9)).
 - **Od aplikacji 3.35.0:** w oknie przeglądu można też każdą sekcję otworzyć w osobnym oknie ([S4.1.12](#S4.1.12)).
+  W nagłówku okna przeglądu jest ⧉ z **Zapamiętaj to okno** ([A6.8.5](A6-views.md#A6.8.5)); zapamiętane okno
+  przeglądu po uruchomieniu wraca na swoje miejsce. Przegląd otwarty w oknie głównym lub w oknie otwiera też
+  zapamiętane sekcje.
 - **Obowiązuje od:** aplikacja 3.28.0; 3.30.0: mały panel obok okna tylko z **Trwa praca**
 
 <!-- zdroj: app:4b1373a7 src/windows/overview-window.ts (research-state bez adresy a tokenu mostu, OVERVIEW_ACTION_IDS, OVERVIEW_ACTIONS_TO_MAIN, 6g) · src/windows/overview-main.ts · src/ui/research-overview-ui.ts OVERVIEW_WINDOW_COLS_MIN 1100, WINDOW_LEFT (working, waiting, directions), overviewMode 'window', overviewWindowButton (jen canOpenWindows, ne sheet), canOpenResearchOverview · index.html html.window-overview (bez ⤡, ×, ⧉, Follow in) · src/windows/window-controls.ts renderMenu (overview: focusOverviewWindow / openInNewWindow) · strings.ts win.overviewHead, overviewOffNote, noResearch, noResearchNote, overviewInWindow, mainClosed · CHANGELOG.cs.md 3.28.0 · spec 079 P3 (K3), ZADANI_DEV §6 · prace/1113-app-okna-prehled (8a7575f0..4387a662) · app:3c2fde77 src/ui/overview-window-view.ts readQueuePage přes akci queue-list do hlavního okna (okno most nevolá) · app:3f9a5ca4 overview-window-view.ts treeVerifyNow (extras.verify), verifyStop → verify-stop, showVerifyBulkDialog → verify-bulk; evidenceHighlightNow (extras.highlight), endEvidenceHighlight → highlight-end, startPersonHighlight quiet · src/ui/research-ui.ts lightsGroup, markOverviewLit (is-lit, aria-current; nic při zavřeném hlavním okně) · research-overview-ui.ts lightsGroup direction (show-in-tree v Teď), changed (showChanged) · research-directions-ui.ts lightsGroup direction (dirShow), direction-found (dirFoundPersons) · strings.ts verify.section, bulkRow, stop, live.showInTree, dirShow, showChanged · spec 079 K3 · prace/1113-app-dorovnani-052-okna (2876d570..27f0bafb) · app:7f307c74 src/overview-columns.ts OVERVIEW_WINDOW_COLS_2 1100, OVERVIEW_WINDOW_COLS_3 1600, OVERVIEW_COLS_HYSTERESIS 24, OVERVIEW_SMALL_COLUMN 0.2, OVERVIEW_COLUMN_MAX 660, partitionContiguous, planOverviewColumns · src/ui/overview-columns-ui.ts (souhrn a pruhy nad sloupci, každý sloupec se posouvá sám, nové rozdělení jen při změně sloupců, sbalení, skrytí, přesunu, Načíst další; lepkavá hlava: pole nebo > 8 řádků; fokus, výběr v poli a oddíl na očích při změně šířky) · e2e/windows-overview-columns.spec.ts · CHANGELOG.cs.md 3.28.0 (e540e4b5) · spec 083 U3 · prace/1113-app-hledani-v-prehledu · 3.30.0: app:965e83f8 src/ui/live-panel-working-only.ts livePanelWorkingOnly (okno Přehledu, isDesktop > 1024 px, ne ukončené), livePanelDrawnSections (jen working), livePanelNothingAtWork · src/ui/research-ui.ts (třída working-only, bez štítků waiting a nových změn, bez samoskládání; overviewWindowOpenChanged, placeLivePanel při přechodu 1024 px; openResearchOverview → focusOverviewWindow) · strings.ts live.nothingAtWork · e2e/windows-overview-panel.spec.ts · CHANGELOG.cs.md 3.30.0 „Panel výzkumu vedle okna Přehledu“ · spec 079 U9 (rozhodnutí 27, 16. 11.) · dirigent:test/vysledek-1116-app-079-panel.md · 3.34.0: app:db4f595a src/ui/research-ui.ts overviewWindowOpenChanged → diaryHandover, diaryViewHandover (extras.diary), src/ui/overview-window-view.ts applyDiaryHandover, applyDiaryViewHandover, setDiaryRemote diary-read · e2e/research-diary.spec.ts „⧉ takes the day…“ · app:28b9dd11 (období a filtry do okna), 258353f8 (hledání v celém výzkumu přes hlavní okno), d1bec16e (log-read), 4a0a3d93 (pod 440 px úzký) · src/ui/research-diary-ui.ts diaryViewHandover (view, toggled, allShown, expanded, lineFilter, kinds, place, person) -->
@@ -663,9 +666,9 @@ okno nie rozmawia i niczego nie zapisuje.
   w głównym oknie i w oknie przeglądu, ze śledzeniem i bez niego, na tych samych warunkach co okno przeglądu (komputer,
   okno szersze niż 640 px).
 - **Okno sekcji:** u góry nazwa sekcji z jej liczbą, pod nią „{drzewo} · Przegląd badania · {badanie}”, po prawej
-  podsumowanie i chipy sekcji oraz ?. Bez podsumowania przeglądu, śledzenia i ⋯. Sekcja jest zawsze rozwinięta, także
-  gdy w **Dostosuj panel** ([S4.1.2](#S4.1.2)) jest zwinięta albo ukryta. Pusta sekcja to mówi („W kolejce nic nie
-  ma.”, „Na razie brak sprzeczności, hipotez i domów.”).
+  podsumowanie i chipy sekcji, ⧉ (**Zapamiętaj to okno**, [A6.8.5](A6-views.md#A6.8.5)) oraz ?. Bez podsumowania
+  przeglądu, śledzenia i ⋯. Sekcja jest zawsze rozwinięta, także gdy w **Dostosuj panel** ([S4.1.2](#S4.1.2)) jest
+  zwinięta albo ukryta. Pusta sekcja to mówi („W kolejce nic nie ma.”, „Na razie brak sprzeczności, hipotez i domów.”).
 - **Działania i dane:** jak w oknie przeglądu: **Dziennik** przy otwarciu zabiera dzień i widok, kolejne dni, strony
   **Kolejki** i wyszukiwanie czyta główne okno ze swojego mostu.
 - **Na miejscu sekcji** w przeglądzie (w głównym oknie i w oknie przeglądu) zostaje wiersz „{sekcja} jest w osobnym
@@ -675,6 +678,8 @@ okno nie rozmawia i niczego nie zapisuje.
 - **Zamknięcie okna** przywraca sekcję na jej miejsce w przeglądzie (na chwilę się podświetli) z jej stanem.
 - **Rozmiar i miejsce:** 480 × 800 px obok okna, z którego je otwarto, każde kolejne przesunięte o 32 px; albo miejsce,
   gdzie okno tej samej sekcji na tym urządzeniu ostatnio stało przy zamknięciu, gdy leży w całości na ekranie.
+  Zapamiętane okno sekcji ([A6.8.5](A6-views.md#A6.8.5)) otwiera się na zapamiętanym miejscu i wraca z Przeglądem
+  badania i po uruchomieniu.
 - **Główne okno:** odświeżenie (F5) i zamknięcie działają jak przy oknie przeglądu: po odświeżeniu okna sekcji
   zostają i znów dostają stan; po zamknięciu pokazują ostatni stan z **Otwórz Strom** ([A6.8.2](A6-views.md#A6.8.2)).
   Okno, które przeglądarka zablokowała, aplikacja zgłasza z **Spróbuj ponownie**.

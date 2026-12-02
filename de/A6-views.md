@@ -2334,6 +2334,10 @@ schicken ihm ihre Änderungen und bekommen von ihm den Stammbaum.
   der Streifen des Fensters sagt, wie das Fenster folgt, statt „Nur lesen · das Hauptfenster verfolgt die Forschung“
   ([S4.1.7](S4-research-from-the-app.md#S4.1.7)). Die Tabelle in einem Fenster zeigt die Forschung wie im
   Hauptfenster ([A6.7.18](#A6.7.18)).
+- **Ab App 3.35.0:** ⧉ im Kopf des Fensters öffnet ein Menü mit **Weiteres Fenster öffnen** und **Dieses Fenster
+  merken**; bei einem Stammbaum mit gemerkten Fenstern hat das Menü ⧉ des Hauptfensters unter **Geöffnete Fenster**
+  die Gruppe **Fensteranordnung** ([A6.8.5](#A6.8.5)). Ein Fenster einer gemerkten Art öffnet sich an seinem Platz,
+  auch auf einem anderen Bildschirm ([A6.8.6](#A6.8.6)).
 
 <!-- zdroj: app:4b1373a7 src/windows/window-open.ts isDesktopSystem, windowsOffered (role main, ne isViewMode, > MOBILE_MAX 640, ne isPhoneBar), openInNewWindow · src/windows/window-controls.ts openWindow (BLOCKED_TOAST_MS 10 s, win.retry; MANY_WINDOWS 5, manyWindows), INDICATOR_TEXT_MIN_WIDTH 1280, renderMenu (6 pohledů, thisView, overview jen UI.canOpenResearchOverview), wireTabs (ctrl/meta click, auxclick button 1, contextmenu, Shift+F10 / ContextMenu) · src/windows/view-window-state.ts (přenos stavu, F5 satelitu) · src/windows/sat-header.ts · src/windows/satellite.ts readOnly (live, locked) · src/windows/sat-states.ts (live strip readOnlyLive, goToMain; CONFLICT_TOAST_MS) · src/windows/window-drafts.ts (draftKept) · src/windows/window-research-menu.ts (researchInMain) · src/windows/window-title.ts · index.html html.window-satellite .toolbar skryto · strings.ts win.* · CHANGELOG.cs.md 3.28.0 · spec 079 K1.1–K1.4, K1.7 · prace/1112-app-okna-zaklad, 1112-app-okna-pohledy -->
 
@@ -2472,3 +2476,103 @@ markiert oder wird zu seiner Mitte. Das bestimmt die Gruppe **Hauptfenster** im 
 - **Gilt seit:** App 3.30.0
 
 <!-- zdroj: app:e7d3bb11 src/windows/follow-mode.ts SendMode mark|focus, SENDING table/timeline/map, sendModeKey (sessionStorage okna), getSendModeChoice · src/windows/sat-header.ts followControlParts (FOLLOW_LABEL_MIN_WIDTH 1280, FOLLOW_BOTH_MIN_WIDTH 1100), followSendGroupState (off, no-main, agent), sendModeName = contextMenu.focus malým písmenem, followControlAria · src/windows/satellite.ts sendMode (followSelection && sendModeAvailable), post select intent, seq · app:edaec740 src/windows/window-focus.ts WINDOW_FOCUS_DELAY_MS 200, take (seq), fire (deleted, hidden, followingAgent, focusId), run push/replace, endRun · src/windows/window-selection.ts wireMainSelection (markNotice not-in-view, VIEW_STEP_EVENT, onSendEnded), src/windows/window-start.ts mainFocusDeps (hidden: () => false, drawn family/descendants/fan) · src/ui/window-notice.ts PLAIN_NOTICE_MS 6000 · strings.ts satFollow.*, mainNotice.* · CHANGELOG.cs.md 3.30.0 · dirigent:spec/110 (rozhodnutí 18. 11. 17:35 a 17:45: „Zaměřit“ = nový střed) · app:docs/ZADANI_DEV_vyber-z-okna.md §1–§7 · app:6be873dc src/windows/follow-mode.ts defaultSendMode (table → focus, jinak mark), parseSendMode, setSendMode (ukládá focus i mark) · app:4927ccab src/ui/table-view/table-ui.ts tableHidesPerson (filtr, hledání, seznam; ne pinOutside, tempShown, sources), src/windows/window-start.ts mainFocusDeps hidden, src/windows/window-focus.ts { kind: 'hidden' }, strings.ts mainNotice (skrytá osoba), e2e/windows-send-focus.spec.ts -->
+
+<a id="A6.8.5"></a>
+### A6.8.5 Gemerkte Fenster
+
+Ein weiteres Fenster ([A6.8](#A6.8)), das Fenster der Forschungsübersicht
+([S4.1.6](S4-research-from-the-app.md#S4.1.6)) und das Fenster eines Abschnitts
+([S4.1.12](S4-research-from-the-app.md#S4.1.12)) merkt sich die App auf Wunsch für den Stammbaum. Ein gemerktes
+Fenster kehrt nach dem Start der App und nach dem Wechsel zu diesem Stammbaum an seinen Platz zurück. Von selbst wird
+nichts gespeichert.
+
+- **Merken:** ⧉ im Kopf des Fensters (**Fenstermenü**) bietet **Weiteres Fenster öffnen** (im Fenster einer Ansicht)
+  und **Dieses Fenster merken**. Gespeichert werden die Art des Fensters (eine Ansicht, die Forschungsübersicht, ein
+  Abschnitt), Platz, Größe und Bildschirm ([A6.8.6](#A6.8.6)), für den Stammbaum, den das Fenster zeigt. Der Inhalt des
+  Fensters (Person, Zoom, Filter der Tabelle) wird nicht gespeichert: das Fenster bekommt ihn vom Hauptfenster wie nach
+  ⧉ ([A6.8](#A6.8)). Meldung „Fenster gemerkt“.
+- **Erneut und vergessen:** ein gemerktes Fenster hat im Menü **Dieses Fenster erneut merken** (speichert, wie das
+  Fenster jetzt steht) und **Dieses Fenster vergessen** („Fenster vergessen“). Ein Verschieben oder eine Änderung der
+  Größe nach dem Merken wird nicht gespeichert.
+- **Eins je Art:** für einen Stammbaum ist höchstens ein Fenster jeder Ansicht, ein Fenster der Übersicht und ein
+  Fenster jedes Abschnitts gemerkt; erneutes Merken derselben Art ersetzt das alte.
+- **Öffnen an seinem Platz:** ein Fenster einer gemerkten Art öffnet sich am gemerkten Platz, wie auch immer es
+  geöffnet wird (⧉, Strg+Klick, Menü eines weiteren Fensters), ganz auf dem Bildschirm. Läuft schon ein solches
+  Fenster, steht das nächste 30 px tiefer und weiter rechts.
+- **Nach dem Start und nach dem Wechsel des Stammbaums:** die App wartet 2 s, bis sich die laufenden Fenster melden,
+  und bringt die gemerkten Fenster des Stammbaums zurück, die fehlen:
+  - erlaubt der Browser der Seite Pop-ups, öffnet sie alle selbst;
+  - sonst zeigt sie die Leiste „Gemerkte Fenster: Tabelle, Karte“ (höchstens drei Namen, dann „+ N“) mit **Fenster
+    wiederherstellen (N)**. Pro Klick öffnet der Browser nur ein Fenster; die Leiste bietet dann **Nächstes Fenster
+    wiederherstellen (noch N)** mit dem Hinweis „Der Browser öffnet pro Klick nur ein Fenster. Alle auf einmal öffnet
+    er, wenn Pop-ups für diese Seite erlaubt sind (Symbol neben der Adresse).“;
+  - die Leiste verschwindet nach × (**Wiederherstellungsangebot ausblenden**), Esc, nach dem Öffnen eines Fensters auf
+    anderem Weg und nach 60 s. Sie wird einmal je Lauf der App und Stammbaum angeboten;
+  - die Fenster der Übersicht und der Abschnitte kehren nur bei einem Stammbaum zurück, der die Forschungsübersicht
+    öffnen kann (ein Stammbaum aus einer Forschung).
+- **Die Übersicht bringt ihre Abschnitte:** die geöffnete Forschungsübersicht (im Hauptfenster wie im Fenster) öffnet
+  auch die gemerkten Abschnitte, die nicht laufen, so viele der Klick erlaubt; den Rest bietet die Leiste an.
+- **Ein einzeln geschlossenes Fenster:** ein gemerktes Fenster, das geschlossen wird, während das Hauptfenster weiter
+  läuft, ist ins Hauptfenster zurückgekehrt: nach dem nächsten Start wird es nicht wiederhergestellt, und die Leiste
+  zählt es nicht. Platz, Größe und Bildschirm bleiben; ⧉ öffnet es an seinem Platz, und von da an wird es wieder
+  wiederhergestellt. Ein mit dem Hauptfenster geschlossenes Fenster (Schließen, Neuladen der Seite, Beenden des
+  Browsers) und das Neuladen des Fensters selbst zählen nicht: nach dem Start kehrt das Fenster zurück.
+- **Fensteranordnung:** bei einem Stammbaum mit gemerkten Fenstern hat das Menü ⧉ des Hauptfensters unter **Geöffnete
+  Fenster** die Gruppe **Fensteranordnung**: eine Aufzählung („Tabelle, Karte · 2 Fenster“), **Fenster
+  wiederherstellen (N)** (wenn welche fehlen; öffnet sie im Klick wie die Leiste) und **Anordnung vergessen**. Das
+  vergisst alle gemerkten Fenster des Stammbaums; Meldung „Fensteranordnung vergessen“ mit **Rückgängig**.
+- **Grenzen:**
+  - die Anordnung gehört zum Stammbaum: ein anderer Stammbaum hat seine eigene oder keine. Sie wird in diesem Browser
+    auf diesem Computer gehalten, für höchstens 20 Stammbäume (es geht der am längsten nicht geschriebene); nichts
+    geht in den Stammbaum oder in die Forschung;
+  - ohne Hauptfenster lässt sich ein Fenster nicht merken: die Einträge sind ausgegraut mit dem Grund „Ohne
+    Hauptfenster lässt sich das Fenster nicht merken.“;
+  - Telefon, Tablet, ein Fenster schmaler als 640 px und die exportierte App (HTML-Datei) bieten keine Fenster an
+    ([A6.8](#A6.8)), also auch keine Anordnung.
+- **Bedienung:** App: ⧉ im Kopf eines weiteren Fensters, des Fensters der Übersicht und des Fensters eines
+  Abschnitts → **Dieses Fenster merken**, **Dieses Fenster erneut merken**, **Dieses Fenster vergessen**; ⧉ des
+  Hauptfensters → **Fensteranordnung** → **Fenster wiederherstellen (N)**, **Anordnung vergessen**; die Leiste
+  **Fenster wiederherstellen (N)** nach dem Start.
+- **Gilt seit:** App 3.35.0
+
+<!-- zdroj: app:d2281cb1 (3.35.0, commity dd4e6dfd, 5aa47a33) src/windows/window-layout.ts (LAYOUT_KEY localStorage, MAX_LAYOUT_TREES 20, LAYOUT_LIST_NAMES 3, layoutKey druh/sekce, rememberWindow nahradí, inMain, missingWindows, forgetLayout/restoreLayout) · src/windows/window-menu.ts windowMenuItems (another, remember, again, forget; rememberNoMain) · src/windows/window-restore.ts (RESTORE_WAIT_MS 2000, RESTORE_OFFER_MS 60 000, offered jednou za běh a strom, první okno bez klepnutí, continueRun, openSections, otherOpened, canOverview) · src/windows/window-registry.ts placeOf (zapamatované místo, +30 px u dalšího téhož druhu), IN_MAIN_DELAY_MS 1500, markInMain/clearInMain, leave (pagehide) · src/windows/window-controls.ts layoutSection (layoutGroup, layoutSummary, restoreWindows, forgetLayout, layoutForgotten s undo), restore.start po spuštění a změně stromu, onResearchOverviewOpened · src/main.ts overviewWindowMenuButton (isDesktopSystem) · src/ui/research-overview-ui.ts windowMenu v hlavičce okna a sekce · strings.ts win.rememberWindow, rememberAgain, forgetWindow, windowRemembered, windowForgotten, rememberNoMain, windowMenu, openAnother, restoreWindows, restoreNext, restoreLead, restoreMore, restoreOnePerClick, restoreHide, layoutGroup, layoutSummary, forgetLayout, layoutForgotten · e2e/windows-layout.spec.ts · CHANGELOG.cs.md 3.35.0 „Okna“ · dirigent:spec/162 (Otevřené 2. 12.: ručně „Pamatovat si toto okno“; Rozhodnutí: vrácené okno) · prace/1202-app-162-okna, 1202-app-162-monitor -->
+
+<a id="A6.8.6"></a>
+### A6.8.6 Ein gemerktes Fenster auf einem anderen Bildschirm
+
+Den Bildschirm eines gemerkten Fensters kennt die App nur mit der Berechtigung des Browsers zur Fensterverwaltung.
+Selbst fragt sie nie danach: nur nach einem Klick und dem Satz „Der Browser fragt jetzt nach der Berechtigung zur
+Fensterverwaltung. Die App braucht sie nur, um Fenster auf dem zweiten Bildschirm zu platzieren.“ mit **Weiter** und
+**Abbrechen**. **Weiter** stellt die Frage des Browsers; die Erlaubnis gibt der Mensch.
+
+| Zustand | Wo sich das Fenster öffnet |
+|---|---|
+| gemerkt auf dem Bildschirm des Hauptfensters | dort, ganz darauf |
+| auf einem anderen Bildschirm, Berechtigung erlaubt | auf diesem Bildschirm (nach seinem Namen, sonst nach dem Platz), ganz darauf |
+| dieser Bildschirm nicht angeschlossen | auf dem Bildschirm des Hauptfensters; nach der Wiederherstellung „Der zweite Bildschirm ist nicht angeschlossen: 1 Fenster wurde auf diesem geöffnet.“ |
+| auf einem anderen Bildschirm, Berechtigung noch nicht gewählt | zuerst der Satz mit **Weiter** und **Abbrechen**; erlaubt auf seinem Bildschirm, nach **Abbrechen** auf dem Bildschirm des Hauptfensters |
+| Berechtigung abgelehnt | auf dem Bildschirm des Hauptfensters mit einem Satz, wo sie erlaubt wird (unten) |
+| Browser ohne Fensterverwaltung (Firefox, Safari) | auf dem Bildschirm des Hauptfensters, ohne Satz |
+
+- **Dieses Fenster merken** in einem Fenster außerhalb des Hauptbildschirms fragt bei nicht gewählter Berechtigung
+  ebenso. Erlaubt, wird auch der Bildschirm gespeichert; nach **Abbrechen** wird das Fenster ohne ihn gespeichert. Bei
+  abgelehnter Berechtigung: „Fenster ohne Bildschirm gemerkt: Ohne Berechtigung zur Fensterverwaltung öffnet es sich
+  auf dem Hauptbildschirm. Die Fensterverwaltung lässt sich über das Symbol neben der Adresse › Website-Einstellungen
+  erlauben.“
+- **⧉ bei einem Fenster von einem anderen Bildschirm** mit abgelehnter Berechtigung: „Ohne Berechtigung zur
+  Fensterverwaltung wurde das Fenster auf diesem Bildschirm geöffnet. Die Fensterverwaltung lässt sich über das Symbol
+  neben der Adresse › Website-Einstellungen erlauben.“ Öffnet der Browser das Fenster nach seiner Frage nicht mehr (der
+  Klick ist inzwischen abgelaufen): „Der Browser hat das Fenster nach seiner Frage nicht geöffnet: Ein weiterer Klick
+  öffnet es.“ mit **Fenster öffnen**.
+- **Wiederherstellung nach dem Start:** ein Fenster von einem anderen Bildschirm öffnet die App bei nicht gewählter
+  Berechtigung nicht ohne Klick; die Leiste bietet es an, und der Klick zeigt den Satz vor der Frage. Bei abgelehnter
+  Berechtigung sagt die Leiste einmal „Die Berechtigung zur Fensterverwaltung wurde abgelehnt. Erlauben lässt sie sich
+  über das Symbol neben der Adresse › Website-Einstellungen.“, oder nach der Wiederherstellung „Ohne Berechtigung zur
+  Fensterverwaltung wurde 1 Fenster vom zweiten Bildschirm auf diesem geöffnet.“ mit dem Satz, wo sich die
+  Fensterverwaltung erlauben lässt.
+- **Grenzen:** das Hauptfenster wird nicht gemerkt; seine Größe und seinen Platz ändert die App nicht.
+- **Bedienung:** Browser: Symbol neben der Adresse › **Website-Einstellungen** › Fensterverwaltung; App: **Weiter**,
+  **Abbrechen**, **Fenster öffnen**.
+- **Gilt seit:** App 3.35.0
+
+<!-- zdroj: app:d2281cb1 src/windows/window-screens.ts placeRemembered (here, other, missing, ask, denied, silent: bez API), findScreen podle label, clampToScreen, rememberScreenStep, offPrimaryScreen, currentScreenOf (jen granted) · src/windows/window-screen-ask.ts askScreenFirst (screenPermission, continue, cancel; SCREEN_ASK_MS 60 s), openWithScreenAsk (screenDeniedOne, screenOpenClick, openWindowNow; SCREEN_SAY_MS 10 s) · src/windows/window-restore.ts placeOf, showAsk, finish (screenMissing, screenNotAllowed + screenAllowHow), showBar (screenDenied místo restoreOnePerClick) · src/windows/window-menu.ts rememberDeps (rememberedNoScreen) · strings.ts win.screenPermission, continue, screenDenied, screenMissing, screenNotAllowed, screenAllowHow, screenDeniedOne, rememberedNoScreen, screenOpenClick, openWindowNow · e2e/windows-layout.spec.ts (dva podvržené monitory) · dirigent:spec/162 Omezení prohlížeče, Rozhodnutí 2. 12. (monitor) · prace/1202-app-162-monitor -->

@@ -2125,6 +2125,10 @@ i dostają od niego drzewo.
   mówi, jak okno śledzi, zamiast „Tylko do odczytu · okno główne śledzi badanie”
   ([S4.1.7](S4-research-from-the-app.md#S4.1.7)). Tabela w oknie pokazuje badanie jak w oknie głównym
   ([A6.7.18](#A6.7.18)).
+- **Od aplikacji 3.35.0:** ⧉ w nagłówku okna otwiera menu z **Otwórz kolejne okno** i **Zapamiętaj to okno**; przy
+  drzewie z zapamiętanymi oknami menu ⧉ okna głównego ma pod **Otwarte okna** grupę **Układ okien**
+  ([A6.8.5](#A6.8.5)). Okno zapamiętanego rodzaju otwiera się na swoim miejscu, także na innym ekranie
+  ([A6.8.6](#A6.8.6)).
 
 <!-- zdroj: app:4b1373a7 src/windows/window-open.ts isDesktopSystem, windowsOffered (role main, ne isViewMode, > MOBILE_MAX 640, ne isPhoneBar), openInNewWindow · src/windows/window-controls.ts openWindow (BLOCKED_TOAST_MS 10 s, win.retry; MANY_WINDOWS 5, manyWindows), INDICATOR_TEXT_MIN_WIDTH 1280, renderMenu (6 pohledů, thisView, overview jen UI.canOpenResearchOverview), wireTabs (ctrl/meta click, auxclick button 1, contextmenu, Shift+F10 / ContextMenu) · src/windows/view-window-state.ts (přenos stavu, F5 satelitu) · src/windows/sat-header.ts · src/windows/satellite.ts readOnly (live, locked) · src/windows/sat-states.ts (live strip readOnlyLive, goToMain; CONFLICT_TOAST_MS) · src/windows/window-drafts.ts (draftKept) · src/windows/window-research-menu.ts (researchInMain) · src/windows/window-title.ts · index.html html.window-satellite .toolbar skryto · strings.ts win.* · CHANGELOG.cs.md 3.28.0 · spec 079 K1.1–K1.4, K1.7 · prace/1112-app-okna-zaklad, 1112-app-okna-pohledy -->
 
@@ -2257,3 +2261,92 @@ w nagłówku kolejnego okna.
 - **Obowiązuje od:** aplikacja 3.30.0
 
 <!-- zdroj: app:e7d3bb11 src/windows/follow-mode.ts SendMode mark|focus, SENDING table/timeline/map, sendModeKey (sessionStorage okna), getSendModeChoice · src/windows/sat-header.ts followControlParts (FOLLOW_LABEL_MIN_WIDTH 1280, FOLLOW_BOTH_MIN_WIDTH 1100), followSendGroupState (off, no-main, agent), sendModeName = contextMenu.focus malým písmenem, followControlAria · src/windows/satellite.ts sendMode (followSelection && sendModeAvailable), post select intent, seq · app:edaec740 src/windows/window-focus.ts WINDOW_FOCUS_DELAY_MS 200, take (seq), fire (deleted, hidden, followingAgent, focusId), run push/replace, endRun · src/windows/window-selection.ts wireMainSelection (markNotice not-in-view, VIEW_STEP_EVENT, onSendEnded), src/windows/window-start.ts mainFocusDeps (hidden: () => false, drawn family/descendants/fan) · src/ui/window-notice.ts PLAIN_NOTICE_MS 6000 · strings.ts satFollow.*, mainNotice.* · CHANGELOG.cs.md 3.30.0 · dirigent:spec/110 (rozhodnutí 18. 11. 17:35 a 17:45: „Zaměřit“ = nový střed) · app:docs/ZADANI_DEV_vyber-z-okna.md §1–§7 · app:6be873dc src/windows/follow-mode.ts defaultSendMode (table → focus, jinak mark), parseSendMode, setSendMode (ukládá focus i mark) · app:4927ccab src/ui/table-view/table-ui.ts tableHidesPerson (filtr, hledání, seznam; ne pinOutside, tempShown, sources), src/windows/window-start.ts mainFocusDeps hidden, src/windows/window-focus.ts { kind: 'hidden' }, strings.ts mainNotice (skrytá osoba), e2e/windows-send-focus.spec.ts -->
+
+<a id="A6.8.5"></a>
+### A6.8.5 Zapamiętane okna
+
+Kolejne okno ([A6.8](#A6.8)), okno Przeglądu badania ([S4.1.6](S4-research-from-the-app.md#S4.1.6)) i okno sekcji
+przeglądu ([S4.1.12](S4-research-from-the-app.md#S4.1.12)) aplikacja zapamiętuje na życzenie dla drzewa. Zapamiętane
+okno wraca na swoje miejsce po uruchomieniu aplikacji i po przełączeniu na to drzewo. Samo nic się nie zapisuje.
+
+- **Zapamiętać:** ⧉ w nagłówku okna (**Menu okna**) oferuje **Otwórz kolejne okno** (w oknie widoku)
+  i **Zapamiętaj to okno**. Zapisuje się rodzaj okna (widok, Przegląd badania, sekcja), miejsce, rozmiar i ekran
+  ([A6.8.6](#A6.8.6)), dla drzewa, które okno pokazuje. Treść okna (osoba, przybliżenie, filtry Tabeli) się nie
+  zapisuje: okno dostaje ją z okna głównego jak po ⧉ ([A6.8](#A6.8)). Powiadomienie „Okno zapamiętane”.
+- **Ponownie i zapomnieć:** zapamiętane okno ma w menu **Zapamiętaj to okno ponownie** (zapisuje, jak okno stoi teraz)
+  i **Zapomnij to okno** („Okno zapomniane”). Przesunięcie ani zmiana rozmiaru po zapamiętaniu się nie zapisuje.
+- **Jedno na rodzaj:** dla drzewa zapamiętane jest najwyżej jedno okno każdego widoku, jedno okno przeglądu i jedno
+  okno każdej sekcji; ponowne zapamiętanie tego samego rodzaju zastępuje stare.
+- **Otwarcie na swoim miejscu:** okno zapamiętanego rodzaju otwiera się na zapamiętanym miejscu, jakkolwiek się je
+  otworzy (⧉, Ctrl+klik, menu kolejnego okna), w całości na ekranie. Gdy jedno takie okno już działa, następne stoi
+  30 px niżej i w prawo.
+- **Po uruchomieniu i po przełączeniu drzewa:** aplikacja czeka 2 s, aż odezwą się działające okna, i przywraca
+  brakujące zapamiętane okna drzewa:
+  - gdy przeglądarka zezwala stronie na wyskakujące okna, otwiera je wszystkie sama;
+  - w przeciwnym razie pokazuje pasek „Zapamiętane okna: Tabela, Mapa” (najwyżej trzy nazwy, potem „+ N”)
+    z **Przywróć okna (N)**. Na jedno kliknięcie przeglądarka otwiera tylko jedno okno; pasek oferuje wtedy
+    **Przywróć kolejne okno (zostało N)** z uwagą „Przeglądarka otwiera tylko jedno okno na kliknięcie. Wszystkie
+    naraz otworzy, gdy ta strona ma zezwolenie na wyskakujące okna (ikona obok adresu).”;
+  - pasek znika po × (**Ukryj propozycję przywrócenia**), Esc, po otwarciu okna inną drogą i po 60 s. Proponuje się
+    go raz na uruchomienie aplikacji i drzewo;
+  - okna przeglądu i sekcji wracają tylko przy drzewie, które może otworzyć Przegląd badania (drzewo z badania).
+- **Przegląd przynosi swoje sekcje:** otwarty Przegląd badania (w oknie głównym i w oknie) otwiera też zapamiętane
+  sekcje, które nie działają, tyle, ile pozwala kliknięcie; resztę proponuje pasek.
+- **Okno zamknięte osobno:** zapamiętane okno zamknięte, gdy okno główne działa dalej, wróciło do okna głównego: po
+  kolejnym uruchomieniu nie przywraca się go i pasek go nie liczy. Miejsce, rozmiar i ekran zostają; ⧉ otwiera je na
+  jego miejscu i od tej chwili znów się przywraca. Okno zamknięte razem z oknem głównym (zamknięcie, odświeżenie
+  strony, wyjście z przeglądarki) i odświeżenie samego okna się nie liczą: po uruchomieniu okno wraca.
+- **Układ okien:** przy drzewie z zapamiętanymi oknami menu ⧉ okna głównego ma pod **Otwarte okna** grupę **Układ
+  okien**: wyliczenie („Tabela, Mapa · 2 okna”), **Przywróć okna (N)** (gdy któregoś brakuje; otwiera je
+  w kliknięciu jak pasek) i **Zapomnij układ**. To zapomina wszystkie zapamiętane okna drzewa; powiadomienie „Układ
+  okien zapomniany” z **Cofnij**.
+- **Granice:**
+  - układ należy do drzewa: inne drzewo ma swój albo żaden. Trzyma się w tej przeglądarce na tym komputerze, najwyżej
+    dla 20 drzew (odchodzi drzewo zapisane najdawniej); nic nie idzie do drzewa ani do badania;
+  - bez okna głównego okna nie można zapamiętać: pozycje są wyszarzone z powodem „Bez okna głównego nie można
+    zapamiętać okna.”;
+  - telefon, tablet, okno węższe niż 640 px i wyeksportowana aplikacja (plik HTML) nie oferują okien ([A6.8](#A6.8)),
+    a więc i układu.
+- **Obsługa:** aplikacja: ⧉ w nagłówku kolejnego okna, okna przeglądu i okna sekcji → **Zapamiętaj to okno**,
+  **Zapamiętaj to okno ponownie**, **Zapomnij to okno**; ⧉ okna głównego → **Układ okien** → **Przywróć okna (N)**,
+  **Zapomnij układ**; pasek **Przywróć okna (N)** po uruchomieniu.
+- **Obowiązuje od:** aplikacja 3.35.0
+
+<!-- zdroj: app:d2281cb1 (3.35.0, commity dd4e6dfd, 5aa47a33) src/windows/window-layout.ts (LAYOUT_KEY localStorage, MAX_LAYOUT_TREES 20, LAYOUT_LIST_NAMES 3, layoutKey druh/sekce, rememberWindow nahradí, inMain, missingWindows, forgetLayout/restoreLayout) · src/windows/window-menu.ts windowMenuItems (another, remember, again, forget; rememberNoMain) · src/windows/window-restore.ts (RESTORE_WAIT_MS 2000, RESTORE_OFFER_MS 60 000, offered jednou za běh a strom, první okno bez klepnutí, continueRun, openSections, otherOpened, canOverview) · src/windows/window-registry.ts placeOf (zapamatované místo, +30 px u dalšího téhož druhu), IN_MAIN_DELAY_MS 1500, markInMain/clearInMain, leave (pagehide) · src/windows/window-controls.ts layoutSection (layoutGroup, layoutSummary, restoreWindows, forgetLayout, layoutForgotten s undo), restore.start po spuštění a změně stromu, onResearchOverviewOpened · src/main.ts overviewWindowMenuButton (isDesktopSystem) · src/ui/research-overview-ui.ts windowMenu v hlavičce okna a sekce · strings.ts win.rememberWindow, rememberAgain, forgetWindow, windowRemembered, windowForgotten, rememberNoMain, windowMenu, openAnother, restoreWindows, restoreNext, restoreLead, restoreMore, restoreOnePerClick, restoreHide, layoutGroup, layoutSummary, forgetLayout, layoutForgotten · e2e/windows-layout.spec.ts · CHANGELOG.cs.md 3.35.0 „Okna“ · dirigent:spec/162 (Otevřené 2. 12.: ručně „Pamatovat si toto okno“; Rozhodnutí: vrácené okno) · prace/1202-app-162-okna, 1202-app-162-monitor -->
+
+<a id="A6.8.6"></a>
+### A6.8.6 Zapamiętane okno na innym ekranie
+
+Ekran zapamiętanego okna aplikacja zna tylko z uprawnieniem przeglądarki do zarządzania oknami. Sama nigdy o nie nie
+prosi: tylko po kliknięciu i zdaniu „Przeglądarka zapyta teraz o uprawnienie do zarządzania oknami. Aplikacja
+potrzebuje go tylko do umieszczania okien na drugim ekranie.” z **Dalej** i **Anuluj**. **Dalej** zadaje pytanie
+przeglądarki; zgodę daje człowiek.
+
+| Stan | Gdzie otwiera się okno |
+|---|---|
+| zapamiętane na ekranie okna głównego | tam, w całości na nim |
+| na innym ekranie, uprawnienie przyznane | na tym ekranie (po jego nazwie, inaczej po miejscu), w całości na nim |
+| ten ekran niepodłączony | na ekranie okna głównego; po przywróceniu „Drugi ekran nie jest podłączony: 1 okno otwarto na tym.” |
+| na innym ekranie, uprawnienie jeszcze niewybrane | najpierw zdanie z **Dalej** i **Anuluj**; po przyznaniu na swoim ekranie, po **Anuluj** na ekranie okna głównego |
+| uprawnienie odmówione | na ekranie okna głównego ze zdaniem, gdzie się je przyznaje (niżej) |
+| przeglądarka bez zarządzania oknami (Firefox, Safari) | na ekranie okna głównego, bez zdania |
+
+- **Zapamiętaj to okno** w oknie poza głównym ekranem przy niewybranym uprawnieniu pyta tak samo. Po przyznaniu
+  zapisuje się też ekran; po **Anuluj** okno zapisuje się bez niego. Przy odmówionym uprawnieniu: „Okno zapamiętano
+  bez ekranu: bez uprawnienia do zarządzania oknami otworzy się na ekranie głównym. Można je przyznać przez ikonę
+  obok adresu › Ustawienia witryny.”
+- **⧉ przy oknie z innego ekranu** z odmówionym uprawnieniem: „Bez uprawnienia do zarządzania oknami okno otwarto na
+  tym ekranie. Można je przyznać przez ikonę obok adresu › Ustawienia witryny.” Gdy przeglądarka po swoim pytaniu już
+  okna nie otworzy (kliknięcie w międzyczasie wygasło): „Przeglądarka nie otworzyła okna po swoim pytaniu: otworzy je
+  kolejne kliknięcie.” z **Otwórz okno**.
+- **Przywrócenie po uruchomieniu:** okna z innego ekranu przy niewybranym uprawnieniu aplikacja nie otwiera bez
+  kliknięcia; pasek je proponuje, a kliknięcie pokazuje zdanie przed pytaniem. Przy odmówionym uprawnieniu pasek mówi
+  raz „Odmówiono uprawnienia do zarządzania oknami. Można je przyznać przez ikonę obok adresu › Ustawienia witryny.”,
+  albo po przywróceniu „Bez uprawnienia do zarządzania oknami 1 okno z drugiego ekranu otwarto na tym.” ze zdaniem,
+  gdzie włącza się zarządzanie oknami.
+- **Granice:** okna głównego się nie zapamiętuje; jego rozmiaru ani miejsca aplikacja nie zmienia.
+- **Obsługa:** przeglądarka: ikona obok adresu › **Ustawienia witryny** › zarządzanie oknami; aplikacja: **Dalej**,
+  **Anuluj**, **Otwórz okno**.
+- **Obowiązuje od:** aplikacja 3.35.0
+
+<!-- zdroj: app:d2281cb1 src/windows/window-screens.ts placeRemembered (here, other, missing, ask, denied, silent: bez API), findScreen podle label, clampToScreen, rememberScreenStep, offPrimaryScreen, currentScreenOf (jen granted) · src/windows/window-screen-ask.ts askScreenFirst (screenPermission, continue, cancel; SCREEN_ASK_MS 60 s), openWithScreenAsk (screenDeniedOne, screenOpenClick, openWindowNow; SCREEN_SAY_MS 10 s) · src/windows/window-restore.ts placeOf, showAsk, finish (screenMissing, screenNotAllowed + screenAllowHow), showBar (screenDenied místo restoreOnePerClick) · src/windows/window-menu.ts rememberDeps (rememberedNoScreen) · strings.ts win.screenPermission, continue, screenDenied, screenMissing, screenNotAllowed, screenAllowHow, screenDeniedOne, rememberedNoScreen, screenOpenClick, openWindowNow · e2e/windows-layout.spec.ts (dva podvržené monitory) · dirigent:spec/162 Omezení prohlížeče, Rozhodnutí 2. 12. (monitor) · prace/1202-app-162-monitor -->

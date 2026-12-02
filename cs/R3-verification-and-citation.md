@@ -365,7 +365,7 @@ nezávislé čtení. Nad Pravděpodobné jde údaj jen tehdy, když se dvě nez�
   slepé čtení má ([R3.2](#R3.2)).
 - **Kdy ho metodika chce:** před Doložené u údaje na jedné těžké buňce; v úkolu ověření z revize osoby (údaje
   Pravděpodobné, které citují pramen se snímkem: shoda → Doložené, rozdíl → rozpor); u přepisu uživatele
-  ([R3.5.1](#R3.5.1)).
+  ([R3.5.1](#R3.5.1)); u údajů, které četl jen jiný model ([R3.5.3](#R3.5.3)).
 - **Ovládání:** terminál: `strom read M… --blind --crop x,y,w,h --question "…"`; revize osoby: menu **Revize osoby:
   prověřit a doplnit, co o ní víme**, `strom review`.
 - **Platí od:** výzkum 1.0.0; úkol ověření z revize osoby 1.1.0
@@ -423,6 +423,37 @@ U pramene výzkum drží, kdo ho přečetl: výzkum (model sezení, čtenáři d
 - **Platí od:** výzkum 1.29.0, aplikace 3.25.0
 
 <!-- zdroj: research:v1.35.0 src/core/readers.ts (komentář: čtení uživatele jen app.read, Source.reading, POST /sources/confirm, read.user z terminálu; userReading jen pro aktuální transcriptMark) · src/core/readerfix.ts (READERS_SINCE 1.29.0, bulkWrites, how "earlier", undo) · src/commands/fixchecks.ts READERS (paid false) · src/core/confirm.ts confirmCheck (confirm.archive/none/merged/retracted/reader/changed), shrnutí „original … primary may make a fact proven; of anything else at most probable“ · src/commands/sources.ts source confirm (STROM_FOR_APP, ne agent: confirm.app) · src/core/import.ts (status lead) · CHANGELOG.cs.md 1.29.0 · app:v3.30.0 src/source-confirm.ts · CHANGELOG 3.25.0 · vlastní soubor načtený zpět: research:53dba68d test/cli/readers-proven.test.ts „K2b.5 b, c“ (intake a sync starého souboru --for strom: stupně a čtenář beze změny, staré proven bez originálu zůstane probable, proven na originálu zůstane), src/core/import.ts (vlastní záznamy výzkumu podle REFN) · dirigent:spec/022 K2b.5 b -->
+
+<a id="R3.5.3"></a>
+### R3.5.3 Údaje čtené jen jiným modelem: druhé čtení
+
+Údaj, jehož záznamy četl jen jiný model, než kterým výzkum čte skeny teď, jde přečíst znovu tímto modelem. Výzkum
+to jen nabídne; úkoly vzniknou až revizí osoby, kterou spustí člověk nebo agent na jeho slovo.
+
+- **Který údaj se počítá:** Doložený nebo Pravděpodobný, který cituje aspoň jeden pramen se snímkem, a každý takový
+  pramen četly jen jiné modely: ne uživatel, ne model, kterým se čte teď (`model.vision`), ani čtenář bez známého
+  modelu (u něj není známo, že to byl jiný model). Počítají se vlastní údaje osob i údaje manželství (pod prvním
+  partnerem páru).
+- **Hlášení v přehledu:** přehled `strom` má řádek **druhé čtení**, kterým agent člověku jednou, jednou větou nabídne
+  revizi: počet údajů, modely, které je četly, model teď, prvních 5 údajů („E0012, E0040 +3“) a přesný příkaz
+  `strom review P… P… --reread` (nejvýš 8 osob v jedné revizi, další po ní). Rozhodne člověk. V Archivu Stromu
+  řádek není. `strom --json` má `reread` s `facts`, `models`, `model`, `ids` (nejvýš 20 údajů), `people` a `command`.
+- **Co revize navrhne:** `strom review P… --reread` přidá k revizi osoby úkol na osobu „Přečíst znovu modelem …, o co
+  se opírají údaje osoby …“. Úkol je hotový, když agent zápis každého údaje přečte naslepo tímto modelem
+  (`strom read M… --blind`, [R3.5](#R3.5)): shoda → poznámka u údaje; rozdíl → rozpor s oběma čteními
+  ([R5](R5-conflicts.md)). Údaj na jednom čtení jde nejdřív do úkolu ověření; po hotovém nebo zahozeném ověření ho
+  revize nabídne i k druhému čtení.
+- **Kdy hlášení zmizí:** hlášení i revize počítají stejně. Údaj, který už vzal úkol druhého čtení téhož modelu
+  (v jakémkoli stavu), nepočítají. Hotový úkol započte prameny svých údajů jako čtené tím modelem, takže zmizí
+  i jiné údaje na týchž pramenech. Úkol si pamatuje svůj model; u úkolu ze starší verze se model najde v jeho textu.
+  Když se později čte jiným modelem, nabídne se čtení znovu.
+- **Ovládání:** terminál: `strom review P… --reread` (`--model <model>` místo `model.vision`), `strom review P…
+  --reread --dry-run`; model pro skeny `strom config set model.vision <model>`.
+- **Platí od:** výzkum 1.1.0 (`strom review --reread`, hlášení v přehledu); 1.40.0: hlášení jmenuje údaje a příkaz,
+  počítá totéž co revize (i manželství) a zmizí po převzetí druhým čtením; hotový úkol započte prameny jako čtené
+  tím modelem
+
+<!-- zdroj: research:96392930 src/core/review.ts readByOtherModels, REREAD_SAID 20, rereadsTaken (hotový úkol → zdroje čtené modelem), restsOnOthers (proven|probable, zdroj s media, readByOthers bez neznámého modelu), proposals reread (verified: ověření CLOSED), RereadFact (manželství pod prvním partnerem) · src/commands/meta.ts REREAD_PEOPLE 8, REREAD_LISTED 5, rereadList, Orientation.reread, řádek jen mimo archiv (actsAsArchive) · src/core/model.ts Task.model · assets/lang/cs.json ui.o.reread, ui.o.reread.offer, review.reread.what, review.reread.done · `strom help review` (--reread, --model) · CHANGELOG.cs.md 1.40.0 · research:745496f0 (K065) · dirigent:prace/1202-vyzkum-k065-druhe-cteni › Výsledek -->
 
 <a id="R3.6"></a>
 ## R3.6 Negativní hledání

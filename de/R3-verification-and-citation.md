@@ -420,7 +420,8 @@ unabhängige Lesungen übereinstimmen.
   **prüft nicht**, dass eine belegte Angabe eine blinde Lesung hat ([R3.2](#R3.2)).
 - **Wann die Methodik sie verlangt:** vor Belegt bei einer Angabe auf einer schwierigen Zelle; in der Prüfaufgabe aus
   der Durchsicht einer Person (Angaben Wahrscheinlich, die eine Quelle mit Bild zitieren: Übereinstimmung → Belegt,
-  Unterschied → Widerspruch); bei einer Abschrift des Benutzers ([R3.5.1](#R3.5.1)).
+  Unterschied → Widerspruch); bei einer Abschrift des Benutzers ([R3.5.1](#R3.5.1)); bei Angaben, die nur ein anderes
+  Modell gelesen hat ([R3.5.3](#R3.5.3)).
 - **Bedienung:** Terminal: `strom read M… --blind --crop x,y,w,h --question "…"`; Durchsicht einer Person: Menü
   **Eine Person durchsehen: prüfen und ergänzen, was über sie bekannt ist**, `strom review`.
 - **Gilt seit:** Forschung 1.0.0; Prüfaufgabe aus der Durchsicht einer Person 1.1.0
@@ -488,6 +489,42 @@ der Benutzer gelesen hat, bietet die Forschung nicht erneut zum Lesen an.
 - **Gilt seit:** Forschung 1.29.0, App 3.25.0
 
 <!-- zdroj: research:v1.35.0 src/core/readers.ts (komentář: čtení uživatele jen app.read, Source.reading, POST /sources/confirm, read.user z terminálu; userReading jen pro aktuální transcriptMark) · src/core/readerfix.ts (READERS_SINCE 1.29.0, bulkWrites, how "earlier", undo) · src/commands/fixchecks.ts READERS (paid false) · src/core/confirm.ts confirmCheck (confirm.archive/none/merged/retracted/reader/changed), shrnutí „original … primary may make a fact proven; of anything else at most probable“ · src/commands/sources.ts source confirm (STROM_FOR_APP, ne agent: confirm.app) · src/core/import.ts (status lead) · CHANGELOG.cs.md 1.29.0 · app:v3.30.0 src/source-confirm.ts · CHANGELOG 3.25.0 · vlastní soubor načtený zpět: research:53dba68d test/cli/readers-proven.test.ts „K2b.5 b, c“ (intake a sync starého souboru --for strom: stupně a čtenář beze změny, staré proven bez originálu zůstane probable, proven na originálu zůstane), src/core/import.ts (vlastní záznamy výzkumu podle REFN) · dirigent:spec/022 K2b.5 b -->
+
+<a id="R3.5.3"></a>
+### R3.5.3 Angaben, die nur ein anderes Modell gelesen hat: zweite Lesung
+
+Eine Angabe, deren Einträge nur ein anderes Modell gelesen hat als das, mit dem die Forschung Scans jetzt liest, lässt
+sich mit diesem Modell erneut lesen. Die Forschung bietet es nur an; Aufgaben entstehen erst durch die Durchsicht
+einer Person, die ein Mensch startet oder ein Agent auf sein Wort.
+
+- **Welche Angabe zählt:** Belegt oder Wahrscheinlich, die mindestens eine Quelle mit Bild zitiert, und jede solche
+  Quelle haben nur andere Modelle gelesen: nicht der Benutzer, nicht das Modell, mit dem jetzt gelesen wird
+  (`model.vision`), und kein Leser ohne bekanntes Modell (bei ihm ist nicht bekannt, dass es ein anderes Modell war).
+  Es zählen die eigenen Angaben von Personen und die Angaben von Ehen (beim ersten Partner des Paares).
+- **Hinweis in der Übersicht:** die Übersicht `strom` hat die Zeile **zweite Lesung**, mit der der Agent dem Menschen
+  einmal, in einem Satz, die Durchsicht anbietet: die Zahl der Angaben, die Modelle, die sie gelesen haben, das Modell
+  jetzt, die ersten 5 Angaben („E0012, E0040 +3“) und den genauen Befehl `strom review P… P… --reread` (höchstens
+  8 Personen in einer Durchsicht, die übrigen danach). Der Mensch entscheidet. Im Strom-Archiv gibt es die Zeile
+  nicht. `strom --json` hat `reread` mit `facts`, `models`, `model`, `ids` (höchstens 20 Angaben), `people`
+  und `command`.
+- **Was die Durchsicht vorschlägt:** `strom review P… --reread` fügt der Durchsicht einer Person eine Aufgabe je
+  Person hinzu: erneut mit dem Modell lesen, worauf sich die Angaben der Person stützen. Die Aufgabe ist erledigt,
+  wenn der Agent den Eintrag jeder Angabe blind mit diesem Modell gelesen hat (`strom read M… --blind`,
+  [R3.5](#R3.5)): Übereinstimmung → Notiz bei der Angabe; Unterschied → Widerspruch mit beiden Lesungen
+  ([R5](R5-conflicts.md)). Eine Angabe auf einer Lesung geht zuerst in eine Prüfaufgabe; nach erledigter oder
+  verworfener Prüfung bietet die Durchsicht sie auch zur zweiten Lesung an.
+- **Wann der Hinweis verschwindet:** Hinweis und Durchsicht zählen gleich. Eine Angabe, die schon eine Aufgabe der
+  zweiten Lesung desselben Modells übernommen hat (in jedem Zustand), zählt nicht. Eine erledigte Aufgabe rechnet die
+  Quellen ihrer Angaben als von diesem Modell gelesen, sodass auch andere Angaben auf denselben Quellen verschwinden.
+  Die Aufgabe merkt sich ihr Modell; bei einer Aufgabe aus einer älteren Version wird das Modell in ihrem Text
+  gefunden. Wird später mit einem anderen Modell gelesen, wird das Lesen erneut angeboten.
+- **Bedienung:** Terminal: `strom review P… --reread` (`--model <Modell>` statt `model.vision`), `strom review P…
+  --reread --dry-run`; das Modell für Scans `strom config set model.vision <Modell>`.
+- **Gilt seit:** Forschung 1.1.0 (`strom review --reread`, Hinweis in der Übersicht); 1.40.0: der Hinweis nennt die
+  Angaben und den Befehl, zählt dasselbe wie die Durchsicht (auch Ehen) und verschwindet nach der Übernahme durch eine
+  zweite Lesung; eine erledigte Aufgabe rechnet die Quellen als von diesem Modell gelesen
+
+<!-- zdroj: research:96392930 src/core/review.ts readByOtherModels, REREAD_SAID 20, rereadsTaken (hotový úkol → zdroje čtené modelem), restsOnOthers (proven|probable, zdroj s media, readByOthers bez neznámého modelu), proposals reread (verified: ověření CLOSED), RereadFact (manželství pod prvním partnerem) · src/commands/meta.ts REREAD_PEOPLE 8, REREAD_LISTED 5, rereadList, Orientation.reread, řádek jen mimo archiv (actsAsArchive) · src/core/model.ts Task.model · assets/lang/cs.json ui.o.reread, ui.o.reread.offer, review.reread.what, review.reread.done · `strom help review` (--reread, --model) · CHANGELOG.cs.md 1.40.0 · research:745496f0 (K065) · dirigent:prace/1202-vyzkum-k065-druhe-cteni › Výsledek -->
 
 <a id="R3.6"></a>
 ## R3.6 Negative Suche

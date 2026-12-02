@@ -391,7 +391,9 @@ das Hauptfenster aus. Mit der Brücke der Forschung spricht das Fenster nicht.
   Fenster. Ein Klick auf eine Person zeigt sie im Stammbaum im Hauptfenster. Ein Fenster schmaler als 440 px zeigt
   das Tagebuch schmal wie ein Telefon ([S4.1.9](#S4.1.9)).
 - **Ab App 3.35.0:** im Fenster der Übersicht lässt sich auch jeder Abschnitt in einem eigenen Fenster öffnen
-  ([S4.1.12](#S4.1.12)).
+  ([S4.1.12](#S4.1.12)). Im Kopf des Fensters der Übersicht ist ⧉ mit **Dieses Fenster merken**
+  ([A6.8.5](A6-views.md#A6.8.5)); ein gemerktes Fenster der Übersicht kehrt nach dem Start an seinen Platz zurück. Die
+  im Hauptfenster oder im Fenster geöffnete Übersicht öffnet auch die gemerkten Abschnitte.
 - **Gilt seit:** App 3.28.0; 3.30.0: das kleine Panel neben dem Fenster nur mit **In Arbeit**
 
 <!-- zdroj: app:4b1373a7 src/windows/overview-window.ts (research-state bez adresy a tokenu mostu, OVERVIEW_ACTION_IDS, OVERVIEW_ACTIONS_TO_MAIN, 6g) · src/windows/overview-main.ts · src/ui/research-overview-ui.ts OVERVIEW_WINDOW_COLS_MIN 1100, WINDOW_LEFT (working, waiting, directions), overviewMode 'window', overviewWindowButton (jen canOpenWindows, ne sheet), canOpenResearchOverview · index.html html.window-overview (bez ⤡, ×, ⧉, Follow in) · src/windows/window-controls.ts renderMenu (overview: focusOverviewWindow / openInNewWindow) · strings.ts win.overviewHead, overviewOffNote, noResearch, noResearchNote, overviewInWindow, mainClosed · CHANGELOG.cs.md 3.28.0 · spec 079 P3 (K3), ZADANI_DEV §6 · prace/1113-app-okna-prehled (8a7575f0..4387a662) · app:3c2fde77 src/ui/overview-window-view.ts readQueuePage přes akci queue-list do hlavního okna (okno most nevolá) · app:3f9a5ca4 overview-window-view.ts treeVerifyNow (extras.verify), verifyStop → verify-stop, showVerifyBulkDialog → verify-bulk; evidenceHighlightNow (extras.highlight), endEvidenceHighlight → highlight-end, startPersonHighlight quiet · src/ui/research-ui.ts lightsGroup, markOverviewLit (is-lit, aria-current; nic při zavřeném hlavním okně) · research-overview-ui.ts lightsGroup direction (show-in-tree v Teď), changed (showChanged) · research-directions-ui.ts lightsGroup direction (dirShow), direction-found (dirFoundPersons) · strings.ts verify.section, bulkRow, stop, live.showInTree, dirShow, showChanged · spec 079 K3 · prace/1113-app-dorovnani-052-okna (2876d570..27f0bafb) · app:7f307c74 src/overview-columns.ts OVERVIEW_WINDOW_COLS_2 1100, OVERVIEW_WINDOW_COLS_3 1600, OVERVIEW_COLS_HYSTERESIS 24, OVERVIEW_SMALL_COLUMN 0.2, OVERVIEW_COLUMN_MAX 660, partitionContiguous, planOverviewColumns · src/ui/overview-columns-ui.ts (souhrn a pruhy nad sloupci, každý sloupec se posouvá sám, nové rozdělení jen při změně sloupců, sbalení, skrytí, přesunu, Načíst další; lepkavá hlava: pole nebo > 8 řádků; fokus, výběr v poli a oddíl na očích při změně šířky) · e2e/windows-overview-columns.spec.ts · CHANGELOG.cs.md 3.28.0 (e540e4b5) · spec 083 U3 · prace/1113-app-hledani-v-prehledu · 3.30.0: app:965e83f8 src/ui/live-panel-working-only.ts livePanelWorkingOnly (okno Přehledu, isDesktop > 1024 px, ne ukončené), livePanelDrawnSections (jen working), livePanelNothingAtWork · src/ui/research-ui.ts (třída working-only, bez štítků waiting a nových změn, bez samoskládání; overviewWindowOpenChanged, placeLivePanel při přechodu 1024 px; openResearchOverview → focusOverviewWindow) · strings.ts live.nothingAtWork · e2e/windows-overview-panel.spec.ts · CHANGELOG.cs.md 3.30.0 „Panel výzkumu vedle okna Přehledu“ · spec 079 U9 (rozhodnutí 27, 16. 11.) · dirigent:test/vysledek-1116-app-079-panel.md · 3.34.0: app:db4f595a src/ui/research-ui.ts overviewWindowOpenChanged → diaryHandover, diaryViewHandover (extras.diary), src/ui/overview-window-view.ts applyDiaryHandover, applyDiaryViewHandover, setDiaryRemote diary-read · e2e/research-diary.spec.ts „⧉ takes the day…“ · app:28b9dd11 (období a filtry do okna), 258353f8 (hledání v celém výzkumu přes hlavní okno), d1bec16e (log-read), 4a0a3d93 (pod 440 px úzký) · src/ui/research-diary-ui.ts diaryViewHandover (view, toggled, allShown, expanded, lineFilter, kinds, place, person) -->
@@ -734,7 +736,8 @@ nichts.
   Verfolgen und ohne, unter denselben Bedingungen wie das Fenster der Übersicht (Computer, Fenster breiter als
   640 px).
 - **Das Fenster des Abschnitts:** oben der Name des Abschnitts mit seiner Zahl und darunter „{Stammbaum} ·
-  Forschungsübersicht · {Forschung}“, rechts Zusammenfassung und Chips des Abschnitts und ?. Ohne Zusammenfassung der
+  Forschungsübersicht · {Forschung}“, rechts Zusammenfassung und Chips des Abschnitts, ⧉ (**Dieses Fenster merken**,
+  [A6.8.5](A6-views.md#A6.8.5)) und ?. Ohne Zusammenfassung der
   Übersicht, Verfolgen und ⋯. Der Abschnitt ist immer aufgeklappt, auch wenn er in **Panel anpassen**
   ([S4.1.2](#S4.1.2)) zugeklappt oder verborgen ist. Ein leerer Abschnitt sagt es („In der Warteschlange ist nichts.“,
   „Noch kein Widerspruch, keine Hypothese und kein Haus.“).
@@ -749,7 +752,8 @@ nichts.
   seinem Zustand.
 - **Größe und Platz:** 480 × 800 px neben dem Fenster, aus dem es geöffnet wurde, jedes weitere um 32 px verschoben;
   oder der Platz, an dem das Fenster desselben Abschnitts auf diesem Gerät zuletzt beim Schließen stand, wenn er ganz
-  auf dem Bildschirm liegt.
+  auf dem Bildschirm liegt. Ein gemerktes Fenster eines Abschnitts ([A6.8.5](A6-views.md#A6.8.5)) öffnet sich am
+  gemerkten Platz und kehrt mit der Forschungsübersicht und nach dem Start zurück.
 - **Das Hauptfenster:** Neuladen (F5) und Schließen verhalten sich wie beim Fenster der Übersicht: nach dem Neuladen
   bleiben die Fenster der Abschnitte und bekommen den Stand wieder; nach dem Schließen zeigen sie den letzten Stand mit
   **Strom öffnen** ([A6.8.2](A6-views.md#A6.8.2)). Ein Fenster, das der Browser blockiert hat, meldet die App mit

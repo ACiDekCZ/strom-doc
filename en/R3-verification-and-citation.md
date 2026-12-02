@@ -394,7 +394,7 @@ independent reading. A fact goes above Probable only when two independent readin
   **not check** that a Proven fact has a blind reading ([R3.2](#R3.2)).
 - **When the method wants it:** before Proven for a fact on one hard cell; in a verification task from a person review
   (Probable facts that cite a source with an image: agreement → Proven, difference → conflict); for a user's
-  transcription ([R3.5.1](#R3.5.1)).
+  transcription ([R3.5.1](#R3.5.1)); for facts only another model read ([R3.5.3](#R3.5.3)).
 - **Controls:** terminal: `strom read M… --blind --crop x,y,w,h --question "…"`; a person review: menu **Review one
   person: check and complete what is known of them**, `strom review`.
 - **Since:** research 1.0.0; the verification task from a person review 1.1.0
@@ -459,6 +459,39 @@ research for reading again.
 - **Since:** research 1.29.0, app 3.25.0
 
 <!-- zdroj: research:v1.35.0 src/core/readers.ts (komentář: čtení uživatele jen app.read, Source.reading, POST /sources/confirm, read.user z terminálu; userReading jen pro aktuální transcriptMark) · src/core/readerfix.ts (READERS_SINCE 1.29.0, bulkWrites, how "earlier", undo) · src/commands/fixchecks.ts READERS (paid false) · src/core/confirm.ts confirmCheck (confirm.archive/none/merged/retracted/reader/changed), shrnutí „original … primary may make a fact proven; of anything else at most probable“ · src/commands/sources.ts source confirm (STROM_FOR_APP, ne agent: confirm.app) · src/core/import.ts (status lead) · CHANGELOG.cs.md 1.29.0 · app:v3.30.0 src/source-confirm.ts · CHANGELOG 3.25.0 · vlastní soubor načtený zpět: research:53dba68d test/cli/readers-proven.test.ts „K2b.5 b, c“ (intake a sync starého souboru --for strom: stupně a čtenář beze změny, staré proven bez originálu zůstane probable, proven na originálu zůstane), src/core/import.ts (vlastní záznamy výzkumu podle REFN) · dirigent:spec/022 K2b.5 b -->
+
+<a id="R3.5.3"></a>
+### R3.5.3 Facts read only by another model: a second reading
+
+A fact whose records were read only by another model than the one the research reads scans with now can be read
+again with this model. The research only offers it; tasks come only from a person review that a person runs, or an
+agent at their word.
+
+- **Which fact counts:** Proven or Probable, citing at least one source with an image, and every such source was read
+  only by other models: not by the user, not by the model read with now (`model.vision`), nor by a reader of no known
+  model (it is not known to have been another model). People's own facts and the facts of marriages (under the
+  couple's first partner) count.
+- **The hint in the overview:** the `strom` overview has the row **second reading**, with which the agent offers the
+  person the review once, in one sentence: the number of facts, the models that read them, the model now, the first
+  5 facts ("E0012, E0040 +3") and the exact command `strom review P… P… --reread` (at most 8 people in one review,
+  the rest after it). The person decides. A Strom archive has no such row. `strom --json` has `reread` with `facts`,
+  `models`, `model`, `ids` (at most 20 facts), `people` and `command`.
+- **What the review proposes:** `strom review P… --reread` adds to the person review a task per person "Read again
+  with …, what the facts of … rest on". The task is done when the agent has read the record of each fact blind with
+  this model (`strom read M… --blind`, [R3.5](#R3.5)): agreement → a note at the fact; difference → a conflict with
+  both readings ([R5](R5-conflicts.md)). A fact on one reading goes to a verification task first; once the
+  verification is done or dropped, the review offers it for a second reading too.
+- **When the hint goes:** the hint and the review count the same. A fact already taken up by a task of a second
+  reading of the same model (in any state) is not counted. A done task counts the sources of its facts as read by
+  that model, so other facts on the same sources go too. The task keeps its model; for a task from an older version
+  the model is found in its text. When another model is read with later, the reading is offered again.
+- **Controls:** terminal: `strom review P… --reread` (`--model <model>` instead of `model.vision`), `strom review P…
+  --reread --dry-run`; the model for scans `strom config set model.vision <model>`.
+- **Since:** research 1.1.0 (`strom review --reread`, the hint in the overview); 1.40.0: the hint names the facts and
+  the command, counts the same as the review (marriages too) and goes once a second reading took them up; a done
+  task counts the sources as read by that model
+
+<!-- zdroj: research:96392930 src/core/review.ts readByOtherModels, REREAD_SAID 20, rereadsTaken (hotový úkol → zdroje čtené modelem), restsOnOthers (proven|probable, zdroj s media, readByOthers bez neznámého modelu), proposals reread (verified: ověření CLOSED), RereadFact (manželství pod prvním partnerem) · src/commands/meta.ts REREAD_PEOPLE 8, REREAD_LISTED 5, rereadList, Orientation.reread, řádek jen mimo archiv (actsAsArchive) · src/core/model.ts Task.model · assets/lang/cs.json ui.o.reread, ui.o.reread.offer, review.reread.what, review.reread.done · `strom help review` (--reread, --model) · CHANGELOG.cs.md 1.40.0 · research:745496f0 (K065) · dirigent:prace/1202-vyzkum-k065-druhe-cteni › Výsledek -->
 
 <a id="R3.6"></a>
 ## R3.6 A negative search

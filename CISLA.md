@@ -60,6 +60,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R3.5 | R3-verification-and-citation.md | výzkum 1.0.0 | platí | Slepé druhé čtení | A blind second reading | Blinde zweite Lesung | Ślepy drugi odczyt |
 | R3.5.1 | R3-verification-and-citation.md | výzkum 1.12.0, aplikace 3.9.0 | platí | Přepisy a čtení z aplikace | Transcriptions and readings from the app | Abschriften und Lesungen aus der App | Transkrypcje i odczyty z aplikacji |
 | R3.5.2 | R3-verification-and-citation.md | výzkum 1.29.0, aplikace 3.25.0 | platí | Kdy pramen přečetl uživatel | When the user has read a source | Wann der Benutzer eine Quelle gelesen hat | Kiedy źródło przeczytał użytkownik |
+| R3.5.3 | R3-verification-and-citation.md | výzkum 1.1.0 | platí | Údaje čtené jen jiným modelem: druhé čtení | Facts read only by another model: a second reading | Angaben, die nur ein anderes Modell gelesen hat: zweite Lesung | Dane odczytane tylko przez inny model: drugi odczyt |
 | R3.6 | R3-verification-and-citation.md | výzkum 1.0.0 | platí | Negativní hledání | A negative search | Negative Suche | Negatywne wyszukiwanie |
 | R3.6.1 | R3-verification-and-citation.md | výzkum 1.36.0 | platí | Pokrytí let kolem data odhadnutého z věku | Years covered around a date estimated from an age | Abgedeckte Jahre um ein aus dem Alter geschätztes Datum | Pokrycie lat wokół daty oszacowanej z wieku |
 | R3.7 | R3-verification-and-citation.md | výzkum 1.0.0 | platí | Kdy se agent ptá člověka | When the agent asks a person | Wann der Agent den Menschen fragt | Kiedy agent pyta człowieka |
@@ -415,6 +416,8 @@ nenapsáno) · `neplatí od <verze>`.
 | A6.8.2 | A6-views.md | aplikace 3.28.0 | platí | Když hlavní okno chybí | When the main window is missing | Wenn das Hauptfenster fehlt | Gdy brakuje okna głównego |
 | A6.8.3 | A6-views.md | aplikace 3.28.0 | platí | Druhá karta aplikace | A second tab of the app | Ein zweiter Tab der App | Druga karta aplikacji |
 | A6.8.4 | A6-views.md | aplikace 3.30.0 | platí | Co výběr v dalším okně udělá v hlavním okně | What a choice in another window does in the main window | Was eine Wahl in einem weiteren Fenster im Hauptfenster bewirkt | Co wybór w kolejnym oknie zrobi w oknie głównym |
+| A6.8.5 | A6-views.md | aplikace 3.35.0 | platí | Zapamatovaná okna | Remembered windows | Gemerkte Fenster | Zapamiętane okna |
+| A6.8.6 | A6-views.md | aplikace 3.35.0 | platí | Zapamatované okno na jiné obrazovce | A remembered window on another screen | Ein gemerktes Fenster auf einem anderen Bildschirm | Zapamiętane okno na innym ekranie |
 | A7 | A7-book-pages-and-export.md | aplikace 1.0.0 | platí | Kniha, stránky a export | Book, pages and export | Buch, Seiten und Export | Księga, strony i eksport |
 | A7.1 | A7-book-pages-and-export.md | aplikace 1.2.0 | neplatí od 3.33.0 | Kdo je žijící osoba | Who is a living person | Wer eine lebende Person ist | Kto jest osobą żyjącą |
 | A7.2 | A7-book-pages-and-export.md | aplikace 1.2.0 | neplatí od 3.33.0 | Ochrana žijících | Privacy of living people | Schutz lebender Personen | Ochrona osób żyjących |
