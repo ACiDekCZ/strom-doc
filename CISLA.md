@@ -587,6 +587,7 @@ nenapsáno) · `neplatí od <verze>`.
 | S4.1.9 | S4-research-from-the-app.md | aplikace 3.34.0, výzkum 1.39.0 | platí | Deník výzkumu | Research diary | Forschungstagebuch | Dziennik badań |
 | S4.1.10 | S4-research-from-the-app.md | aplikace 3.34.0, výzkum 1.39.0 | platí | Deník: období a filtry | Diary: period and filters | Tagebuch: Zeitraum und Filter | Dziennik: okres i filtry |
 | S4.1.11 | S4-research-from-the-app.md | aplikace 3.34.0, výzkum 1.39.0 | platí | Deník: hledání a výchozí pohled | Diary: search and default view | Tagebuch: Suche und Standardansicht | Dziennik: wyszukiwanie i widok domyślny |
+| S4.1.12 | S4-research-from-the-app.md | aplikace 3.35.0 | platí | Sekce Přehledu v samostatném okně | A section of the Research overview in a separate window | Ein Abschnitt der Forschungsübersicht in einem eigenen Fenster | Sekcja przeglądu badania w osobnym oknie |
 | S4.2 | S4-research-from-the-app.md | aplikace 3.5.0 | platí | Fronta v aplikaci | The queue in the app | Warteschlange in der App | Kolejka w aplikacji |
 | S4.2.1 | S4-research-from-the-app.md | aplikace 3.28.0 | platí | Hledání ve frontě | Searching the queue | Suche in der Warteschlange | Wyszukiwanie w kolejce |
 | S4.2.2 | S4-research-from-the-app.md | aplikace 3.28.0 | platí | Udělat jako další a Vrátit | Do next and Undo | Als Nächstes erledigen und Rückgängig | Zrób jako następne i Cofnij |

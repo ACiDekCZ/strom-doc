@@ -471,7 +471,11 @@ pointer.
   - **Focus** and **Family on the axis** show the chip "Focused: …" or "Family: …" with × above the axis; the row of
     the focused person stays pinned under the ruler of years;
   - **Larger detail** is a layer over the axis with the portrait and the lineage sign, a house leads to its page,
-    children "4 children ›"; Escape, **← Back to the axis** or × return the axis to the same years and position;
+    children "4 children ›"; Escape, **← Back to the axis** or × return the axis to the same years and position.
+    **Zoom to the life** in the larger detail closes it and returns to the axis zoomed on the person's life, with the
+    panel open and the person's row in view;
+  - the wheel (and touch) over the larger detail and over the panel scrolls their content; neither the tree nor the
+    axis zooms meanwhile. The larger detail has a single vertical scrollbar;
   - a living person in a protected view: "Living person: initials and year only.";
   - Escape or × closes the detail; ↑ and ↓ move to the neighbouring row, Enter or Space opens the detail. A person
     page opened from the detail returns to the axis as it stood.
@@ -492,7 +496,7 @@ pointer.
   years.
 - **Since:** app 3.35.0
 
-<!-- zdroj: app:a85c48b3 src/ui/timeline-detail-ui.ts (detail na ose, panel, oddíly pamatované zařízením, Větší detail, čipy, HOVER_DELAY 300, přišpendlený řádek) · src/ui/timeline-zoom-ui.ts (přiblížení, čára času, piny, výřez, DRAG_PX_MOUSE 6, DRAG_PX_TOUCH 10) · src/timeline.ts TIMELINE_MIN_SPAN 10 · src/ui/export-image-ui.ts Úsek osy (jen při přiblížení, nepamatuje se) · strings.ts timeline.detail.*, timeline.actions.*, timeline.chips.*, timeline.zoom.*, timeline.time.*, print range.* · CHANGELOG.cs.md 3.35.0 „Časová osa: detail osoby přímo na ose“ · dirigent:spec/128 -->
+<!-- zdroj: app:a85c48b3 src/ui/timeline-detail-ui.ts (detail na ose, panel, oddíly pamatované zařízením, Větší detail, čipy, HOVER_DELAY 300, přišpendlený řádek) · src/ui/timeline-zoom-ui.ts (přiblížení, čára času, piny, výřez, DRAG_PX_MOUSE 6, DRAG_PX_TOUCH 10) · src/timeline.ts TIMELINE_MIN_SPAN 10 · src/ui/export-image-ui.ts Úsek osy (jen při přiblížení, nepamatuje se) · strings.ts timeline.detail.*, timeline.actions.*, timeline.chips.*, timeline.zoom.*, timeline.time.*, print range.* · CHANGELOG.cs.md 3.35.0 „Časová osa: detail osoby přímo na ose“ · dirigent:spec/128 · app:e96e1d3d src/zoom.ts STANDALONE_VIEW_SELECTOR (.tld, .tl-hover, .tl-fzoom: kolečko detailu nativně), CSS body.tl-big-on .timeline-container overflow-y hidden, runTimelineDetailAction('life') ve velkém detailu closeTimelineBigDetail + zoomTimelineToLife + revealTimelineRow · e2e/timeline-detail-scroll.spec.ts · spec 128 §4 -->
 
 <a id="A6.4"></a>
 ## A6.4 Fan

@@ -459,7 +459,11 @@ centrum. Lata osi można przybliżać i przesuwać, linia czasu pokazuje rok i w
   - **Ustaw w centrum** i **Rodzina na osi** pokazują nad osią chip „W centrum: …” albo „Rodzina: …” z ×; wiersz
     osoby w centrum zostaje przypięty pod linijką lat;
   - **Większe szczegóły** to warstwa nad osią z portretem i znakiem linii, dom prowadzi na swoją stronę, dzieci
-    „4 dzieci ›”; Escape, **← Wróć do osi** albo × przywracają oś do tych samych lat i przesunięcia;
+    „4 dzieci ›”; Escape, **← Wróć do osi** albo × przywracają oś do tych samych lat i przesunięcia.
+    **Przybliż na życie** w większych szczegółach zamyka je i wraca do osi przybliżonej na życie osoby, z otwartym
+    panelem i jej wierszem w zasięgu wzroku;
+  - kółko (i dotyk) nad większymi szczegółami i nad panelem przewija ich zawartość; ani drzewo, ani oś się przy tym
+    nie przybliżają. Większe szczegóły mają jeden pionowy pasek przewijania;
   - osoba żyjąca w chronionym widoku: „Osoba żyjąca: tylko inicjały i rok.”;
   - Escape albo × zamyka szczegóły; ↑ i ↓ przechodzą na sąsiedni wiersz, Enter albo spacja otwiera szczegóły. Strona
     osoby otwarta ze szczegółów wraca do osi w takim stanie, w jakim była.
@@ -480,7 +484,7 @@ centrum. Lata osi można przybliżać i przesuwać, linia czasu pokazuje rok i w
   lat.
 - **Obowiązuje od:** aplikacja 3.35.0
 
-<!-- zdroj: app:a85c48b3 src/ui/timeline-detail-ui.ts (detail na ose, panel, oddíly pamatované zařízením, Větší detail, čipy, HOVER_DELAY 300, přišpendlený řádek) · src/ui/timeline-zoom-ui.ts (přiblížení, čára času, piny, výřez, DRAG_PX_MOUSE 6, DRAG_PX_TOUCH 10) · src/timeline.ts TIMELINE_MIN_SPAN 10 · src/ui/export-image-ui.ts Úsek osy (jen při přiblížení, nepamatuje se) · strings.ts timeline.detail.*, timeline.actions.*, timeline.chips.*, timeline.zoom.*, timeline.time.*, print range.* · CHANGELOG.cs.md 3.35.0 „Časová osa: detail osoby přímo na ose“ · dirigent:spec/128 -->
+<!-- zdroj: app:a85c48b3 src/ui/timeline-detail-ui.ts (detail na ose, panel, oddíly pamatované zařízením, Větší detail, čipy, HOVER_DELAY 300, přišpendlený řádek) · src/ui/timeline-zoom-ui.ts (přiblížení, čára času, piny, výřez, DRAG_PX_MOUSE 6, DRAG_PX_TOUCH 10) · src/timeline.ts TIMELINE_MIN_SPAN 10 · src/ui/export-image-ui.ts Úsek osy (jen při přiblížení, nepamatuje se) · strings.ts timeline.detail.*, timeline.actions.*, timeline.chips.*, timeline.zoom.*, timeline.time.*, print range.* · CHANGELOG.cs.md 3.35.0 „Časová osa: detail osoby přímo na ose“ · dirigent:spec/128 · app:e96e1d3d src/zoom.ts STANDALONE_VIEW_SELECTOR (.tld, .tl-hover, .tl-fzoom: kolečko detailu nativně), CSS body.tl-big-on .timeline-container overflow-y hidden, runTimelineDetailAction('life') ve velkém detailu closeTimelineBigDetail + zoomTimelineToLife + revealTimelineRow · e2e/timeline-detail-scroll.spec.ts · spec 128 §4 -->
 
 <a id="A6.4"></a>
 ## A6.4 Wachlarz

@@ -334,6 +334,7 @@ výzkumu mu posílá hlavní okno a co se v okně udělá, provede hlavní okno.
   takže ukáže totéž bez nového načtení. Další dny, starší změny i hledání v celém výzkumu čte hlavní okno ze svého
   mostu a pošle je oknu. Klik na osobu ji ukáže ve stromu v hlavním okně. Okno užší než 440 px ukáže Deník úzký
   jako telefon ([S4.1.9](#S4.1.9)).
+- **Od aplikace 3.35.0:** v okně Přehledu jde i každou sekci otevřít v samostatném okně ([S4.1.12](#S4.1.12)).
 - **Platí od:** aplikace 3.28.0; 3.30.0: malý panel vedle okna jen s **Pracuje se**
 
 <!-- zdroj: app:4b1373a7 src/windows/overview-window.ts (research-state bez adresy a tokenu mostu, OVERVIEW_ACTION_IDS, OVERVIEW_ACTIONS_TO_MAIN, 6g) · src/windows/overview-main.ts · src/ui/research-overview-ui.ts OVERVIEW_WINDOW_COLS_MIN 1100, WINDOW_LEFT (working, waiting, directions), overviewMode 'window', overviewWindowButton (jen canOpenWindows, ne sheet), canOpenResearchOverview · index.html html.window-overview (bez ⤡, ×, ⧉, Follow in) · src/windows/window-controls.ts renderMenu (overview: focusOverviewWindow / openInNewWindow) · strings.ts win.overviewHead, overviewOffNote, noResearch, noResearchNote, overviewInWindow, mainClosed · CHANGELOG.cs.md 3.28.0 · spec 079 P3 (K3), ZADANI_DEV §6 · prace/1113-app-okna-prehled (8a7575f0..4387a662) · app:3c2fde77 src/ui/overview-window-view.ts readQueuePage přes akci queue-list do hlavního okna (okno most nevolá) · app:3f9a5ca4 overview-window-view.ts treeVerifyNow (extras.verify), verifyStop → verify-stop, showVerifyBulkDialog → verify-bulk; evidenceHighlightNow (extras.highlight), endEvidenceHighlight → highlight-end, startPersonHighlight quiet · src/ui/research-ui.ts lightsGroup, markOverviewLit (is-lit, aria-current; nic při zavřeném hlavním okně) · research-overview-ui.ts lightsGroup direction (show-in-tree v Teď), changed (showChanged) · research-directions-ui.ts lightsGroup direction (dirShow), direction-found (dirFoundPersons) · strings.ts verify.section, bulkRow, stop, live.showInTree, dirShow, showChanged · spec 079 K3 · prace/1113-app-dorovnani-052-okna (2876d570..27f0bafb) · app:7f307c74 src/overview-columns.ts OVERVIEW_WINDOW_COLS_2 1100, OVERVIEW_WINDOW_COLS_3 1600, OVERVIEW_COLS_HYSTERESIS 24, OVERVIEW_SMALL_COLUMN 0.2, OVERVIEW_COLUMN_MAX 660, partitionContiguous, planOverviewColumns · src/ui/overview-columns-ui.ts (souhrn a pruhy nad sloupci, každý sloupec se posouvá sám, nové rozdělení jen při změně sloupců, sbalení, skrytí, přesunu, Načíst další; lepkavá hlava: pole nebo > 8 řádků; fokus, výběr v poli a oddíl na očích při změně šířky) · e2e/windows-overview-columns.spec.ts · CHANGELOG.cs.md 3.28.0 (e540e4b5) · spec 083 U3 · prace/1113-app-hledani-v-prehledu · 3.30.0: app:965e83f8 src/ui/live-panel-working-only.ts livePanelWorkingOnly (okno Přehledu, isDesktop > 1024 px, ne ukončené), livePanelDrawnSections (jen working), livePanelNothingAtWork · src/ui/research-ui.ts (třída working-only, bez štítků waiting a nových změn, bez samoskládání; overviewWindowOpenChanged, placeLivePanel při přechodu 1024 px; openResearchOverview → focusOverviewWindow) · strings.ts live.nothingAtWork · e2e/windows-overview-panel.spec.ts · CHANGELOG.cs.md 3.30.0 „Panel výzkumu vedle okna Přehledu“ · spec 079 U9 (rozhodnutí 27, 16. 11.) · dirigent:test/vysledek-1116-app-079-panel.md · 3.34.0: app:db4f595a src/ui/research-ui.ts overviewWindowOpenChanged → diaryHandover, diaryViewHandover (extras.diary), src/ui/overview-window-view.ts applyDiaryHandover, applyDiaryViewHandover, setDiaryRemote diary-read · e2e/research-diary.spec.ts „⧉ takes the day…“ · app:28b9dd11 (období a filtry do okna), 258353f8 (hledání v celém výzkumu přes hlavní okno), d1bec16e (log-read), 4a0a3d93 (pod 440 px úzký) · src/ui/research-diary-ui.ts diaryViewHandover (view, toggled, allShown, expanded, lineFilter, kinds, place, person) -->
@@ -603,6 +604,40 @@ Deník jde prohledat v ukázaném období i v celém výzkumu. Pohled, se který
 - **Platí od:** aplikace 3.34.0 (hledání v celém výzkumu s výzkumem 1.39.0)
 
 <!-- zdroj: app:258353f8, e16d0ea5 src/research-diary-search.ts (askWholeSearch, WHOLE_SEARCH_PAUSE_MS 600, wholeQueryOk, diary.search, jinak people.search nejvýš 8, 400 diary.q) · src/ui/research-diary-ui.ts (noteDiarySearch tokenize, diaryHit, markDiaryHits, viewRows → live.sectionSearchFound) · strings.ts live.diary.searchPlaceholder, searchClose, searchNone, searchWhole, searchWholeNames, searchWholeHead, searchWholeNote, searchWholeFound, searchWholeMore, searchWholeNone, searchWholeLoading, searchWholeBad, matchKind, matchOpen · app:4c12716c src/ui/diary-default.ts (APP_DIARY_DEFAULT found/day/bez filtrů, diaryDefault check line/person, setDiaryDefaultForTree), src/ui/live-section-prefs.ts záznam v3 d, resetLiveSections · strings.ts live.diary.setDefault, restoreDefault, defaultIs, defaultShown, defaultSaved, periodLastDays · src/ui/research-diary-ui.ts showToast(defaultSaved, 6000) · e2e/research-diary-search.spec.ts, e2e/research-diary-default.spec.ts · research:c696ed2e src/core/diarysearch.ts DIARY_SEARCH_MAX 50 · CHANGELOG.cs.md 3.34.0 · dirigent:spec/142 §21, §22 · 3.35.0: app:d02fbce4 src/research-diary-search.ts, strings.ts matchKind.house -->
+
+<a id="S4.1.12"></a>
+### S4.1.12 Sekce Přehledu v samostatném okně
+
+Na počítači jde každou sekci Přehledu výzkumu kromě souhrnu nahoře otevřít samostatně v okně, třeba **Deník** nebo
+**Čeká na vyřízení** vedle stromu. Okno sekce jen ukazuje jako okno celého Přehledu ([S4.1.6](#S4.1.6)): stav mu
+posílá hlavní okno a co se v okně udělá, provede hlavní okno. S mostem výzkumu okno nemluví a nic nezapisuje.
+
+- **Kde to jde:** ⧉ **Otevřít v okně** v záhlaví sekce (před ?) a stejná položka v nabídce sekce, u sekcí **Teď**,
+  **Čeká na vyřízení**, **Deník**, **Fronta**, **Linie** a **Co ví výzkum**. V Přehledu v hlavním okně i v okně
+  Přehledu, se sledováním i bez něj, za stejných podmínek jako okno Přehledu (počítač, okno širší než 640 px).
+- **Okno sekce:** nahoře název sekce s jejím počtem a pod ním „{strom} · Přehled výzkumu · {výzkum}“, vpravo shrnutí
+  a čipy sekce a ?. Bez souhrnu Přehledu, sledování a ⋯. Sekce je vždy rozbalená, i když je v **Upravit panel**
+  ([S4.1.2](#S4.1.2)) sbalená nebo skrytá. Prázdná sekce to řekne
+  („Ve frontě nic není.“, „Zatím žádný rozpor, hypotéza ani dům.“).
+- **Akce a data:** jako v okně Přehledu: **Deník** si při otevření odnese den a pohled, další dny a stránky **Fronty**
+  i hledání čte hlavní okno ze svého mostu.
+- **Na místě sekce** v Přehledu (v hlavním okně i v okně Přehledu) zůstane řádek „{sekce} je v samostatném okně · klik
+  ho přenese do popředí“. Sekce, která se mezitím skryje, řádek nemá; okno zůstane.
+- **Jedno okno na sekci:** druhé ⧉ u téže sekce i klik na řádek okno jen přenesou do popředí. Různé sekce můžou být
+  v oknech najednou.
+- **Zavření okna** vrátí sekci na její místo v Přehledu (chvíli se rozsvítí) s jejím stavem.
+- **Velikost a místo:** 480 × 800 px vedle okna, ze kterého se otevřelo, každé další o 32 px posunuté; nebo místo, kde
+  okno téže sekce na tomto zařízení naposledy zavřené stálo, když celé leží na obrazovce.
+- **Hlavní okno:** obnovení (F5) a zavření se chovají jako u okna Přehledu: po obnovení okna sekcí zůstanou a znovu
+  dostanou stav; po zavření ukážou poslední stav s **Otevřít Strom** ([A6.8.2](A6-views.md#A6.8.2)). Okno, které
+  prohlížeč zablokoval, aplikace ohlásí s **Zkusit znovu**.
+- **Hranice:** malý panel výzkumu, telefon a tablet sekce do okna nenabízejí. Souhrn nahoře (stav, posledních 24 h,
+  tento měsíc) do okna nejde. Skrytá sekce se do okna neotevře.
+- **Ovládání:** aplikace: Přehled výzkumu → záhlaví sekce → ⧉ **Otevřít v okně**, nebo nabídka sekce → **Otevřít
+  v okně**; řádek „… je v samostatném okně“.
+- **Platí od:** aplikace 3.35.0
+
+<!-- zdroj: app:90fa00df, 16ce8c3a src/ui/research-overview-ui.ts (windowsHere: ne sheet, ne okno sekce, canOpenWindows; sectionAwayRow, overviewSectionHead, appendEmptySection) · src/ui/live-section-edit-ui.ts (položka Otevřít v okně v nabídce sekce) · src/ui/live-section-edit.ts sectionTitle overview · src/windows/overview-window.ts openSectionWindow, focusSectionWindow, sectionWindowsOpen · src/windows/overview-main.ts sectionWindowKeys, sectionsChanged · src/windows/section-window-place.ts SECTION_WINDOW_SIZE 480 × 800, SECTION_BOUNDS_KEY · strings.ts win.sectionOpen, sectionAway, sectionWindowTitle, sectionHeadSub, live.queueEmptyWindow, knowsEmptyWindow · e2e/windows-section.spec.ts · CHANGELOG.cs.md 3.35.0 „Přehled výzkumu“ · dirigent:spec/161 K1.1–K1.8, P2 · prace/1202-app-161-sekce-okno -->
 
 <a id="S4.2"></a>
 ## S4.2 Fronta v aplikaci

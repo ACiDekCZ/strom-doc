@@ -478,8 +478,9 @@ przeglądarką archiwum przybliżoną albo w pełnej rozdzielczości.
     dwa razy, a zadanie wraca do kolejki;
   - bez `--again` zapisanie zarejestrowanego skanu zostaje odrzucone, a komunikat proponuje `--again`. Brief przy
     słabych skanach archiwum, do którego chodzi przeglądarka agenta, proponuje `--again` zamiast prośby do człowieka.
-- **Granice:** tylko cały skan, nie jego wycinek.
-- **Obsługa:** terminal (agent): `strom media save T… --image <numer> --recordset B… --at <adres> --again`.
+- **Granice:** `--again` zapisuje tylko cały skan; sam zapis ze skanu zapisuje od badania 1.40.0 `--crop` (niżej).
+- **Obsługa:** terminal (agent): `strom media save T… --image <numer> --recordset B… --at <adres> --again`; od badania
+  1.40.0 także `… --crop x,y,w,h` i `strom task wait T… --images B…:<numery> --again`.
 - **Obowiązuje od:** badanie 1.33.0
 - **Od badania 1.37.0:** `strom media add --inbox --waiting` przejmuje kopię zapisaną z `--again` od razu: ten
   sam skan, ostrzejszy, idzie obok jako kopia (obrazem jest ta z największą liczbą pikseli), inny skan staje się
@@ -523,7 +524,34 @@ przeglądarką archiwum przybliżoną albo w pełnej rozdzielczości.
   Człowieka pyta tylko wtedy, gdy tego nie rozpozna, nigdy przez oczekiwanie zadania. Brief wymienia takie pliki przy
   księdze. Zadanie, które na nie czeka (rodzaj **inne**), można zwrócić agentowi
   ([R6.7.3](R6-awaiting-action.md#R6.7.3)).
+- **Od badań 1.40.0 (wpis ostrzej):**
+  - `strom media save … --crop x,y,w,h` zapisuje tylko wpis: przeglądarka agenta przybliża przeglądarkę archiwum na to
+    miejsce i zapisuje je tak ostro, jak ma je archiwum (najwyżej 2 400 px na dłuższym boku). Od razu zostaje
+    zarejestrowane jako część skanu; nic nie jest odkładane ani potwierdzane. Miejsce podaje się w ułamkach
+    zarejestrowanego skanu lub w jego pikselach, tak jak przyjmuje je `strom media view --crop`, i jest to najwyżej
+    ćwierć strony, więc archiwum jest proszone tylko o kafelki tego miejsca, nigdy o całą stronę w pełnej
+    rozdzielczości. Wpis na obu stronach rozkładówki: jedna część na każdą stronę;
+  - cały skan zapisany przez przeglądarkę kończy się na 2 000 px na dłuższym boku. Przy słabym skanie archiwum, do
+    którego chodzi przeglądarka agenta, brief i `strom media view` proponują więc `--crop`, a agent prosi osobę o
+    ostrzejszy skan dopiero wtedy, gdy jego przeglądarka nie dała rady (sprawdzenie, czy to człowiek, archiwum to
+    zatrzymało, przeglądarka nie dała ostrzejszej części). Do tego czasu `strom task wait --images` dla takich skanów
+    jest odrzucane z poleceniem, którego użyć zamiast niego ([R6.2](R6-awaiting-action.md#R6.2));
+  - `strom task wait --images` dla skanów już zarejestrowanych czeka na ich ostrzejszą kopię: liczą się jako
+    brakujące, dopóki nie przyjdzie nowa kopia lub część, a zadanie nigdy nie wygląda na skończone, gdy nic nie
+    przyszło. W zakresie zarejestrowanym tylko częściowo zarejestrowane skany liczą się jako zapisane; `--again` czeka
+    na ostrzejszą kopię także ich;
+  - nowa kopia takiego skanu jest przyjmowana bez decyzji, skądkolwiek przyjdzie: z folderu zadania w skrzynce,
+    z aplikacji Strom (bez pytania o zastąpienie, nic nie jest wycofywane) lub z przeglądarki agenta. Przybliżona część
+    zostaje zarejestrowana jako część skanu, inny plik jako kopia obok niego (skanem jest najostrzejszy). Ten sam plik
+    jeszcze raz niczego nie rejestruje i zwraca zadanie agentowi z uwagą, że nic ostrzejszego nie przyszło;
+  - zadania, które czekały tak przed 1.40.0, zostają raz poprawione, gdy badania otworzy się nową wersją: zadanie
+    czekające na skany zarejestrowane w całości, zanim zaczęło czekać, czeka teraz na ich ostrzejszą kopię; zadanie,
+    którego skany przyszły w międzyczasie, nie budząc go, wraca do kolejki. Własne wpisy osoby zostają bez zmian.
+    Dzieje się to przy pierwszym uruchomieniu nowego strom albo uruchomieniu mostu: gdy jest co poprawić, badanie
+    najpierw dostaje kopię zapasową, każde zadanie jest zapisane własną operacją, a wszystko jednym commitem. Gdy nie
+    ma czego poprawić, nic się nie zapisuje.
 
+<!-- zdroj: research:1.40.0 (69a93ee1, bf01cfbb) src/commands/media.ts media save --crop (CROP_MAX_AREA 0.25, VIEWER_PART_PX 2400, SaveRecord.part), takeFiles againWanted (partOf / kopie vedle, bez .other-than), takeNumbered (again: bez waiting.image-exists, nic nestaženo), wakeWaiting same · src/commands/tasks.ts task wait sharperAsked (awaits.again, --again), refuseSharperWait (task.wait-sharper-own) · src/core/views.ts SHARPER_SCAN · src/brief/brief.ts saveAgainFor · src/core/sharperwaitfix.ts (jednou: první start stromu, start mostu; backupTreeOnce napřed, značka sharper-waits-1 ve strom.json, jeden commit) · src/core/browser.ts VIEWER_WHOLE_PX 2000, VIEWER_PART_PX 2400, CROP_MAX_AREA 0.25 · strom help media save, task wait (--again) · CHANGELOG.cs.md 1.40.0 „Snímky příliš slabé ke čtení“ · karta dirigent:prace/1202-vyzkum-ostrejsi-snimek -->
 <!-- zdroj: research:e8ab80d0, 6978b6f9 src/commands/media.ts media renumber (renumbersOf: M…=n, B…:n=n, media.renumber.arg; renumberClash: scanLikeness same → kopie, media.renumber.other-scan; renumberLeft, renumberLeftLine; putMany op media.renumber; Media.renumbered from/to/at/reason; fetched, calibration jen ve výpisu; undo řádek; --reason povinný reason.missing; --url/--page jen s jedním), media show (řádek renumbered), media retract (popis a hint: cites --move-to, jinak renumber a --media-remove) · assets/lang/cs.json ui.help.cmd.media.renumber, log.media.renumber · strom help media renumber · CHANGELOG.cs.md 1.38.0 (5651cc28) -->
 <!-- zdroj: research:6651b60b src/commands/media.ts media save --again, againPending, settleAgain · src/core/media.ts findImage (nejvíc pixelů, ne část) · src/core/browser.ts SaveRecord.again · strom help media save (--again) · dirigent:prace/1114-vyzkum-z-hlidani-2/vysledek-sub1.md (A2, otevřené: výřez ne; citace na M… zůstávají) · CHANGELOG.cs.md 1.33.0 · 1.37.0: research:66ef4451 (--again převzato hned, bez media aside --take) · a2fe388d src/core/media.ts rankCopies (jméno snímku obrazovky, poměr stran > 15 %), src/commands/media.ts media cites --move-to (výřez jen u téhož skenu, jinak příkazy) · d93be067 (PNG vedle JPEG; savedProperly: stahovač nebo jméno strom-…) · 0c7ed4d3 · strom help media cites · CHANGELOG.cs.md 1.37.0· 1.39.0: research:165dd211 src/commands/media.ts asideLine, asideOtherWay („Yours to decide — the user's only when you cannot tell (never a strom task wait for it)“), media aside (help), resolveTarget (soubor odložený pro media view) · src/brief/brief.ts asideBookLine · src/core/retry.ts retryOf (aside, retry.aside) · CHANGELOG.cs.md 1.39.0 (o odložené ostřejší kopii rozhodne sám) -->
 
@@ -772,8 +800,20 @@ nich folder. Zadanie wraca do kolejki samo, gdy w badaniu są wszystkie jego ska
     nigdy wcześniej. Skan na granicy dwóch roczników liczy się raz;
   - pliki nazwane numerem skanu są brane jak dotąd; nic nie jest przenumerowywane. Stan, menu i dziennik mostu mówią,
     kiedy folder zostanie przejęty i co zostało w folderze (czas lokalny).
+- **Od badania 1.40.0 (numer skanu w długiej nazwie):**
+  - liczba, która na swoim miejscu jest taka sama we wszystkich nazwach folderu z tyloma samymi liczbami (sygnatura,
+    numer inwentarza, lata księgi), nigdy nie jest numerem skanu;
+  - ostatnia liczba nazwy, gdy jako jedyna jest uzupełniona zerami do co najmniej trzech cyfr (`…_1801_0041.jpg`),
+    jest numerem skanu, nawet gdy w nazwie jest jeszcze inna oczekiwana liczba:
+    `fond_sign_52_inv_902_1801_Lhota_0041.jpg` zadania czekającego na skany 41–86 to skan 41, a `…_0090.jpg`
+    skan 90, nigdy sygnatura 52. Dotyczy to też pojedynczego pliku;
+  - kolejność: jedyna liczba w nazwie; jedyna, która zostaje bez liczb takich samych w całym folderze; taki licznik na
+    końcu; liczba, która zmienia się między plikami; jedyna oczekiwana liczba; jedyny licznik uzupełniony zerami;
+    ostatnia liczba przed rozszerzeniem (nie rok, gdy oczekiwane skany nie są znane);
+  - pliki, które wcześniej zostały w folderze, są brane przy następnym przejęciu. Skan przejęty wcześniej pod złym
+    numerem nie jest sam przenumerowywany; poprawia go `strom media renumber` ([R9.5.1](#R9.5.1)).
 
-<!-- zdroj: research:src/commands/tasks.ts:1041 task wait (--images, folder) · src/core/media.ts:117 inboxFolderFor · src/core/inboxwait.ts:25 SETTLE_MS · src/core/inboxwatch.ts:1-8 (30 s) · src/commands/media.ts:141-180 wakeWaiting · src/core/live.ts waiting/<T> answer, PUT /media (X-Strom-Task, X-Strom-Image, 409 waiting.image-same) · src/commands/media.ts:403-478 (same sha under its number → 200 same: true, added []; another number/book → 409 waiting.image-same) · src/core/waiting.ts actionsOf, archiveGroup · src/core/waitkind.ts waitGroupOf (repo: before archive:, host:) · assets/method/waiting.md "Images saved by hand" (the one exception, 7bd55fa1) · assets/method/reading.md · src/commands/guide.ts rule 7 · src/agents/files.ts:80-95 · CHANGELOG.cs.md 1.27.0 · app:CHANGELOG.cs.md 3.23.0 · src/research-waiting.ts:216-272 (actions, order), :448-488 assignImages · src/research-waiting-write.ts:532 WAITING_ANSWER_MAX · src/ui/research-overview-ui.ts:698-812 group head · src/strings.ts live.waitingTask · 1.33.0: research:bfa01a34 src/commands/media.ts media view (snímek, na který úkol čeká: kdo a další krok) · research:dddeb8a6 src/core/media.ts copyless (COPY_WORD copy/kopie/kopia/…, COPY_PAREN, COPY_BARE jen za číslem), namedByNumber · src/core/inboxwait.ts numberFiles (pořadí jen bez souboru pojmenovaného samým číslem; times .jp2 i u čekajících), bookTimes · src/commands/media.ts registerImages clashed, takeFiles (kolize → rename `${f}.same-as-${same}`, jinak leží; SetAside), asideLine (live.log, výpis ⚠, aside v JSON) · research:18fd10ec COPY_BARE \p{Nd}+\p{L}? („33a 2.jpg“) · CHANGELOG.cs.md 1.35.0 (research:e263eacb) · 1.37.0: research:62e335eb src/core/inboxwait.ts (000.jpg leží, akty jako záznamy, cizí jména v pořadí složky po STROM_INBOX_QUIET_MS 20 min, část snímků po tichu), 7a2a04cc src/core/media.ts findPart, 6fee0f71 (7a podle obsahu v každém převzetí i media add --inbox <složka>; soubor ležící schválně řečen jednou; místní čas) · src/core/media.ts (číslo kdekoli v názvu) · assets/method/waiting.md (sken na hranici jednou) · CHANGELOG.cs.md 1.37.0 · dirigent:spec/141 K1.1–K1.6, K2.2 -->
+<!-- zdroj: research:src/commands/tasks.ts:1041 task wait (--images, folder) · src/core/media.ts:117 inboxFolderFor · src/core/inboxwait.ts:25 SETTLE_MS · src/core/inboxwatch.ts:1-8 (30 s) · src/commands/media.ts:141-180 wakeWaiting · src/core/live.ts waiting/<T> answer, PUT /media (X-Strom-Task, X-Strom-Image, 409 waiting.image-same) · src/commands/media.ts:403-478 (same sha under its number → 200 same: true, added []; another number/book → 409 waiting.image-same) · src/core/waiting.ts actionsOf, archiveGroup · src/core/waitkind.ts waitGroupOf (repo: before archive:, host:) · assets/method/waiting.md "Images saved by hand" (the one exception, 7bd55fa1) · assets/method/reading.md · src/commands/guide.ts rule 7 · src/agents/files.ts:80-95 · CHANGELOG.cs.md 1.27.0 · app:CHANGELOG.cs.md 3.23.0 · src/research-waiting.ts:216-272 (actions, order), :448-488 assignImages · src/research-waiting-write.ts:532 WAITING_ANSWER_MAX · src/ui/research-overview-ui.ts:698-812 group head · src/strings.ts live.waitingTask · 1.33.0: research:bfa01a34 src/commands/media.ts media view (snímek, na který úkol čeká: kdo a další krok) · research:dddeb8a6 src/core/media.ts copyless (COPY_WORD copy/kopie/kopia/…, COPY_PAREN, COPY_BARE jen za číslem), namedByNumber · src/core/inboxwait.ts numberFiles (pořadí jen bez souboru pojmenovaného samým číslem; times .jp2 i u čekajících), bookTimes · src/commands/media.ts registerImages clashed, takeFiles (kolize → rename `${f}.same-as-${same}`, jinak leží; SetAside), asideLine (live.log, výpis ⚠, aside v JSON) · research:18fd10ec COPY_BARE \p{Nd}+\p{L}? („33a 2.jpg“) · CHANGELOG.cs.md 1.35.0 (research:e263eacb) · 1.37.0: research:62e335eb src/core/inboxwait.ts (000.jpg leží, akty jako záznamy, cizí jména v pořadí složky po STROM_INBOX_QUIET_MS 20 min, část snímků po tichu), 7a2a04cc src/core/media.ts findPart, 6fee0f71 (7a podle obsahu v každém převzetí i media add --inbox <složka>; soubor ležící schválně řečen jednou; místní čas) · src/core/media.ts (číslo kdekoli v názvu) · assets/method/waiting.md (sken na hranici jednou) · CHANGELOG.cs.md 1.37.0 · dirigent:spec/141 K1.1–K1.6, K2.2 · 1.40.0: research:1.40.0 (e290bd89) src/core/inboxwait.ts readNumbers (pravidla 1–7: stejné číslo na svém místě ve všech názvech nikdy, čítač s nulami na konci před chtěným číslem) · test/unit/image-numbers.test.ts · CHANGELOG.cs.md 1.40.0 · K064 -->
 
 <a id="R9.7"></a>
 ## R9.7 Sesja automatyczna i czat
