@@ -129,12 +129,12 @@ glossary and the text.
 - **Method only:** to a person's question how or why Strom does something, the agent answers from `strom doc`: with
   the number of the rule and with the link that `strom doc` prints.
 - **From research 1.40.0:** `strom doc <code>` explains a message of strom by its code (as `--json` gives it in the
-  field `code`, for example `tree.changed-outside`): what the message says, what to do, and its rules in this
+  field `code`): what the message says, what to do, and its rules in this
   documentation ("Its rules in How Strom works:"). The rules are those strom assigned to the message (for example
-  `tree.changed-outside` and `seal.other-key` to [R14.1](R14-seal-and-integrity.md#R14.1)) and those whose text names
+  [R14.1](R14-seal-and-integrity.md#R14.1) to the messages about a tree changed outside strom and a seal with another key) and those whose text names
   the code. `--json` gives the code, the message, the advice and the rules.
-- **Controls:** terminal: `strom doc`, `strom doc R2.3`, `strom doc hypothesis --lang en`, `strom doc
-  tree.changed-outside`, `--json`. The help for
+- **Controls:** terminal: `strom doc`, `strom doc R2.3`, `strom doc hypothesis --lang en`,
+  `strom doc <code>`, `--json`. The help for
   a person (`strom help --human`) ends with a pointer to `strom doc`. The app has the same documentation in **How
   Strom works** ([A1.7](A1-the-app-in-brief.md#A1.7)).
 - **Since:** research 1.28.0; a message by its code research 1.40.0
@@ -390,8 +390,8 @@ what a message means. It changes nothing: it explains and gives the exact comman
   only reads, changes nothing): strom ask --error <code>". It does not offer it to the agent, with `--json`, in a
   Strom archive or after system errors.
 - **Limits:** the Strom app has no link to `strom ask` yet; the options `--app` and `--from` are prepared for it.
-- **Controls:** terminal: `strom ask`, `strom ask "Why does the app not show the whole tree?"`, `strom ask --error
-  tree.changed-outside`, `--where app|terminal`, `--print` (prints the agent's command instead of starting it).
+- **Controls:** terminal: `strom ask`, `strom ask "Why does the app not show the whole tree?"`, `strom ask --error <code>`,
+  `--where app|terminal`, `--print` (prints the agent's command instead of starting it).
 - **Since:** research 1.40.0
 
 <!-- zdroj: research:402a0af7, a7318b03, f2180fff, afcbbc2a, 7246cd9b src/commands/start.ts ask, src/core/helpmode.ts, src/commands/delegate.ts (STROM_HELP: zápis a spuštění práce odmítnuto, --dry-run čte, doctor --fix odmítnuto; Claude Code bez nástrojů úprav, Codex read-only; agent.where app jen pokyn; strom ve stavu odmítnutí zápisu) · src/core/doc.ts UNCLEAR_ERRORS (tree.changed-outside, tree.git-damaged, tree.index-leftovers, seal.other-key, tree.history-reverted; ne agent, --json, archiv, systémové chyby) · assets/lang/cs.json ui.ask.* (ui.ask.offer) · strom help ask (97f24e5a) · strom guide ask · CHANGELOG.cs.md výzkumu 1.40.0 „Nápověda Stromu v rozhovoru“ · app:a85c48b3 bez odkazu ask (grep) -->

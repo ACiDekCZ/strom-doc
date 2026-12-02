@@ -121,12 +121,12 @@ jedno pravidlo i s pravidly pod ním a `strom doc <slova>` hledá v nadpisech, r
 - **Jen metodika:** na otázku člověka, jak nebo proč Strom něco dělá, agent odpoví podle `strom doc`: s číslem
   pravidla a s odkazem, který `strom doc` vypíše.
 - **Od výzkumu 1.40.0:** `strom doc <kód>` vysvětlí hlášku stromu podle jejího kódu (tak, jak ho říká `--json`
-  v poli `code`, například `tree.changed-outside`): co hláška říká, co dělat, a její pravidla v této dokumentaci
+  v poli `code`): co hláška říká, co dělat, a její pravidla v této dokumentaci
   („Její pravidla v Jak Strom funguje:“). Pravidla jsou ta, která strom k hlášce přiřadil (například
-  `tree.changed-outside` a `seal.other-key` k [R14.1](R14-seal-and-integrity.md#R14.1)), a ta, jejichž text kód
+  hláškám o stromu změněném mimo strom a o pečeti jiným klíčem [R14.1](R14-seal-and-integrity.md#R14.1)), a ta, jejichž text kód
   jmenuje. `--json` dá kód, hlášku, radu a pravidla.
-- **Ovládání:** terminál: `strom doc`, `strom doc R2.3`, `strom doc hypotéza --lang en`, `strom doc
-  tree.changed-outside`, `--json`. Nápověda pro
+- **Ovládání:** terminál: `strom doc`, `strom doc R2.3`, `strom doc hypotéza --lang en`,
+  `strom doc <kód>`, `--json`. Nápověda pro
   člověka (`strom help --human`) končí odkazem na `strom doc`. Aplikace má stejnou dokumentaci v **Jak Strom
   funguje** ([A1.7](A1-the-app-in-brief.md#A1.7)).
 - **Platí od:** výzkum 1.28.0; hláška podle kódu výzkum 1.40.0
@@ -365,8 +365,8 @@ znamená hláška. Nic nemění: vysvětlí a dá přesný příkaz, který spus
   hláškou nabídne: „Vysvětlí i agent jako nápověda ke Stromu (jen čte, nic nemění): strom ask --error <kód>“.
   Nenabídne to agentovi, s `--json`, v Archivu Stromu ani po chybách systému.
 - **Hranice:** aplikace Strom odkaz na `strom ask` zatím nemá; volby `--app` a `--from` jsou pro ni připravené.
-- **Ovládání:** terminál: `strom ask`, `strom ask "Proč aplikace neukazuje celý strom?"`, `strom ask --error
-  tree.changed-outside`, `--where app|terminal`, `--print` (vypíše příkaz agenta místo spuštění).
+- **Ovládání:** terminál: `strom ask`, `strom ask "Proč aplikace neukazuje celý strom?"`, `strom ask --error <kód>`,
+  `--where app|terminal`, `--print` (vypíše příkaz agenta místo spuštění).
 - **Platí od:** výzkum 1.40.0
 
 <!-- zdroj: research:402a0af7, a7318b03, f2180fff, afcbbc2a, 7246cd9b src/commands/start.ts ask, src/core/helpmode.ts, src/commands/delegate.ts (STROM_HELP: zápis a spuštění práce odmítnuto, --dry-run čte, doctor --fix odmítnuto; Claude Code bez nástrojů úprav, Codex read-only; agent.where app jen pokyn; strom ve stavu odmítnutí zápisu) · src/core/doc.ts UNCLEAR_ERRORS (tree.changed-outside, tree.git-damaged, tree.index-leftovers, seal.other-key, tree.history-reverted; ne agent, --json, archiv, systémové chyby) · assets/lang/cs.json ui.ask.* (ui.ask.offer) · strom help ask (97f24e5a) · strom guide ask · CHANGELOG.cs.md výzkumu 1.40.0 „Nápověda Stromu v rozhovoru“ · app:a85c48b3 bez odkazu ask (grep) -->

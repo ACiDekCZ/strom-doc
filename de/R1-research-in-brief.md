@@ -137,13 +137,13 @@ Begriffsverzeichnis und im Text.
 - **Nur Methodik:** auf die Frage des Menschen, wie oder warum Strom etwas tut, antwortet der Agent nach `strom doc`:
   mit der Nummer der Regel und mit dem Link, den `strom doc` ausgibt.
 - **Ab Forschung 1.40.0:** `strom doc <Code>` erklärt eine Meldung von strom nach ihrem Code (so, wie ihn `--json` im
-  Feld `code` nennt, zum Beispiel `tree.changed-outside`): was die Meldung sagt, was zu tun ist, und ihre Regeln in
+  Feld `code` nennt): was die Meldung sagt, was zu tun ist, und ihre Regeln in
   dieser Dokumentation („Die Regeln dazu in So funktioniert Strom:“). Die Regeln sind die, die strom der Meldung
-  zugeordnet hat (zum Beispiel `tree.changed-outside` und `seal.other-key` zu
-  [R14.1](R14-seal-and-integrity.md#R14.1)), und die, deren Text den Code nennt. `--json` gibt Code, Meldung, Rat und
+  zugeordnet hat (zum Beispiel den Meldungen zu einem außerhalb von strom geänderten Stammbaum
+  und einem Siegel mit einem anderen Schlüssel [R14.1](R14-seal-and-integrity.md#R14.1)), und die, deren Text den Code nennt. `--json` gibt Code, Meldung, Rat und
   Regeln.
-- **Bedienung:** Terminal: `strom doc`, `strom doc R2.3`, `strom doc hypotéza --lang en`, `strom doc
-  tree.changed-outside`, `--json`. Die Hilfe für den
+- **Bedienung:** Terminal: `strom doc`, `strom doc R2.3`, `strom doc hypotéza --lang en`,
+  `strom doc <Code>`, `--json`. Die Hilfe für den
   Menschen (`strom help --human`) endet mit einem Verweis auf `strom doc`. Die App hat dieselbe Dokumentation in
   **So funktioniert Strom** ([A1.7](A1-the-app-in-brief.md#A1.7)).
 - **Gilt seit:** Forschung 1.28.0; Meldung nach Code Forschung 1.40.0
@@ -421,7 +421,7 @@ Mensch ausführt.
 - **Grenzen:** die App Strom hat noch keinen Link auf `strom ask`; die Optionen `--app` und `--from` sind für sie
   vorbereitet.
 - **Bedienung:** Terminal: `strom ask`, `strom ask "Warum zeigt die App nicht den ganzen Stammbaum?"`, `strom ask
-  --error tree.changed-outside`, `--where app|terminal`, `--print` (gibt den Befehl des Agenten aus, statt ihn zu
+  --error <Code>`, `--where app|terminal`, `--print` (gibt den Befehl des Agenten aus, statt ihn zu
   starten).
 - **Gilt seit:** Forschung 1.40.0
 

@@ -129,12 +129,12 @@ i tekście.
 - **Tylko metodyka:** na pytanie człowieka, jak lub dlaczego Strom coś robi, agent odpowiada według `strom doc`:
   z numerem zasady i z odnośnikiem, który `strom doc` wypisuje.
 - **Od badania 1.40.0:** `strom doc <kod>` wyjaśnia komunikat stromu według jego kodu (tak, jak go podaje `--json`
-  w polu `code`, na przykład `tree.changed-outside`): co komunikat mówi, co zrobić, i jego zasady w tej dokumentacji
+  w polu `code`): co komunikat mówi, co zrobić, i jego zasady w tej dokumentacji
   („Jego zasady w Jak działa Strom:”). Zasady to te, które strom przypisał do komunikatu (na przykład
-  `tree.changed-outside` i `seal.other-key` do [R14.1](R14-seal-and-integrity.md#R14.1)), i te, których tekst kod
+  [R14.1](R14-seal-and-integrity.md#R14.1) do komunikatów o drzewie zmienionym poza stromem i o pieczęci innym kluczem), i te, których tekst kod
   wymienia. `--json` daje kod, komunikat, radę i zasady.
-- **Obsługa:** terminal: `strom doc`, `strom doc R2.3`, `strom doc hypotéza --lang en`, `strom doc
-  tree.changed-outside`, `--json`. Pomoc dla
+- **Obsługa:** terminal: `strom doc`, `strom doc R2.3`, `strom doc hypotéza --lang en`,
+  `strom doc <kod>`, `--json`. Pomoc dla
   człowieka (`strom help --human`) kończy się odnośnikiem do `strom doc`. Aplikacja ma tę samą dokumentację w **Jak
   działa Strom** ([A1.7](A1-the-app-in-brief.md#A1.7)).
 - **Obowiązuje od:** badanie 1.28.0; komunikat według kodu badanie 1.40.0
@@ -388,7 +388,7 @@ znaczy komunikat. Niczego nie zmienia: wyjaśnia i podaje dokładne polecenie, k
 - **Granice:** aplikacja Strom nie ma jeszcze odnośnika do `strom ask`; opcje `--app` i `--from` są dla niej
   przygotowane.
 - **Obsługa:** terminal: `strom ask`, `strom ask "Dlaczego aplikacja nie pokazuje całego drzewa?"`, `strom ask
-  --error tree.changed-outside`, `--where app|terminal`, `--print` (wypisuje polecenie agenta zamiast je uruchomić).
+  --error <kod>`, `--where app|terminal`, `--print` (wypisuje polecenie agenta zamiast je uruchomić).
 - **Obowiązuje od:** badanie 1.40.0
 
 <!-- zdroj: research:402a0af7, a7318b03, f2180fff, afcbbc2a, 7246cd9b src/commands/start.ts ask, src/core/helpmode.ts, src/commands/delegate.ts (STROM_HELP: zápis a spuštění práce odmítnuto, --dry-run čte, doctor --fix odmítnuto; Claude Code bez nástrojů úprav, Codex read-only; agent.where app jen pokyn; strom ve stavu odmítnutí zápisu) · src/core/doc.ts UNCLEAR_ERRORS (tree.changed-outside, tree.git-damaged, tree.index-leftovers, seal.other-key, tree.history-reverted; ne agent, --json, archiv, systémové chyby) · assets/lang/cs.json ui.ask.* (ui.ask.offer) · strom help ask (97f24e5a) · strom guide ask · CHANGELOG.cs.md výzkumu 1.40.0 „Nápověda Stromu v rozhovoru“ · app:a85c48b3 bez odkazu ask (grep) -->
