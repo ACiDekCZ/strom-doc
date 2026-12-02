@@ -223,7 +223,8 @@ miejsca życia na mapie, oś życia z historią, wycinki z ksiąg metrykalnych i
   najmniej dwóch rodach · **Płeć** · **Linie**) pamięta urządzenie; zapisana strona i wydruk rysują wybrany wachlarz
   bez przełączników. Te same domyślne kolory ma zapisana strona i wachlarz w prezencie. Stuknięcie osoby w wachlarzu
   pokazuje menu z jej stroną ([A6.4](A6-views.md#A6.4)).
-- **Obsługa:** menu karty osoby, **Strona osoby**; także z wachlarza.
+- **Obsługa:** menu karty osoby, **Strona osoby**; także z wachlarza; od aplikacji 3.35.0 także z edytora osoby,
+  pierwsza pozycja menu ⋯ przy wierszu **Ród** ([A4.2](A4-surnames-and-families.md#A4.2)).
 - **Obowiązuje od:** aplikacja 3.18.0
 
 <!-- zdroj: app:5cdc90b1, d57576c1 src/person-page.ts (vějíř: linie při ≥ 2 liniích, jinak pohlaví; oboustranný s ≤ 3 generacemi potomků u osoby s dětmi; přepínač tvaru a barev pamatovaný zařízením, uložená stránka bez přepínače) · strings.ts personPage.ancestors.titleTwo, metaTwo, shapeLabel, tapHintTwo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->

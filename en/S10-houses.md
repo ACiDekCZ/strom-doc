@@ -116,6 +116,15 @@ House numbers changed in the past; records from before a confirmed renumbering a
   generations”, the married-in tags and the research state ([S10.4](#S10.4)). Houses with history
   ([S10.1](#S10.1)) are at the top; the others in the group **More houses (N)** (“below the threshold of 2 generations
   or 30 years”). Loading goes 40 houses at a time (**Show more**).
+- **Story and look in the row** (from app 3.35.0, with research 1.40.0 or later): under the research state at most
+  one quiet tag for the story ([S10.14](#S10.14)) and one for the look of the house ([S10.7](#S10.7)):
+  - story: **Story** (approved), **Story – draft**, **Story queued**, **Story being written**;
+  - look: **Look** (known), **Look – not known**, **Look queued**, **Look being researched**;
+  - a live task comes before what is written (a draft and a running task: **Story being written**); a task waiting for
+    a person or postponed reads as **queued**;
+  - a look task the row already names by its state **queued: the look of the house** gives no second tag; a house with
+    no story and no look has no tag, and with an older research no house has one. The window's filters and sorting do
+    not change. The data come from the research's list of houses ([S10.12](#S10.12)).
 - **Expanded house:** points of interest (one family for N years, the number of numbers, the oldest record), the
   people's records (8, then “and N more records…”) and **House page ›**. A click on a person closes the window and
   shows the person in the tree.
@@ -126,8 +135,9 @@ House numbers changed in the past; records from before a confirmed renumbering a
 - **Controls:** app: **Actions › Tree › Houses…** and in **Manage trees** ⋯ at the open tree (after Places);
   **Houses ›** in **Research for this tree**; **Houses in this town ›** in the **Places** window and in a house's
   bubble on the map (opens the window with the town chip); **‹ Houses** from the house page.
-- **Since:** app 3.33.0
+- **Since:** app 3.33.0; tags of story and look 3.35.0
 
+<!-- zdroj: 3.35.0: app:56f6db78 src/ui/house-state-ui.ts houseStoryLookHtml (jedna značka na druh, task před status, waiting/held → queued, úkol podoby se stavem řádku queued bez druhé značky), src/house-bridge.ts rowWork (neznámá hodnota nic), src/research-link.ts house.storyState · strings.ts houses.st.story, storyDraft, storyQueued, storyRunning, look, lookUnknown, lookQueued, lookRunning · e2e/houses-research.spec.ts · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T12 -->
 <!-- zdroj: app:src/ui/houses-ui.ts (lišta, obce, řádek, HOUSES_BATCH 40, openHouseRowMenu, akce výzkumu i pod prahem 96c78f0a) · src/houses-view.ts (hledání) · src/ui/tree-actions.ts housesRows (isActive && hasNumberedHouse, 0c97014e) · strings.ts houses.menu, intro, terms, searchPh, townOnly, onlyHistory, researchedOnly (169c35b0), sortLabel, sortNumber, sortOldest, sortPeople, sortResearched, count, townMeta, more, moreWhy, emptyHistory, emptyResearched, townHouses, pageItem · nález N3: okno i u adresy s ulicí a číslem -->
 
 <a id="S10.3"></a>
@@ -753,6 +763,7 @@ follow-up task only when a person asks for one.
 | Where | What |
 |---|---|
 | person page | the address of an event in a house is a link to the house; in **Places** the row **Houses** with “House <number> ›” and the person's years in the house |
+| person editor | from app 3.35.0 after the row **Family line** the house the person lived in last, “+N” and the other houses in the ⋯ menu ([A4.2](A4-surnames-and-families.md#A4.2)) |
 | timeline | the bubble of an event names the house |
 | timeline of a line | the chip **Houses ⌂**: marrying into the house, leaving the house, the last in the house |
 | map | the layer **Family houses** (on by default only when some house has a point); a house closer than 30 px to the town's point stays in the town until the map is zoomed in; houses are not in migration |
@@ -779,7 +790,7 @@ follow-up task only when a person asks for one.
   check; with an older research without them this is not known.
 - **Since:** app 3.33.0, research 1.38.0
 
-<!-- zdroj: app:src/person-page.ts, src/person-houses.ts (integration.ppHouses, 4bb8b52e) · src/rod-timeline.ts, src/house-events.ts (integration.chip, f5b46c5b) · src/map-houses.ts, src/ui/map-houses-ui.ts (houses.mapLayer, 30 px, mapMigOff; 20f6ef91, 31130150, cef1ed0f) · src/ui/house-request-ui.ts familyHouses.* (fa5df8fb) · Tabulka integration.tableCol (fc7aced0) · ruleLivedIn, ruleYears (9cfd8ef1) · src/ui/tree-stats-ui.ts statsHouses, statsLongest, statsMarriedIn (6acc0762) · src/house-search.ts searchGroup, searchHouse (dfe6c13d) · src/house-tasks.ts taskHouse, taskImport, taskSkeleton (4e322dec) · src/ged-houses.ts (d3fd1e86) · research:src/core/housesync.ts planHouses, applyHouseChange (3fbde6b7), ui.sync.house.* · nález: _HOUSE jen jedním směrem · 145 T9: app:597a5e13, e80dd3bc, 6919edc8 (Statistiky), 9398ed69 (Přehled stromu, rod), 8808026a (pravidla seznamů), e1d7dc37, c7af1b3f (Tabulka), dd498b1f, a82334f1 (Co ví výzkum, okno Přehledu), dd4b37f4 (Materiály), 385cce37 src/house-bridge.ts located, look · src/validation.ts checkHouses · research:3bfe7c4f src/core/houses.ts, src/core/live.ts summary.located, summary.look, /status house.located, house.lookKnown · CHANGELOG.cs.md 3.33.0 „Domy v celém stromu“ · 1128: app:7389ceb2 src/ui/material-attach-ui.ts (attachTarget.house), app:f527db12 src/ui/material-uses-ui.ts materialHouseRow, app:28099151 src/book.ts storyHouses, src/ui/house-page-ui.ts houseHasStory (status final) -->
+<!-- zdroj: app:src/person-page.ts, src/person-houses.ts (integration.ppHouses, 4bb8b52e) · src/rod-timeline.ts, src/house-events.ts (integration.chip, f5b46c5b) · src/map-houses.ts, src/ui/map-houses-ui.ts (houses.mapLayer, 30 px, mapMigOff; 20f6ef91, 31130150, cef1ed0f) · src/ui/house-request-ui.ts familyHouses.* (fa5df8fb) · Tabulka integration.tableCol (fc7aced0) · ruleLivedIn, ruleYears (9cfd8ef1) · src/ui/tree-stats-ui.ts statsHouses, statsLongest, statsMarriedIn (6acc0762) · src/house-search.ts searchGroup, searchHouse (dfe6c13d) · src/house-tasks.ts taskHouse, taskImport, taskSkeleton (4e322dec) · src/ged-houses.ts (d3fd1e86) · research:src/core/housesync.ts planHouses, applyHouseChange (3fbde6b7), ui.sync.house.* · nález: _HOUSE jen jedním směrem · 145 T9: app:597a5e13, e80dd3bc, 6919edc8 (Statistiky), 9398ed69 (Přehled stromu, rod), 8808026a (pravidla seznamů), e1d7dc37, c7af1b3f (Tabulka), dd498b1f, a82334f1 (Co ví výzkum, okno Přehledu), dd4b37f4 (Materiály), 385cce37 src/house-bridge.ts located, look · src/validation.ts checkHouses · research:3bfe7c4f src/core/houses.ts, src/core/live.ts summary.located, summary.look, /status house.located, house.lookKnown · CHANGELOG.cs.md 3.33.0 „Domy v celém stromu“ · 1128: app:7389ceb2 src/ui/material-attach-ui.ts (attachTarget.house), app:f527db12 src/ui/material-uses-ui.ts materialHouseRow, app:28099151 src/book.ts storyHouses, src/ui/house-page-ui.ts houseHasStory (status final) · 3.35.0 editor osoby: app:09c7afac src/ui/person-modal.ts, src/person-houses.ts lastPersonHouse -->
 
 <a id="S10.12"></a>
 ## S10.12 The `strom house` commands
@@ -808,7 +819,8 @@ follow-up task only when a person asks for one.
   - for both the task (`task`) while it is alive: in the queue (`queued`), running (`running`), waiting for the
     person (`waiting`), put aside (`held`). A house only from the tree's facts has both `null`; a Strom archive shows
     only the state, no task;
-  - the listing without `--json` does not have them. The app does not show them in the **Houses** list yet.
+  - the listing without `--json` does not have them. From version 3.35.0 the app makes
+    tags in the **Houses** window from them ([S10.2](#S10.2)).
 - **Source** of an entry: `--source S… --locator … --url … --from I…`; `--replaces <id>` replaces only an item of the
   research.
 - **`strom fixes house-numbers`** sets right houses written before research 1.38.0 in such a way that one house became
@@ -820,7 +832,7 @@ follow-up task only when a person asks for one.
   map, summary, picture, field name; summary, picture and field name only for a town.
 - **Since:** research 1.38.0
 
-<!-- zdroj: research:762a82f2, 7b7548b9 src/core/houses.ts HouseRow story/look, HouseStoryState, HouseLookState, taskState (stateOf: doing → running, waiting, open → queued, parked/held → held), houseRows (příběhy jedním průchodem fronty), listRow (bez záznamu null), archiveRow (jen status) · src/core/live.ts GET /houses, BRIDGE_FEATURES house.storyState · app 88c0ac68 house.storyState nepoužívá · research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
+<!-- zdroj: research:762a82f2, 7b7548b9 src/core/houses.ts HouseRow story/look, HouseStoryState, HouseLookState, taskState (stateOf: doing → running, waiting, open → queued, parked/held → held), houseRows (příběhy jedním průchodem fronty), listRow (bez záznamu null), archiveRow (jen status) · src/core/live.ts GET /houses, BRIDGE_FEATURES house.storyState · app 56f6db78 houseStoryLookHtml (house.storyState) · research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
 
 <a id="S10.13"></a>
 ## S10.13 A read-only tree and the sample

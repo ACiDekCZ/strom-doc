@@ -111,6 +111,16 @@ domów w przeszłości się zmieniały; zapisy sprzed potwierdzonej zmiany numer
 - **Wiersz domu:** numer (i starszy numer), nazwa domu, lata, ciąg nazwisk, „N osób · N pokoleń”, etykiety wżenienia
   i stan badania ([S10.4](#S10.4)). Domy z historią ([S10.1](#S10.1)) są na górze; pozostałe w grupie **Pozostałe
   domy (N)** („poniżej progu 2 pokoleń lub 30 lat”). Wczytuje się po 40 domów (**Pokaż więcej**).
+- **Opowieść i wygląd w wierszu** (od aplikacji 3.35.0, z badaniem 1.40.0 lub nowszym): pod stanem badania najwyżej
+  jedna stonowana etykieta opowieści ([S10.14](#S10.14)) i jedna wyglądu domu ([S10.7](#S10.7)):
+  - opowieść: **Opowieść** (zatwierdzona), **Opowieść – wersja robocza**, **Opowieść w kolejce**, **Opowieść w trakcie
+    pisania**;
+  - wygląd: **Wygląd** (znany), **Wygląd – nieznany**, **Wygląd w kolejce**, **Wygląd w trakcie wyszukiwania**;
+  - żywe zadanie ma pierwszeństwo przed tym, co zapisane (wersja robocza i trwające zadanie: **Opowieść w trakcie
+    pisania**); zadanie, które czeka na człowieka albo jest odłożone, jest **w kolejce**;
+  - zadanie wyglądu, które wiersz już podaje stanem **w kolejce: wygląd domu**, drugiej etykiety nie daje; dom bez
+    opowieści i wyglądu etykiety nie ma, ze starszym badaniem żaden dom. Filtry i sortowanie okna się nie zmieniają.
+    Dane daje lista domów badania ([S10.12](#S10.12)).
 - **Rozwinięty dom:** ciekawostki (jedna rodzina N lat, liczba numerów, najstarszy zapis), zapisy osób (8, potem „i N
   kolejnych zapisów…”) i **Strona domu ›**. Kliknięcie osoby zamyka okno i pokazuje osobę w drzewie.
 - **⋯ przy domu:** **Strona domu**, **Na mapie**; działania badania ([S10.4](#S10.4), [S10.9](#S10.9)), także przy
@@ -120,8 +130,9 @@ domów w przeszłości się zmieniały; zapisy sprzed potwierdzonej zmiany numer
 - **Obsługa:** aplikacja: **Akcje › Drzewo › Domy…** i w **Zarządzaniu drzewami** ⋯ przy otwartym drzewie (za
   Miejscami); **Domy ›** w **Badanie dla drzewa**; **Domy w miejscowości ›** w oknie **Miejsca** i w dymku domu na
   mapie (otwiera okno z chipem miejscowości); **‹ Domy** ze strony domu.
-- **Obowiązuje od:** aplikacja 3.33.0
+- **Obowiązuje od:** aplikacja 3.33.0; etykiety opowieści i wyglądu 3.35.0
 
+<!-- zdroj: 3.35.0: app:56f6db78 src/ui/house-state-ui.ts houseStoryLookHtml (jedna značka na druh, task před status, waiting/held → queued, úkol podoby se stavem řádku queued bez druhé značky), src/house-bridge.ts rowWork (neznámá hodnota nic), src/research-link.ts house.storyState · strings.ts houses.st.story, storyDraft, storyQueued, storyRunning, look, lookUnknown, lookQueued, lookRunning · e2e/houses-research.spec.ts · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T12 -->
 <!-- zdroj: app:src/ui/houses-ui.ts (lišta, obce, řádek, HOUSES_BATCH 40, openHouseRowMenu, akce výzkumu i pod prahem 96c78f0a) · src/houses-view.ts (hledání) · src/ui/tree-actions.ts housesRows (isActive && hasNumberedHouse, 0c97014e) · strings.ts houses.menu, intro, terms, searchPh, townOnly, onlyHistory, researchedOnly (169c35b0), sortLabel, sortNumber, sortOldest, sortPeople, sortResearched, count, townMeta, more, moreWhy, emptyHistory, emptyResearched, townHouses, pageItem · nález N3: okno i u adresy s ulicí a číslem -->
 
 <a id="S10.3"></a>
@@ -732,6 +743,7 @@ o nie poprosi.
 | Gdzie | Co |
 |---|---|
 | strona osoby | adres wydarzenia w domu to link do domu; w **Miejscach** wiersz **Domy** z „Dom <numer> ›” i latami osoby w domu |
+| edytor osoby | od aplikacji 3.35.0 za wierszem **Ród** dom, w którym osoba mieszkała ostatnio, „+N” i pozostałe domy w menu ⋯ ([A4.2](A4-surnames-and-families.md#A4.2)) |
 | oś czasu | dymek wydarzenia podaje dom |
 | oś czasu rodu | chip **Domy ⌂**: wżenienie, wyjście z domu, ostatni w domu |
 | mapa | warstwa **Domy rodu** (domyślnie włączona, tylko gdy któryś dom ma punkt); dom bliżej niż 30 px od punktu miejscowości zostaje w miejscowości, dopóki mapa się nie przybliży; w migracji domów nie ma |
@@ -758,7 +770,7 @@ o nie poprosi.
   badaniu bez nich tego nie wiadomo.
 - **Obowiązuje od:** aplikacja 3.33.0, badanie 1.38.0
 
-<!-- zdroj: app:src/person-page.ts, src/person-houses.ts (integration.ppHouses, 4bb8b52e) · src/rod-timeline.ts, src/house-events.ts (integration.chip, f5b46c5b) · src/map-houses.ts, src/ui/map-houses-ui.ts (houses.mapLayer, 30 px, mapMigOff; 20f6ef91, 31130150, cef1ed0f) · src/ui/house-request-ui.ts familyHouses.* (fa5df8fb) · Tabulka integration.tableCol (fc7aced0) · ruleLivedIn, ruleYears (9cfd8ef1) · src/ui/tree-stats-ui.ts statsHouses, statsLongest, statsMarriedIn (6acc0762) · src/house-search.ts searchGroup, searchHouse (dfe6c13d) · src/house-tasks.ts taskHouse, taskImport, taskSkeleton (4e322dec) · src/ged-houses.ts (d3fd1e86) · research:src/core/housesync.ts planHouses, applyHouseChange (3fbde6b7), ui.sync.house.* · nález: _HOUSE jen jedním směrem · 145 T9: app:597a5e13, e80dd3bc, 6919edc8 (Statistiky), 9398ed69 (Přehled stromu, rod), 8808026a (pravidla seznamů), e1d7dc37, c7af1b3f (Tabulka), dd498b1f, a82334f1 (Co ví výzkum, okno Přehledu), dd4b37f4 (Materiály), 385cce37 src/house-bridge.ts located, look · src/validation.ts checkHouses · research:3bfe7c4f src/core/houses.ts, src/core/live.ts summary.located, summary.look, /status house.located, house.lookKnown · CHANGELOG.cs.md 3.33.0 „Domy v celém stromu“ · 1128: app:7389ceb2 src/ui/material-attach-ui.ts (attachTarget.house), app:f527db12 src/ui/material-uses-ui.ts materialHouseRow, app:28099151 src/book.ts storyHouses, src/ui/house-page-ui.ts houseHasStory (status final) -->
+<!-- zdroj: app:src/person-page.ts, src/person-houses.ts (integration.ppHouses, 4bb8b52e) · src/rod-timeline.ts, src/house-events.ts (integration.chip, f5b46c5b) · src/map-houses.ts, src/ui/map-houses-ui.ts (houses.mapLayer, 30 px, mapMigOff; 20f6ef91, 31130150, cef1ed0f) · src/ui/house-request-ui.ts familyHouses.* (fa5df8fb) · Tabulka integration.tableCol (fc7aced0) · ruleLivedIn, ruleYears (9cfd8ef1) · src/ui/tree-stats-ui.ts statsHouses, statsLongest, statsMarriedIn (6acc0762) · src/house-search.ts searchGroup, searchHouse (dfe6c13d) · src/house-tasks.ts taskHouse, taskImport, taskSkeleton (4e322dec) · src/ged-houses.ts (d3fd1e86) · research:src/core/housesync.ts planHouses, applyHouseChange (3fbde6b7), ui.sync.house.* · nález: _HOUSE jen jedním směrem · 145 T9: app:597a5e13, e80dd3bc, 6919edc8 (Statistiky), 9398ed69 (Přehled stromu, rod), 8808026a (pravidla seznamů), e1d7dc37, c7af1b3f (Tabulka), dd498b1f, a82334f1 (Co ví výzkum, okno Přehledu), dd4b37f4 (Materiály), 385cce37 src/house-bridge.ts located, look · src/validation.ts checkHouses · research:3bfe7c4f src/core/houses.ts, src/core/live.ts summary.located, summary.look, /status house.located, house.lookKnown · CHANGELOG.cs.md 3.33.0 „Domy v celém stromu“ · 1128: app:7389ceb2 src/ui/material-attach-ui.ts (attachTarget.house), app:f527db12 src/ui/material-uses-ui.ts materialHouseRow, app:28099151 src/book.ts storyHouses, src/ui/house-page-ui.ts houseHasStory (status final) · 3.35.0 editor osoby: app:09c7afac src/ui/person-modal.ts, src/person-houses.ts lastPersonHouse -->
 
 <a id="S10.12"></a>
 ## S10.12 Polecenia `strom house`
@@ -786,7 +798,8 @@ o nie poprosi.
     (`null`);
   - przy obu zadanie (`task`), dopóki żyje: w kolejce (`queued`), trwa (`running`), czeka na człowieka (`waiting`),
     odłożone (`held`). Dom tylko z danych drzewa ma oba `null`; Archiwum Strom pokazuje tylko stan, bez zadania;
-  - wypis bez `--json` ich nie ma. Aplikacja na liście **Domy** ich jeszcze nie pokazuje.
+  - wypis bez `--json` ich nie ma. Aplikacja robi z nich od wersji 3.35.0
+    etykiety w oknie **Domy** ([S10.2](#S10.2)).
 - **Źródło** wpisu: `--source S… --locator … --url … --from I…`; `--replaces <id>` zastępuje tylko pozycję badania.
 - **`strom fixes house-numbers`** porządkuje domy zapisane przed badaniem 1.38.0 tak, że z jednego domu powstały dwa:
   notatka, która jest tylko numerem domu („čp. 13”), trafia do pola domu (notatka zostaje); oznaczenie przed numerem
@@ -797,7 +810,7 @@ o nie poprosi.
   w czytelni, mapa, podsumowanie, obraz, nazwa terenowa; podsumowanie, obraz i nazwa terenowa tylko przy miejscowości.
 - **Obowiązuje od:** badanie 1.38.0
 
-<!-- zdroj: research:762a82f2, 7b7548b9 src/core/houses.ts HouseRow story/look, HouseStoryState, HouseLookState, taskState (stateOf: doing → running, waiting, open → queued, parked/held → held), houseRows (příběhy jedním průchodem fronty), listRow (bez záznamu null), archiveRow (jen status) · src/core/live.ts GET /houses, BRIDGE_FEATURES house.storyState · app 88c0ac68 house.storyState nepoužívá · research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
+<!-- zdroj: research:762a82f2, 7b7548b9 src/core/houses.ts HouseRow story/look, HouseStoryState, HouseLookState, taskState (stateOf: doing → running, waiting, open → queued, parked/held → held), houseRows (příběhy jedním průchodem fronty), listRow (bez záznamu null), archiveRow (jen status) · src/core/live.ts GET /houses, BRIDGE_FEATURES house.storyState · app 56f6db78 houseStoryLookHtml (house.storyState) · research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
 
 <a id="S10.13"></a>
 ## S10.13 Drzewo tylko do odczytu i przykład

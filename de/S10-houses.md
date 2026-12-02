@@ -123,6 +123,19 @@ Hausnummer).
   Generationen“, Etiketten der Einheirat und Stand der Forschung ([S10.4](#S10.4)). Häuser mit Geschichte
   ([S10.1](#S10.1)) stehen oben; die übrigen in der Gruppe **Weitere Häuser (N)** („unter der Schwelle von 2
   Generationen oder 30 Jahren“). Geladen wird in Schritten von 40 Häusern (**Weitere anzeigen**).
+- **Erzählung und Aussehen in der Zeile** (ab App 3.35.0, mit Forschung 1.40.0 oder neuer): unter dem Stand der
+  Forschung höchstens eine gedämpfte Marke für die Erzählung ([S10.14](#S10.14)) und eine für das Aussehen des Hauses
+  ([S10.7](#S10.7)):
+  - Erzählung: **Erzählung** (freigegeben), **Erzählung – Entwurf**, **Erzählung in der Warteschlange**, **Erzählung
+    wird geschrieben**;
+  - Aussehen: **Aussehen** (bekannt), **Aussehen – unbekannt**, **Aussehen in der Warteschlange**, **Aussehen wird
+    gesucht**;
+  - eine lebende Aufgabe geht dem Geschriebenen vor (Entwurf und laufende Aufgabe: **Erzählung wird geschrieben**);
+    eine Aufgabe, die auf einen Menschen wartet oder zurückgestellt ist, gilt als **in der Warteschlange**;
+  - eine Aufgabe zum Aussehen, die die Zeile schon mit dem Stand **in der Warteschlange: Aussehen des Hauses** nennt,
+    gibt keine zweite Marke; ein Haus ohne Erzählung und Aussehen hat keine Marke, mit einer älteren Forschung keines.
+    Filter und Sortierung des Fensters ändern sich nicht. Die Angaben kommen aus der Häuserliste der Forschung
+    ([S10.12](#S10.12)).
 - **Aufgeklapptes Haus:** Wissenswertes (eine Familie N Jahre, Zahl der Nummern, ältester Eintrag), Einträge der
   Personen (8, dann „und N weitere Einträge…“) und **Hausseite ›**. Ein Klick auf eine Person schließt das Fenster und
   zeigt die Person im Stammbaum.
@@ -134,8 +147,9 @@ Hausnummer).
 - **Bedienung:** App: **Aktionen › Stammbaum › Häuser…** und in **Stammbäume verwalten** ⋯ beim geöffneten Stammbaum
   (nach Orte); **Häuser ›** in **Forschung für diesen Stammbaum**; **Häuser im Ort ›** im Fenster **Orte** und in der
   Sprechblase eines Hauses auf der Karte (öffnet das Fenster mit dem Ortschip); **‹ Häuser** von der Hausseite.
-- **Gilt seit:** App 3.33.0
+- **Gilt seit:** App 3.33.0; Marken für Erzählung und Aussehen 3.35.0
 
+<!-- zdroj: 3.35.0: app:56f6db78 src/ui/house-state-ui.ts houseStoryLookHtml (jedna značka na druh, task před status, waiting/held → queued, úkol podoby se stavem řádku queued bez druhé značky), src/house-bridge.ts rowWork (neznámá hodnota nic), src/research-link.ts house.storyState · strings.ts houses.st.story, storyDraft, storyQueued, storyRunning, look, lookUnknown, lookQueued, lookRunning · e2e/houses-research.spec.ts · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T12 -->
 <!-- zdroj: app:src/ui/houses-ui.ts (lišta, obce, řádek, HOUSES_BATCH 40, openHouseRowMenu, akce výzkumu i pod prahem 96c78f0a) · src/houses-view.ts (hledání) · src/ui/tree-actions.ts housesRows (isActive && hasNumberedHouse, 0c97014e) · strings.ts houses.menu, intro, terms, searchPh, townOnly, onlyHistory, researchedOnly (169c35b0), sortLabel, sortNumber, sortOldest, sortPeople, sortResearched, count, townMeta, more, moreWhy, emptyHistory, emptyResearched, townHouses, pageItem · nález N3: okno i u adresy s ulicí a číslem -->
 
 <a id="S10.3"></a>
@@ -793,6 +807,7 @@ legt eine Folgeaufgabe nur an, wenn ein Mensch darum bittet.
 | Wo | Was |
 |---|---|
 | Personenseite | die Adresse eines Ereignisses in einem Haus ist ein Link zum Haus; unter **Orte** die Zeile **Häuser** mit „Haus <Nummer> ›“ und den Jahren der Person im Haus |
+| Personeneditor | ab App 3.35.0 nach der Zeile **Stammlinie** das Haus, in dem die Person zuletzt lebte, „+N“ und die übrigen Häuser im Angebot ⋯ ([A4.2](A4-surnames-and-families.md#A4.2)) |
 | Zeitleiste | die Sprechblase eines Ereignisses nennt das Haus |
 | Zeitleiste der Stammlinie | Chip **Häuser ⌂**: Einheirat, Auszug aus dem Haus, als Letzter im Haus |
 | Karte | Ebene **Häuser der Familie** (standardmäßig an, nur wenn ein Haus einen Punkt hat); ein Haus näher als 30 px am Punkt des Ortes bleibt im Ort, bis die Karte vergrößert wird; in der Migration gibt es keine Häuser |
@@ -819,7 +834,7 @@ legt eine Folgeaufgabe nur an, wenn ein Mensch darum bittet.
   Lage in der Stammbaum-Prüfung; bei einer älteren Forschung ohne sie ist das nicht bekannt.
 - **Gilt seit:** App 3.33.0, Forschung 1.38.0
 
-<!-- zdroj: app:src/person-page.ts, src/person-houses.ts (integration.ppHouses, 4bb8b52e) · src/rod-timeline.ts, src/house-events.ts (integration.chip, f5b46c5b) · src/map-houses.ts, src/ui/map-houses-ui.ts (houses.mapLayer, 30 px, mapMigOff; 20f6ef91, 31130150, cef1ed0f) · src/ui/house-request-ui.ts familyHouses.* (fa5df8fb) · Tabulka integration.tableCol (fc7aced0) · ruleLivedIn, ruleYears (9cfd8ef1) · src/ui/tree-stats-ui.ts statsHouses, statsLongest, statsMarriedIn (6acc0762) · src/house-search.ts searchGroup, searchHouse (dfe6c13d) · src/house-tasks.ts taskHouse, taskImport, taskSkeleton (4e322dec) · src/ged-houses.ts (d3fd1e86) · research:src/core/housesync.ts planHouses, applyHouseChange (3fbde6b7), ui.sync.house.* · nález: _HOUSE jen jedním směrem · 145 T9: app:597a5e13, e80dd3bc, 6919edc8 (Statistiky), 9398ed69 (Přehled stromu, rod), 8808026a (pravidla seznamů), e1d7dc37, c7af1b3f (Tabulka), dd498b1f, a82334f1 (Co ví výzkum, okno Přehledu), dd4b37f4 (Materiály), 385cce37 src/house-bridge.ts located, look · src/validation.ts checkHouses · research:3bfe7c4f src/core/houses.ts, src/core/live.ts summary.located, summary.look, /status house.located, house.lookKnown · CHANGELOG.cs.md 3.33.0 „Domy v celém stromu“ · 1128: app:7389ceb2 src/ui/material-attach-ui.ts (attachTarget.house), app:f527db12 src/ui/material-uses-ui.ts materialHouseRow, app:28099151 src/book.ts storyHouses, src/ui/house-page-ui.ts houseHasStory (status final) -->
+<!-- zdroj: app:src/person-page.ts, src/person-houses.ts (integration.ppHouses, 4bb8b52e) · src/rod-timeline.ts, src/house-events.ts (integration.chip, f5b46c5b) · src/map-houses.ts, src/ui/map-houses-ui.ts (houses.mapLayer, 30 px, mapMigOff; 20f6ef91, 31130150, cef1ed0f) · src/ui/house-request-ui.ts familyHouses.* (fa5df8fb) · Tabulka integration.tableCol (fc7aced0) · ruleLivedIn, ruleYears (9cfd8ef1) · src/ui/tree-stats-ui.ts statsHouses, statsLongest, statsMarriedIn (6acc0762) · src/house-search.ts searchGroup, searchHouse (dfe6c13d) · src/house-tasks.ts taskHouse, taskImport, taskSkeleton (4e322dec) · src/ged-houses.ts (d3fd1e86) · research:src/core/housesync.ts planHouses, applyHouseChange (3fbde6b7), ui.sync.house.* · nález: _HOUSE jen jedním směrem · 145 T9: app:597a5e13, e80dd3bc, 6919edc8 (Statistiky), 9398ed69 (Přehled stromu, rod), 8808026a (pravidla seznamů), e1d7dc37, c7af1b3f (Tabulka), dd498b1f, a82334f1 (Co ví výzkum, okno Přehledu), dd4b37f4 (Materiály), 385cce37 src/house-bridge.ts located, look · src/validation.ts checkHouses · research:3bfe7c4f src/core/houses.ts, src/core/live.ts summary.located, summary.look, /status house.located, house.lookKnown · CHANGELOG.cs.md 3.33.0 „Domy v celém stromu“ · 1128: app:7389ceb2 src/ui/material-attach-ui.ts (attachTarget.house), app:f527db12 src/ui/material-uses-ui.ts materialHouseRow, app:28099151 src/book.ts storyHouses, src/ui/house-page-ui.ts houseHasStory (status final) · 3.35.0 editor osoby: app:09c7afac src/ui/person-modal.ts, src/person-houses.ts lastPersonHouse -->
 
 <a id="S10.12"></a>
 ## S10.12 Die Befehle `strom house`
@@ -848,7 +863,8 @@ legt eine Folgeaufgabe nur an, wenn ein Mensch darum bittet.
   - bei beiden die Aufgabe (`task`), solange sie lebt: in der Warteschlange (`queued`), läuft (`running`), wartet auf
     den Menschen (`waiting`), zurückgestellt (`held`). Ein Haus nur aus den Angaben des Stammbaums hat beides
     `null`; ein Strom-Archiv zeigt nur den Stand, keine Aufgabe;
-  - die Ausgabe ohne `--json` hat sie nicht. Die App zeigt sie in der Liste **Häuser** noch nicht.
+  - die Ausgabe ohne `--json` hat sie nicht. Die App macht daraus ab Version 3.35.0
+    Marken im Fenster **Häuser** ([S10.2](#S10.2)).
 - **Quelle** eines Eintrags: `--source S… --locator … --url … --from I…`; `--replaces <id>` ersetzt nur einen Eintrag
   der Forschung.
 - **`strom fixes house-numbers`** bringt Häuser in Ordnung, die vor Forschung 1.38.0 so geschrieben wurden, dass aus
@@ -861,7 +877,7 @@ legt eine Folgeaufgabe nur an, wenn ein Mensch darum bittet.
   Zusammenfassung, Bild, Flurname; Zusammenfassung, Bild und Flurname nur beim Ort.
 - **Gilt seit:** Forschung 1.38.0
 
-<!-- zdroj: research:762a82f2, 7b7548b9 src/core/houses.ts HouseRow story/look, HouseStoryState, HouseLookState, taskState (stateOf: doing → running, waiting, open → queued, parked/held → held), houseRows (příběhy jedním průchodem fronty), listRow (bez záznamu null), archiveRow (jen status) · src/core/live.ts GET /houses, BRIDGE_FEATURES house.storyState · app 88c0ac68 house.storyState nepoužívá · research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
+<!-- zdroj: research:762a82f2, 7b7548b9 src/core/houses.ts HouseRow story/look, HouseStoryState, HouseLookState, taskState (stateOf: doing → running, waiting, open → queued, parked/held → held), houseRows (příběhy jedním průchodem fronty), listRow (bez záznamu null), archiveRow (jen status) · src/core/live.ts GET /houses, BRIDGE_FEATURES house.storyState · app 56f6db78 houseStoryLookHtml (house.storyState) · research:100aee43 src/commands/house.ts house story · research:src/commands/house.ts list 152, show 181, sources 203, add 280/367, confirm 868, import 927, request 232 (hidden) · src/core/houses.ts findHouse 359 (house.unknown, house.ambiguous) · src/core/housenumberfix.ts, src/commands/fixes.ts 1106–1111, ui.fixes.house-numbers.name · cs.json ui.house.head · strom help house (přes guard) · commity 3c69f16c, bd81894a -->
 
 <a id="S10.13"></a>
 ## S10.13 Schreibgeschützter Stammbaum und Beispiel

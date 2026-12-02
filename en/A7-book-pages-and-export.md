@@ -228,7 +228,8 @@ the places of the life on a map, a life axis with history, clippings from regist
   lines**, only with at least two family lines · **Sex** · **Lines**) are remembered by the device; the saved page and
   the print draw the chosen fan without the switches. The saved page and the fan in the gift have the same default
   colours. Tapping a person in the fan shows a menu with their page ([A6.4](A6-views.md#A6.4)).
-- **Controls:** the menu of a person's card, **Person page**; also from the fan.
+- **Controls:** the menu of a person's card, **Person page**; also from the fan; from app 3.35.0 also from the person
+  editor, the first item of the ⋯ menu at the row **Family line** ([A4.2](A4-surnames-and-families.md#A4.2)).
 - **Since:** app 3.18.0
 
 <!-- zdroj: app:5cdc90b1, d57576c1 src/person-page.ts (vějíř: linie při ≥ 2 liniích, jinak pohlaví; oboustranný s ≤ 3 generacemi potomků u osoby s dětmi; přepínač tvaru a barev pamatovaný zařízením, uložená stránka bez přepínače) · strings.ts personPage.ancestors.titleTwo, metaTwo, shapeLabel, tapHintTwo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->

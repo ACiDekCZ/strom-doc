@@ -213,7 +213,8 @@ na mapě, osu života s dějinami, výřezy z matrik a prameny a oddíl **Pro ba
   **Oboustranný**) a barev (**Rody**, jen při aspoň dvou rodech · **Pohlaví** · **Linie**) si pamatuje zařízení;
   uložená stránka a tisk kreslí zvolený vějíř bez přepínačů. Stejné výchozí barvy má uložená stránka a vějíř v daru.
   Klepnutí na osobu ve vějíři ukáže nabídku s její stránkou ([A6.4](A6-views.md#A6.4)).
-- **Ovládání:** nabídka karty osoby, **Stránka osoby**; také z vějíře.
+- **Ovládání:** nabídka karty osoby, **Stránka osoby**; také z vějíře; od aplikace 3.35.0 i z editoru osoby, první
+  položka nabídky ⋯ u řádku **Rod** ([A4.2](A4-surnames-and-families.md#A4.2)).
 - **Platí od:** aplikace 3.18.0
 
 <!-- zdroj: app:5cdc90b1, d57576c1 src/person-page.ts (vějíř: linie při ≥ 2 liniích, jinak pohlaví; oboustranný s ≤ 3 generacemi potomků u osoby s dětmi; přepínač tvaru a barev pamatovaný zařízením, uložená stránka bez přepínače) · strings.ts personPage.ancestors.titleTwo, metaTwo, shapeLabel, tapHintTwo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
