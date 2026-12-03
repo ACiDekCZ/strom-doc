@@ -565,7 +565,9 @@ jak wcześniej.
   zapisuje. W Eksporcie idą wszystkie rodziny spoza drzewa; usuwać je po rodzinach można tylko w kreatorze. Hurtowo
   ([A7.9.5](#A7.9.5)) wybór jest we wspólnych ustawieniach, a **Edytuj…** zmienia go jednej osobie.
 - **Granice:** aplikacja czyta znaczniki badania tylko z plików, które napisało badanie; z GEDCOM prezentu przy
-  imporcie ich nie przejmie.
+  imporcie ich nie przejmie. Od badania 1.41.0 badanie przejmuje hipotezy z takiego pliku (`strom intake`,
+  [R11.3.1](R11-material-from-the-user.md#R11.3.1)) i samo zapisuje tak samo rozszerzony plik
+  ([S11.8.1](S11-protecting-living-people.md#S11.8.1)).
 - **Obsługa:** kreator **Podarować rodowód…**, krok **Kto w nim będzie**: **Rozszerzony – także osoby spoza drzewa do
   dalszych badań** pod **Rodziny przodków do**, **Rodziny spoza drzewa**, menu karty w podglądzie; Eksport › **Co
   eksportować** › **Rodowód osoby…**: ten sam wybór pod **Rodziny przodków do**.

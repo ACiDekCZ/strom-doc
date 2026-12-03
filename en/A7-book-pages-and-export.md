@@ -582,7 +582,9 @@ as before.
   only in the guide. In bulk ([A7.9.5](#A7.9.5)) the choice is in the common settings and **Edit…** changes it for one
   person.
 - **Limits:** the app reads the research's marks only from files the research wrote; from the gift's GEDCOM it does not
-  take them over on import.
+  take them over on import. From research 1.41.0 the research takes the hypotheses over from such a file
+  (`strom intake`, [R11.3.1](R11-material-from-the-user.md#R11.3.1)) and writes a file extended the same way itself
+  ([S11.8.1](S11-protecting-living-people.md#S11.8.1)).
 - **Controls:** the guide **Give a family tree…**, the step **Who is in it**: **Extended – also people outside the tree
   for further research** under **Families of the ancestors up to**, **Families outside the tree**, the card's menu in
   the preview; Export › **What to export** › **Person’s family tree…**: the same choice under **Families of the

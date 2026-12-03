@@ -19,7 +19,7 @@ Kapitola popisuje aplikaci Strom 3.35.0 a výzkum 1.40.0.
 | export Tabulky (CSV, XLSX), CSV seznamu | ven | [A6.7.9](A6-views.md#A6.7.9), [A11.9](A11-lists-of-people.md#A11.9) |
 | **Darovat rodokmen** | ven | [A7.9.2](A7-book-pages-and-export.md#A7.9.2) |
 | výzkum: `strom export gedcom --living` | ven | [S11.7](#S11.7) |
-| výzkum: `strom export gedcom --person` | ven | [S11.8](#S11.8) |
+| výzkum: `strom export gedcom --person` | ven | [S11.8](#S11.8), [S11.8.1](#S11.8.1) |
 | **Záloha dat (JSON)**, **Uložit do souboru**, **Zálohy** | pro sebe | [S11.5](#S11.5), [S6.5](S6-tree-from-another-program.md#S6.5) |
 | **GEDCOM › Zpět do {program}**, GEDCOM pro výzkum | pro sebe | [S11.5](#S11.5), [S6.6](S6-tree-from-another-program.md#S6.6) |
 | výzkum: `output/tree.ged`, `strom pack` | pro sebe | [S11.5](#S11.5) |
@@ -120,6 +120,8 @@ Každý výstup ven nabízí stejné režimy ve stejném pořadí.
     mimo výřez zůstanou;
   - **Hranice:** tvary jmen se poznávají přibližně (běžné koncovky cs, pl, de, en); slovo jména na začátku věty se
     bere jako jméno. S **Plnými daty** se texty nemění.
+  - **Od výzkumu 1.41.0** platí totéž pro stopu výzkumu v `strom export gedcom --person … --extended`
+    ([S11.8.1](#S11.8.1)): otázky a verze hypotéz.
 
 <!-- zdroj: app:61f9b492 src/privacy.ts PRIVACY_ORDER, privacyModeLabel, stripDetails, stripPartnershipDetails, applyLivingPrivacy (merges, house name, keepDeceasedSources) · fe52bfb2 applyOutputPrivacy (keepDeceasedSources: true všude) · src/ui/privacy-block.ts privacyBlockHtml, privacyDescText · strings.ts privacy.label, modeFull, modeInitials, modeMinimal, modeAnonymous, short, desc.*, deceasedStay, livingPerson · app:24f94c3e nápověda bloku a řádku Nastavení → S11 · dirigent:spec/151 K1.2, K1.4, Mimo rozsah (vyprávění) -->
 <!-- zdroj: app:a85c48b3 src/privacy.ts PRIVACY_ORDER (omit páté), textPrivacyMode, omitLivingPersons (pár zemřelých celý, „?“ místo žijícího partnera s dětmi, osiřelá zástupná vypadne), omitLivingForText (i kmotři a svědci), applyOutputPrivacy omitAsBlank (kresba: prázdná karta) · src/ui/privacy-block.ts privacyCountText (omit → outputOmitted, jinak outputCount) · src/ui/table-view/table-privacy.ts (omit bez řádku) · src/family-pages-html.ts:216, src/book.ts:237, src/person-page.ts:575, src/house-page.ts:389 omitLiving · strings.ts privacy.modeOmit, short.omit, desc.omit, outputCount, outputOmitted · CHANGELOG.cs.md 3.35.0 „Vynechat žijící“ · dirigent:spec/151 P2 -->
@@ -333,3 +335,46 @@ jako **Rodokmen osoby** v aplikaci ([A7.9.1](A7-book-pages-and-export.md#A7.9.1)
 - **Platí od:** výzkum 1.40.0
 
 <!-- zdroj: research:3d479478, 96d9f9d6, 1b537765 src/commands/output.ts (--person, --depth, --for-self, export.person.out, export.person.in-tree, export.person.alone, export.person.research, export.person.depth) · assets/lang/cs.json ui.export.person, ui.export.person.depth.*, ui.export.person.self, ui.export.living.self, ui.export.living.omit.self, ui.error.export.person.* · strom help export gedcom (97f24e5a) · CHANGELOG.cs.md výzkumu 1.40.0 „Rodokmen osoby v souboru“ · dirigent:spec/093 U5 -->
+
+<a id="S11.8.1"></a>
+### S11.8.1 Rozšířený rodokmen osoby pro další výzkum
+
+`--extended` přidá k rodokmenu osoby rodiny mimo strom ([R10.4](R10-people-and-hypotheses.md#R10.4)), které by
+výzkum napojil na někoho z výřezu, i s hypotézou napojení. Pravidlo je stejné jako u volby **Rozšířený – i osoby mimo
+strom pro další výzkum** v aplikaci ([A7.9.7](A7-book-pages-and-export.md#A7.9.7)). Soubor je pro toho, kdo bude ve
+výzkumu pokračovat.
+
+- **Které rodiny:** rodina mimo strom jde do souboru celá, když ji otevřená hypotéza spojuje s osobou výřezu.
+  - počítá se jen to, o kom hypotéza je, a koho by napojily vazby jejích verzí; číslo osoby (P…) jen v textu otázky
+    nebo verze rodinu nepřidá;
+  - rozhodnutá ani opuštěná hypotéza rodinu nepřidá;
+  - rodina, kterou žádná otevřená hypotéza s výřezem nespojuje, a ostatní osoby mimo výřez zůstanou venku, jako bez
+    volby.
+- **Stopa výzkumu:**
+  - osoba výřezu, na kterou by hypotéza rodinu napojila, dostane poznámku (NOTE): „Hypotéza výzkumu H… (otevřená) –
+    otázka“, „Verze: A – …; B – …“ a „Možné napojení: …“ (osoby rodiny, které hypotéza jmenuje, jinak celá rodina);
+  - každá osoba rodiny dostane „Rodina mimo strom (výzkum): možné napojení na Josef Horák, hypotéza H…“;
+  - texty stopy jsou v jazyce výzkumu;
+  - soubor pro aplikaci Strom (`--for strom`) má vedle poznámek značky `_STROM_EDGE` a `_STROM_ISLAND`, jen
+    s hypotézami a napojeními; aplikace je při importu přečte ([A7.9.7](A7-book-pages-and-export.md#A7.9.7)).
+    Soubor pro jiné programy nese jen poznámky;
+  - úkoly, čekání, hledání a pracovní poznámky hypotéz do souboru nejdou. Soubor dál nenese žádnou vazbu na výzkum.
+- **Ochrana žijících** platí pro přidané osoby jako pro ostatní osoby souboru ([S11.8](#S11.8)) a má přednost před
+  stopou:
+  - chráněná osoba výřezu poznámku hypotézy nedostane; napojení na ni nese jen poznámka u osob rodiny, se jménem,
+    jak ho píše soubor (iniciály, „Žijící osoba“ s příjmením nebo bez), při `omit` „žijící osoba (vynechána)“;
+  - značky jmenují jen osoby, které mají v souboru své číslo;
+  - otázky a verze hypotéz chrání stejně jako aplikace ([S11.2](#S11.2)).
+- **Výpis:** pod řádkem rodokmenu osoby „rozšířený pro výzkum: 2 rodiny mimo strom (7 osob) s hypotézami, které by
+  je napojily“, bez takové rodiny „žádná rodina mimo strom k napojení“. `--json` má u `person` pole `extended`
+  s počtem rodin (`families`) a osob (`people`); osoby vynechané s `omit` se nepočítají.
+- **Hranice:**
+  - `--extended` jde jen s `--person` („--extended patří k --person“);
+  - bez volby, nebo když žádná rodina nepřibude, je soubor stejný jako bez ní;
+  - takový soubor převezme jiný výzkum i s hypotézami ([R11.3.1](R11-material-from-the-user.md#R11.3.1)).
+- **Ovládání:** terminál: `strom export gedcom --person P0001 --extended --for strom --out ~/Desktop/horakovi.ged`.
+  Aplikace: Export › **Co exportovat** › **Rodokmen osoby…** › **Rozšířený – i osoby mimo strom pro další výzkum**
+  ([A7.9.7](A7-book-pages-and-export.md#A7.9.7)).
+- **Platí od:** výzkum 1.41.0
+
+<!-- zdroj: research:5a92c385, d626a5d1 src/core/extendedcut.ts extendedCut (skupina A: ostrov, jehož otevřená hypotéza spojuje jeho osoby s výřezem, celý), fieldPeople/byFields (jen subject a links variant, ne P… v textu), extendedTrace (NOTE hlavy u kotvy jen linked, traceIsland u osob rodiny, _STROM_EDGE/_STROM_ISLAND jen opts.strom a jen linked, fileName podle režimu, traceOmitted), livingNames (port aplikace) · src/core/edge.ts treeEdges (jen hypotézy state open) · src/gedcom/labels.ts traceHead, traceOpen, traceVersions, traceJoin, traceIsland, traceOmitted (cs/en/de/pl, tree.lang) · src/gedcom/export.ts traceLines (strict → jen NOTE), HEAD SOUR STROM_RESEARCH, untied bez _STROM_TREE · src/commands/output.ts personAsked (extended jen s --person: export.person.alone), writeTreeGed (persons = cut ∪ added, trace jen s rodinami, extended.people bez omit), help export gedcom (--extended, příklad) · assets/lang/cs.json ui.export.person.extended, ui.error.export.person.alone · test/cli/extended-cut.test.ts · dirigent:spec/163 U2 · dirigent:prace/1203-vyzkum-163-u2, 1203-vyzkum-163-u2-opravy › Výsledek (bez volby bajtově shodné, aplikace stopu přečte) -->

@@ -20,7 +20,7 @@ Strom app 3.35.0 and the research 1.40.0.
 | the Table's export (CSV, XLSX), the list CSV | going out | [A6.7.9](A6-views.md#A6.7.9), [A11.9](A11-lists-of-people.md#A11.9) |
 | **Give a family tree** | going out | [A7.9.2](A7-book-pages-and-export.md#A7.9.2) |
 | research: `strom export gedcom --living` | going out | [S11.7](#S11.7) |
-| research: `strom export gedcom --person` | going out | [S11.8](#S11.8) |
+| research: `strom export gedcom --person` | going out | [S11.8](#S11.8), [S11.8.1](#S11.8.1) |
 | **Data backup (JSON)**, **Save to file**, **Backups** | for oneself | [S11.5](#S11.5), [S6.5](S6-tree-from-another-program.md#S6.5) |
 | **GEDCOM › Back to {program}**, GEDCOM for the research | for oneself | [S11.5](#S11.5), [S6.6](S6-tree-from-another-program.md#S6.6) |
 | research: `output/tree.ged`, `strom pack` | for oneself | [S11.5](#S11.5) |
@@ -127,6 +127,8 @@ Every output going out offers the same modes in the same order.
     the cut; the names of the deceased outside the cut stay;
   - **Limits:** the forms of names are recognised approximately (common endings in cs, pl, de, en); a word of a name
     at the start of a sentence is taken as a name. With **Full details** the texts do not change.
+  - **From research 1.41.0** the same holds for the research's trace in `strom export gedcom --person … --extended`
+    ([S11.8.1](#S11.8.1)): the questions and versions of hypotheses.
 
 <!-- zdroj: app:61f9b492 src/privacy.ts PRIVACY_ORDER, privacyModeLabel, stripDetails, stripPartnershipDetails, applyLivingPrivacy (merges, house name, keepDeceasedSources) · fe52bfb2 applyOutputPrivacy (keepDeceasedSources: true všude) · src/ui/privacy-block.ts privacyBlockHtml, privacyDescText · strings.ts privacy.label, modeFull, modeInitials, modeMinimal, modeAnonymous, short, desc.*, deceasedStay, livingPerson · app:24f94c3e nápověda bloku a řádku Nastavení → S11 · dirigent:spec/151 K1.2, K1.4, Mimo rozsah (vyprávění) -->
 <!-- zdroj: app:a85c48b3 src/privacy.ts PRIVACY_ORDER (omit páté), textPrivacyMode, omitLivingPersons (pár zemřelých celý, „?“ místo žijícího partnera s dětmi, osiřelá zástupná vypadne), omitLivingForText (i kmotři a svědci), applyOutputPrivacy omitAsBlank (kresba: prázdná karta) · src/ui/privacy-block.ts privacyCountText (omit → outputOmitted, jinak outputCount) · src/ui/table-view/table-privacy.ts (omit bez řádku) · src/family-pages-html.ts:216, src/book.ts:237, src/person-page.ts:575, src/house-page.ts:389 omitLiving · strings.ts privacy.modeOmit, short.omit, desc.omit, outputCount, outputOmitted · CHANGELOG.cs.md 3.35.0 „Vynechat žijící“ · dirigent:spec/151 P2 -->
@@ -356,3 +358,51 @@ as **Person’s family tree** in the app ([A7.9.1](A7-book-pages-and-export.md#A
 - **Since:** research 1.40.0
 
 <!-- zdroj: research:3d479478, 96d9f9d6, 1b537765 src/commands/output.ts (--person, --depth, --for-self, export.person.out, export.person.in-tree, export.person.alone, export.person.research, export.person.depth) · assets/lang/cs.json ui.export.person, ui.export.person.depth.*, ui.export.person.self, ui.export.living.self, ui.export.living.omit.self, ui.error.export.person.* · strom help export gedcom (97f24e5a) · CHANGELOG.cs.md výzkumu 1.40.0 „Rodokmen osoby v souboru“ · dirigent:spec/093 U5 -->
+
+<a id="S11.8.1"></a>
+### S11.8.1 A person's family tree extended for further research
+
+`--extended` adds to a person's family tree the families outside the tree
+([R10.4](R10-people-and-hypotheses.md#R10.4)) the research would join to someone of the cut, with the hypothesis of
+the join. The rule is the same as for the choice **Extended – also people outside the tree for further research** in
+the app ([A7.9.7](A7-book-pages-and-export.md#A7.9.7)). The file is for whoever will carry on the research.
+
+- **Which families:** a family outside the tree goes into the file whole when an open hypothesis connects it with
+  a person of the cut.
+  - only whom the hypothesis is about and whom the links of its versions would join count; a person's number (P…)
+    only in the text of the question or a version adds no family;
+  - a decided or abandoned hypothesis adds no family;
+  - a family no open hypothesis connects with the cut, and the other people outside the cut, stay out, as without the
+    option.
+- **The research's trace:**
+  - a person of the cut the hypothesis would join a family to gets a note (NOTE): "Research hypothesis H… (open) –
+    question", "Versions: A – …; B – …" and "Possible join: …" (the people of the family the hypothesis names,
+    otherwise the whole family);
+  - each person of the family gets "Family outside the tree (research): possible join to Josef Horák, hypothesis H…";
+  - the texts of the trace are in the research's language;
+  - the file for the Strom app (`--for strom`) has, beside the notes, the marks `_STROM_EDGE` and `_STROM_ISLAND`,
+    only with the hypotheses and joins; the app reads them on import
+    ([A7.9.7](A7-book-pages-and-export.md#A7.9.7)). The file for other programs carries the notes only;
+  - tasks, waits, searches and the working notes of hypotheses do not go into the file. The file still carries no link
+    to the research.
+- **Protection of the living** holds for the added people as for the other people of the file ([S11.8](#S11.8)) and
+  comes before the trace:
+  - a protected person of the cut gets no note of the hypothesis; the join to them is carried only by the note of the
+    people of the family, with the name as the file writes it (initials, "Living person" with or without the surname),
+    with `omit` "living person (omitted)";
+  - the marks name only people who have their number in the file;
+  - the questions and versions of hypotheses are protected as in the app ([S11.2](#S11.2)).
+- **Listing:** under the line of the person's family tree "extended for the research: 2 families off the tree (7 people)
+  with the hypotheses that would join them", without such a family "no family off the tree to join". `--json` has at
+  `person` the field `extended` with the count of families (`families`) and people (`people`); people left out with
+  `omit` are not counted.
+- **Limits:**
+  - `--extended` goes only with `--person` ("--extended goes with --person");
+  - without the option, or when no family is added, the file is the same as without it;
+  - another research takes such a file over with its hypotheses ([R11.3.1](R11-material-from-the-user.md#R11.3.1)).
+- **Controls:** terminal: `strom export gedcom --person P0001 --extended --for strom --out ~/Desktop/horakovi.ged`.
+  App: Export › **What to export** › **Person’s family tree…** › **Extended – also people outside the tree for further
+  research** ([A7.9.7](A7-book-pages-and-export.md#A7.9.7)).
+- **Since:** research 1.41.0
+
+<!-- zdroj: research:5a92c385, d626a5d1 src/core/extendedcut.ts extendedCut (skupina A: ostrov, jehož otevřená hypotéza spojuje jeho osoby s výřezem, celý), fieldPeople/byFields (jen subject a links variant, ne P… v textu), extendedTrace (NOTE hlavy u kotvy jen linked, traceIsland u osob rodiny, _STROM_EDGE/_STROM_ISLAND jen opts.strom a jen linked, fileName podle režimu, traceOmitted), livingNames (port aplikace) · src/core/edge.ts treeEdges (jen hypotézy state open) · src/gedcom/labels.ts traceHead, traceOpen, traceVersions, traceJoin, traceIsland, traceOmitted (cs/en/de/pl, tree.lang) · src/gedcom/export.ts traceLines (strict → jen NOTE), HEAD SOUR STROM_RESEARCH, untied bez _STROM_TREE · src/commands/output.ts personAsked (extended jen s --person: export.person.alone), writeTreeGed (persons = cut ∪ added, trace jen s rodinami, extended.people bez omit), help export gedcom (--extended, příklad) · assets/lang/cs.json ui.export.person.extended, ui.error.export.person.alone · test/cli/extended-cut.test.ts · dirigent:spec/163 U2 · dirigent:prace/1203-vyzkum-163-u2, 1203-vyzkum-163-u2-opravy › Výsledek (bez volby bajtově shodné, aplikace stopu přečte) -->

@@ -608,7 +608,9 @@ Forschung fortsetzen wird. Standardmäßig ist sie aus; ohne sie ist der Ausschn
   Stammbaums mit; familienweise lassen sie sich nur im Assistenten entfernen. In Serie ([A7.9.5](#A7.9.5)) ist die Wahl
   in den gemeinsamen Einstellungen, und **Bearbeiten…** ändert sie für eine Person.
 - **Grenzen:** die App liest die Marken der Forschung nur aus Dateien, die die Forschung geschrieben hat; aus dem
-  GEDCOM eines Geschenks übernimmt sie sie beim Import nicht.
+  GEDCOM eines Geschenks übernimmt sie sie beim Import nicht. Ab Forschung 1.41.0 übernimmt die Forschung die
+  Hypothesen aus einer solchen Datei (`strom intake`, [R11.3.1](R11-material-from-the-user.md#R11.3.1)) und schreibt
+  eine ebenso erweiterte Datei auch selbst ([S11.8.1](S11-protecting-living-people.md#S11.8.1)).
 - **Bedienung:** der Assistent **Stammbaum verschenken…**, der Schritt **Wer dazugehört**: **Erweitert – auch
   Personen außerhalb des Stammbaums für weitere Forschung** unter **Familien der Vorfahren bis**, **Familien
   außerhalb des Stammbaums**, das Menü der Karte in der Vorschau; Export › **Was exportieren** › **Stammbaum einer

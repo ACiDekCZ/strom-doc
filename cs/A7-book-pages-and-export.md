@@ -540,7 +540,9 @@ toho, kdo bude ve výzkumu pokračovat. Výchozí je vypnutá; bez ní je výře
   všechny; po rodinách je jde odebrat jen v průvodci. Hromadně ([A7.9.5](#A7.9.5)) je volba ve společném nastavení
   a **Upravit…** ji jedné osobě změní.
 - **Hranice:** aplikace čte značky výzkumu jen ze souborů, které napsal výzkum; z GEDCOM daru je při importu
-  nepřevezme.
+  nepřevezme. Od výzkumu 1.41.0 výzkum hypotézy z takového souboru převezme (`strom intake`,
+  [R11.3.1](R11-material-from-the-user.md#R11.3.1)) a stejně rozšířený soubor zapíše i sám
+  ([S11.8.1](S11-protecting-living-people.md#S11.8.1)).
 - **Ovládání:** průvodce **Darovat rodokmen…**, krok **Kdo v rodokmenu bude**: **Rozšířený – i osoby mimo strom pro
   další výzkum** pod **Rodiny předků po**, **Rodiny mimo strom**, nabídka karty v náhledu; Export › **Co exportovat**
   › **Rodokmen osoby…**: stejná volba pod **Rodiny předků po**.

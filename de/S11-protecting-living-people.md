@@ -20,7 +20,7 @@ sagt das in einem Satz. Das Kapitel beschreibt die App Strom 3.35.0 und die Fors
 | Export der Tabelle (CSV, XLSX), CSV der Liste | nach außen | [A6.7.9](A6-views.md#A6.7.9), [A11.9](A11-lists-of-people.md#A11.9) |
 | **Stammbaum verschenken** | nach außen | [A7.9.2](A7-book-pages-and-export.md#A7.9.2) |
 | Forschung: `strom export gedcom --living` | nach außen | [S11.7](#S11.7) |
-| Forschung: `strom export gedcom --person` | nach außen | [S11.8](#S11.8) |
+| Forschung: `strom export gedcom --person` | nach außen | [S11.8](#S11.8), [S11.8.1](#S11.8.1) |
 | **Datensicherung (JSON)**, **In Datei speichern**, **Sicherungen** | für sich selbst | [S11.5](#S11.5), [S6.5](S6-tree-from-another-program.md#S6.5) |
 | **GEDCOM › Zurück zu {program}**, GEDCOM für die Forschung | für sich selbst | [S11.5](#S11.5), [S6.6](S6-tree-from-another-program.md#S6.6) |
 | Forschung: `output/tree.ged`, `strom pack` | für sich selbst | [S11.5](#S11.5) |
@@ -136,6 +136,8 @@ Jede Ausgabe nach außen bietet dieselben Stufen in derselben Reihenfolge.
     ganzen Stammbaums außerhalb des Ausschnitts; die Namen Verstorbener außerhalb des Ausschnitts bleiben;
   - **Grenzen:** die Formen der Namen werden näherungsweise erkannt (übliche Endungen in cs, pl, de, en); ein
     Namenswort am Satzanfang gilt als Name. Mit **Alle Angaben** ändern sich die Texte nicht.
+  - **Ab Forschung 1.41.0** gilt dasselbe für die Spur der Forschung in `strom export gedcom --person … --extended`
+    ([S11.8.1](#S11.8.1)): die Fragen und Versionen der Hypothesen.
 
 <!-- zdroj: app:61f9b492 src/privacy.ts PRIVACY_ORDER, privacyModeLabel, stripDetails, stripPartnershipDetails, applyLivingPrivacy (merges, house name, keepDeceasedSources) · fe52bfb2 applyOutputPrivacy (keepDeceasedSources: true všude) · src/ui/privacy-block.ts privacyBlockHtml, privacyDescText · strings.ts privacy.label, modeFull, modeInitials, modeMinimal, modeAnonymous, short, desc.*, deceasedStay, livingPerson · app:24f94c3e nápověda bloku a řádku Nastavení → S11 · dirigent:spec/151 K1.2, K1.4, Mimo rozsah (vyprávění) -->
 <!-- zdroj: app:a85c48b3 src/privacy.ts PRIVACY_ORDER (omit páté), textPrivacyMode, omitLivingPersons (pár zemřelých celý, „?“ místo žijícího partnera s dětmi, osiřelá zástupná vypadne), omitLivingForText (i kmotři a svědci), applyOutputPrivacy omitAsBlank (kresba: prázdná karta) · src/ui/privacy-block.ts privacyCountText (omit → outputOmitted, jinak outputCount) · src/ui/table-view/table-privacy.ts (omit bez řádku) · src/family-pages-html.ts:216, src/book.ts:237, src/person-page.ts:575, src/house-page.ts:389 omitLiving · strings.ts privacy.modeOmit, short.omit, desc.omit, outputCount, outputOmitted · CHANGELOG.cs.md 3.35.0 „Vynechat žijící“ · dirigent:spec/151 P2 -->
@@ -380,3 +382,54 @@ geschützt.
 - **Gilt seit:** Forschung 1.40.0
 
 <!-- zdroj: research:3d479478, 96d9f9d6, 1b537765 src/commands/output.ts (--person, --depth, --for-self, export.person.out, export.person.in-tree, export.person.alone, export.person.research, export.person.depth) · assets/lang/cs.json ui.export.person, ui.export.person.depth.*, ui.export.person.self, ui.export.living.self, ui.export.living.omit.self, ui.error.export.person.* · strom help export gedcom (97f24e5a) · CHANGELOG.cs.md výzkumu 1.40.0 „Rodokmen osoby v souboru“ · dirigent:spec/093 U5 -->
+
+<a id="S11.8.1"></a>
+### S11.8.1 Stammbaum einer Person erweitert für weitere Forschung
+
+`--extended` fügt dem Stammbaum einer Person die Familien außerhalb des Stammbaums
+([R10.4](R10-people-and-hypotheses.md#R10.4)) hinzu, die die Forschung mit jemandem aus dem Ausschnitt verbinden
+würde, mit der Hypothese der Verbindung. Die Regel ist dieselbe wie bei der Wahl **Erweitert – auch Personen außerhalb
+des Stammbaums für weitere Forschung** in der App ([A7.9.7](A7-book-pages-and-export.md#A7.9.7)). Die Datei ist für
+den, der die Forschung fortsetzen wird.
+
+- **Welche Familien:** eine Familie außerhalb des Stammbaums kommt ganz in die Datei, wenn eine offene Hypothese sie mit
+  einer Person des Ausschnitts verbindet.
+  - es zählt nur, um wen es in der Hypothese geht und wen die Verknüpfungen ihrer Versionen verbinden würden; die
+    Nummer einer Person (P…) nur im Text der Frage oder einer Version fügt keine Familie hinzu;
+  - eine entschiedene oder aufgegebene Hypothese fügt keine Familie hinzu;
+  - eine Familie, die keine offene Hypothese mit dem Ausschnitt verbindet, und die übrigen Personen außerhalb des
+    Ausschnitts bleiben draußen, wie ohne die Option.
+- **Die Spur der Forschung:**
+  - eine Person des Ausschnitts, mit der die Hypothese eine Familie verbinden würde, bekommt eine Notiz (NOTE):
+    „Forschungshypothese H… (offen) – Frage“, „Versionen: A – …; B – …“ und „Mögliche Verbindung: …“ (die Personen
+    der Familie, die die Hypothese nennt, sonst die ganze Familie);
+  - jede Person der Familie bekommt „Familie außerhalb des Stammbaums (Forschung): mögliche Verbindung zu Josef Horák,
+    Hypothese H…“;
+  - die Texte der Spur sind in der Sprache der Forschung;
+  - die Datei für die Strom-App (`--for strom`) hat neben den Notizen die Marken `_STROM_EDGE` und `_STROM_ISLAND`,
+    nur mit den Hypothesen und Verbindungen; die App liest sie beim Import
+    ([A7.9.7](A7-book-pages-and-export.md#A7.9.7)). Die Datei für andere Programme trägt nur die Notizen;
+  - Aufgaben, Warten, Suchen und die Arbeitsnotizen der Hypothesen kommen nicht in die Datei. Die Datei trägt weiter
+    keine Verbindung zur Forschung.
+- **Der Schutz der Lebenden** gilt für die hinzugefügten Personen wie für die übrigen Personen der Datei
+  ([S11.8](#S11.8)) und hat Vorrang vor der Spur:
+  - eine geschützte Person des Ausschnitts bekommt keine Notiz der Hypothese; die Verbindung zu ihr trägt nur die
+    Notiz bei den Personen der Familie, mit dem Namen, wie ihn die Datei schreibt (Initialen, „Lebende Person“ mit
+    oder ohne Nachnamen), bei `omit` „lebende Person (ausgelassen)“;
+  - die Marken nennen nur Personen, die in der Datei ihre Nummer haben;
+  - die Fragen und Versionen der Hypothesen werden wie in der App geschützt ([S11.2](#S11.2)).
+- **Ausgabe:** unter der Zeile des Stammbaums der Person „erweitert für die Forschung: 2 Familien außerhalb des
+  Stammbaums (7 Personen) mit den Hypothesen, die sie verbinden würden“, ohne eine solche Familie „keine Familie
+  außerhalb des Stammbaums zum Verbinden“. `--json` hat bei `person` das Feld `extended` mit der Zahl der Familien
+  (`families`) und Personen (`people`); mit `omit` ausgelassene Personen zählen nicht.
+- **Grenzen:**
+  - `--extended` geht nur mit `--person` („--extended gehört zu --person“);
+  - ohne die Option, oder wenn keine Familie hinzukommt, ist die Datei dieselbe wie ohne sie;
+  - eine andere Forschung übernimmt eine solche Datei mit ihren Hypothesen
+    ([R11.3.1](R11-material-from-the-user.md#R11.3.1)).
+- **Bedienung:** Terminal: `strom export gedcom --person P0001 --extended --for strom --out ~/Desktop/horakovi.ged`.
+  App: Export › **Was exportieren** › **Stammbaum einer Person…** › **Erweitert – auch Personen außerhalb des
+  Stammbaums für weitere Forschung** ([A7.9.7](A7-book-pages-and-export.md#A7.9.7)).
+- **Gilt seit:** Forschung 1.41.0
+
+<!-- zdroj: research:5a92c385, d626a5d1 src/core/extendedcut.ts extendedCut (skupina A: ostrov, jehož otevřená hypotéza spojuje jeho osoby s výřezem, celý), fieldPeople/byFields (jen subject a links variant, ne P… v textu), extendedTrace (NOTE hlavy u kotvy jen linked, traceIsland u osob rodiny, _STROM_EDGE/_STROM_ISLAND jen opts.strom a jen linked, fileName podle režimu, traceOmitted), livingNames (port aplikace) · src/core/edge.ts treeEdges (jen hypotézy state open) · src/gedcom/labels.ts traceHead, traceOpen, traceVersions, traceJoin, traceIsland, traceOmitted (cs/en/de/pl, tree.lang) · src/gedcom/export.ts traceLines (strict → jen NOTE), HEAD SOUR STROM_RESEARCH, untied bez _STROM_TREE · src/commands/output.ts personAsked (extended jen s --person: export.person.alone), writeTreeGed (persons = cut ∪ added, trace jen s rodinami, extended.people bez omit), help export gedcom (--extended, příklad) · assets/lang/cs.json ui.export.person.extended, ui.error.export.person.alone · test/cli/extended-cut.test.ts · dirigent:spec/163 U2 · dirigent:prace/1203-vyzkum-163-u2, 1203-vyzkum-163-u2-opravy › Výsledek (bez volby bajtově shodné, aplikace stopu přečte) -->
