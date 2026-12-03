@@ -346,14 +346,21 @@ Oś czasu pokazuje osoby widoku jako paski życia na osi lat.
   etykieta znacznika z pierwszego wiersza nie stoi w nim, lecz niżej obok znacznika.
 - **Obowiązuje od:** oś czasu aplikacja 1.5.0; wiersz historii aplikacja 3.19.0, przez całą oś aplikacja 3.31.0;
   znacznik wspólnego wydarzenia aplikacja 3.28.0
+- **Od aplikacji 3.31.0:** pasek osi ma przełącznik zakresu **Ten widok** · **Wybór** · **Całe drzewo**. Z **Wybór**
+  na osi są tylko osoby wyboru okna ([A6.6](#A6.6)), przy pozostałych zakresach oś wyróżnia wybór („{n} osób · wybór
+  wyróżniony”).
 - **Od aplikacji 3.35.0:** kliknięcie w pasek życia, imię lub kropkę otwiera szczegóły osoby na osi; oś można
   przybliżać i pokazuje linię czasu ([A6.3.4](#A6.3.4)).
+- **Od aplikacji 3.36.0:** szczegóły osoby mają sekcję **Rodzina** z kręgami pokrewieństwa ([A6.3.5](#A6.3.5)).
+  Rodzina osoby na osi ma osobę na górze, a przy krewnych wspólny czas; osoby rodziny bez roku urodzenia mają wiersze
+  na końcu ([A6.3.6](#A6.3.6)). Wiersze chronologii o innych osobach podają ich relację z osobą ([A6.3.7](#A6.3.7)).
 - **Od aplikacji 3.30.0:** przy włączonym **Oznaczeniu linii** ([A6.1.5](#A6.1.5)) przed imieniem osoby stoi znak
   linii w wybranym kształcie (osoba w obu liniach dwa znaki, przy rodzicach tej samej płci 1 i 2); najechanie na znak
   podaje linię słowami. Pasek życia ma nadal kolor płci i nie jest podbarwiany. Plakat osi czasu rysuje znak tak samo.
   Przy **Bez kształtu** znaku nie ma.
 
 <!-- zdroj: app:src/timeline.ts computeTimelineModel, :59 TimelineHistory · strings.ts timeline.omitted · CHANGELOG.cs.md 3.19.0 -->
+<!-- zdroj: app:src/ui/timeline-scope-ui.ts (lišta Rozsah, scopeSegHtml, timelineHighlightIds: zvýraznění při Tento pohled a Celý strom, renderTimelineNote rowsHighlighted) · strings.ts scope.*, timeline.rowsHighlighted · CHANGELOG.cs.md 3.31.0 „Výběr osob v pohledech“ · 3.36.0: src/ui/timeline-detail-ui.ts timelineFamilyShared (řádky bez roku narození na konci) · dirigent:spec/164 O3 -->
 <!-- zdroj: app:cecd72a4 src/renderer.ts timelineBranchSigns (znak legendy před jménem, title linie slovy, dvě značky R4, číslice R5; plakát SVG) · CHANGELOG.cs.md 3.30.0 „Značení linií“ · dirigent:spec/112-znaceni-linii -->
 <!-- zdroj: app:55ac8a08 src/timeline-chart.ts sharedMarkSvg (jedna značka přes řádky, popisek jednou, jména v title) · app:f8531340 placeSharedLabels · app:cc6f3104 placeSharedLabels topTaken (s řádkem dějin popisek značky z prvního řádku níž, ne v řádku dějin) · dirigent:spec/085 §2e -->
 
@@ -451,13 +458,13 @@ Kliknięcie w pasek życia, imię lub kropkę wydarzenia otwiera szczegóły oso
 centrum. Lata osi można przybliżać i przesuwać, linia czasu pokazuje rok i wiek pod wskaźnikiem.
 
 - **Szczegóły na osi:** wiersz osoby rozwija się z jej życiem w skali osi, po prawej panel (na telefonie arkusz).
-  Sekcje panelu **Chronologia** (rodzina widziana od osoby: „urodził się brat …”, „zmarła matka …”), **Współcześni
-  w rodzinie** (krewni, których życie zetknęło się z jej życiem, z **Pokaż ich na osi**), **Historia za życia**
-  i **Miejsca i domy**; rozwinięte sekcje pamięta urządzenie. Działania: **Strona osoby**, **Większe szczegóły**,
-  **Przybliż na życie**, **Rodzina na osi**, **Ustaw w centrum**, **Pokaż w drzewie**, **Na mapie**, w **Więcej
-  działań** także **Szukaj w badaniu**.
-  - **Ustaw w centrum** i **Rodzina na osi** pokazują nad osią chip „W centrum: …” albo „Rodzina: …” z ×; wiersz
-    osoby w centrum zostaje przypięty pod linijką lat;
+  Sekcje panelu **Chronologia** (rodzina widziana od osoby: „urodził się brat …”, „zmarła matka …”; relacja przy
+  wierszach innych osób, [A6.3.7](#A6.3.7)), **Rodzina** (krewni według kręgów pokrewieństwa, [A6.3.5](#A6.3.5)),
+  **Historia za życia** i **Miejsca i domy**; rozwinięte sekcje pamięta urządzenie. Działania: **Strona osoby**,
+  **Większe szczegóły**, **Przybliż na życie**, **Rodzina na osi**, **Ustaw w centrum**, **Pokaż w drzewie**,
+  **Na mapie**, w **Więcej działań** także **Szukaj w badaniu**.
+  - **Ustaw w centrum** pokazuje nad osią chip „W centrum: …” z ×; wiersz osoby w centrum zostaje przypięty pod
+    linijką lat. **Rodzina na osi** pokazuje rodzinę osoby jako wybór okna ([A6.3.6](#A6.3.6));
   - **Większe szczegóły** to warstwa nad osią z portretem i znakiem linii, dom prowadzi na swoją stronę, dzieci
     „4 dzieci ›”; Escape, **← Wróć do osi** albo × przywracają oś do tych samych lat i przesunięcia.
     **Przybliż na życie** w większych szczegółach zamyka je i wraca do osi przybliżonej na życie osoby, z otwartym
@@ -483,8 +490,123 @@ centrum. Lata osi można przybliżać i przesuwać, linia czasu pokazuje rok i w
 - **Obsługa:** aplikacja: widok **Oś czasu**; kliknięcie w pasek życia, imię lub kropkę; pasek przybliżenia; linijka
   lat.
 - **Obowiązuje od:** aplikacja 3.35.0
+- **Od aplikacji 3.36.0:** sekcja **Rodzina** ([A6.3.5](#A6.3.5)) zastąpiła sekcję **Współcześni w rodzinie**
+  (krewni, których życie zetknęło się z jej życiem, z **Pokaż ich na osi**). **Rodzina na osi** zamiast chipa
+  „Rodzina: …” ustawia wybór okna i zakres osi **Wybór** ([A6.3.6](#A6.3.6)).
 
 <!-- zdroj: app:a85c48b3 src/ui/timeline-detail-ui.ts (detail na ose, panel, oddíly pamatované zařízením, Větší detail, čipy, HOVER_DELAY 300, přišpendlený řádek) · src/ui/timeline-zoom-ui.ts (přiblížení, čára času, piny, výřez, DRAG_PX_MOUSE 6, DRAG_PX_TOUCH 10) · src/timeline.ts TIMELINE_MIN_SPAN 10 · src/ui/export-image-ui.ts Úsek osy (jen při přiblížení, nepamatuje se) · strings.ts timeline.detail.*, timeline.actions.*, timeline.chips.*, timeline.zoom.*, timeline.time.*, print range.* · CHANGELOG.cs.md 3.35.0 „Časová osa: detail osoby přímo na ose“ · dirigent:spec/128 · app:e96e1d3d src/zoom.ts STANDALONE_VIEW_SELECTOR (.tld, .tl-hover, .tl-fzoom: kolečko detailu nativně), CSS body.tl-big-on .timeline-container overflow-y hidden, runTimelineDetailAction('life') ve velkém detailu closeTimelineBigDetail + zoomTimelineToLife + revealTimelineRow · e2e/timeline-detail-scroll.spec.ts · spec 128 §4 -->
+<!-- zdroj 3.36.0: app:bd9ca3dd src/ui/timeline-detail-ui.ts timelineDetailSections (secFam místo současníků), timelineDetailActions ('family' v ⋯), showFamilyOnAxis · strings.ts timeline.detail.secFam, timeline.chips (bez čipu rodiny) · CHANGELOG.cs.md 3.36.0 „Rodina osoby na časové ose“ · dirigent:spec/164 K1.1 -->
+
+<a id="A6.3.5"></a>
+### A6.3.5 Sekcja Rodzina i kręgi pokrewieństwa
+
+Sekcja **Rodzina** w szczegółach osoby na osi ([A6.3.4](#A6.3.4)) pokazuje krewnych osoby według kręgów
+pokrewieństwa, od najbliższej rodziny po wszystkich krewnych. Przy każdym krewnym jest relacja, lata i czas, który
+przeżył razem z osobą.
+
+- **Krąg:** krewny jest w kręgu według pokoleń do wspólnego przodka (w górę) i od niego w dół. Linia prosta (przodek,
+  potomek) ma krąg według liczby pokoleń, linia boczna o jeden mniej. Partnerzy osoby są w kręgu 1, partnerów krewnych
+  w kręgach nie ma. Krewny osiągalny dwiema drogami ma mniejszy z kręgów.
+
+| Krąg | Co dodaje | Grupy |
+|---|---|---|
+| 1 | Najbliższa rodzina | Rodzice, Rodzeństwo, Partnerzy, Dzieci |
+| 2 | + dziadkowie, wujowie i ciotki | Dziadkowie, Wujowie i ciotki, Bratankowie i siostrzenice, Wnuki |
+| 3 | + kuzyni | Pradziadkowie, Dziadkowie stryjeczni i cioteczni, Kuzyni, Wnukowie rodzeństwa, Prawnuki |
+| 4 | + kuzyni rodziców | Prapradziadkowie, Pradziadkowie stryjeczni, Kuzyni rodziców, Dzieci kuzynów, Prawnuki rodzeństwa, Praprawnuki |
+| **wszyscy** | Wszyscy krewni | dodatkowo Pozostali krewni |
+
+- Krąg zawiera też wszystkie mniejsze kręgi. Krok prowadzi przez rodziców i dzieci; więź ojczyma, macochy i rodzica
+  zastępczego się nie liczy. Przez osobę zastępczą krok przechodzi, w wyniku osoby zastępczej nie ma. W grupie są
+  krewni według urodzenia.
+- **Obsługa kręgu:** „Krąg − {n} +” i to, co krąg dodaje; krąg, który nikogo nie dodaje, ma „· nikt więcej”.
+  − w kręgu 1 i + przy wszystkich krewnych nie działają. Szczegóły zaczynają od kręgu 1; ostatnio wybrany krąg
+  obowiązuje do zamknięcia okna. Wiersze, które + dodaje, są na chwilę wyróżnione.
+- **Własne osie:** gdy wyborem okna jest rodzina tej samej osoby z własnymi osiami ([A6.6.5](#A6.6.5)), sekcja
+  pokazuje ją: „własny” i regułę słowami, grupę **Partnerzy krewnych** przy **+ małżonkowie**. − z własnych osi
+  przechodzi na największy krąg, który się w nich cały mieści, + na najmniejszy krąg, który je całe obejmuje.
+- **Wiersz krewnego:** relacja z osobą (mąż lub żona w małżeństwie, w przeciwnym razie partner lub partnerka), imię
+  z odnośnikiem, lata i wspólny czas ([A6.3.6](#A6.3.6)); „~” przy szacowanym urodzeniu. Osoba żyjąca w chronionym
+  widoku ma tylko inicjały, bez lat i wspólnego czasu.
+- Grupa pokazuje 12 krewnych, potem „i {n} więcej ›” dodaje kolejnych 50.
+- **Działania:** **Edytuj…** otwiera okno **Edytuj rodzinę** ([A6.6.5](#A6.6.5)), **Zastosuj** pokazuje wynik na
+  osi. **Pokaż na osi** pokazuje rodzinę w wybranym kręgu na osi ([A6.3.6](#A6.3.6)). **Zapisz jako listę…** otwiera
+  nową listę z regułą **Rodzina osoby** ([A11.6](A11-lists-of-people.md#A11.6)).
+- **Granice:** osoba bez krewnych w drzewie ma tylko „Brak krewnych w drzewie.” bez sterowania. W drzewie tylko do
+  odczytu nie ma **Edytuj…**; w drzewie, którego listy są tylko do odczytu, nie ma **Zapisz jako listę…**.
+- **Obsługa:** aplikacja: widok **Oś czasu** → szczegóły osoby → sekcja **Rodzina**.
+- **Obowiązuje od:** aplikacja 3.36.0
+
+<!-- zdroj: app:bd9ca3dd src/lineage.ts kinRingOf (a > 0 && b > 0 ? a + b − 1 : a + b), kinRings (descentChildren, ancestorGenerations 'both', zástupné projde, menší kruh vyhraje), ringSet (osoba + kruhy ≤ n; 'all' pokrevní + partneři osoby), ringGroupKey, groupByRing (pořadí podle narození), stepRing (− z vlastních os největší kruh uvnitř, + nejmenší, který obsáhne) · src/ui/timeline-detail-ui.ts familyHtml (famNone bez ovládání, ringStepperHtml nobody, Upravit… ne isReadOnly, Uložit jako seznam… ne listsReadOnly), familySelOf (výběr okna téže osoby, jinak detailRing výchozí 1), familyRowHtml (shielded bez let), FAM_SHOWN 12, FAM_MORE 50, NEW_RING_MS 1600 · src/chronology-kin.ts familyRelTerm, partnerTerm · strings.ts timeline.detail.secFam, famShow, famSave, famNone, famMore, famGroups.*, timeline.ring.*, selection.edit · app:640827fa · CHANGELOG.cs.md 3.36.0 „Rodina osoby na časové ose“ · dirigent:spec/164 K1.1, K1.3 -->
+
+<a id="A6.3.6"></a>
+### A6.3.6 Rodzina osoby na osi i wspólny czas
+
+**Pokaż na osi** w sekcji **Rodzina** i **Rodzina na osi** w **Więcej działań** szczegółów ustawiają wybór okna
+**Rodzina: {osoba}** ([A6.6.5](#A6.6.5)) i zakres osi **Wybór**. Oś pokazuje wtedy rodzinę tak, by było widać, co
+przeżyła razem z osobą.
+
+- **Krąg:** **Pokaż na osi** bierze krąg albo własne osie sekcji, **Rodzina na osi** krąg 1.
+- **Oś z rodziną osoby:** obowiązuje, gdy wyborem okna jest rodzina osoby i zakres osi **Wybór**, albo gdy oś wybór
+  tylko wyróżnia (**Ten widok**, **Całe drzewo**):
+  - wiersz osoby jest przypięty na górze;
+  - pasek życia każdego krewnego jest blady, pełny tylko w latach wspólnych z osobą; obok niego stoi krótka notka
+    z relacją i wspólnym czasem („ojciec · razem 42 lata”), na telefonie pod imieniem;
+  - przez całą oś biegną przerywane linie urodzenia i zgonu osoby, na linijce lat „* 1850” i „† 1920” (linii zgonu
+    nie ma przy osobie żyjącej i przy osobie bez daty zgonu);
+  - osoby rodziny bez roku urodzenia mają wiersze na końcu, według imienia, bez paska, z „rok urodzenia nieznany”;
+  - najechanie na wiersz pokazuje „{relacja} · {imię}: {wspólny czas}”.
+- **Wspólny czas** liczy się z dat urodzenia i zgonu; zasady obowiązują w tej kolejności:
+
+| Przypadek | W sekcji Rodzina | Notka na osi |
+|---|---|---|
+| życia się nie pokrywają | nie spotkali się | nie spotkali się |
+| oboje żyją | żyją oboje | żyją oboje |
+| zgon jednego nie jest znany (życie kończy się ostatnim zapisem) | razem co najmniej N lat | razem co najmniej N lat |
+| krewny urodził się i zmarł za życia osoby | razem N lat | razem N lat |
+| krewny urodził się za życia osoby | urodził(a) się, gdy miał(a) N lat | * gdy miał(a) N |
+| krewny zmarł za życia osoby, urodził się przed nią | zmarł(a), gdy miał(a) N lat | † gdy miał(a) N |
+| w przeciwnym razie (krewny żył przed osobą i po niej) | razem N lat | razem N lat |
+
+- N to wiek osoby albo długość wspólnych lat w pełnych latach. Urodzenie w pierwszym roku osoby: „urodził(a) się
+  w roku jego/jej urodzenia”, zgon w nim: „zmarł(a) w roku jego/jej urodzenia”. „~” przed liczbą: urodzenie jednego
+  z nich jest szacowane. Przy nieznanym zgonie i wspólnym czasie poniżej 1 roku podaje się, kiedy krewny się urodził.
+- Bez roku urodzenia jednego z nich i przy osobie żyjącej w chronionym widoku wspólnego czasu się nie podaje.
+- **Krąg na pasku:** od szerokości okna 1024 px na pasku osi obok przełącznika zakresu stoi krąg − / + rodziny i ×.
+  − i + na pasku i w sekcji **Rodzina** to jeden stan; zmianę ogłasza czytnik ekranu („Rodzina: {osoba} · krąg 2 ·
+  17 osób”).
+- **× Wyczyść wybór Rodzina: {osoba}** przywraca wybór i zakres osi, które obowiązywały przed **Pokaż na osi**; gdy
+  ich nie ma (wybór zapamiętany albo wybrany gdzie indziej), czyści wybór.
+- **Granice:** notki, blade paski oraz linie urodzenia i zgonu są tylko na ekranie, plakat i druk ich nie rysują.
+  Usunięcie osoby, której rodzina jest wyborem, przywraca osi zakres sprzed **Pokaż na osi**.
+- **Obsługa:** aplikacja: szczegóły osoby na osi → sekcja **Rodzina** → **Pokaż na osi**; **Więcej działań** (⋯, na
+  telefonie arkusz szczegółów) → **Rodzina na osi**; pasek osi: krąg − / +, ×.
+- **Obowiązuje od:** aplikacja 3.36.0
+
+<!-- zdroj: app:bd9ca3dd src/ui/timeline-detail-ui.ts timelineFamilyShared, showFamilyOnAxis (výběr okna family, rozsah 'sel', familyBack pro ×, scrollTop 0), runTimelineDetailAction 'family' → kruh 1, timelineDetailActions, clearFamilySelection, timelineFamilyGoneScope, timelineRingShown (≥ 1024 px, rozsah sel), renderTimelineRing (živé oznámení), sharedText, sharedShort · src/timeline.ts sharedTime (pořadí pravidel), sharedSpanOf (bez roku narození nebo chráněná žijící → null, unknownEnd poslední záznam) · src/timeline-chart.ts, src/renderer.ts (osoba nahoře, bledá čára mimo společná léta, poznámka u čáry, na telefonu pod jménem, čáry narození a úmrtí s popisky na pravítku, řádky bez roku narození na konci, jen obrazovka) · src/ui/timeline-scope-ui.ts tl-ring · app:1631a97d (smazaná osoba → rozsah předtím) · strings.ts timeline.shared.*, timeline.noBirth, timeline.actions.family, scope.clearFamily, clearFamilyTitle · app:640827fa · dirigent:spec/164 K1.3, §3, §4, O3, O4 -->
+
+<a id="A6.3.7"></a>
+### A6.3.7 Relacja z osobą w chronologii
+
+Wiersz chronologii o innej osobie podaje, kim ta osoba jest dla osoby, której życie chronologia opisuje: „Urodził się
+syn Josef Horák”, „Zmarła córka Marie Horáková (2 lata)”, „Ślub – żona Anna Vlková”.
+
+- **Gdzie:** chronologia w szczegółach osoby na osi ([A6.3.4](#A6.3.4)), **Oś czasu życia** na karcie osoby i na
+  stronie osoby ([A7.6](A7-book-pages-and-export.md#A7.6)), zapisane strony rodzinne i księga.
+- **Relacja:** dziecko, rodzic i partner z danych osoby; partner ze ślubu (także rozwiedziony) to mąż lub żona,
+  ze związku bez ślubu partner lub partnerka. Pozostali krewni mają te same słowa co sekcja **Rodzina**
+  ([A6.3.5](#A6.3.5)). Relacja stoi przygaszona tuż przed imieniem.
+- **Czasownik** odpowiada płci drugiej osoby („Urodził się syn”, „Urodziła się córka”, przy niepodanej płci
+  „Urodziło się dziecko”), imię się nie odmienia.
+- **Takie same imiona:** dwie osoby o tym samym wyświetlanym imieniu w jednej chronologii mają za imieniem rok
+  urodzenia („(* 1873)”); przy zgonie dziecka także wiek („(* 1873, 2 lata)”, w przeciwnym razie „(2 lata)”). Osoba
+  żyjąca w chronionym widoku nie ma roku ani wieku.
+- **Udział w cudzym wydarzeniu** (chrzestny, świadek, [A10.5](A10-shared-events.md#A10.5)) podaje relację tylko przy
+  krewnych; osoba, która krewną nie jest, ma tylko imię.
+- **Obsługa:** bez ustawień; obowiązuje w języku aplikacji.
+- **Obowiązuje od:** aplikacja 3.36.0
+
+<!-- zdroj: app:bec70eaa, 043aa3cf, d5146892 src/chronology-kin.ts kinWordFor (dítě, rodič, partnerTerm: married/divorced → manžel/manželka, jinak partner; ostatní findRelationship), familyRelTerm, twinNames, afterName (kinTwin, kinAge, shielded bez roku a věku), kinPointHtml, kinCoupleEventHtml, kinNamesHtml (vztah jen u příbuzných), fillKin (span.ev-rel, nezlomitelná mezera) · strings.ts personModal.kinBorn, kinDied, kinDiedBuried, kinBuried, kinMarried, kinDivorced, kinParted, kinAge, kinTwin, lifelineMarried, sectionLifeline · CHANGELOG.cs.md 3.36.0 „Vztah v chronologii“ · app:640827fa · dirigent:spec/164 §12, K1.7 -->
 
 <a id="A6.4"></a>
 ## A6.4 Wachlarz
@@ -968,6 +1090,9 @@ Z zakresem **Wybór** mapa pracuje tylko z osobami wyboru okna ([A6.6](#A6.6)).
 - **Obsługa:** aplikacja: mapa → przełącznik zakresu **Ten widok** · **Wybór** · **Całe drzewo** (telefon **Zakres:
   … ▾**); **Na mapie** przy liście osób ([A11.3](A11-lists-of-people.md#A11.3)) i w **⋯** Tabeli ([A6.7.19](#A6.7.19)).
 - **Obowiązuje od:** aplikacja 3.31.0
+- **Od aplikacji 3.36.0:** wśród szybkich wyborów **Zmień wybór** arkusza **Zakres** jest „Rodzina: {osoba w centrum}”
+  przed przodkami. Wybór rodziny ma w arkuszu nazwę z kręgiem i blok z kręgiem, **Zmień…**, **Edytuj…** i **Wyczyść
+  wybór** ([A6.6.5](#A6.6.5)).
 
 <!-- zdroj: app:src/map-scope.ts mapScopePersonIds · src/ui/map-ui.ts mapScopePersons (body, počty, mapMissingPlaces, mapTimeHarvest, map-lines) · src/ui/map-scope-ui.ts (díl Výběr: nezvolený → rozsah hned, zvolený nebo bez výběru → nabídka; vyprázdnění selEmpty / selNoPlaces; mimo výběr popupOutside, popupWhole, outside, showInTree; zrušený / zaniklý výběr → 'view'; zapamatovaný 'sel' jen s výběrem; list Rozsah s selectionQuickRows(5)) · src/ui/selection-picker-ui.ts selectionQuickRows (2 rody, předci, seznamy, další rody) · src/places.ts collectPlaces (fact.persons.filter(kept): sňatek jen s osobou výběru) · src/ui/map-path-ui.ts (osoby cesty z výběru, pathOutside) · src/ui/places-manager-ui.ts (rozsah okna Místa jen z mapy) · strings.ts map.scopeSel, scopeSelNamed, scopeAria, scopeGroup, scopeBtn, scopeSheet, scopeSheetSec, scopeViewHint, scopeChange, scopeAll, selEmpty, selNoPlaces, selUnplacedLink, outside, showInTree, popupOutside, popupWhole, popupSelCount, pathOutside · app:90c09692, 95752f6d, 74d3a34e · ZADANI_DEV_vyber-osob §3, §4, §10 · spec 098 (spec 120 K1.1–K1.3) · dirigent:test/vysledek-1121-app-098-vyber-p1.md -->
 
@@ -1004,6 +1129,7 @@ bez zmian.
 | potomkowie osoby | potomków osoby jak reguła **Potomkowie osoby**, wszystkie pokolenia albo 1 do 10 | Potomkowie: {osoba} |
 | linia badania | osoby linii badania jak reguła **Linia badania** | Linia: {linia} |
 | lista osób | osoby listy | Lista: {lista} |
+| rodzina osoby (od aplikacji 3.36.0) | osobę i krewnych w kręgu pokrewieństwa albo według własnych osi ([A6.6.5](#A6.6.5)) | Rodzina: {osoba} · krąg {n} |
 
 - Okno ma najwyżej jeden wybór. Osoby wyboru liczą się na nowo po każdej zmianie drzewa (lista automatyczna i reguła
   przodków, potomków i linii). Osoby zastępcze i osoby, których w drzewie już nie ma, do wyboru nie należą.
@@ -1027,7 +1153,8 @@ bez zmian.
 - **Obsługa:** aplikacja: **Wybór ▾** na pasku Rodziny, Potomków i Wachlarza; w menu osoby **Wybierz ›**; etykieta
   wyboru; na telefonie **Więcej → Wybór** ([A6.6.1](#A6.6.1)).
 - **Obowiązuje od:** aplikacja 3.21.0 (tylko ród: **Rody** na pasku, w menu osoby **Tylko ród …**); 3.31.0: wybór
-  osób (ród, przodkowie, potomkowie, linia badania, lista), menu **Wybór ▾**, **Ukryj pozostałe**
+  osób (ród, przodkowie, potomkowie, linia badania, lista), menu **Wybór ▾**, **Ukryj pozostałe**; 3.36.0: rodzina
+  osoby ([A6.6.5](#A6.6.5))
 
 <!-- zdroj: app:src/view-selection.ts (SelectionRef rod / ancestors / descendants / line / list; selectionPersonIds: realRodMembers, rulePersonIds, listPersonIds; cache na lineage index = změnu dat; selectionLabel předpony) · src/ui/view-selection-ui.ts (jeden výběr okna, selectionGroup: rod faint realRodSpouses, zakrytí jinou skupinou a návrat selectionUncovered, setSelection ukončí jinou skupinu, ne přesun při 'restore') · src/ui/evidence-ui.ts (kind 'selection': štítek ▾ otevře nabídku, Skrýt ostatní, Další osoba, × a Esc = clearSelection; prázdný výběr 0 a Další nedostupné) · src/ui/rod-view.ts moveFocusToSelection (ne timeline, map, table) · src/rod-focus.ts selectionFocusTarget (nejméně kroků, shoda dříve narozený; root = zakladatel / osoba předků a potomků; jinak nejdříve narozený; Potomci vždy root) · strings.ts selection.pill, hideOthers, clear, moved, prefix · app:51ad8fd6, cb97070c, 61873988, 39e84ca0, e5da4a61 · ZADANI_DEV_vyber-osob §0, §1, §8, §9, §12 · spec 098 Rozhodnutí 1–5 (Milan 21. 11. „jak doporucujes“) · dřív: src/ui/rod-view.ts, spec 039, CHANGELOG.cs.md 3.21.0 -->
 
@@ -1064,6 +1191,9 @@ mapy i na telefonie w arkuszu **Więcej**.
 - **Obsługa:** aplikacja: **Wybór ▾** na pasku Rodziny, Potomków i Wachlarza; nazwa ▾ na etykiecie wyboru; menu
   osoby **Wybierz ›**; telefon **Więcej → Wybór**.
 - **Obowiązuje od:** aplikacja 3.31.0
+- **Od aplikacji 3.36.0:** sekcja z osobą w centrum nazywa się **Osoba** i zaczyna się wierszem „Rodzina: {osoba}”;
+  także znalezione osoby mają ten wiersz przed „Przodkowie: …”. Przy wyborze rodziny jest blok **Wybór okna**
+  z kręgiem i **Edytuj…**, menu osoby ma **Wybierz › Rodzinę** ([A6.6.5](#A6.6.5)).
 
 <!-- zdroj: app:src/ui/selection-picker-ui.ts (lišta Rodiny, Potomků, Vějíře, ne timeline/map/table; tablet vpravo; každý strom s osobami; MAX_GENERATIONS 10 pak všechny; FOUND_LIMIT 5; rody jen když rodPickerOffered – ne jen malé rody; pole hledání vždy (rod-picker.ts:382); canSave ref ≠ list && !listsReadOnly; saveListOptions; Seznamy osob…) · src/rod-picker.ts selectionPickerHtml (pořadí oddílů, patička) · src/ui/rod-picker-ui.ts wireRodPicker (hledání přes oddíly, bez diakritiky) · src/ui/context-menu.ts (Vybrat ›: rodný rod první, rody sňatkem s ≥ 2 skutečnými členy, Předky / Potomky s počty, Zrušit výběr když osoba patří do výběru) · src/ui/bottom-sheet.ts (řádek Výběr v Rodině, Potomcích, Vějíři; na šířku valueInPair na konci řádku Pohled) · strings.ts selection.* · app:61873988, 07fd4946, a273ef05, 1eb97c1f, 8cfb01da · ZADANI_DEV_vyber-osob §2, §10 -->
 
@@ -1131,8 +1261,45 @@ Wybór należy do okna i obowiązuje w nim we wszystkich widokach. Dla drzewa za
   odblokowaniu lub wczytaniu.
 - Dawny wybór rodu (do aplikacji 3.30.0) przejmuje się jako wybór rodu.
 - **Obowiązuje od:** aplikacja 3.31.0
+- **Od aplikacji 3.36.0:** wybór rodziny osoby znika z usunięciem tej osoby („Wybór wyczyszczony: osoba {osoba}
+  została usunięta.”); Oś czasu wraca wtedy do zakresu sprzed **Pokaż na osi** ([A6.3.6](#A6.3.6)).
 
 <!-- zdroj: app:src/settings.ts selectionByTree (migrace rodByTree → { ref rod, hideOthers false }), mapScopeByTree · src/ui/view-selection-ui.ts (hlavní okno zapisuje, další okno jen stav okna; adoptWindowSelection; obnova bez přesunu; selectionDataChanged: zaniklý výběr zrušen, hideOthers vypnuto, toast jen když byl vidět; zapomenout jen u skutečně načtených dat; pending u zamčeného stromu) · src/windows/view-window-state.ts (selection, mapScope v přenášeném stavu; F5) · src/windows/window-show-on-map.ts · src/ui/map-scope-ui.ts (zrušený / zaniklý → 'view') · strings.ts selection.goneList, goneRod, goneLine, gonePerson · app:9f1fe7c4, 27e6a511, 287d10d5, f5e531e9 · ZADANI_DEV_vyber-osob §7, §12 -->
+
+<a id="A6.6.5"></a>
+### A6.6.5 Rodzina osoby jako wybór
+
+Wybór **Rodzina: {osoba}** obejmuje osobę i jej krewnych w kręgu pokrewieństwa ([A6.3.5](#A6.3.5)) albo według
+własnych osi jak reguła **Rodzina osoby** ([A11.2.6](A11-lists-of-people.md#A11.2.6)). Nazwa wyboru niesie krąg:
+„Rodzina: {osoba} · krąg 2”, przy własnych osiach „· własny”; na telefonie krótko „Rodzina: J. Horák · 2”.
+
+- **Skąd:**
+  - **Wybór ▾** i część **Wybór** przełącznika zakresu: wiersz „Rodzina: {osoba}” („… · krąg 1”) w sekcji **Osoba**
+    nad „Przodkowie: …” i „Potomkowie: …”, dla osoby w centrum i dla znalezionych osób ([A6.6.1](#A6.6.1));
+  - menu osoby **Wybierz › Rodzinę** z liczbą osób, krąg 1;
+  - **⋯** strony osoby, na górze **Rodzina** z notką „zaznacza rodzinę w widoku, z którego otwarto stronę” i liczbą:
+    strona się zamyka, a rodzina (krąg 1) zostaje wybrana w widoku pod nią; nad Tabelą z zakresem **Wybór**;
+  - szczegóły osoby na Osi czasu: **Pokaż na osi** i **Rodzina na osi** ([A6.3.6](#A6.3.6)).
+- **Na Osi czasu** wybranie rodziny skądkolwiek działa jak **Pokaż na osi**: zakres osi **Wybór**, a × na pasku
+  przywraca wybór i zakres sprzed. Gdzie indziej rodzina staje się wyborem okna, a zakres widoku się nie zmienia.
+- **Blok Wybór okna** w **Wybór ▾**, gdy wyborem jest rodzina: **Rodzina osoby** i liczba osób, „Osoba: {osoba}” ze
+  **Zmień…** (inna osoba z tym samym kręgiem lub osiami), krąg − / + jak w sekcji **Rodzina** ([A6.3.5](#A6.3.5))
+  i **Edytuj…**.
+- **Edytuj rodzinę** (okno z **Edytuj…**): warunek **Rodzina osoby** z osobą, kręgami, szybkim wyborem i osiami
+  ([A11.2.6](A11-lists-of-people.md#A11.2.6)), na dole liczba osób, **Anuluj** i **Zastosuj**. **Zastosuj** wybiera
+  wynik: krąg, gdy osie dokładnie odpowiadają kręgowi, w przeciwnym razie własne osie.
+- **Zapisz wybór jako listę…** zapisuje rodzinę jako listę z regułą **Rodzina osoby** ([A11.6](A11-lists-of-people.md#A11.6)).
+- **Telefon:** arkusz **Zakres** (Mapa, Oś czasu, Tabela) ma w wierszu **Wybór** nazwę rodziny, a pod nią „krąg {n} ·
+  {co krąg dodaje}” albo „własny · {reguła}”, pod zakresami blok z kręgiem, **Zmień…**, **Edytuj…** i **Wyczyść
+  wybór**. Wśród szybkich wyborów **Zmień wybór** jest „Rodzina: {osoba w centrum}” przed przodkami.
+- **Zniknięcie:** usunięta osoba rodziny czyści wybór jak przy przodkach i potomkach ([A6.6.4](#A6.6.4)).
+- **Granice:** **Wybierz › Rodzinę** i **Rodzina** w ⋯ strony tylko przy osobie, która ma w kręgu 1 co najmniej
+  jednego krewnego. W drzewie tylko do odczytu nie ma **Edytuj…**.
+- **Obsługa:** aplikacja: **Wybór ▾** → **Rodzina: …**; menu osoby **Wybierz › Rodzinę**; ⋯ strony osoby
+  → **Rodzina**; telefon arkusz **Zakres**.
+- **Obowiązuje od:** aplikacja 3.36.0
+
+<!-- zdroj: app:e3372b02, 1631a97d src/view-selection.ts (kind family: familySpecOf, ringSet přes familySet, selectionLabelText „· kruh N“ / „vlastní“, selectionLabelShort iniciála + příjmení · číslo), src/view-selection-ref.ts (fam:<id>[:2-4|all|:x:<osy>]) · src/ui/selection-picker-ui.ts personRows (Rodina osoby před Předci/Potomci, kruh 1, i nalezené osoby), familyBlock (cond.family, počet, osoba, kruh, Upravit… ne isReadOnly), selectionQuickRows (2 rody, rodina a předci, seznamy, další rody; nejvýš 5), saveListOptions family · src/ui/family-axes-dialog.ts selectPersonFamily (Časová osa → showFamilyOnAxis; jinak setSelection; ze stránky osoby nad Tabulkou rozsah sel), editSelectionFamily, showFamilyAxesDialog (dlgTitle, dlgApply, počet), familyAxesValue (kruh, jinak osy) · src/ui/context-menu.ts selectionMenuRows (menuFam s počtem, jen s někým kromě osoby) · src/ui/person-page-ui.ts personPageFamilyItem (familySel, familySelNote, počet) · src/ui/scope-seg-ui.ts showScopeSheet (familyScopeName, familyScopeBlockHtml) · src/ui/view-selection-ui.ts goneText person · strings.ts selection.famRow, menuFam, edit, changePerson, prefix.family, personPage.familySel, familySelNote, lists.rules.family.dlgTitle, dlgApply, scope.* · app:640827fa · CHANGELOG.cs.md 3.36.0 „Rodina osoby jako výběr“ · dirigent:spec/164 K2.1, K2.2, §5, §6, §8, §9, §10 -->
 
 <a id="A6.7"></a>
 ## A6.7 Tabela
@@ -2047,6 +2214,9 @@ listy; filtr, wyszukiwanie i chipy obowiązują wtedy w jego obrębie.
   - w zakresie listy lub wyboru ostatnim wierszem **⋯** Tabeli jest **Na mapie**: wybór okna ustawia się na tę listę
     lub wybór i otwiera się Mapa z zakresem **Wybór** ([A6.5.7](#A6.5.7)). W kolejnym oknie ([A6.8](#A6.8)) wykonuje
     to okno główne; bez okna głównego wiersz jest niedostępny („Okno główne nie jest otwarte.”).
+- **Od aplikacji 3.36.0:** wyborem okna może być także rodzina osoby ([A6.6.5](#A6.6.5)). **Rodzina** w **⋯** strony
+  osoby otwartej nad Tabelą przełącza Tabelę na zakres **Wybór**. Wśród szybkich wyborów **Zmień wybór**
+  w **Zakres ▾** jest „Rodzina: {osoba w centrum}” przed przodkami.
 
 <!-- zdroj 3.31.0: app:src/ui/table-view/table-scope.ts (kind 'selection', klíč sel:…, jen pos, bez # a Hotovo) · table-ui.ts (oddíl scopeSelGroup jen pro výběr, který není seznam; rozsah sleduje výběr okna; openTableForSelection; ⋯ Na mapě jen v rozsahu seznamu nebo výběru, poslední řádek) · table-views.ts (rozsah výběru se s pohledem neukládá) · table-bar.ts (název výběru a ikona druhu) · table-notice.ts notInSelection · src/windows/window-show-on-map.ts (další okno → hlavní okno) · strings.ts table.scopeSelGroup, scopeSel, notInSelection, onMap, onMapNoMain · app:2a578474, 39020cf1 · ZADANI_DEV_vyber-osob §5, §6 · spec 098 -->
 <!-- zdroj: app:src/ui/table-view/table-scope.ts tableScopeOf, scopeRows (Osoby v pořadí, svazek s partnerem, událost s osobou, prameny nikdy), scopeCounts, outsideScope, applyScopeCells · table-ui.ts setTableScope (Osoby, Svazky, Události najednou; LIST_SORT # ↑; zpět bez num), dropGoneScopes + scopeGone, tableScopeRows (Spravovat seznamy… ne v isReadOnly), showTableScopeMenu, tableScopeSheetRows, toggleTableDone, tableRowRemoveIds, hiddenJump.outsideList (:2204), leadColumnsOf (# a Hotovo), export :3125 scopeRows · table-notice.ts:60 (scopeGone, notInList, Celý strom) · table-views.ts:258, :272 view.scope · table-bar.ts tv-scope-btn · strings.ts table.scope, scopeWhole, scopeManage, scopeSources, scopeGone, notInList, outsideList, sortList, col.num, col.done, chip.left, chip.done, lists.toast.removed · app:211323e8, 33fa6cd4 (# a Hotovo v exportu), 9681a1f4 (N1 jeden řádek lišty) · ZADANI_DEV §9, §13d · spec 084 K3.* -->

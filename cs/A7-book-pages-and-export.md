@@ -213,11 +213,16 @@ na mapě, osu života s dějinami, výřezy z matrik a prameny a oddíl **Pro ba
   **Oboustranný**) a barev (**Rody**, jen při aspoň dvou rodech · **Pohlaví** · **Linie**) si pamatuje zařízení;
   uložená stránka a tisk kreslí zvolený vějíř bez přepínačů. Stejné výchozí barvy má uložená stránka a vějíř v daru.
   Klepnutí na osobu ve vějíři ukáže nabídku s její stránkou ([A6.4](A6-views.md#A6.4)).
+- **Od aplikace 3.36.0:** řádky oddílu **Časová osa života** o jiných osobách říkají jejich vztah k osobě („Narodil
+  se syn …“, „Sňatek — manželka …“) a stejná jména rozliší rokem narození; totéž uložená stránka, rodinné stránky
+  a kniha ([A6.3.7](A6-views.md#A6.3.7)). V okně aplikace je nahoře v **⋯** **Rodina osoby**: stránka se zavře
+  a rodina osoby se vybere v pohledu pod ní ([A6.6.5](A6-views.md#A6.6.5)).
 - **Ovládání:** nabídka karty osoby, **Stránka osoby**; také z vějíře; od aplikace 3.35.0 i z editoru osoby, první
   položka nabídky ⋯ u řádku **Rod** ([A4.2](A4-surnames-and-families.md#A4.2)).
 - **Platí od:** aplikace 3.18.0
 
 <!-- zdroj: app:5cdc90b1, d57576c1 src/person-page.ts (vějíř: linie při ≥ 2 liniích, jinak pohlaví; oboustranný s ≤ 3 generacemi potomků u osoby s dětmi; přepínač tvaru a barev pamatovaný zařízením, uložená stránka bez přepínače) · strings.ts personPage.ancestors.titleTwo, metaTwo, shapeLabel, tapHintTwo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
+<!-- zdroj 3.36.0: app:bec70eaa, 043aa3cf src/chronology-kin.ts (stránka osoby, rodinné stránky, kniha) · src/ui/person-page-ui.ts personPageFamilyItem (familySel, familySelNote) · dirigent:spec/164 §8, §12 -->
 <!-- zdroj: app:src/person-page.ts · strings.ts personPage.save, fan.personPage · CHANGELOG.cs.md 3.18.0 · 3.28.0: app:src/person-page-map.ts pp-map-path (jen mode app), src/ui/person-page-ui.ts personPageMapPath, commit 34e82d43 · mapPathRowHtml (bez oddílu Místa života), commit caea192a · 3.33.0: app:28099151 src/person-page.ts storyDraftTagged (c.app a links app), draftTag, coupleChapterHtml draftTag, coupleChapterLinkTip · app:43794e42 src/__tests__/couple-story-chapter.test.ts · app:d3e9cdfd e2e/person-page.spec.ts · ochrana: app:355a550d src/ui/person-page-ui.ts:718 (getPersonPageExport, jinak Nastavení), pv-compact, src/person-page.ts personPageExportPrivacy, strings.ts privacy.windowLine, personPage.privacyWho · 0ad8f5e9 windowPrintFooterCss · režim prohlížení: app:73ab67d1 src/person-page.ts ctx.browse, src/ui/person-read-ui.ts (Stránka osoby) -->
 
 <a id="A7.7"></a>

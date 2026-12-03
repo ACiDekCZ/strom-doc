@@ -356,14 +356,22 @@ The Timeline shows the people of the view as life bars on an axis of years.
   of a mark from the first row does not stand in it but lower, beside the mark.
 - **Since:** timeline app 1.5.0; the history row app 3.19.0, across the whole timeline app 3.31.0; the mark of a
   shared event app 3.28.0
+- **From app 3.31.0:** the timeline's bar has the scope switch **This view** · **Selection** · **Whole tree**. With
+  **Selection** only the people of the window's selection ([A6.6](#A6.6)) are on the axis, with the other scopes the
+  axis highlights the selection ("{n} people · selection highlighted").
 - **From app 3.35.0:** a click on the life bar, the name or a dot opens the person's detail on the axis; the axis can
   be zoomed and shows the line of time ([A6.3.4](#A6.3.4)).
+- **From app 3.36.0:** the person's detail has the section **Family** with the circles of kinship
+  ([A6.3.5](#A6.3.5)). A person's family on the axis has the person at the top and the shared time at the relatives;
+  people of the family without a birth year have their rows at the end ([A6.3.6](#A6.3.6)). Rows of the chronology
+  about other people say their relation to the person ([A6.3.7](#A6.3.7)).
 - **From app 3.30.0:** with the **Lineage markers** on ([A6.1.5](#A6.1.5)) a lineage sign in the chosen shape stands
   before the person's name (a person in both lineages two signs, with parents of the same sex 1 and 2); hovering over
   the sign says the lineage in words. The life bar keeps the gender colour and is not tinted. The timeline poster
   draws the sign the same way. With **No shape** there is no sign.
 
 <!-- zdroj: app:src/timeline.ts computeTimelineModel, :59 TimelineHistory · strings.ts timeline.omitted · CHANGELOG.cs.md 3.19.0 -->
+<!-- zdroj: app:src/ui/timeline-scope-ui.ts (lišta Rozsah, scopeSegHtml, timelineHighlightIds: zvýraznění při Tento pohled a Celý strom, renderTimelineNote rowsHighlighted) · strings.ts scope.*, timeline.rowsHighlighted · CHANGELOG.cs.md 3.31.0 „Výběr osob v pohledech“ · 3.36.0: src/ui/timeline-detail-ui.ts timelineFamilyShared (řádky bez roku narození na konci) · dirigent:spec/164 O3 -->
 <!-- zdroj: app:cecd72a4 src/renderer.ts timelineBranchSigns (znak legendy před jménem, title linie slovy, dvě značky R4, číslice R5; plakát SVG) · CHANGELOG.cs.md 3.30.0 „Značení linií“ · dirigent:spec/112-znaceni-linii -->
 <!-- zdroj: app:55ac8a08 src/timeline-chart.ts sharedMarkSvg (jedna značka přes řádky, popisek jednou, jména v title) · app:f8531340 placeSharedLabels · app:cc6f3104 placeSharedLabels topTaken (s řádkem dějin popisek značky z prvního řádku níž, ne v řádku dějin) · dirigent:spec/085 §2e -->
 
@@ -464,12 +472,12 @@ pointer.
 
 - **Detail on the axis:** the person's row opens with their life at the scale of the axis, on the right a panel (on
   a phone a sheet). The panel's sections **Chronology** (the family seen from the person: "brother … born", "mother …
-  died"), **Contemporaries in the family** (relatives whose lives met theirs, with **Show them on the axis**),
-  **History during the life** and **Places and houses**; the device remembers the unfolded sections. Actions: **Person
-  page**, **Larger detail**, **Zoom to the life**, **Family on the axis**, **Focus**, **Show in the tree**, **On the
-  map**, in **More actions** also **Search in the research**.
-  - **Focus** and **Family on the axis** show the chip "Focused: …" or "Family: …" with × above the axis; the row of
-    the focused person stays pinned under the ruler of years;
+  died"; the relation at rows of other people, [A6.3.7](#A6.3.7)), **Family** (relatives by circles of kinship,
+  [A6.3.5](#A6.3.5)), **History during the life** and **Places and houses**; the device remembers the unfolded
+  sections. Actions: **Person page**, **Larger detail**, **Zoom to the life**, **Family on the axis**, **Focus**,
+  **Show in the tree**, **On the map**, in **More actions** also **Search in the research**.
+  - **Focus** shows the chip "Focused: …" with × above the axis; the row of the focused person stays pinned under the
+    ruler of years. **Family on the axis** shows the person's family as the window's selection ([A6.3.6](#A6.3.6));
   - **Larger detail** is a layer over the axis with the portrait and the lineage sign, a house leads to its page,
     children "4 children ›"; Escape, **← Back to the axis** or × return the axis to the same years and position.
     **Zoom to the life** in the larger detail closes it and returns to the axis zoomed on the person's life, with the
@@ -495,8 +503,127 @@ pointer.
 - **Controls:** app: the view **Timeline**; a click on the life bar, the name or a dot; the zoom bar; the ruler of
   years.
 - **Since:** app 3.35.0
+- **From app 3.36.0:** the section **Family** ([A6.3.5](#A6.3.5)) replaced the section **Contemporaries in the
+  family** (relatives whose lives met theirs, with **Show them on the axis**). **Family on the axis** sets the window's
+  selection and the axis scope **Selection** instead of the chip "Family: …" ([A6.3.6](#A6.3.6)).
 
 <!-- zdroj: app:a85c48b3 src/ui/timeline-detail-ui.ts (detail na ose, panel, oddíly pamatované zařízením, Větší detail, čipy, HOVER_DELAY 300, přišpendlený řádek) · src/ui/timeline-zoom-ui.ts (přiblížení, čára času, piny, výřez, DRAG_PX_MOUSE 6, DRAG_PX_TOUCH 10) · src/timeline.ts TIMELINE_MIN_SPAN 10 · src/ui/export-image-ui.ts Úsek osy (jen při přiblížení, nepamatuje se) · strings.ts timeline.detail.*, timeline.actions.*, timeline.chips.*, timeline.zoom.*, timeline.time.*, print range.* · CHANGELOG.cs.md 3.35.0 „Časová osa: detail osoby přímo na ose“ · dirigent:spec/128 · app:e96e1d3d src/zoom.ts STANDALONE_VIEW_SELECTOR (.tld, .tl-hover, .tl-fzoom: kolečko detailu nativně), CSS body.tl-big-on .timeline-container overflow-y hidden, runTimelineDetailAction('life') ve velkém detailu closeTimelineBigDetail + zoomTimelineToLife + revealTimelineRow · e2e/timeline-detail-scroll.spec.ts · spec 128 §4 -->
+<!-- zdroj 3.36.0: app:bd9ca3dd src/ui/timeline-detail-ui.ts timelineDetailSections (secFam místo současníků), timelineDetailActions ('family' v ⋯), showFamilyOnAxis · strings.ts timeline.detail.secFam, timeline.chips (bez čipu rodiny) · CHANGELOG.cs.md 3.36.0 „Rodina osoby na časové ose“ · dirigent:spec/164 K1.1 -->
+
+<a id="A6.3.5"></a>
+### A6.3.5 The Family section and the circles of kinship
+
+The section **Family** in the person's detail on the axis ([A6.3.4](#A6.3.4)) shows the person's relatives by circles
+of kinship, from the closest family to all blood relatives. Each relative has the relation, the years and the time
+they lived together with the person.
+
+- **Circle:** a relative is in a circle by the generations up to the common ancestor (up) and down from it. The direct
+  line (an ancestor, a descendant) has the circle by the number of generations, a side line one less. The person's
+  partners are in circle 1, the relatives' partners are in no circle. A relative reachable by two paths has the
+  smaller of the circles.
+
+| Circle | What it adds | Groups |
+|---|---|---|
+| 1 | Closest family | Parents, Siblings, Partners, Children |
+| 2 | + grandparents, uncles and aunts | Grandparents, Uncles and aunts, Nephews and nieces, Grandchildren |
+| 3 | + cousins | Great-grandparents, Great-uncles and great-aunts, Cousins, Great-nephews and great-nieces, Great-grandchildren |
+| 4 | + parents' cousins | Great-great-grandparents, Great-great-uncles and aunts, Parents' cousins, Cousins' children, Siblings' great-grandchildren, Great-great-grandchildren |
+| **all** | All blood relatives | in addition Other blood relatives |
+
+- A circle also holds all smaller circles. A step goes through parents and children; the link of a step-parent or
+  foster parent does not count. A step goes through a placeholder person, a placeholder person is not in the result.
+  Within a group the relatives are in the order of birth.
+- **Controlling the circle:** "Circle − {n} +" and what the circle adds; a circle that adds nobody has "· no one
+  else". − in circle 1 and + at all blood relatives cannot be used. The detail starts with circle 1; the circle chosen
+  last holds until the window is closed. The rows that + adds are highlighted for a moment.
+- **Custom directions:** when the window's selection is the family of the same person with custom directions
+  ([A6.6.5](#A6.6.5)), the section shows it: "custom" and the rule in words, the group **Relatives' partners** with
+  **+ spouses**. − from custom directions goes to the largest circle that fits in them whole, + to the smallest circle
+  that holds them whole.
+- **A relative's row:** the relation to the person (husband or wife in a marriage, otherwise partner), the name with a
+  link, the years and the shared time ([A6.3.6](#A6.3.6)); "~" at an estimated birth. A living person in a protected
+  view has initials only, without years and shared time.
+- A group shows 12 relatives, then "and {n} more ›" adds 50 more.
+- **Actions:** **Edit…** opens the dialog **Edit the family** ([A6.6.5](#A6.6.5)), **Apply** shows the result on the
+  axis. **Show on the axis** shows the family in the chosen circle on the axis ([A6.3.6](#A6.3.6)). **Save as list…**
+  opens a new list with the rule **Family of a person** ([A11.6](A11-lists-of-people.md#A11.6)).
+- **Limits:** a person without relatives in the tree has only "No relatives in the tree." without controls. A
+  read-only tree has no **Edit…**; a tree whose lists are read-only has no **Save as list…**.
+- **Controls:** app: the view **Timeline** → the person's detail → the section **Family**.
+- **Since:** app 3.36.0
+
+<!-- zdroj: app:bd9ca3dd src/lineage.ts kinRingOf (a > 0 && b > 0 ? a + b − 1 : a + b), kinRings (descentChildren, ancestorGenerations 'both', zástupné projde, menší kruh vyhraje), ringSet (osoba + kruhy ≤ n; 'all' pokrevní + partneři osoby), ringGroupKey, groupByRing (pořadí podle narození), stepRing (− z vlastních os největší kruh uvnitř, + nejmenší, který obsáhne) · src/ui/timeline-detail-ui.ts familyHtml (famNone bez ovládání, ringStepperHtml nobody, Upravit… ne isReadOnly, Uložit jako seznam… ne listsReadOnly), familySelOf (výběr okna téže osoby, jinak detailRing výchozí 1), familyRowHtml (shielded bez let), FAM_SHOWN 12, FAM_MORE 50, NEW_RING_MS 1600 · src/chronology-kin.ts familyRelTerm, partnerTerm · strings.ts timeline.detail.secFam, famShow, famSave, famNone, famMore, famGroups.*, timeline.ring.*, selection.edit · app:640827fa · CHANGELOG.cs.md 3.36.0 „Rodina osoby na časové ose“ · dirigent:spec/164 K1.1, K1.3 -->
+
+<a id="A6.3.6"></a>
+### A6.3.6 A person's family on the axis and the shared time
+
+**Show on the axis** in the section **Family** and **Family on the axis** in the detail's **More actions** set the
+window's selection **Family: {person}** ([A6.6.5](#A6.6.5)) and the axis scope **Selection**. The axis then shows the
+family so that what it lived through together with the person can be seen.
+
+- **Circle:** **Show on the axis** takes the section's circle or custom directions, **Family on the axis** circle 1.
+- **The axis with a person's family:** applies when the window's selection is a person's family and the axis scope is
+  **Selection**, or when the axis only highlights the selection (**This view**, **Whole tree**):
+  - the person's row is pinned at the top;
+  - each relative's life bar is pale, full only in the years shared with the person; beside it stands a short note
+    with the relation and the shared time ("father · 42 yrs together"), on a phone under the name;
+  - dashed lines of the person's birth and death run across the whole axis, on the ruler of years "* 1850" and
+    "† 1920" (there is no line of death for a living person and for a person without a date of death);
+  - people of the family without a birth year have their rows at the end, by name, without a bar, with "birth year
+    unknown";
+  - hovering over a row shows "{relation} · {name}: {shared time}".
+- **The shared time** is worked out from the dates of birth and death; the rules apply in this order:
+
+| Case | In the section Family | Note on the axis |
+|---|---|---|
+| the lives do not overlap | never met | never met |
+| both are living | both living | both living |
+| the death of one of them is not known (the life ends with the last record) | at least N years together | at least N yrs together |
+| the relative was born and died during the person's life | N years together | N yrs together |
+| the relative was born during the person's life | born when he/she was N | * when he/she was N |
+| the relative died during the person's life, born before the person | died when he/she was N | † when he/she was N |
+| otherwise (the relative lived before the person and after them) | N years together | N yrs together |
+
+- N is the person's age or the length of the shared years in whole years. A birth in the person's first year: "born
+  in the year he/she was born", a death in it: "died in the year he/she was born". "~" before the number: the birth of
+  one of them is estimated. With an unknown death and shared time under 1 year it says when the relative was born.
+- Without the birth year of one of them and for a living person in a protected view the shared time is not said.
+- **Circle on the bar:** from a window width of 1024 px the axis bar has, next to the scope switch, the family's circle
+  − / + and ×. − and + on the bar and in the section **Family** are one state; a screen reader announces the change
+  ("Family: {person} · circle 2 · 17 people").
+- **× Clear the selection Family: {person}** returns the selection and the axis scope that held before **Show on the
+  axis**; when there are none (a selection remembered or chosen elsewhere), it clears the selection.
+- **Limits:** the notes, the pale bars and the lines of birth and death are on the screen only, the poster and printing
+  do not draw them. Deleting the person whose family is the selection returns the axis to the scope from before **Show
+  on the axis**.
+- **Controls:** app: the person's detail on the axis → the section **Family** → **Show on the axis**; **More actions**
+  (⋯, on a phone the detail's sheet) → **Family on the axis**; the axis bar: circle − / +, ×.
+- **Since:** app 3.36.0
+
+<!-- zdroj: app:bd9ca3dd src/ui/timeline-detail-ui.ts timelineFamilyShared, showFamilyOnAxis (výběr okna family, rozsah 'sel', familyBack pro ×, scrollTop 0), runTimelineDetailAction 'family' → kruh 1, timelineDetailActions, clearFamilySelection, timelineFamilyGoneScope, timelineRingShown (≥ 1024 px, rozsah sel), renderTimelineRing (živé oznámení), sharedText, sharedShort · src/timeline.ts sharedTime (pořadí pravidel), sharedSpanOf (bez roku narození nebo chráněná žijící → null, unknownEnd poslední záznam) · src/timeline-chart.ts, src/renderer.ts (osoba nahoře, bledá čára mimo společná léta, poznámka u čáry, na telefonu pod jménem, čáry narození a úmrtí s popisky na pravítku, řádky bez roku narození na konci, jen obrazovka) · src/ui/timeline-scope-ui.ts tl-ring · app:1631a97d (smazaná osoba → rozsah předtím) · strings.ts timeline.shared.*, timeline.noBirth, timeline.actions.family, scope.clearFamily, clearFamilyTitle · app:640827fa · dirigent:spec/164 K1.3, §3, §4, O3, O4 -->
+
+<a id="A6.3.7"></a>
+### A6.3.7 The relation to the person in the chronology
+
+A row of the chronology about another person says who that person is to the person whose life the chronology
+describes: "Son Josef Horák born", "Daughter Marie Horáková died (2 years)", "Married — wife Anna Vlková".
+
+- **Where:** the chronology in the person's detail on the axis ([A6.3.4](#A6.3.4)), the **Life timeline** on the
+  person card and on the person page ([A7.6](A7-book-pages-and-export.md#A7.6)), saved family pages and the book.
+- **Relation:** a child, a parent and a partner from the person's data; a partner from a marriage (also a divorced one)
+  is the husband or wife, from a partnership without a marriage the partner. Other relatives have the same words as the
+  section **Family** ([A6.3.5](#A6.3.5)). The relation stands subdued right before the name.
+- **The relation word** follows the sex of the other person ("Son … born", "Daughter … born", with the sex not stated
+  "Child … born"); the name stays as it is shown.
+- **Same names:** two people of the same shown name in one chronology have the year of birth after the name
+  ("(* 1873)"); at the death of a child also the age ("(* 1873, 2 years)", otherwise "(2 years)"). A living person in a
+  protected view has neither the year nor the age.
+- **Taking part in another's event** (godparent, witness, [A10.5](A10-shared-events.md#A10.5)) names the relation
+  only for relatives; a person who is not a relative has the name only.
+- **Controls:** no setting; applies in the app's language.
+- **Since:** app 3.36.0
+
+<!-- zdroj: app:bec70eaa, 043aa3cf, d5146892 src/chronology-kin.ts kinWordFor (dítě, rodič, partnerTerm: married/divorced → manžel/manželka, jinak partner; ostatní findRelationship), familyRelTerm, twinNames, afterName (kinTwin, kinAge, shielded bez roku a věku), kinPointHtml, kinCoupleEventHtml, kinNamesHtml (vztah jen u příbuzných), fillKin (span.ev-rel, nezlomitelná mezera) · strings.ts personModal.kinBorn, kinDied, kinDiedBuried, kinBuried, kinMarried, kinDivorced, kinParted, kinAge, kinTwin, lifelineMarried, sectionLifeline · CHANGELOG.cs.md 3.36.0 „Vztah v chronologii“ · app:640827fa · dirigent:spec/164 §12, K1.7 -->
 
 <a id="A6.4"></a>
 ## A6.4 Fan
@@ -1001,6 +1128,9 @@ With the scope **Selection** the map works only with the people of the window's 
   **On the map** at a list of people ([A11.3](A11-lists-of-people.md#A11.3)) and in the Table's **⋯**
   ([A6.7.19](#A6.7.19)).
 - **Since:** app 3.31.0
+- **From app 3.36.0:** among the quick selections **Change the selection** of the sheet **Scope** is "Family of
+  {central person}" before the ancestors. A family selection has in the sheet the name with the circle and a block with
+  the circle, **Change…**, **Edit…** and **Clear the selection** ([A6.6.5](#A6.6.5)).
 
 <!-- zdroj: app:src/map-scope.ts mapScopePersonIds · src/ui/map-ui.ts mapScopePersons (body, počty, mapMissingPlaces, mapTimeHarvest, map-lines) · src/ui/map-scope-ui.ts (díl Výběr: nezvolený → rozsah hned, zvolený nebo bez výběru → nabídka; vyprázdnění selEmpty / selNoPlaces; mimo výběr popupOutside, popupWhole, outside, showInTree; zrušený / zaniklý výběr → 'view'; zapamatovaný 'sel' jen s výběrem; list Rozsah s selectionQuickRows(5)) · src/ui/selection-picker-ui.ts selectionQuickRows (2 rody, předci, seznamy, další rody) · src/places.ts collectPlaces (fact.persons.filter(kept): sňatek jen s osobou výběru) · src/ui/map-path-ui.ts (osoby cesty z výběru, pathOutside) · src/ui/places-manager-ui.ts (rozsah okna Místa jen z mapy) · strings.ts map.scopeSel, scopeSelNamed, scopeAria, scopeGroup, scopeBtn, scopeSheet, scopeSheetSec, scopeViewHint, scopeChange, scopeAll, selEmpty, selNoPlaces, selUnplacedLink, outside, showInTree, popupOutside, popupWhole, popupSelCount, pathOutside · app:90c09692, 95752f6d, 74d3a34e · ZADANI_DEV_vyber-osob §3, §4, §10 · spec 098 (spec 120 K1.1–K1.3) · dirigent:test/vysledek-1121-app-098-vyber-p1.md -->
 
@@ -1036,6 +1166,7 @@ the Fan highlight it, the Map can show it alone ([A6.5.7](#A6.5.7)) and the Tabl
 | descendants of a person | the person's descendants as the rule **Descendants of a person**, all generations or 1 to 10 | Descendants: {person} |
 | research line | the people of the research line as the rule **Research line** | Research line: {line} |
 | list of people | the people of the list | List: {list} |
+| family of a person (from app 3.36.0) | the person and the relatives in a circle of kinship or by custom directions ([A6.6.5](#A6.6.5)) | Family: {person} · circle {n} |
 
 - A window has at most one selection. The selection's people are counted again after each change of the tree (an
   automatic list and the rule of ancestors, descendants and a line too). Placeholder persons and people no longer in
@@ -1062,7 +1193,7 @@ the Fan highlight it, the Map can show it alone ([A6.5.7](#A6.5.7)) and the Tabl
   the selection's label; on a phone **More → Selection** ([A6.6.1](#A6.6.1)).
 - **Since:** app 3.21.0 (only a family line: **Family lines** in the bar, in the person's menu **Only the … line**);
   3.31.0: the selection of people (family line, ancestors, descendants, research line, list), the menu
-  **Selection ▾**, **Hide others**
+  **Selection ▾**, **Hide others**; 3.36.0: family of a person ([A6.6.5](#A6.6.5))
 
 <!-- zdroj: app:src/view-selection.ts (SelectionRef rod / ancestors / descendants / line / list; selectionPersonIds: realRodMembers, rulePersonIds, listPersonIds; cache na lineage index = změnu dat; selectionLabel předpony) · src/ui/view-selection-ui.ts (jeden výběr okna, selectionGroup: rod faint realRodSpouses, zakrytí jinou skupinou a návrat selectionUncovered, setSelection ukončí jinou skupinu, ne přesun při 'restore') · src/ui/evidence-ui.ts (kind 'selection': štítek ▾ otevře nabídku, Skrýt ostatní, Další osoba, × a Esc = clearSelection; prázdný výběr 0 a Další nedostupné) · src/ui/rod-view.ts moveFocusToSelection (ne timeline, map, table) · src/rod-focus.ts selectionFocusTarget (nejméně kroků, shoda dříve narozený; root = zakladatel / osoba předků a potomků; jinak nejdříve narozený; Potomci vždy root) · strings.ts selection.pill, hideOthers, clear, moved, prefix · app:51ad8fd6, cb97070c, 61873988, 39e84ca0, e5da4a61 · ZADANI_DEV_vyber-osob §0, §1, §8, §9, §12 · spec 098 Rozhodnutí 1–5 (Milan 21. 11. „jak doporucujes“) · dřív: src/ui/rod-view.ts, spec 039, CHANGELOG.cs.md 3.21.0 -->
 
@@ -1102,6 +1233,9 @@ One menu chooses the window's selection everywhere: in the tree's bar, on the se
 - **Controls:** app: **Selection ▾** in the bar of Family, Descendants and the Fan; the name ▾ on the selection's
   label; the person's menu **Select ›**; phone **More → Selection**.
 - **Since:** app 3.31.0
+- **From app 3.36.0:** the section with the central person is called **Person** and starts with the row "Family of
+  {person}"; found people also have this row before "Ancestors: …". For a family selection there is the block **Window
+  selection** with the circle and **Edit…**, the person's menu has **Select › Family** ([A6.6.5](#A6.6.5)).
 
 <!-- zdroj: app:src/ui/selection-picker-ui.ts (lišta Rodiny, Potomků, Vějíře, ne timeline/map/table; tablet vpravo; každý strom s osobami; MAX_GENERATIONS 10 pak všechny; FOUND_LIMIT 5; rody jen když rodPickerOffered – ne jen malé rody; pole hledání vždy (rod-picker.ts:382); canSave ref ≠ list && !listsReadOnly; saveListOptions; Seznamy osob…) · src/rod-picker.ts selectionPickerHtml (pořadí oddílů, patička) · src/ui/rod-picker-ui.ts wireRodPicker (hledání přes oddíly, bez diakritiky) · src/ui/context-menu.ts (Vybrat ›: rodný rod první, rody sňatkem s ≥ 2 skutečnými členy, Předky / Potomky s počty, Zrušit výběr když osoba patří do výběru) · src/ui/bottom-sheet.ts (řádek Výběr v Rodině, Potomcích, Vějíři; na šířku valueInPair na konci řádku Pohled) · strings.ts selection.* · app:61873988, 07fd4946, a273ef05, 1eb97c1f, 8cfb01da · ZADANI_DEV_vyber-osob §2, §10 -->
 
@@ -1173,8 +1307,52 @@ remembered.
   loading.
 - The earlier choice of a family line (up to app 3.30.0) is taken over as a selection of the family line.
 - **Since:** app 3.31.0
+- **From app 3.36.0:** the selection of a person's family ends when that person is deleted ("Selection cleared:
+  {person} was deleted."); the Timeline then returns to the scope from before **Show on the axis** ([A6.3.6](#A6.3.6)).
 
 <!-- zdroj: app:src/settings.ts selectionByTree (migrace rodByTree → { ref rod, hideOthers false }), mapScopeByTree · src/ui/view-selection-ui.ts (hlavní okno zapisuje, další okno jen stav okna; adoptWindowSelection; obnova bez přesunu; selectionDataChanged: zaniklý výběr zrušen, hideOthers vypnuto, toast jen když byl vidět; zapomenout jen u skutečně načtených dat; pending u zamčeného stromu) · src/windows/view-window-state.ts (selection, mapScope v přenášeném stavu; F5) · src/windows/window-show-on-map.ts · src/ui/map-scope-ui.ts (zrušený / zaniklý → 'view') · strings.ts selection.goneList, goneRod, goneLine, gonePerson · app:9f1fe7c4, 27e6a511, 287d10d5, f5e531e9 · ZADANI_DEV_vyber-osob §7, §12 -->
+
+<a id="A6.6.5"></a>
+### A6.6.5 Family of a person as the selection
+
+The selection **Family: {person}** holds the person and their relatives in a circle of kinship ([A6.3.5](#A6.3.5)),
+or by custom directions as the rule **Family of a person** ([A11.2.6](A11-lists-of-people.md#A11.2.6)). The
+selection's name carries the circle: "Family: {person} · circle 2", with custom directions "· custom"; on a phone
+shortly "Family: J. Horák · 2".
+
+- **From where:**
+  - **Selection ▾** and the part **Selection** of the scope switch: the row "Family of {person}" ("… · circle 1") in
+    the section **Person** above "Ancestors: …" and "Descendants: …", for the central person and for found people
+    ([A6.6.1](#A6.6.1));
+  - the person's menu **Select › Family** with the number of people, circle 1;
+  - the person page's **⋯**, at the top **Family** with the note "selects the family in the view the page came from"
+    and the number: the page closes and the family (circle 1) is selected in the view under it; over the Table with
+    the scope **Selection**;
+  - the person's detail on the Timeline: **Show on the axis** and **Family on the axis** ([A6.3.6](#A6.3.6)).
+- **On the Timeline** choosing the family from anywhere works as **Show on the axis**: the axis scope **Selection**,
+  and × on the bar returns the selection and the scope from before. Elsewhere the family becomes the window's selection
+  and the view's scope does not change.
+- **The block Window selection** in **Selection ▾** when the selection is a family: **Family of a person** and the
+  number of people, "Person: {person}" with **Change…** (another person with the same circle or directions), circle −
+  / + as in the section **Family** ([A6.3.5](#A6.3.5)) and **Edit…**.
+- **Edit the family** (the dialog from **Edit…**): the condition **Family of a person** with the person, the circles,
+  the quick choice and the directions ([A11.2.6](A11-lists-of-people.md#A11.2.6)), at the bottom the number of
+  people, **Cancel** and **Apply**. **Apply** selects the result: the circle when the directions match a circle
+  exactly, otherwise custom directions.
+- **Save the selection as a list…** saves the family as a list with the rule **Family of a person**
+  ([A11.6](A11-lists-of-people.md#A11.6)).
+- **Phone:** the sheet **Scope** (Map, Timeline, Table) has in the row **Selection** the family's name and under it
+  "circle {n} · {what the circle adds}" or "custom · {rule}", under the scopes a block with the circle, **Change…**,
+  **Edit…** and **Clear the selection**. Among the quick selections **Change the selection** is "Family of {central
+  person}" before the ancestors.
+- **End:** a deleted person of the family clears the selection as with ancestors and descendants ([A6.6.4](#A6.6.4)).
+- **Limits:** **Select › Family** and **Family** in the page's ⋯ only for a person who has at least one relative in
+  circle 1. A read-only tree has no **Edit…**.
+- **Controls:** app: **Selection ▾** → **Family of …**; the person's menu **Select › Family**; the person page's ⋯ →
+  **Family**; on a phone the sheet **Scope**.
+- **Since:** app 3.36.0
+
+<!-- zdroj: app:e3372b02, 1631a97d src/view-selection.ts (kind family: familySpecOf, ringSet přes familySet, selectionLabelText „· kruh N“ / „vlastní“, selectionLabelShort iniciála + příjmení · číslo), src/view-selection-ref.ts (fam:<id>[:2-4|all|:x:<osy>]) · src/ui/selection-picker-ui.ts personRows (Rodina osoby před Předci/Potomci, kruh 1, i nalezené osoby), familyBlock (cond.family, počet, osoba, kruh, Upravit… ne isReadOnly), selectionQuickRows (2 rody, rodina a předci, seznamy, další rody; nejvýš 5), saveListOptions family · src/ui/family-axes-dialog.ts selectPersonFamily (Časová osa → showFamilyOnAxis; jinak setSelection; ze stránky osoby nad Tabulkou rozsah sel), editSelectionFamily, showFamilyAxesDialog (dlgTitle, dlgApply, počet), familyAxesValue (kruh, jinak osy) · src/ui/context-menu.ts selectionMenuRows (menuFam s počtem, jen s někým kromě osoby) · src/ui/person-page-ui.ts personPageFamilyItem (familySel, familySelNote, počet) · src/ui/scope-seg-ui.ts showScopeSheet (familyScopeName, familyScopeBlockHtml) · src/ui/view-selection-ui.ts goneText person · strings.ts selection.famRow, menuFam, edit, changePerson, prefix.family, personPage.familySel, familySelNote, lists.rules.family.dlgTitle, dlgApply, scope.* · app:640827fa · CHANGELOG.cs.md 3.36.0 „Rodina osoby jako výběr“ · dirigent:spec/164 K2.1, K2.2, §5, §6, §8, §9, §10 -->
 
 <a id="A6.7"></a>
 ## A6.7 Table
@@ -2106,6 +2284,9 @@ the people of the list; the filter, the search and the chips then apply within i
     is set to that list or selection and the Map opens with the scope **Selection** ([A6.5.7](#A6.5.7)). In another
     window ([A6.8](#A6.8)) the main window carries it out; without the main window the row is unavailable ("The main
     window is not open.").
+- **From app 3.36.0:** the window's selection can also be a person's family ([A6.6.5](#A6.6.5)). **Family** in the
+  **⋯** of a person page opened over the Table switches the Table to the scope **Selection**. Among the quick
+  selections **Change the selection** in **Scope ▾** is "Family of {central person}" before the ancestors.
 
 <!-- zdroj 3.31.0: app:src/ui/table-view/table-scope.ts (kind 'selection', klíč sel:…, jen pos, bez # a Hotovo) · table-ui.ts (oddíl scopeSelGroup jen pro výběr, který není seznam; rozsah sleduje výběr okna; openTableForSelection; ⋯ Na mapě jen v rozsahu seznamu nebo výběru, poslední řádek) · table-views.ts (rozsah výběru se s pohledem neukládá) · table-bar.ts (název výběru a ikona druhu) · table-notice.ts notInSelection · src/windows/window-show-on-map.ts (další okno → hlavní okno) · strings.ts table.scopeSelGroup, scopeSel, notInSelection, onMap, onMapNoMain · app:2a578474, 39020cf1 · ZADANI_DEV_vyber-osob §5, §6 · spec 098 -->
 <!-- zdroj: app:src/ui/table-view/table-scope.ts tableScopeOf, scopeRows (Osoby v pořadí, svazek s partnerem, událost s osobou, prameny nikdy), scopeCounts, outsideScope, applyScopeCells · table-ui.ts setTableScope (Osoby, Svazky, Události najednou; LIST_SORT # ↑; zpět bez num), dropGoneScopes + scopeGone, tableScopeRows (Spravovat seznamy… ne v isReadOnly), showTableScopeMenu, tableScopeSheetRows, toggleTableDone, tableRowRemoveIds, hiddenJump.outsideList (:2204), leadColumnsOf (# a Hotovo), export :3125 scopeRows · table-notice.ts:60 (scopeGone, notInList, Celý strom) · table-views.ts:258, :272 view.scope · table-bar.ts tv-scope-btn · strings.ts table.scope, scopeWhole, scopeManage, scopeSources, scopeGone, notInList, outsideList, sortList, col.num, col.done, chip.left, chip.done, lists.toast.removed · app:211323e8, 33fa6cd4 (# a Hotovo v exportu), 9681a1f4 (N1 jeden řádek lišty) · ZADANI_DEV §9, §13d · spec 084 K3.* -->

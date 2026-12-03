@@ -373,6 +373,9 @@ nenapsáno) · `neplatí od <verze>`.
 | A6.3.2 | A6-views.md | aplikace 3.31.0 | platí | Volby dějin: druhy a země | History options: kinds and country | Optionen der Geschichte: Arten und Land | Opcje historii: rodzaje i kraj |
 | A6.3.3 | A6-views.md | aplikace 3.31.0 | platí | Místní dějiny na čarách osob | Local history on the life lines | Ortsgeschichte auf den Lebenslinien | Historia lokalna na liniach życia |
 | A6.3.4 | A6-views.md | aplikace 3.35.0 | platí | Detail osoby na ose, přiblížení a čára času | The person's detail on the axis, zoom and the line of time | Personendetail auf der Achse, Zoom und Zeitlinie | Szczegóły osoby na osi, przybliżenie i linia czasu |
+| A6.3.5 | A6-views.md | aplikace 3.36.0 | platí | Oddíl Rodina a kruhy příbuznosti | The Family section and the circles of kinship | Der Abschnitt Familie und die Verwandtschaftskreise | Sekcja Rodzina i kręgi pokrewieństwa |
+| A6.3.6 | A6-views.md | aplikace 3.36.0 | platí | Rodina osoby na ose a společný čas | A person's family on the axis and the shared time | Die Familie einer Person auf der Achse und die gemeinsame Zeit | Rodzina osoby na osi i wspólny czas |
+| A6.3.7 | A6-views.md | aplikace 3.36.0 | platí | Vztah k osobě v chronologii | The relation to the person in the chronology | Die Beziehung zur Person in der Chronologie | Relacja z osobą w chronologii |
 | A6.4 | A6-views.md | aplikace 1.8.0 | platí | Vějíř | Fan | Fächer | Wachlarz |
 | A6.4.1 | A6-views.md | aplikace 3.30.0 | platí | Barvy rodů a zvýraznění rodu | Family line colours and highlighting a family line | Stammlinienfarben und Hervorheben einer Stammlinie | Kolory rodów i wyróżnienie rodu |
 | A6.4.2 | A6-views.md | aplikace 3.31.0 | platí | Vzhled vějíře | Fan appearance | Darstellung des Fächers | Wygląd wachlarza |
@@ -391,6 +394,7 @@ nenapsáno) · `neplatí od <verze>`.
 | A6.6.2 | A6-views.md | aplikace 3.31.0 | platí | Skrýt ostatní | Hide others | Andere ausblenden | Ukryj pozostałe |
 | A6.6.3 | A6-views.md | aplikace 3.31.0 | platí | Ústřední osoba mimo výběr | The central person outside the selection | Die zentrale Person außerhalb der Auswahl | Osoba w centrum poza wyborem |
 | A6.6.4 | A6-views.md | aplikace 3.31.0 | platí | Výběr v oknech a v paměti | The selection in windows and in memory | Die Auswahl in Fenstern und im Speicher | Wybór w oknach i w pamięci |
+| A6.6.5 | A6-views.md | aplikace 3.36.0 | platí | Rodina osoby jako výběr | Family of a person as the selection | Die Familie einer Person als Auswahl | Rodzina osoby jako wybór |
 | A6.7 | A6-views.md | aplikace 3.27.0 | platí | Tabulka | Table | Tabelle | Tabela |
 | A6.7.1 | A6-views.md | aplikace 3.27.0 | platí | Svazky v tabulce osob | Unions in the People table | Verbindungen in der Personentabelle | Związki w tabeli osób |
 | A6.7.2 | A6-views.md | aplikace 3.27.0 | platí | Sloupce | Columns | Spalten | Kolumny |
