@@ -376,6 +376,9 @@ Der Ausschnitt ist ein Teil des Stammbaums aus der Sicht der beschenkten Person.
 - **Bedienung:** der Schritt **Wer dazugehört**: die Vorschau mit der Zahl der Personen und Generationen,
   **Familien der Vorfahren bis**, **Familien der Geschwister der Vorfahren**.
 - **Gilt seit:** App 3.33.0
+- **Ab App 3.36.0:** Familien außerhalb des Stammbaums, die die Forschung über eine Hypothese verbindet, fügt die
+  Wahl **Erweitert – auch Personen außerhalb des Stammbaums für weitere Forschung** dem Ausschnitt hinzu
+  ([A7.9.7](#A7.9.7)).
 
 <!-- zdroj: app:src/gift-tree.ts recipientCut (familySet up all, down all, width cousins, cousins = hloubka, spouses 'spouses', siblingFamilies = výjimky), stepchildrenOf (D5), giftCutIds (pár = sjednocení), giftBranchCandidates (half, otherParentId), GIFT_DEFAULT_DEPTH = 2 · src/lineage.ts familySet (sourozenci linie vždy, potomci předků do degree + 1, partneři krve), addDescendants, descentParents · src/__tests__/gift-tree.test.ts (hloubky, předci partnerů, ostrov) · strings.ts giftTree.cut.depthH, depth, depthDesc, branchesH, branchesNote, menuRemove, menuAdd, noAncestors, outLine, otherParent, largeLead · src/ui/gift-tree-ui.ts (≥ 600 osob) · dirigent:spec/093 K1.2, K1.3, K1.4 -->
 
@@ -456,6 +459,9 @@ Die ZIP-Datei `Stammbaum – <Name> – <Jahr>.zip` enthält den Ordner `Stammba
     Buchs (an, wenn die Forschung die Geschichte eines Hauses des Pakets abgeschlossen hat);
   - **Ohne Fotos** lässt auch die Bilder von Häusern und Orten und die Kartenausschnitte weg; die Lage des Hauses
     bleibt nur als Koordinaten, ohne leeren Platz.
+- **Ab App 3.36.0:** mit dem erweiterten Ausschnitt ([A7.9.7](#A7.9.7)) haben nur die App und GEDCOM die Familien
+  außerhalb des Stammbaums; GEDCOM trägt auch die Spur der Forschung. Seiten, Buch, Fächer und Begleitbrief haben den
+  Ausschnitt ohne sie.
 
 <!-- zdroj: app:src/gift-package.ts giftFileNames (složka, Začít zde, aplikace, stránky, kniha, vějíř na osobu u páru, Pro jiné programy/Rodokmen.ged), buildGiftPackage, estimateGiftSize · src/gift-tree.ts defaultGiftParts · src/filenames.ts unicodeFileName · strings.ts giftTree.files, giftTree.pkg.part, partsH, photosH, bookSettings, fanLook, zipH, zipNote, review.fileName · test/vysledek-1126-app-093.md (ZIP rozbalený ditto, macOS unzip) · dirigent:spec/093 K5.2, K5.3 · režim prohlížení: app:539a937f src/export.ts buildFocusAppBlob viewMode: true, src/ui/gift-tree-ui.ts review.appBrowse, dirigent:spec/153 K2.1 · 3.35.0: app:d51df223 src/ui/gift-tree-ui.ts gift-house-stories (treeHasHouses, pages nebo book; book.dlg.houseStoriesLiving, houseStoriesLivingHint), pagesSettings → showBookDialog(pages), src/gift-package.ts (settings.photos: bez webových obrázků domů a obcí a bez houseShots; bookHouseDefaults finishedHouses), src/gift-memory.ts houseStoriesLiving · strings.ts gift.pagesSettings · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T8 -->
 
@@ -478,6 +484,9 @@ Die ZIP-Datei `Stammbaum – <Name> – <Jahr>.zip` enthält den Ordner `Stammba
 - Der Brief lässt sich auf A4 drucken.
 - **Bedienung:** der Schritt **Begleitbrief** mit Vorschau der Startseite; in Schritt 6 **Im Fenster öffnen**.
 - **Gilt seit:** App 3.33.0
+- **Ab App 3.36.0:** mit dem erweiterten Ausschnitt und mit der App oder GEDCOM im Paket hat die Fußzeile den Satz
+  „Familien außerhalb des Stammbaums sind nur in der App und im GEDCOM, für weitere Forschung“; **Der Stammbaum in
+  Zahlen** zählt ohne sie ([A7.9.7](#A7.9.7)).
 
 <!-- zdroj: app:src/gift-cover.ts buildGiftCover, giftFacts, giftLetterTemplate, giftDefaultSalutation, giftMessage (všechny čtyři tokeny) · strings.ts giftTree.salutationToken, template.none, template.xmas, cover.*, letter.langH, langName, motif, salutationH, messageH, reinsert, dateH, numbersH, guide.signature · dirigent:prace/1126-app-093-darovat-rodokmen (rozhodnutí A3, B3b tisk A4) · dirigent:spec/093 K7.1–K7.4 -->
 
@@ -501,6 +510,8 @@ Aus einer Personenliste ([A11](A11-lists-of-people.md)) oder Auswahl entsteht f�
 - **Bedienung:** das Menü einer Personenliste und einer Auswahl: **Jeder Person einen Stammbaum schenken…**; im
   Assistenten der Schritt **Für wen**, **Personenliste oder Auswahl**.
 - **Gilt seit:** App 3.33.0
+- **Ab App 3.36.0:** die Wahl des erweiterten Ausschnitts ([A7.9.7](#A7.9.7)) ist in den gemeinsamen
+  Einstellungen; **Bearbeiten…** ändert sie für eine Person.
 
 <!-- zdroj: app:src/gift-batch.ts · src/gift-package.ts buildGiftBatch, giftBatchFileName · src/ui/gift-tree-ui.ts (mode list jen mimo telefon, showDirectoryPicker, Zrušit vše maže zapsané) · src/ui/selection-picker-ui.ts (ne na telefonní liště), src/ui/person-list-hooks.ts · strings.ts giftTree.batch.*, guide.mode.list, guide.listPhoneWhy, guide.listPhoneNote, menuList · dirigent:prace/1126-app-093-darovat-rodokmen (B4: zrušení u složky smaže zapsané ZIPy) · dirigent:spec/093 K8.1–K8.3 -->
 
@@ -525,5 +536,83 @@ Im Export hat **Was exportieren** die Wahl **Stammbaum einer Person…**: der Au
 - **Bedienung:** Export › **Was exportieren** › **Stammbaum einer Person…**: **Stammbaum einer Person** (Wahl der
   Person), **Familien der Vorfahren bis**, **Ganzes Geschenkpaket…**
 - **Gilt seit:** App 3.33.0
+- **Ab App 3.36.0:** unter **Familien der Vorfahren bis** steht die Wahl **Erweitert – auch Personen außerhalb des
+  Stammbaums für weitere Forschung** ([A7.9.7](#A7.9.7)). Die Familien außerhalb des Stammbaums gehen dann in **An
+  Verwandte senden**, **App mit den Daten (HTML)**, **Datensicherung (JSON)** und **GEDCOM** (mit der Spur der
+  Forschung); **Poster**, **Familienbuch**, **Verknüpfte Seiten** und **Personentabelle (CSV)** haben den Ausschnitt
+  ohne sie.
 
 <!-- zdroj: app:src/ui/import-export.ts showExportDialog (fokus), setExportPerson (hloubka z paměti daru), exportPersonCutIds (branches {}), renderExportScope (scope person jen aktivní strom), exportScoped, shareFromExportDialog, posterFromExportDialog, bookFromExportDialog (selection gift), exportPersonTreeJSON, exportTargetTreeApp (scopedExportData, defaultPersonId), openGiftFromExport · index.html data-person-ok · src/subtree.ts scopedExportData · strings.ts exportMenu.scopePerson, personPick, personFrom, personFull, *PersonDesc, familyPages.exportPages · dirigent:spec/093 K2.1–K2.4 -->
+
+<a id="A7.9.7"></a>
+### A7.9.7 Erweiterter Ausschnitt (Personen außerhalb des Stammbaums)
+
+Die Wahl **Erweitert – auch Personen außerhalb des Stammbaums für weitere Forschung** fügt dem Ausschnitt
+([A7.9.1](#A7.9.1)) die Familien hinzu, die die Forschung gefunden und noch nicht verbunden hat
+([R10.4](R10-people-and-hypotheses.md#R10.4)), mit der Hypothese, wie sie sich verbinden. Sie ist für den, der die
+Forschung fortsetzen wird. Standardmäßig ist sie aus; ohne sie ist der Ausschnitt derselbe wie bisher.
+
+| Personen außerhalb des Ausschnitts | Mit der Wahl |
+|---|---|
+| eine Familie außerhalb des Stammbaums, die eine Verbindungshypothese einer Person des Ausschnitts nennt oder deren Hypothese eine Person des Ausschnitts nennt | ganz im Ausschnitt |
+| eine solche Familie, im Stammbaum als verbunden gezeigt ([S3.5.1](S3-what-the-research-knows.md#S3.5.1)) | im Ausschnitt; die Spur der Forschung nennt die gezeigte Version |
+| eine Familie außerhalb des Stammbaums, die keine Hypothese mit dem Ausschnitt verbindet | nein |
+| Vorfahren der Partner und Personen, die nur über Partner verbunden sind | nein, wie ohne die Wahl |
+| übrige Personen ohne Beziehung zum Ausschnitt | nein |
+
+- **Eine Familie außerhalb des Stammbaums** sind Personen, die die Forschung als Familie außerhalb des Stammbaums
+  führt, verbunden über Eltern, Kinder und Partner, nicht über Personen des Ausschnitts. Eine Hypothese nennt eine
+  Person mit ihrer Nummer der Forschung (P…); eine Nummer, die zwei Personen haben, wird nicht verwendet. Eine Person,
+  die schon im Ausschnitt ist, zählt einmal.
+- **Angebot:** die Wahl erscheint nur, wenn sie mindestens eine Person hinzufügt, mit der Zahl („+ 12 Personen
+  außerhalb des Stammbaums“). Ein Stammbaum ohne Forschung hat sie nicht.
+- **Familien außerhalb des Stammbaums:** mit eingeschalteter Wahl hat der Schritt **Wer dazugehört** die Liste
+  **Familien außerhalb des Stammbaums**. Bei jeder Familie stehen die Personen, die die Hypothese nennt, und
+  „außerhalb des Stammbaums – mögliche Verbindung zu Josef Horák“; eine Familie, die mehrere Hypothesen nennen, führt
+  alle Personen des Ausschnitts an. Angehakt = die Familie geht mit dem Stammbaum. In der Vorschau haben die Personen
+  außerhalb des Stammbaums eine gestrichelte Karte mit dem Etikett „außerhalb des Stammbaums“; das Menü der Karte hat
+  **Familie außerhalb des Stammbaums entfernen (N Personen)**. Eine abgehakte Familie bleibt abgehakt, auch nach dem
+  Aus- und Einschalten der Wahl. Die Zusammenfassung des Ausschnitts im ersten Schritt fügt „(+ 12 außerhalb des
+  Stammbaums)“ hinzu.
+- **Die Spur der Forschung** (nur GEDCOM):
+  - eine Person des Ausschnitts, deren Hypothese die Familie verbindet, bekommt eine Notiz (NOTE):
+    „Forschungshypothese H… (offen) – Titel“, die Notiz der Hypothese, „Versionen: A – …; B – …“, „Mögliche
+    Verbindung: Josef Horák“ und bei der gezeigten Version „Als verbunden angezeigt: Version B“; der Stand ist *offen*,
+    *entschieden* oder *aufgegeben*;
+  - eine Person der Familie außerhalb des Stammbaums, deren Hypothese eine Person des Ausschnitts nennt, bekommt
+    „Familie außerhalb des Stammbaums (Forschung): mögliche Verbindung zu Josef Horák, Hypothese H…“;
+  - neben den Notizen stehen die Marken der Forschung `_STROM_EDGE` und `_STROM_ISLAND`, nur mit den Hypothesen und
+    Verbindungen. Aufgaben, Wartezeiten, Suchen und Arbeitsnotizen der Forschung kommen nicht in die Datei.
+- **Der Schutz lebender Personen** gilt für die hinzugefügten Personen wie für die übrigen Lebenden des Ausschnitts
+  (im Geschenk **Übrige Lebende** [A7.9.2](#A7.9.2), im Export die Wahl des Exports). Er geht der Spur vor: eine
+  Verbindung zu einer geschützten lebenden Person bleibt nur in der Notiz, mit dem Namen, wie ihn die Datei schreibt
+  (Initialen, „Lebende Person“ mit oder ohne Nachnamen), bei **Lebende weglassen** „lebende Person (ausgelassen)“. Die
+  Marken der Forschung nennen nur Personen, die ihre Nummer in der Datei haben. Die Texte der Hypothesen schützt
+  [S11.2](S11-protecting-living-people.md#S11.2).
+- **Welche Ausgaben:** eine unbestätigte Verbindung darf im Buch, auf den Seiten, im Fächer und auf dem Poster nicht
+  wie eine sichere Familie aussehen.
+
+| Ausgabe | Familien außerhalb des Stammbaums |
+|---|---|
+| Geschenk: App, GEDCOM | ja |
+| Geschenk: Seiten, Buch, Fächer, Begleitbrief | nein |
+| Export: **An Verwandte senden**, **App mit den Daten (HTML)**, **Datensicherung (JSON)**, **GEDCOM** | ja |
+| Export: **Poster**, **Familienbuch**, **Verknüpfte Seiten**, **Personentabelle (CSV)** | nein |
+
+- **Der Begleitbrief** eines Pakets mit der App oder GEDCOM sagt es in der Fußzeile: „Familien außerhalb des
+  Stammbaums sind nur in der App und im GEDCOM, für weitere Forschung“. **Der Stammbaum in Zahlen** zählt ohne sie
+  ([A7.9.4](#A7.9.4)).
+- **Gedächtnis:** die Wahl und die abgehakten Familien werden mit den Geschenkeinstellungen der Person oder des Paares
+  gespeichert ([A7.9](#A7.9)). Der Export beginnt mit der Wahl aus dem letzten Geschenk dieser Person, sonst aus, und
+  schreibt eine Änderung nicht in das Gedächtnis des Geschenks. Im Export gehen alle Familien außerhalb des
+  Stammbaums mit; familienweise lassen sie sich nur im Assistenten entfernen. In Serie ([A7.9.5](#A7.9.5)) ist die Wahl
+  in den gemeinsamen Einstellungen, und **Bearbeiten…** ändert sie für eine Person.
+- **Grenzen:** die App liest die Marken der Forschung nur aus Dateien, die die Forschung geschrieben hat; aus dem
+  GEDCOM eines Geschenks übernimmt sie sie beim Import nicht.
+- **Bedienung:** der Assistent **Stammbaum verschenken…**, der Schritt **Wer dazugehört**: **Erweitert – auch
+  Personen außerhalb des Stammbaums für weitere Forschung** unter **Familien der Vorfahren bis**, **Familien
+  außerhalb des Stammbaums**, das Menü der Karte in der Vorschau; Export › **Was exportieren** › **Stammbaum einer
+  Person…**: dieselbe Wahl unter **Familien der Vorfahren bis**.
+- **Gilt seit:** App 3.36.0
+
+<!-- zdroj: app:93007c71 src/gift-tree.ts GiftCut.extended, islandsOff, giftCutIds (bloodCutIds + islandFamiliesOf, jen included), islandFamiliesOf (edge.hypos joins/join přes refnIndex bez dvojích čísel; island.hypos join → osoba výřezu; rodina = ostrovní osoby přes rodiče, děti, partnery mimo výřez), giftTreeCut (kniha, stránky, vějíř, plakát), giftIslandCount, giftIslandsIn · src/privacy.ts stripResearchWork (hypotézy a ostrov zůstanou, úkoly, hledání, čekání pryč) · src/gift-research-trace.ts giftResearchTrace (NOTE head/variants/join/shown/island, _STROM_EDGE/_STROM_ISLAND jen s číslem v souboru, omitted) · src/gift-package.ts:499 (withRefs = rozšířený pro aplikaci a GEDCOM, treeRefs = giftTreeCut pro stránky, knihu, vějíř, list), :689 outsideTree (app || gedcom) · src/gift-cover.ts:524 C.outsideTree, giftFacts z data · src/ui/gift-tree-ui.ts giftExtendedChoice (jen islandAll > 0), giftIslandList, giftSetExtended (islandsOff zůstanou), menu O.menuRemove, previewModel offTree, giftSettingsRows outside.summary, shownJoinsOf · src/gift-memory.ts parseCut extended, islandsOff · src/gift-batch.ts giftOwnDiff · src/ui/import-export.ts exportPersonExtended (z paměti daru, setExportPersonExtended neukládá), exportPersonCut (bez islandsOff), exportScoped byBlood (CSV), bookFromExportDialog (selection gift), posterFromExportDialog, exportTargetTreeGedcom researchTrace · index.html export-person-ext (hidden bez výzkumu) · src/ged-parser.ts:4559 (_STROM_* jen se SOUR STROM_RESEARCH) · strings.ts giftTree.outside.*, giftTree.trace.*, giftTree.cover.outsideTree · dirigent:spec/163 K1.1–K1.6, K2.1, K2.2 · dirigent:prace/1202-app-163-rozsireny-vyrez, 1203-app-163-vyrez-opravy -->

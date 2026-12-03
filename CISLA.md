@@ -437,6 +437,7 @@ nenapsáno) · `neplatí od <verze>`.
 | A7.9.4 | A7-book-pages-and-export.md | aplikace 3.33.0 | platí | Průvodní list (Začít zde) | Cover letter (Start here) | Begleitbrief (Hier beginnen) | List przewodni (Zacznij tutaj) |
 | A7.9.5 | A7-book-pages-and-export.md | aplikace 3.33.0 | platí | Hromadně pro seznam osob nebo výběr | In bulk for a list of people or a selection | In Serie für eine Personenliste oder Auswahl | Hurtowo dla listy osób lub wyboru |
 | A7.9.6 | A7-book-pages-and-export.md | aplikace 3.33.0 | platí | Rozsah exportu Rodokmen osoby | The export scope Person’s family tree | Exportumfang Stammbaum einer Person | Zakres eksportu Rodowód osoby |
+| A7.9.7 | A7-book-pages-and-export.md | aplikace 3.36.0 | platí | Rozšířený výřez (osoby mimo strom) | Extended cut (people outside the tree) | Erweiterter Ausschnitt (Personen außerhalb des Stammbaums) | Rozszerzony wycinek (osoby spoza drzewa) |
 | A8 | A8-merging-trees.md | aplikace 1.0.0 | platí | Sloučení stromů | Merging trees | Zusammenführen von Stammbäumen | Scalanie drzew |
 | A8.1 | A8-merging-trees.md | aplikace 1.0.0 | neplatí od 3.32.0 | Sloučení vždy založí nový strom | A merge always creates a new tree | Zusammenführen legt immer einen neuen Stammbaum an | Scalenie zawsze zakłada nowe drzewo |
 | A8.2 | A8-merging-trees.md | aplikace 1.0.0 | platí | Párování osob | Pairing people | Abgleich der Personen | Łączenie osób w pary |

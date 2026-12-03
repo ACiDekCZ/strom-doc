@@ -335,6 +335,8 @@ Výřez je kus stromu z pohledu obdarovaného.
 - **Ovládání:** krok **Kdo v rodokmenu bude**: náhled s počtem osob a generací, **Rodiny předků po**, **Rodiny
   sourozenců předků**.
 - **Platí od:** aplikace 3.33.0
+- **Od aplikace 3.36.0:** rodiny mimo strom, které výzkum napojuje hypotézou, přidá do výřezu volba **Rozšířený –
+  i osoby mimo strom pro další výzkum** ([A7.9.7](#A7.9.7)).
 
 <!-- zdroj: app:src/gift-tree.ts recipientCut (familySet up all, down all, width cousins, cousins = hloubka, spouses 'spouses', siblingFamilies = výjimky), stepchildrenOf (D5), giftCutIds (pár = sjednocení), giftBranchCandidates (half, otherParentId), GIFT_DEFAULT_DEPTH = 2 · src/lineage.ts familySet (sourozenci linie vždy, potomci předků do degree + 1, partneři krve), addDescendants, descentParents · src/__tests__/gift-tree.test.ts (hloubky, předci partnerů, ostrov) · strings.ts giftTree.cut.depthH, depth, depthDesc, branchesH, branchesNote, menuRemove, menuAdd, noAncestors, outLine, otherParent, largeLead · src/ui/gift-tree-ui.ts (≥ 600 osob) · dirigent:spec/093 K1.2, K1.3, K1.4 -->
 
@@ -408,6 +410,8 @@ ZIP `Rodokmen – <jméno> – <rok>.zip` má uvnitř složku `Rodokmen – <jm�
     když výzkum dokončil historii některého domu balíčku);
   - **Bez fotek** vynechá i obrázky domů a obcí a výřezy mapy; poloha domu zůstane jen souřadnicemi, bez prázdného
     místa.
+- **Od aplikace 3.36.0:** s rozšířeným výřezem ([A7.9.7](#A7.9.7)) mají rodiny mimo strom jen aplikace a GEDCOM;
+  GEDCOM nese i stopu výzkumu. Stránky, kniha, vějíř a průvodní list mají výřez bez nich.
 
 <!-- zdroj: app:src/gift-package.ts giftFileNames (složka, Začít zde, aplikace, stránky, kniha, vějíř na osobu u páru, Pro jiné programy/Rodokmen.ged), buildGiftPackage, estimateGiftSize · src/gift-tree.ts defaultGiftParts · src/filenames.ts unicodeFileName · strings.ts giftTree.files, giftTree.pkg.part, partsH, photosH, bookSettings, fanLook, zipH, zipNote, review.fileName · test/vysledek-1126-app-093.md (ZIP rozbalený ditto, macOS unzip) · dirigent:spec/093 K5.2, K5.3 · režim prohlížení: app:539a937f src/export.ts buildFocusAppBlob viewMode: true, src/ui/gift-tree-ui.ts review.appBrowse, dirigent:spec/153 K2.1 · 3.35.0: app:d51df223 src/ui/gift-tree-ui.ts gift-house-stories (treeHasHouses, pages nebo book; book.dlg.houseStoriesLiving, houseStoriesLivingHint), pagesSettings → showBookDialog(pages), src/gift-package.ts (settings.photos: bez webových obrázků domů a obcí a bez houseShots; bookHouseDefaults finishedHouses), src/gift-memory.ts houseStoriesLiving · strings.ts gift.pagesSettings · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T8 -->
 
@@ -427,6 +431,9 @@ ZIP `Rodokmen – <jméno> – <rok>.zip` má uvnitř složku `Rodokmen – <jm�
 - List jde vytisknout na A4.
 - **Ovládání:** krok **Průvodní list** s náhledem úvodní stránky; v kroku 6 **Otevřít v okně**.
 - **Platí od:** aplikace 3.33.0
+- **Od aplikace 3.36.0:** s rozšířeným výřezem a s aplikací nebo GEDCOM v balíčku má patička větu „rodiny mimo
+  strom jsou jen v aplikaci a v GEDCOM, pro další výzkum“; **Rodokmen v číslech** je počítá bez nich
+  ([A7.9.7](#A7.9.7)).
 
 <!-- zdroj: app:src/gift-cover.ts buildGiftCover, giftFacts, giftLetterTemplate, giftDefaultSalutation, giftMessage (všechny čtyři tokeny) · strings.ts giftTree.salutationToken, template.none, template.xmas, cover.*, letter.langH, langName, motif, salutationH, messageH, reinsert, dateH, numbersH, guide.signature · dirigent:prace/1126-app-093-darovat-rodokmen (rozhodnutí A3, B3b tisk A4) · dirigent:spec/093 K7.1–K7.4 -->
 
@@ -447,6 +454,8 @@ Ze seznamu osob ([A11](A11-lists-of-people.md)) nebo výběru vznikne balíček 
 - **Ovládání:** nabídka seznamu osob a výběru: **Darovat rodokmen každé osobě…**; v průvodci krok **Pro koho**,
   **Seznam osob nebo výběr**.
 - **Platí od:** aplikace 3.33.0
+- **Od aplikace 3.36.0:** volba rozšířeného výřezu ([A7.9.7](#A7.9.7)) je ve společném nastavení; **Upravit…** ji
+  jedné osobě změní.
 
 <!-- zdroj: app:src/gift-batch.ts · src/gift-package.ts buildGiftBatch, giftBatchFileName · src/ui/gift-tree-ui.ts (mode list jen mimo telefon, showDirectoryPicker, Zrušit vše maže zapsané) · src/ui/selection-picker-ui.ts (ne na telefonní liště), src/ui/person-list-hooks.ts · strings.ts giftTree.batch.*, guide.mode.list, guide.listPhoneWhy, guide.listPhoneNote, menuList · dirigent:prace/1126-app-093-darovat-rodokmen (B4: zrušení u složky smaže zapsané ZIPy) · dirigent:spec/093 K8.1–K8.3 -->
 
@@ -470,5 +479,71 @@ formátu, bez průvodce.
 - **Ovládání:** Export › **Co exportovat** › **Rodokmen osoby…**: **Rodokmen osoby** (výběr osoby), **Rodiny předků
   po**, **Celý dárkový balíček…**
 - **Platí od:** aplikace 3.33.0
+- **Od aplikace 3.36.0:** pod **Rodiny předků po** je volba **Rozšířený – i osoby mimo strom pro další výzkum**
+  ([A7.9.7](#A7.9.7)). Rodiny mimo strom pak jdou do **Poslat rodině**, **Aplikace i s daty (HTML)**, **Záloha dat
+  (JSON)** a **GEDCOM** (se stopou výzkumu); **Plakát**, **Kniha rodu**, **Propojené stránky** a **Tabulka osob
+  (CSV)** mají výřez bez nich.
 
 <!-- zdroj: app:src/ui/import-export.ts showExportDialog (fokus), setExportPerson (hloubka z paměti daru), exportPersonCutIds (branches {}), renderExportScope (scope person jen aktivní strom), exportScoped, shareFromExportDialog, posterFromExportDialog, bookFromExportDialog (selection gift), exportPersonTreeJSON, exportTargetTreeApp (scopedExportData, defaultPersonId), openGiftFromExport · index.html data-person-ok · src/subtree.ts scopedExportData · strings.ts exportMenu.scopePerson, personPick, personFrom, personFull, *PersonDesc, familyPages.exportPages · dirigent:spec/093 K2.1–K2.4 -->
+
+<a id="A7.9.7"></a>
+### A7.9.7 Rozšířený výřez (osoby mimo strom)
+
+Volba **Rozšířený – i osoby mimo strom pro další výzkum** přidá k výřezu ([A7.9.1](#A7.9.1)) rodiny, které výzkum
+našel a ještě nenapojil ([R10.4](R10-people-and-hypotheses.md#R10.4)), i s hypotézou, jak se napojují. Je pro
+toho, kdo bude ve výzkumu pokračovat. Výchozí je vypnutá; bez ní je výřez stejný jako dřív.
+
+| Osoby mimo výřez | S volbou |
+|---|---|
+| rodina mimo strom, kterou hypotéza napojení osoby výřezu jmenuje, nebo jejíž hypotéza jmenuje osobu výřezu | ve výřezu celá |
+| taková rodina ukázaná ve stromu jako připojená ([S3.5.1](S3-what-the-research-knows.md#S3.5.1)) | ve výřezu; stopa výzkumu jmenuje ukázanou verzi |
+| rodina mimo strom, kterou žádná hypotéza s výřezem nespojuje | ne |
+| předci partnerů a osoby spojené jen přes partnery | ne, jako bez volby |
+| ostatní osoby bez vazby k výřezu | ne |
+
+- **Rodina mimo strom** jsou osoby, které výzkum vede jako rodinu mimo strom, spojené vazbami rodičů, dětí
+  a partnerů, ne přes osoby výřezu. Hypotéza jmenuje osobu jejím číslem výzkumu (P…); číslo, které mají dvě osoby,
+  se nepoužije. Osoba, která už ve výřezu je, se počítá jednou.
+- **Nabídka:** volba se ukáže jen tehdy, když přidá aspoň jednu osobu, s počtem („+ 12 osob mimo strom“). Strom
+  bez výzkumu ji nemá.
+- **Rodiny mimo strom:** se zapnutou volbou má krok **Kdo v rodokmenu bude** seznam **Rodiny mimo strom**. U každé
+  rodiny stojí osoby, které hypotéza jmenuje, a „mimo strom – možné napojení na Josef Horák“; rodina, kterou jmenuje víc
+  hypotéz, uvede všechny osoby výřezu. Zaškrtnuté = rodina jde s rodokmenem. V náhledu mají osoby mimo strom
+  přerušovanou kartu se štítkem „mimo strom“; nabídka karty má **Odebrat rodinu mimo strom (N osob)**. Odškrtnutá
+  rodina zůstane odškrtnutá i po vypnutí a zapnutí volby. Souhrn výřezu v prvním kroku připíše „(+ 12 mimo strom)“.
+- **Stopa výzkumu** (jen GEDCOM):
+  - osoba výřezu, jejíž hypotéza rodinu napojuje, dostane poznámku (NOTE): „Hypotéza výzkumu H… (otevřená) –
+    název“, poznámku hypotézy, „Verze: A – …; B – …“, „Možné napojení: Josef Horák“ a u ukázané verze „Ukázáno jako
+    připojené: verze B“; stav je *otevřená*, *rozhodnutá* nebo *opuštěná*;
+  - osoba rodiny mimo strom, jejíž hypotéza jmenuje osobu výřezu, dostane „Rodina mimo strom (výzkum): možné
+    napojení na Josef Horák, hypotéza H…“;
+  - vedle poznámek jsou značky výzkumu `_STROM_EDGE` a `_STROM_ISLAND`, jen s hypotézami a napojeními. Úkoly,
+    čekání, hledání a pracovní poznámky výzkumu do souboru nejdou.
+- **Ochrana žijících** platí pro přidané osoby stejně jako pro ostatní žijící výřezu (v daru **Ostatní žijící**
+  [A7.9.2](#A7.9.2), v Exportu volba exportu). Má přednost před stopou: napojení na chráněnou žijící osobu zůstane
+  jen v poznámce se jménem, jak ho píše soubor (iniciály, „Žijící osoba“ s příjmením nebo bez), při **Vynechat
+  žijící** „žijící osoba (vynechána)“. Značky výzkumu jmenují jen osoby, které mají v souboru své číslo. Texty
+  hypotéz chrání [S11.2](S11-protecting-living-people.md#S11.2).
+- **Které výstupy:** nepotvrzené napojení nesmí v knize, stránkách, vějíři ani plakátu vypadat jako jistá rodina.
+
+| Výstup | Rodiny mimo strom |
+|---|---|
+| dar: aplikace, GEDCOM | ano |
+| dar: stránky, kniha, vějíř, průvodní list | ne |
+| Export: **Poslat rodině**, **Aplikace i s daty (HTML)**, **Záloha dat (JSON)**, **GEDCOM** | ano |
+| Export: **Plakát**, **Kniha rodu**, **Propojené stránky**, **Tabulka osob (CSV)** | ne |
+
+- **Průvodní list** balíčku s aplikací nebo GEDCOM to řekne v patičce: „rodiny mimo strom jsou jen v aplikaci
+  a v GEDCOM, pro další výzkum“. **Rodokmen v číslech** je počítá bez nich ([A7.9.4](#A7.9.4)).
+- **Paměť:** volba a odškrtnuté rodiny se ukládají s nastavením daru osoby nebo páru ([A7.9](#A7.9)). Export začne
+  volbou z posledního daru té osoby, jinak vypnutou, a změnu do paměti daru nezapíše. V Exportu jdou rodiny mimo strom
+  všechny; po rodinách je jde odebrat jen v průvodci. Hromadně ([A7.9.5](#A7.9.5)) je volba ve společném nastavení
+  a **Upravit…** ji jedné osobě změní.
+- **Hranice:** aplikace čte značky výzkumu jen ze souborů, které napsal výzkum; z GEDCOM daru je při importu
+  nepřevezme.
+- **Ovládání:** průvodce **Darovat rodokmen…**, krok **Kdo v rodokmenu bude**: **Rozšířený – i osoby mimo strom pro
+  další výzkum** pod **Rodiny předků po**, **Rodiny mimo strom**, nabídka karty v náhledu; Export › **Co exportovat**
+  › **Rodokmen osoby…**: stejná volba pod **Rodiny předků po**.
+- **Platí od:** aplikace 3.36.0
+
+<!-- zdroj: app:93007c71 src/gift-tree.ts GiftCut.extended, islandsOff, giftCutIds (bloodCutIds + islandFamiliesOf, jen included), islandFamiliesOf (edge.hypos joins/join přes refnIndex bez dvojích čísel; island.hypos join → osoba výřezu; rodina = ostrovní osoby přes rodiče, děti, partnery mimo výřez), giftTreeCut (kniha, stránky, vějíř, plakát), giftIslandCount, giftIslandsIn · src/privacy.ts stripResearchWork (hypotézy a ostrov zůstanou, úkoly, hledání, čekání pryč) · src/gift-research-trace.ts giftResearchTrace (NOTE head/variants/join/shown/island, _STROM_EDGE/_STROM_ISLAND jen s číslem v souboru, omitted) · src/gift-package.ts:499 (withRefs = rozšířený pro aplikaci a GEDCOM, treeRefs = giftTreeCut pro stránky, knihu, vějíř, list), :689 outsideTree (app || gedcom) · src/gift-cover.ts:524 C.outsideTree, giftFacts z data · src/ui/gift-tree-ui.ts giftExtendedChoice (jen islandAll > 0), giftIslandList, giftSetExtended (islandsOff zůstanou), menu O.menuRemove, previewModel offTree, giftSettingsRows outside.summary, shownJoinsOf · src/gift-memory.ts parseCut extended, islandsOff · src/gift-batch.ts giftOwnDiff · src/ui/import-export.ts exportPersonExtended (z paměti daru, setExportPersonExtended neukládá), exportPersonCut (bez islandsOff), exportScoped byBlood (CSV), bookFromExportDialog (selection gift), posterFromExportDialog, exportTargetTreeGedcom researchTrace · index.html export-person-ext (hidden bez výzkumu) · src/ged-parser.ts:4559 (_STROM_* jen se SOUR STROM_RESEARCH) · strings.ts giftTree.outside.*, giftTree.trace.*, giftTree.cover.outsideTree · dirigent:spec/163 K1.1–K1.6, K2.1, K2.2 · dirigent:prace/1202-app-163-rozsireny-vyrez, 1203-app-163-vyrez-opravy -->

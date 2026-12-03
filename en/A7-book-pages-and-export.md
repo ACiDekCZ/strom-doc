@@ -359,6 +359,8 @@ The cut is a piece of the tree from the recipient's point of view.
 - **Controls:** the step **Who is in it**: the preview with the number of people and generations, **Families of the
   ancestors up to**, **Families of the ancestors’ siblings**.
 - **Since:** app 3.33.0
+- **From app 3.36.0:** families outside the tree that the research joins by a hypothesis are added to the cut by
+  the choice **Extended – also people outside the tree for further research** ([A7.9.7](#A7.9.7)).
 
 <!-- zdroj: app:src/gift-tree.ts recipientCut (familySet up all, down all, width cousins, cousins = hloubka, spouses 'spouses', siblingFamilies = výjimky), stepchildrenOf (D5), giftCutIds (pár = sjednocení), giftBranchCandidates (half, otherParentId), GIFT_DEFAULT_DEPTH = 2 · src/lineage.ts familySet (sourozenci linie vždy, potomci předků do degree + 1, partneři krve), addDescendants, descentParents · src/__tests__/gift-tree.test.ts (hloubky, předci partnerů, ostrov) · strings.ts giftTree.cut.depthH, depth, depthDesc, branchesH, branchesNote, menuRemove, menuAdd, noAncestors, outLine, otherParent, largeLead · src/ui/gift-tree-ui.ts (≥ 600 osob) · dirigent:spec/093 K1.2, K1.3, K1.4 -->
 
@@ -436,6 +438,9 @@ The ZIP `Family tree – <name> – <year>.zip` holds the folder `Family tree �
     in the book's dialog (on when the research has finished the history of some house of the package);
   - **Without photos** also leaves out the pictures of houses and towns and the map cuts; a house's location stays
     only as coordinates, without an empty space.
+- **From app 3.36.0:** with the extended cut ([A7.9.7](#A7.9.7)) only the app and GEDCOM have the families outside
+  the tree; GEDCOM also carries the research's trace. The pages, the book, the fan and the cover letter have the cut
+  without them.
 
 <!-- zdroj: app:src/gift-package.ts giftFileNames (složka, Začít zde, aplikace, stránky, kniha, vějíř na osobu u páru, Pro jiné programy/Rodokmen.ged), buildGiftPackage, estimateGiftSize · src/gift-tree.ts defaultGiftParts · src/filenames.ts unicodeFileName · strings.ts giftTree.files, giftTree.pkg.part, partsH, photosH, bookSettings, fanLook, zipH, zipNote, review.fileName · test/vysledek-1126-app-093.md (ZIP rozbalený ditto, macOS unzip) · dirigent:spec/093 K5.2, K5.3 · režim prohlížení: app:539a937f src/export.ts buildFocusAppBlob viewMode: true, src/ui/gift-tree-ui.ts review.appBrowse, dirigent:spec/153 K2.1 · 3.35.0: app:d51df223 src/ui/gift-tree-ui.ts gift-house-stories (treeHasHouses, pages nebo book; book.dlg.houseStoriesLiving, houseStoriesLivingHint), pagesSettings → showBookDialog(pages), src/gift-package.ts (settings.photos: bez webových obrázků domů a obcí a bez houseShots; bookHouseDefaults finishedHouses), src/gift-memory.ts houseStoriesLiving · strings.ts gift.pagesSettings · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T8 -->
 
@@ -459,6 +464,9 @@ rest.
 - The letter can be printed on A4.
 - **Controls:** the step **Cover letter** with a preview of the opening page; in step 6 **Open in a window**.
 - **Since:** app 3.33.0
+- **From app 3.36.0:** with the extended cut and with the app or GEDCOM in the package, the footer has the sentence
+  "the families outside the tree are only in the app and the GEDCOM, for further research"; **The family tree in
+  numbers** counts without them ([A7.9.7](#A7.9.7)).
 
 <!-- zdroj: app:src/gift-cover.ts buildGiftCover, giftFacts, giftLetterTemplate, giftDefaultSalutation, giftMessage (všechny čtyři tokeny) · strings.ts giftTree.salutationToken, template.none, template.xmas, cover.*, letter.langH, langName, motif, salutationH, messageH, reinsert, dateH, numbersH, guide.signature · dirigent:prace/1126-app-093-darovat-rodokmen (rozhodnutí A3, B3b tisk A4) · dirigent:spec/093 K7.1–K7.4 -->
 
@@ -481,6 +489,8 @@ From a list of people ([A11](A11-lists-of-people.md)) or a selection a package i
 - **Controls:** the menu of a list of people and of a selection: **Give a family tree to each person…**; in the
   guide the step **For whom**, **A list of people or a selection**.
 - **Since:** app 3.33.0
+- **From app 3.36.0:** the choice of the extended cut ([A7.9.7](#A7.9.7)) is in the common settings; **Edit…**
+  changes it for one person.
 
 <!-- zdroj: app:src/gift-batch.ts · src/gift-package.ts buildGiftBatch, giftBatchFileName · src/ui/gift-tree-ui.ts (mode list jen mimo telefon, showDirectoryPicker, Zrušit vše maže zapsané) · src/ui/selection-picker-ui.ts (ne na telefonní liště), src/ui/person-list-hooks.ts · strings.ts giftTree.batch.*, guide.mode.list, guide.listPhoneWhy, guide.listPhoneNote, menuList · dirigent:prace/1126-app-093-darovat-rodokmen (B4: zrušení u složky smaže zapsané ZIPy) · dirigent:spec/093 K8.1–K8.3 -->
 
@@ -505,5 +515,78 @@ any format, without the guide.
 - **Controls:** Export › **What to export** › **Person’s family tree…**: **Person’s family tree** (choice of the
   person), **Families of the ancestors up to**, **Whole gift package…**
 - **Since:** app 3.33.0
+- **From app 3.36.0:** under **Families of the ancestors up to** there is the choice **Extended – also people
+  outside the tree for further research** ([A7.9.7](#A7.9.7)). The families outside the tree then go into **Send to a
+  relative**, **App with data (HTML)**, **Data backup (JSON)** and **GEDCOM** (with the research's trace); **Poster**,
+  **Family book**, **Linked pages** and **Person table (CSV)** have the cut without them.
 
 <!-- zdroj: app:src/ui/import-export.ts showExportDialog (fokus), setExportPerson (hloubka z paměti daru), exportPersonCutIds (branches {}), renderExportScope (scope person jen aktivní strom), exportScoped, shareFromExportDialog, posterFromExportDialog, bookFromExportDialog (selection gift), exportPersonTreeJSON, exportTargetTreeApp (scopedExportData, defaultPersonId), openGiftFromExport · index.html data-person-ok · src/subtree.ts scopedExportData · strings.ts exportMenu.scopePerson, personPick, personFrom, personFull, *PersonDesc, familyPages.exportPages · dirigent:spec/093 K2.1–K2.4 -->
+
+<a id="A7.9.7"></a>
+### A7.9.7 Extended cut (people outside the tree)
+
+The choice **Extended – also people outside the tree for further research** adds to the cut ([A7.9.1](#A7.9.1)) the
+families the research has found and not yet joined ([R10.4](R10-people-and-hypotheses.md#R10.4)), with the hypothesis
+of how they join. It is for whoever will carry on the research. It is off by default; without it the cut is the same
+as before.
+
+| People outside the cut | With the choice |
+|---|---|
+| a family outside the tree named by a joining hypothesis of a person of the cut, or whose hypothesis names a person of the cut | in the cut, whole |
+| such a family shown in the tree as joined ([S3.5.1](S3-what-the-research-knows.md#S3.5.1)) | in the cut; the research's trace names the version shown |
+| a family outside the tree that no hypothesis links to the cut | no |
+| the partners' ancestors and people linked only through partners | no, as without the choice |
+| other people with no link to the cut | no |
+
+- **A family outside the tree** is the people the research keeps as a family outside the tree, linked by the links of
+  parents, children and partners, not through people of the cut. A hypothesis names a person by their research number
+  (P…); a number two people have is not used. A person already in the cut counts once.
+- **Offer:** the choice shows only when it adds at least one person, with the number ("+ 12 people outside the
+  tree"). A tree without a research does not have it.
+- **Families outside the tree:** with the choice on, the step **Who is in it** has the list **Families outside the
+  tree**. Each family shows the people the hypothesis names and "outside the tree – possible join to Josef Horák"; a
+  family named by several hypotheses gives all the people of the cut. Checked = the family goes with the family tree.
+  In the preview the people outside the tree have a dashed card with the tag "outside the tree"; the card's menu has
+  **Remove the family outside the tree (N people)**. A family unchecked stays unchecked also after the choice is
+  turned off and on. The cut's summary in the first step adds "(+ 12 outside the tree)".
+- **The research's trace** (GEDCOM only):
+  - a person of the cut whose hypothesis joins the family gets a note (NOTE): "Research hypothesis H… (open) –
+    title", the hypothesis' note, "Versions: A – …; B – …", "Possible join: Josef Horák" and for the version shown
+    "Shown as joined: version B"; the state is *open*, *decided* or *abandoned*;
+  - a person of the family outside the tree whose hypothesis names a person of the cut gets "Family outside the tree
+    (research): possible join to Josef Horák, hypothesis H…";
+  - beside the notes there are the research's marks `_STROM_EDGE` and `_STROM_ISLAND`, only with the hypotheses and
+    the joins. The research's tasks, waits, searches and working notes do not go into the file.
+- **The privacy of living people** applies to the added people as to the other living people of the cut (in the gift
+  **Other living people** [A7.9.2](#A7.9.2), in Export the export's choice). It comes before the trace: a join to a
+  protected living person stays only in the note, with the name as the file writes it (initials, "Living person"
+  with or without the surname), under **Leave out the living** "living person (left out)". The research's marks name
+  only people who have their number in the file. The texts of hypotheses are protected by
+  [S11.2](S11-protecting-living-people.md#S11.2).
+- **Which outputs:** an unconfirmed join must not look like a certain family in the book, the pages, the fan or the
+  poster.
+
+| Output | Families outside the tree |
+|---|---|
+| gift: app, GEDCOM | yes |
+| gift: pages, book, fan, cover letter | no |
+| Export: **Send to a relative**, **App with data (HTML)**, **Data backup (JSON)**, **GEDCOM** | yes |
+| Export: **Poster**, **Family book**, **Linked pages**, **Person table (CSV)** | no |
+
+- **The cover letter** of a package with the app or GEDCOM says so in its footer: "the families outside the tree are
+  only in the app and the GEDCOM, for further research". **The family tree in numbers** counts without them
+  ([A7.9.4](#A7.9.4)).
+- **Memory:** the choice and the families unchecked are kept with the gift settings of the person or couple
+  ([A7.9](#A7.9)). Export starts with the choice of that person's last gift, otherwise off, and does not write a
+  change to the gift's memory. In Export all the families outside the tree go; they can be removed family by family
+  only in the guide. In bulk ([A7.9.5](#A7.9.5)) the choice is in the common settings and **Edit…** changes it for one
+  person.
+- **Limits:** the app reads the research's marks only from files the research wrote; from the gift's GEDCOM it does not
+  take them over on import.
+- **Controls:** the guide **Give a family tree…**, the step **Who is in it**: **Extended – also people outside the tree
+  for further research** under **Families of the ancestors up to**, **Families outside the tree**, the card's menu in
+  the preview; Export › **What to export** › **Person’s family tree…**: the same choice under **Families of the
+  ancestors up to**.
+- **Since:** app 3.36.0
+
+<!-- zdroj: app:93007c71 src/gift-tree.ts GiftCut.extended, islandsOff, giftCutIds (bloodCutIds + islandFamiliesOf, jen included), islandFamiliesOf (edge.hypos joins/join přes refnIndex bez dvojích čísel; island.hypos join → osoba výřezu; rodina = ostrovní osoby přes rodiče, děti, partnery mimo výřez), giftTreeCut (kniha, stránky, vějíř, plakát), giftIslandCount, giftIslandsIn · src/privacy.ts stripResearchWork (hypotézy a ostrov zůstanou, úkoly, hledání, čekání pryč) · src/gift-research-trace.ts giftResearchTrace (NOTE head/variants/join/shown/island, _STROM_EDGE/_STROM_ISLAND jen s číslem v souboru, omitted) · src/gift-package.ts:499 (withRefs = rozšířený pro aplikaci a GEDCOM, treeRefs = giftTreeCut pro stránky, knihu, vějíř, list), :689 outsideTree (app || gedcom) · src/gift-cover.ts:524 C.outsideTree, giftFacts z data · src/ui/gift-tree-ui.ts giftExtendedChoice (jen islandAll > 0), giftIslandList, giftSetExtended (islandsOff zůstanou), menu O.menuRemove, previewModel offTree, giftSettingsRows outside.summary, shownJoinsOf · src/gift-memory.ts parseCut extended, islandsOff · src/gift-batch.ts giftOwnDiff · src/ui/import-export.ts exportPersonExtended (z paměti daru, setExportPersonExtended neukládá), exportPersonCut (bez islandsOff), exportScoped byBlood (CSV), bookFromExportDialog (selection gift), posterFromExportDialog, exportTargetTreeGedcom researchTrace · index.html export-person-ext (hidden bez výzkumu) · src/ged-parser.ts:4559 (_STROM_* jen se SOUR STROM_RESEARCH) · strings.ts giftTree.outside.*, giftTree.trace.*, giftTree.cover.outsideTree · dirigent:spec/163 K1.1–K1.6, K2.1, K2.2 · dirigent:prace/1202-app-163-rozsireny-vyrez, 1203-app-163-vyrez-opravy -->

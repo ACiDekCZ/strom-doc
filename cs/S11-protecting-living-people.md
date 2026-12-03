@@ -107,9 +107,23 @@ Každý výstup ven nabízí stejné režimy ve stejném pořadí.
   názvy (**Plná data**, **Iniciály**, **Jen příjmení**, **Bez jmen**, **Bez žijících**).
 - **Platí od:** aplikace 1.2.0 (dřív jako [A7.2](A7-book-pages-and-export.md#A7.2)); jednotné názvy, pořadí
   a prameny zemřelých ve všech výstupech aplikace 3.33.0; **Vynechat žijící** a počet pod volbami aplikace 3.35.0
+- **Od aplikace 3.36.0 – texty výzkumu:** chráněný soubor (**Aplikace i s daty (HTML)**, JSON rozsahu,
+  **Poslat rodině**, dar, stopa výzkumu v GEDCOM [A7.9.7](A7-book-pages-and-export.md#A7.9.7)) nese hypotézy
+  výzkumu zemřelých. Jejich texty (název, poznámka, verze, rozhodnutí) neřeknou o chráněné žijící osobě víc než
+  zbytek souboru:
+  - celé jméno (v kterémkoli pořadí a tvaru, i bez diakritiky) má podobu ze souboru: iniciály, „Žijící osoba“
+    s příjmením nebo bez; osoba, kterou soubor nemá, „žijící osoba (vynechána)“;
+  - číslo výzkumu (P…) osoby, která ho v souboru nemá, zmizí z napojení i z vazeb verzí; v textu stojí místo něj
+    jméno ze souboru, u vynechané osoby „…“;
+  - samotné křestní jméno nebo příjmení se nahradí „…“, ledaže ho nese i osoba, kterou soubor jmenuje beze změny;
+  - u výřezu (**Rodokmen osoby**, dar, větev) platí totéž pro žijící celého stromu mimo výřez; jména zemřelých
+    mimo výřez zůstanou;
+  - **Hranice:** tvary jmen se poznávají přibližně (běžné koncovky cs, pl, de, en); slovo jména na začátku věty se
+    bere jako jméno. S **Plnými daty** se texty nemění.
 
 <!-- zdroj: app:61f9b492 src/privacy.ts PRIVACY_ORDER, privacyModeLabel, stripDetails, stripPartnershipDetails, applyLivingPrivacy (merges, house name, keepDeceasedSources) · fe52bfb2 applyOutputPrivacy (keepDeceasedSources: true všude) · src/ui/privacy-block.ts privacyBlockHtml, privacyDescText · strings.ts privacy.label, modeFull, modeInitials, modeMinimal, modeAnonymous, short, desc.*, deceasedStay, livingPerson · app:24f94c3e nápověda bloku a řádku Nastavení → S11 · dirigent:spec/151 K1.2, K1.4, Mimo rozsah (vyprávění) -->
 <!-- zdroj: app:a85c48b3 src/privacy.ts PRIVACY_ORDER (omit páté), textPrivacyMode, omitLivingPersons (pár zemřelých celý, „?“ místo žijícího partnera s dětmi, osiřelá zástupná vypadne), omitLivingForText (i kmotři a svědci), applyOutputPrivacy omitAsBlank (kresba: prázdná karta) · src/ui/privacy-block.ts privacyCountText (omit → outputOmitted, jinak outputCount) · src/ui/table-view/table-privacy.ts (omit bez řádku) · src/family-pages-html.ts:216, src/book.ts:237, src/person-page.ts:575, src/house-page.ts:389 omitLiving · strings.ts privacy.modeOmit, short.omit, desc.omit, outputCount, outputOmitted · CHANGELOG.cs.md 3.35.0 „Vynechat žijící“ · dirigent:spec/151 P2 -->
+<!-- zdroj: app:93007c71 src/privacy.ts applyOutputPrivacy (mode ≠ full → protectResearchRefs, whole → cutOutside), cutOutside · src/gift-research-trace.ts protectResearchRefs (čísla z joins, join, island.hypos, links/inTree verzí; scrubTexts hypotéz), livingNames (celé jméno → shownName v souboru / omitted, P… → jméno nebo „…“, slovo samo → „…“ jen bez nositele v souboru, NAME_ENDINGS, capitalized, deceased mimo výřez zůstanou) · src/gift-tree.ts giftProtectedData · src/export.ts:431 (share.whole) · strings.ts giftTree.trace.omitted · dirigent:prace/1203-app-163-vyrez-opravy, 1203-app-163-texty-zijicich, 1203-app-163-zijici-mimo-vyrez, 1203-app-163-nositele-jmen · dirigent:spec/163 K1.4 -->
 
 <a id="S11.3"></a>
 ## S11.3 Výchozí ochrana z Nastavení
