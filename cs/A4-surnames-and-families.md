@@ -138,6 +138,12 @@ jméno jako jiné rody, dostane do závorky rozlišení.
 - **Ovládání:** **Přehled stromu → Rody**, pole „Hledat rod, obec nebo osobu…“. Oddíl **Rody** nabídky **Výběr ▾**
   v liště nástrojů má stejné pořadí a názvy, s **Další rodiny** ([A6.6.1](A6-views.md#A6.6.1)).
 - **Platí od:** aplikace 3.19.0 (seznam **Rody** v liště nástrojů 3.21.0, od 3.31.0 oddíl **Rody** nabídky **Výběr ▾**)
+- **Od aplikace 3.36.0:** v chráněném výstupu nebere název rodu nic z chráněné žijící osoby
+  ([S11.2](S11-protecting-living-people.md#S11.2)): obec rozlišení se počítá jen ze záznamů, které výstup ukazuje
+  (kniha: kapitoly, živá záhlaví, titulní strana, název okna knihy; rodinné stránky). Skrytý zakladatel nedá rok
+  ani křestní jméno.
+
+<!-- zdroj 3.36.0: app:36eef2f6 src/lineage.ts rodLabel (obec jen ze záznamů výstupu, skrytý zakladatel bez roku a jména), src/book.ts, src/book-model.ts, src/ui/book-ui.ts, src/person-page.ts · dirigent:spec/166 D-b -->
 
 <!-- zdroj: app:src/lineage.ts:393 computeLineages (řazení) · :567 summarise · :672 founderYearOf · :938 rodLabel · src/rods-overview.ts:23 rodSize · :33 sortRods · :46 AXIS_STEP · :79 rodMatches · :98 ROD_SEARCH_FROM · :114 founderPlace · src/ui/tree-overview.ts:160 RODS_SORT_KEY -->
 
@@ -201,6 +207,14 @@ Když je u ženy příjmení po sňatku prázdné, editor osoby nabídne „Náv
 - **Od aplikace 3.22.0:** u ženy má pole rodného příjmení nápovědu „Příjmení z narození“ a prázdné příjmení po
   sňatku říká, že sem patří příjmení získané sňatkem.
 - **Platí od:** aplikace 3.13.0 (používané příjmení 3.18.0)
+- **Od aplikace 3.36.0:** příjmení po sňatku a používané příjmení se řídí jedním pravidlem všude, kde je jméno: na
+  kartách, v Tabulce (sloupec **Příjmení** a řazení **Celé jméno**, [A6.7.2](A6-views.md#A6.7.2)), na stránce osoby
+  (i iniciály portrétu a jména na mapě), v knize (boční obsah, seznamy rodů) a na rodinných stránkách. Rodinné
+  stránky píší „roz. …“ jen při **Po sňatku (roz. rodné)** a pár jmenují zobrazenými křestními jmény. Jen rejstřík
+  knihy řadí podle rodného příjmení s „provd. …“ a odkazem. Uložené HTML nese zobrazení autora
+  ([A7.7](A7-book-pages-and-export.md#A7.7)).
+
+<!-- zdroj 3.36.0: app:8acad4e9 src/person-name.ts shownNameParts (birthNote jen při both), src/ui/table-view/table-columns.ts shownSurnameCell, src/family-pages-html.ts (birthAbbr, familyFirstNames), src/book-blocks.ts shownGivenOrSurname, BOOK_INDEX_BY_BIRTH_SURNAME, bookIndexName, src/person-page.ts shownInitials, shownNameOrEmpty · strings.ts name.birthAbbr, book.indexMarried · dirigent:spec/166 C20, B-N10 -->
 
 <!-- zdroj: app:src/married-suggestion.ts:46 suggestionHusband · :65 wifeSurnameOf · :83 suggestMarriedSurname · src/person-name.ts:46 surnameDisplay · :79 shownNameParts · src/ui/person-modal.ts:1483 refreshMarriedSurname · strings.ts person.*, settings.surnameDisplay, name.* -->
 

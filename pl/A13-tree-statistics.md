@@ -102,7 +102,12 @@ Statystyki liczą osoby z wybranego **Zakresu**, ewentualnie tylko urodzone w po
   pusty.
 - **Obsługa:** okno **Statystyki** → **Zakres** (na telefonie arkusz **Zakres**).
 - **Obowiązuje od:** aplikacja 3.32.0
+- **Od aplikacji 3.36.0:** **Zakres** oferuje także **Wybór okna**: wybór okna w drzewie, które czytają statystyki
+  (ród, przodkowie, potomkowie, rodzina osoby, lista; [A6.6](A6-views.md#A6.6)), z jego nazwą i liczbą osób. Ma
+  własną sekcję zaraz po **Całe drzewo**, na telefonie także w arkuszu **Zakres**. Zakres bierze wybór taki, jaki
+  jest przy wyborze. Bez wyboru okna albo przy innym drzewie nie jest oferowany.
 
+<!-- zdroj 3.36.0: app:5f55d1b8 src/ui/tree-stats-ui.ts windowSelection, windowSelRow (oddíl window, list Rozsah), src/rod-picker.ts windowSel · strings.ts selection.current · dirigent:spec/166 O5 -->
 <!-- zdroj: app:d77da992 src/tree-stats.ts StatsScope (výběr okna nebo přímá linie), scopePeople (skutečné osoby, s obdobím počet bez roku narození, zmizelý výběr prázdný) · 6c3b7e61 přímá linie přes directLineIds rozsahu hledání · f9722722 src/ui/tree-stats-ui.ts (rozsah a období jen v okně) · strings.ts treeStats.scope.label, tree, treeSub, rodMore, directMore, directSub, listMore, search, from, to, periodSec, periodHint, outOfPeriod, invalid, clearPeriod -->
 
 <a id="A13.4"></a>

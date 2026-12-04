@@ -103,7 +103,12 @@ Statistics count the people of the chosen **Scope**, optionally only those born 
   meanwhile (a deleted list) is empty.
 - **Controls:** the window **Statistics** → **Scope** (on a phone the sheet **Scope**).
 - **Since:** app 3.32.0
+- **From app 3.36.0:** **Scope** also offers **Window selection**: the window's selection of the tree the statistics
+  read (a family line, ancestors, descendants, a person's family, a list; [A6.6](A6-views.md#A6.6)), with its name and
+  the number of people. It has its own section right after **Whole tree**, on a phone in the sheet **Scope** too. The
+  scope takes the selection as it is when chosen. Without a window selection or for another tree it is not offered.
 
+<!-- zdroj 3.36.0: app:5f55d1b8 src/ui/tree-stats-ui.ts windowSelection, windowSelRow (oddíl window, list Rozsah), src/rod-picker.ts windowSel · strings.ts selection.current · dirigent:spec/166 O5 -->
 <!-- zdroj: app:d77da992 src/tree-stats.ts StatsScope (výběr okna nebo přímá linie), scopePeople (skutečné osoby, s obdobím počet bez roku narození, zmizelý výběr prázdný) · 6c3b7e61 přímá linie přes directLineIds rozsahu hledání · f9722722 src/ui/tree-stats-ui.ts (rozsah a období jen v okně) · strings.ts treeStats.scope.label, tree, treeSub, rodMore, directMore, directSub, listMore, search, from, to, periodSec, periodHint, outOfPeriod, invalid, clearPeriod -->
 
 <a id="A13.4"></a>

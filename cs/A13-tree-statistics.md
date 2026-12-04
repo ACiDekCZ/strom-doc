@@ -99,6 +99,12 @@ Statistiky počítají osoby zvoleného **Rozsahu**, volitelně jen narozené v 
   **Podrobně** u rodu začne okno tím rodem. Rozsah, který mezitím zmizel (smazaný seznam), je prázdný.
 - **Ovládání:** okno **Statistiky** → **Rozsah** (na telefonu list **Rozsah**).
 - **Platí od:** aplikace 3.32.0
+- **Od aplikace 3.36.0:** **Rozsah** nabízí i **Výběr okna**: výběr okna stromu, který statistiky čtou (rod, předci,
+  potomci, rodina osoby, seznam; [A6.6](A6-views.md#A6.6)), s jeho názvem a počtem osob. Má vlastní oddíl hned za
+  **Celý strom**, na telefonu v listu **Rozsah** taky. Rozsah vezme výběr, jaký je při volbě. Bez výběru okna nebo
+  pro jiný strom se nenabídne.
+
+<!-- zdroj 3.36.0: app:5f55d1b8 src/ui/tree-stats-ui.ts windowSelection, windowSelRow (oddíl window, list Rozsah), src/rod-picker.ts windowSel · strings.ts selection.current · dirigent:spec/166 O5 -->
 
 <!-- zdroj: app:d77da992 src/tree-stats.ts StatsScope (výběr okna nebo přímá linie), scopePeople (skutečné osoby, s obdobím počet bez roku narození, zmizelý výběr prázdný) · 6c3b7e61 přímá linie přes directLineIds rozsahu hledání · f9722722 src/ui/tree-stats-ui.ts (rozsah a období jen v okně) · strings.ts treeStats.scope.label, tree, treeSub, rodMore, directMore, directSub, listMore, search, from, to, periodSec, periodHint, outOfPeriod, invalid, clearPeriod -->
 

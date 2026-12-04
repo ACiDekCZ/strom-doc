@@ -106,7 +106,13 @@ Die Statistik zählt die Personen im gewählten **Umfang**, wahlweise nur die in
   inzwischen verschwunden ist (eine gelöschte Liste), ist leer.
 - **Bedienung:** Fenster **Statistik** → **Umfang** (auf dem Telefon die Liste **Umfang**).
 - **Gilt seit:** App 3.32.0
+- **Ab App 3.36.0:** **Umfang** bietet auch **Auswahl des Fensters**: die Auswahl des Fensters des Stammbaums, den
+  die Statistik liest (eine Stammlinie, Vorfahren, Nachkommen, die Familie einer Person, eine Liste;
+  [A6.6](A6-views.md#A6.6)), mit ihrem Namen und der Zahl der Personen. Sie hat einen eigenen Abschnitt gleich nach
+  **Ganzer Stammbaum**, auf dem Telefon auch in der Liste **Umfang**. Der Umfang nimmt die Auswahl, wie sie bei der
+  Wahl ist. Ohne Auswahl des Fensters oder bei einem anderen Stammbaum wird sie nicht angeboten.
 
+<!-- zdroj 3.36.0: app:5f55d1b8 src/ui/tree-stats-ui.ts windowSelection, windowSelRow (oddíl window, list Rozsah), src/rod-picker.ts windowSel · strings.ts selection.current · dirigent:spec/166 O5 -->
 <!-- zdroj: app:d77da992 src/tree-stats.ts StatsScope (výběr okna nebo přímá linie), scopePeople (skutečné osoby, s obdobím počet bez roku narození, zmizelý výběr prázdný) · 6c3b7e61 přímá linie přes directLineIds rozsahu hledání · f9722722 src/ui/tree-stats-ui.ts (rozsah a období jen v okně) · strings.ts treeStats.scope.label, tree, treeSub, rodMore, directMore, directSub, listMore, search, from, to, periodSec, periodHint, outOfPeriod, invalid, clearPeriod -->
 
 <a id="A13.4"></a>

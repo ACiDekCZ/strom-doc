@@ -377,6 +377,7 @@ nenapsáno) · `neplatí od <verze>`.
 | A6.3.5 | A6-views.md | aplikace 3.36.0 | platí | Oddíl Rodina a kruhy příbuznosti | The Family section and the circles of kinship | Der Abschnitt Familie und die Verwandtschaftskreise | Sekcja Rodzina i kręgi pokrewieństwa |
 | A6.3.6 | A6-views.md | aplikace 3.36.0 | platí | Rodina osoby na ose a společný čas | A person's family on the axis and the shared time | Die Familie einer Person auf der Achse und die gemeinsame Zeit | Rodzina osoby na osi i wspólny czas |
 | A6.3.7 | A6-views.md | aplikace 3.36.0 | platí | Vztah k osobě v chronologii | The relation to the person in the chronology | Die Beziehung zur Person in der Chronologie | Relacja z osobą w chronologii |
+| A6.3.8 | A6-views.md | aplikace 3.36.0 | platí | Dějiny za života osoby | A person's history during the life | Geschichte zu Lebzeiten einer Person | Historia za życia osoby |
 | A6.4 | A6-views.md | aplikace 1.8.0 | platí | Vějíř | Fan | Fächer | Wachlarz |
 | A6.4.1 | A6-views.md | aplikace 3.30.0 | platí | Barvy rodů a zvýraznění rodu | Family line colours and highlighting a family line | Stammlinienfarben und Hervorheben einer Stammlinie | Kolory rodów i wyróżnienie rodu |
 | A6.4.2 | A6-views.md | aplikace 3.31.0 | platí | Vzhled vějíře | Fan appearance | Darstellung des Fächers | Wygląd wachlarza |
@@ -431,6 +432,7 @@ nenapsáno) · `neplatí od <verze>`.
 | A7.3 | A7-book-pages-and-export.md | aplikace 2.4.0 | platí | Obsah souboru | Content of the file | Inhalt der Datei | Zawartość pliku |
 | A7.4 | A7-book-pages-and-export.md | aplikace 3.19.0 | platí | Kniha rodu | Family book | Familienbuch | Księga rodu |
 | A7.4.1 | A7-book-pages-and-export.md | aplikace 3.19.0 | platí | Výběr osob do knihy a stránek | Choice of people for the book and the pages | Auswahl der Personen für Buch und Seiten | Wybór osób do księgi i stron |
+| A7.4.2 | A7-book-pages-and-export.md | aplikace 3.36.0 | platí | Osoba a rodina v knize, na stránkách a v dárku | The person and the family in the book, the pages and the gift | Person und Familie im Buch, auf den Seiten und im Geschenk | Osoba i rodzina w księdze, na stronach i w prezencie |
 | A7.5 | A7-book-pages-and-export.md | aplikace 3.20.0 | platí | Stránky rodu a stránky stromu | Family pages and tree pages | Familienseiten und Seiten des Stammbaums | Strony rodu i strony drzewa |
 | A7.5.1 | A7-book-pages-and-export.md | aplikace 3.31.0 | platí | Dějiny na časové ose rodu | History on the timeline of a line | Geschichte auf der Zeitleiste der Stammlinie | Historia na osi czasu rodu |
 | A7.6 | A7-book-pages-and-export.md | aplikace 3.18.0 | platí | Stránka osoby | Person page | Personenseite | Strona osoby |

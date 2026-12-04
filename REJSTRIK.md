@@ -2176,6 +2176,19 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 - **Genealogicky:** stupně příbuzenství (degrees of kinship); kruh není kanonický stupeň.
 - **Čísla:** [A6.3.5](cs/A6-views.md#A6.3.5), A6.3.6, A6.6.5, A11.2.6
 
+<a id="history-during-the-life"></a>
+### Dějiny za života
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Dějiny za života | Události dějin, které se osoby týkají: události míst, kde osoba žila, z let, kdy tam žila. Osoba bez místa s rokem má dějiny podle míst rodičů. |
+| en | History during the life | The historical events that concern a person: events of the places where the person lived, from the years the person lived there. A person with no place with a year has the history by the parents' places. |
+| de | Geschichte zu Lebzeiten | Die geschichtlichen Ereignisse, die eine Person betreffen: Ereignisse der Orte, an denen die Person lebte, aus den Jahren, in denen sie dort lebte. Eine Person ohne Ort mit Jahr hat die Geschichte nach den Orten der Eltern. |
+| pl | Historia za życia | Wydarzenia historyczne, które dotyczą osoby: wydarzenia miejsc, w których osoba żyła, z lat, gdy tam żyła. Osoba bez miejsca z rokiem ma historię według miejsc rodziców. |
+
+- **Genealogicky:** historický kontext (historical context) života předka.
+- **Čísla:** [A6.3.8](cs/A6-views.md#A6.3.8), A6.3.4, A7.4.2, A7.5.1, A7.6
+
 <a id="house-location-in-outputs"></a>
 ### Poloha domů ve výstupech
 
