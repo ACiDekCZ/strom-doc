@@ -6,17 +6,20 @@ kinds of outputs apart. An output **going out** (a file or paper that leaves one
 another program) always passes through one protection of living people: the same rule of who is living, the same
 modes in the same order and the same default mode from Settings. An output **for oneself** (a backup, a transfer,
 one's own genealogy program) carries full details on purpose and says so in a sentence. The chapter describes the
-Strom app 3.35.0 and the research 1.40.0.
+Strom app 3.36.0 and the research 1.41.0.
 
 | Output | Kind | Where |
 |---|---|---|
 | **App with data (HTML)**, **GEDCOM › To share with others**, **Person table (CSV)** | going out | [S11.4](#S11.4), [A7.7](A7-book-pages-and-export.md#A7.7), [S6.6](S6-tree-from-another-program.md#S6.6) |
 | **Send to a relative** and the change packet | going out | [S11.4](#S11.4) |
 | **Poster** | going out | [S11.4](#S11.4) |
+| printing a view (Ctrl+P, the browser's print) | going out | [S11.4](#S11.4) |
 | **Family book**, **Linked pages** | going out | [A7.4](A7-book-pages-and-export.md#A7.4), [A7.5](A7-book-pages-and-export.md#A7.5) |
 | the **Family pages** window and its print | going out | [S11.4](#S11.4) |
 | **Person page**: window, print, **Save as HTML** | going out | [S11.4](#S11.4), [A7.6](A7-book-pages-and-export.md#A7.6) |
 | **Save house page** | going out | [S10.3.2](S10-houses.md#S10.3.2) |
+| **Tree check**: **Print**, **Save HTML** | going out | [S11.4](#S11.4), [A5.1.5](A5-tree-check.md#A5.1.5) |
+| **Statistics**: **Export CSV** | going out | [S11.4](#S11.4), [A13.5](A13-tree-statistics.md#A13.5) |
 | the Table's export (CSV, XLSX), the list CSV | going out | [A6.7.9](A6-views.md#A6.7.9), [A11.9](A11-lists-of-people.md#A11.9) |
 | **Give a family tree** | going out | [A7.9.2](A7-book-pages-and-export.md#A7.9.2) |
 | research: `strom export gedcom --living` | going out | [S11.7](#S11.7) |
@@ -27,8 +30,13 @@ Strom app 3.35.0 and the research 1.40.0.
 
 - **Limits:** channels inside are not outputs and the protection does not concern them: the bridge between the app
   and the research, the phone in the network and the research's agents.
+- **From app 3.36.0** all outputs going out pass through one protection with the same steps, printing a view, the
+  print of the Tree check and the CSV of Statistics too. With **Leave out the living** a file leaves them out, a
+  drawing leaves an empty card, a text names them as **Hide names** and then leaves them out, and a list of names
+  (the house page, the CSV of Statistics) names them as **Hide names**.
 
 <!-- zdroj: dirigent:spec/151-soukromi-zijicich-ve-vystupech (Princip 1–4, Kde se to ukáže) · app:61f9b492, 11d35186, 47500acc, fe52bfb2, bda4fd2c, fbc447a0, 355a550d, 51223455, 0ad8f5e9 (ověřeno na 988b0f86) · src/privacy.ts applyOutputPrivacy · src/ui/privacy-block.ts privacyBlockHtml · strings.ts privacy.label · CHANGELOG.md aplikace 3.33.0 · research:ccfe4110, 8a0fed12 src/gedcom/privacy.ts, src/commands/output.ts · CHANGELOG.md výzkumu 1.38.0 -->
+<!-- zdroj: 3.36.0: app:64a62a22 src/output-privacy.ts OutputKind (print, treeHealth, statsCsv, sharePacket), OUTPUT_STEPS omit file/blank/textNames/names · 8a478dca src/ui/view-print-ui.ts · de24f68d src/ui/tree-health-dialog-ui.ts · d484e066 src/ui/tree-stats-ui.ts · dirigent:spec/166 K1.5 -->
 
 <a id="S11.1"></a>
 ## S11.1 Who is a living person
@@ -86,6 +94,13 @@ Every output going out offers the same modes in the same order.
   surnames, the open question, e-mails, REFN, the research's data and the record of adding and changing.
 - **Couples:** a union in which at least one partner is living loses its dates, place, address, ages, note,
   witnesses, stories, citations, events and the couple's photo. Initials keep the year the union began.
+  - **From app 3.36.0:** a union of two protected living partners has no year, not even under Initials. With a
+    deceased or fully shown partner the year stays. This holds in all outputs; the research does the same from 1.41.0
+    ([S11.7](#S11.7)).
+- **From app 3.36.0 – godparents and witnesses:** a godparent or witness of an event who refers to a protected living
+  person keeps the role and the reference in the output, but not the name and note written from the register (JSON,
+  HTML, **Send to a relative**, the gift, GEDCOM). With **Leave out the living** they disappear from the event
+  entirely, and GEDCOM does not name them even as a witness.
 - **The deceased:** stay complete in all outputs and under every mode, sources, citations and attachments included.
   A source cited only by a living person drops out; attachments of living people and of their unions drop out.
 - **Further:** the history of merges does not go into a protected output; a house where people of the last ~100
@@ -131,6 +146,7 @@ Every output going out offers the same modes in the same order.
     ([S11.8.1](#S11.8.1)): the questions and versions of hypotheses.
 
 <!-- zdroj: app:61f9b492 src/privacy.ts PRIVACY_ORDER, privacyModeLabel, stripDetails, stripPartnershipDetails, applyLivingPrivacy (merges, house name, keepDeceasedSources) · fe52bfb2 applyOutputPrivacy (keepDeceasedSources: true všude) · src/ui/privacy-block.ts privacyBlockHtml, privacyDescText · strings.ts privacy.label, modeFull, modeInitials, modeMinimal, modeAnonymous, short, desc.*, deceasedStay, livingPerson · app:24f94c3e nápověda bloku a řádku Nastavení → S11 · dirigent:spec/151 K1.2, K1.4, Mimo rozsah (vyprávění) -->
+<!-- zdroj: 3.36.0: app:a9d624e0 src/privacy.ts stripPartnershipDetails (Iniciály: rok jen bez dvou chráněných žijících) · aaafe612 src/privacy.ts (účastník odkázaný na chráněnou žijící osobu: role a odkaz, bez jména a poznámky z matriky; omit → účastník pryč), src/ged-exporter.ts _WITN · CHANGELOG.cs.md 3.36.0 „Ochrana žijících ve všech výstupech“ · dirigent:spec/166 K1.1, B3 -->
 <!-- zdroj: app:a85c48b3 src/privacy.ts PRIVACY_ORDER (omit páté), textPrivacyMode, omitLivingPersons (pár zemřelých celý, „?“ místo žijícího partnera s dětmi, osiřelá zástupná vypadne), omitLivingForText (i kmotři a svědci), applyOutputPrivacy omitAsBlank (kresba: prázdná karta) · src/ui/privacy-block.ts privacyCountText (omit → outputOmitted, jinak outputCount) · src/ui/table-view/table-privacy.ts (omit bez řádku) · src/family-pages-html.ts:216, src/book.ts:237, src/person-page.ts:575, src/house-page.ts:389 omitLiving · strings.ts privacy.modeOmit, short.omit, desc.omit, outputCount, outputOmitted · CHANGELOG.cs.md 3.35.0 „Vynechat žijící“ · dirigent:spec/151 P2 -->
 <!-- zdroj: app:93007c71 src/privacy.ts applyOutputPrivacy (mode ≠ full → protectResearchRefs, whole → cutOutside), cutOutside · src/gift-research-trace.ts protectResearchRefs (čísla z joins, join, island.hypos, links/inTree verzí; scrubTexts hypotéz), livingNames (celé jméno → shownName v souboru / omitted, P… → jméno nebo „…“, slovo samo → „…“ jen bez nositele v souboru, NAME_ENDINGS, capitalized, deceased mimo výřez zůstanou) · src/gift-tree.ts giftProtectedData · src/export.ts:431 (share.whole) · strings.ts giftTree.trace.omitted · dirigent:prace/1203-app-163-vyrez-opravy, 1203-app-163-texty-zijicich, 1203-app-163-zijici-mimo-vyrez, 1203-app-163-nositele-jmen · dirigent:spec/163 K1.4 -->
 
@@ -150,10 +166,23 @@ the living** can be chosen as the default too.
 - **The Family pages window** starts from the choice of the tree's book and pages, otherwise from the default in
   Settings. A change in the window applies only to the window and is not written back.
 - **The poster** takes the default from Settings when first opened and then keeps the last choice while the page is
-  open.
+  open (up to app 3.35.0; after that see the memory below).
 - **The gift:** **Other living people** start from the default in Settings ("default from Settings"). The gift
   remembers the choice for the person or couple on this device; it writes "last used for this tree" only when it
   already has a choice for these recipients, not the first time ([A7.9](A7-book-pages-and-export.md#A7.9)).
+- **From app 3.36.0 – memory of the choice:** four groups of outputs remember the choice for each tree in the same
+  way, each on its own: the family book with linked pages (also the start of the window **Family pages**), the person
+  page, the poster with printing a view, and the gift (the start of **Other living people** for new recipients; the
+  memory for the person or couple stays).
+  - the mode the output went out with is remembered; when it was the mode from Settings, nothing is remembered and
+    the output goes by Settings again next time;
+  - a remembered milder mode holds while Settings do not change. A stricter mode set in Settings after the choice
+    wins;
+  - the poster remembers the choice for the tree at once when it is made, even after the page is closed;
+  - the book, the pages and the person page remember the choice only when the output has living people. Initials
+    the person page of app 3.35.0 wrote without a choice do not override stricter Settings;
+  - the other outputs (HTML, **Send to a relative**, GEDCOM, CSV, the Table's export, the house page, Statistics,
+    the Tree check) always start from the default in Settings.
 - **Without living people:** when no living person is in the output, the block is folded into the sentence "There
   are no living people in this output." and the output goes with full details. A person page without living people
   starts with Full details.
@@ -163,6 +192,7 @@ the living** can be chosen as the default too.
   protection block.
 - **Since:** app 3.33.0; defaults by output before in [A7.2.1](A7-book-pages-and-export.md#A7.2.1)
 
+<!-- zdroj: 3.36.0: app:8073b997 src/output-privacy-default.ts (GROUP book/familyPages, personPage, poster/print, gift; outputPrivacyKey strom.outputPrivacy.{treeId}; rememberOutputPrivacy jen režim mimo Nastavení; defaultOutputPrivacy; ostatní výstupy z Nastavení) · src/output-privacy.ts rememberedOutputPrivacy (stricterThan, settings beze změny, IMPLICIT_DEFAULT bez chosen), outputPrivacyEntry · 61e88f95 src/person-page.ts (bez žijících nic, chosen) · dirigent:spec/166 K1.4, K1.5, C9 -->
 <!-- zdroj: app:61f9b492 src/settings.ts getOutputPrivacy (výchozí initials), index.html output-privacy-setting · src/ui/privacy-block.ts originHtml (settings | tree), noLiving · strings.ts privacy.settingTitle, settingDesc, originSettings, originSettingsLink, originTree, noLiving · src/ui/encryption-ui.ts exportPresetPrivacy, exportPrivacyTouched · bda4fd2c src/ui/share-ui.ts, src/ui/export-image-ui.ts posterPrivacyChoice, src/ui/gift-tree-ui.ts (originTree) · app:fbbe874d src/ui/gift-tree-ui.ts othersDefault SettingsManager.getOutputPrivacy(), privacyOriginHtml (memory → tree, others = Nastavení → settings, jinak nic) · 355a550d src/ui/book-ui.ts:1262 (strom.book.{treeId}, jinak Nastavení), src/ui/family-pages-ui.ts windowPagesPrivacyPreset, src/ui/person-page-ui.ts:718, src/person-page.ts personPageExportPrivacy · 51223455 src/ui/house-page-ui.ts:578 · fbc447a0 src/ui/table-view/table-ui.ts showTableExport -->
 
 <a id="S11.4"></a>
@@ -215,10 +245,44 @@ Every output going out has the block **Protecting living people** ([S11.2](#S11.
   ([S11.6](#S11.6)).
 - **Save house page** with **Leave out the living** (from app 3.35.0): the living are not on the page and are not
   counted.
+- **From app 3.36.0:**
+  - **Send to a relative › Only the changes since the last share:** the change packet carries houses, lineage
+    corrections and lists of people too (added, changed, removed); the recipient's older app skips them. The preview
+    counts them ("2 houses", "1 lineage correction", "1 list of people"). The packet passes through the same steps
+    of protection as the first file and carries no more than it; a house location hidden by hand it never carries,
+    not even with Full details;
+  - **lists of people** in a protected file (HTML, JSON, **Send to a relative**, the gift) name the living in the
+    title and in the rule's person as the file does;
+  - **printing a view:** when the tree has living people and the print mode is not Full details, Ctrl+P (⌘P on a Mac)
+    does not print the screen. In the tree, the fan, the timeline and the other views except the map and the Table it
+    opens the poster dialog (the mode chosen for the poster and print in the tree, otherwise from Settings); in the
+    window of a person page it starts the page's protected print; in the map and the Table it says "Living people are
+    protected in prints: this view does not print with them. The tree, the fan and the timeline print through Export
+    poster › Print / PDF." Printing from the browser's menu prints only this sentence instead of the view (in views
+    with a poster "Living people are protected in prints: this view prints through Export poster › Print / PDF.").
+    Without living people and with Full details printing does not change;
+  - **Tree check:** **Print** prints the same protected document as **Save HTML**, never the window with full names.
+    The window has the line "Print and Save HTML: The output includes 3 living people: Initials + birth year ·
+    default from Settings". The living are named by the mode from Settings; the report's lines come from the
+    protected tree ([A5.1.5](A5-tree-check.md#A5.1.5));
+  - **Statistics › Export CSV:** counts the scope without protected living people under every mode except Full
+    details; it names the scope's person by the mode. Under the description is the line "Living people not counted:
+    3 · Initials + birth year · default from Settings". The mode is always from Settings; the window Statistics still
+    counts everyone ([A13.5](A13-tree-statistics.md#A13.5));
+  - **the Table's export:** the research columns are read from the protected data; the texts of waits, the agent's
+    work, the queue and conflicts name the living as the file does ([A6.7.14](A6-views.md#A6.7.14));
+  - **the family book, pages and person page:** the title of the book **Person’s family tree** whose person is a
+    protected living person comes from the protected tree ("Family tree of " with the name by the mode); the texts
+    of the research's hypotheses (title, note) name the living as the output does, except Full details
+    ([S11.2](#S11.2));
+  - **family pages of selected people** (a list, a selection, a family): when a protected living person is among
+    them, the introduction says "Pages of living people are not included." and these people have no page.
 - **Limits:** without living people in the output everything goes with full details and there is no mark.
-- **Since:** app 3.33.0; **Leave out the living** app 3.35.0
+- **Since:** app 3.33.0; **Leave out the living** app 3.35.0; the change packet with houses and lists, printing a
+  view, the Tree check, the CSV of Statistics, the Table's export and the book's texts app 3.36.0
 
 <!-- zdroj: app:11d35186, fe52bfb2 src/ui/encryption-ui.ts exportPresetPrivacy, exportLivingCount, src/ui/import-export.ts:589 (applyLivingPrivacy, privacyMarkFor) · bda4fd2c src/ui/share-ui.ts (getBaselinePrivacy ?? Nastavení), strings.ts share.samePrivacy, share.privacyUnknown, share.scopeChanges · src/ui/export-image-ui.ts posterPrivacyMode, :475 (deceased = !living) · 355a550d src/ui/book-ui.ts, strings.ts book.coverProtected, familyPages.privacyWarn · src/ui/family-pages-ui.ts winPrivacy, windowSetLiving · src/ui/person-page-ui.ts pv-compact, strings.ts privacy.compactPrefix, windowLine, personPage.privacyWho · 0ad8f5e9 src/ui/privacy-block.ts windowPrintFooterCss, privacy.printProtected, printPage · 51223455 src/ui/house-page-ui.ts · fbc447a0 src/ui/table-view/table-privacy.ts protectTableExport (LIVING_KEPT, checks null), table-ui.ts exportPersonListCsv, strings.ts table.exportPrivacyWhat, exportListTitle · src/ui/gift-tree-ui.ts (PRIVACY_ORDER, privacyModeLabel) -->
+<!-- zdroj: 3.36.0: app:64a62a22 src/output-privacy.ts protectForOutput, OUTPUT_STEPS (sharePacket jako share, shared: ručně skrytá poloha domu nikdy; treeHealth z chráněného stromu) · 1e30adb1 src/share-diff.ts (domy, úpravy rodů, seznamy osob; nepovinná pole), src/output-privacy.ts protectTreeLists, strings.ts share.packet houses, lineageFixes, personLists · 8a478dca src/ui/view-print-ui.ts (isPrintShortcut, isPosterView: ne map a table, viewPrintProtected mode ≠ full a žijící, person-page-modal → printPersonPage, beforeprint print-living-note), strings.ts poster.printLiving, printLivingOther · de24f68d src/tree-health-file.ts healthLivingReplacements (namedAsLiving, textPrivacyMode), src/ui/tree-health-dialog-ui.ts healthPrivacyLineHtml, strings.ts health.outputsLine · d484e066 src/ui/tree-stats-ui.ts exportTreeStatsCsv (statsExport, SettingsManager.getOutputPrivacy), strings.ts treeStats.export.livingLeftOut · a7493cf5 src/ui/table-view/table-privacy.ts (sloupce výzkumu z chráněných dat) · 4f704057 src/book.ts bookTitlePage (titleData = chráněný strom), src/person-page.ts, src/family-pages.ts (protectResearchRefs) · dd03f315 strings.ts familyPages.selLivingNote · CHANGELOG.cs.md 3.36.0 „Ochrana žijících ve všech výstupech“ · dirigent:spec/166 K1.2, K1.3, K1.5, K1.6, C3, C7, C8 -->
 <!-- zdroj: app:a85c48b3 strings.ts book.coverOmitted, titleAncestorsOnly, titleDescendantsOnly, titleGiftOnly, omitNothing, personPage.omitLeft, giftTree.statShort.omit · src/book.ts:222 (žijící výchozí osoba: název bez jména), :237, :314 · src/person-page.ts:575 · src/gift-guide.ts:229 (omit: jen domácnost a výjimky, omitted) · src/house-page.ts:389 omitLiving · src/settings.ts:816 (omit jako výchozí) -->
 
 <a id="S11.5"></a>
@@ -278,7 +342,8 @@ never a source of changes to a tree: the missing details of living people would 
 ## S11.7 Protection in the research's files
 
 `strom export gedcom` writes full files into `output/` as before. A file to share with living people protected is
-made by the option `--living`, or by the setting `gedcom.living`.
+made by the option `--living`, or by the setting `gedcom.living`. From research 1.41.0 every file going out (`--out`
+outside the research folder) protects the living without an option too: with Initials, like the app's outputs.
 
 - **Modes:** `--living initials` (initials + birth year), `surname` (surname only), `hidden` (names hidden), `omit`
   (leave out the living, from research 1.40.0), `full` (full data); the app's names `minimal` and `anonymous` work
@@ -287,7 +352,8 @@ made by the option `--living`, or by the setting `gedcom.living`.
 - **What a protected file carries:**
   - a living person the name by the mode, sex and links; under Initials the year of birth;
   - a family with a living partner the partners, children and the fact of a marriage or divorce; under Initials the
-    year of marriage;
+    year of marriage. From research 1.41.0 a family of two protected living partners has no year; with a deceased,
+    fully shown (`--for-self`) or single partner the year stays;
   - no other record points to a living person; a source cited only by living people is left out;
   - the deceased are as they were;
   - the header has the mark ([S11.6](#S11.6)) and no link to the research.
@@ -303,10 +369,16 @@ made by the option `--living`, or by the setting `gedcom.living`.
   - `--out <file>` outside the research folder; a protected file elsewhere into the research folder is an error ("a
     file with the living protected goes into the research folder only as {file} (never into the history)"). A path
     to its own file in `output/` written differently (capital letters, a link) is written as that file.
-- **The setting `gedcom.living`** ("Protection of the living in GEDCOM files going out", by default full data):
+- **The setting `gedcom.living`** ("Protection of the living in GEDCOM files going out"; up to research 1.40.0 by
+  default full data):
   - `--out` without `--living` writes by it;
   - when it is not full, `strom export gedcom` without `--out` and `--living` writes a protected file beside the full
     files.
+  - **From research 1.41.0:** unset means Initials for a file going out (`--out` outside the research folder); all
+    details of the living only with `--living full` or the setting `full`. `--out` into the research folder without
+    the setting writes in full as before. The files in `output/` stay full, and a protected file beside them is made
+    only with a setting that is not full. `strom config get gedcom.living` (also `strom config where` and `--json`)
+    says for an unset one "initials (a file going out) · full (output/)".
 - **Listing:** at a protected file "N living people protected ({mode})". At a full file the sentence of
   [S11.5](#S11.5) and the hint "→ a file to give away, the living protected: strom export gedcom --living" when no
   protected file was made.
@@ -320,8 +392,10 @@ made by the option `--living`, or by the setting `gedcom.living`.
 - **Controls:** terminal: `strom export gedcom --living [mode]`, `--out`; `strom config set gedcom.living <mode>`
   (also `--for-tree`, the variable `STROM_GEDCOM_LIVING`); examples `strom export gedcom --living --out
   ~/Desktop/horakovi.ged` and `strom export gedcom --for standard --living surname`.
-- **Since:** research 1.38.0; `omit` and the sentence on the count research 1.40.0
+- **Since:** research 1.38.0; `omit` and the sentence on the count research 1.40.0; Initials by default for a file
+  going out and the year of marriage of two living partners research 1.41.0
 
+<!-- zdroj: research:330e7f7d src/commands/output.ts export gedcom (out bez living: settingSet ? setting : holdsPath ? full : initials; beside jen s nastavením), help --out, src/core/config.ts gedcom.living (popis nenastaveného) · 84ac31c4 src/commands/setup.ts GEDCOM_LIVING_UNSET, FALLBACKS gedcom.living · b6d5bc7c src/gedcom/privacy.ts protectGedcom (bothLiving → MARR bez DATE) · CHANGELOG.cs.md výzkumu 1.41.0 „Žijící chránění v souboru ven“ · dirigent:spec/166 K1.7, B3 -->
 <!-- zdroj: research:96d9f9d6 src/gedcom/privacy.ts (omit: bez záznamu žijících a odkazů, rodina zemřelých celá, rodina žijících pryč, zemřelé dítě se zemřelým rodičem, rodina jedné osoby pryč), _STROM_PRIVACY omit + _LIVING · src/core/config.ts gedcom.living omit · assets/lang/cs.json ui.export.living, ui.export.living.omit, ui.living.mode.omit, ui.error.export.living.mode.hint · strom help export gedcom (97f24e5a) · CHANGELOG.cs.md výzkumu 1.40.0 „Rodokmen osoby v souboru“ -->
 <!-- zdroj: research:ccfe4110 src/gedcom/privacy.ts LIVING_MODES, MODE_ALIASES, livingModeOf, protectGedcom · src/commands/output.ts gedFile (-<režim>), IGNORE (output/*-<režim>.ged), export gedcom (setting, living, beside, holdsPath, pathForms, export.living.in-tree, export.living.mode, inTree bez living, ui.export.living, ui.living.all, ui.export.living.hint), help --research, --living, --out · 8a0fed12 (vlastní soubor output/ pod jiným zápisem, odkazy) · src/core/config.ts:376 gedcom.living (STROM_GEDCOM_LIVING, tree, výchozí full) · src/core/phrases.ts log.setting.name.gedcom.living · src/cli/ui.ts ui.living.mode.*, ui.error.export.living.in-tree · strom help export gedcom -->
 

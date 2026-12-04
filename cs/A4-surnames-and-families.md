@@ -319,7 +319,11 @@ sňatku, všemi jejich tvary ([A4.5](#A4.5), [A4.7](#A4.7)) a pod jejími dalš�
     dokumentu se stromem, ne v hledání.
 - **Ovládání:** hledání v liště nástrojů, výběr osoby a pole příjmení v rozšířeném filtru.
 - **Platí od:** aplikace 3.0.0 (příjmení po sňatku v hledání 3.13.0)
+- **Od aplikace 3.36.0:** pole v liště je **Hledat ve stromu…** a hledá i v dalších typech
+  ([A9.10](A9-using-the-app.md#A9.10)). Osoby v něm najde a seřadí dál tohle pravidlo; osoby, které dotaz najde jen
+  v jiných polích (povolání, událost, sňatek), se připojí za ně.
 
+<!-- zdroj: 3.36.0: app:cc8fc500 src/person-picker.ts renderFt (filterAndSort beze změny, osoby z rejstříku za nimi) · strings.ts search.placeholderTree -->
 <!-- zdroj: app:src/name-search.ts:26 searchableSurnames · :82 surnameMatchesQuery · src/merge/matching.ts:38 normalizeName · src/person-picker.ts:18 sortByName · :28 calculateMatchScore · :98 hiddenSurnameMatchHtml · src/search-filter.ts:95 · src/given-names.ts -->
 
 <a id="A4.8.1"></a>

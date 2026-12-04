@@ -27,6 +27,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R1.10 | R1-research-in-brief.md | výzkum 1.38.0 | platí | Menu výzkumu v terminálu | The research's menu in the terminal | Das Menü der Forschung im Terminal | Menu badania w terminalu |
 | R1.11 | R1-research-in-brief.md | výzkum 1.39.0 | platí | Deník výzkumu: `strom diary` | The research diary: `strom diary` | Forschungstagebuch: `strom diary` | Dziennik badań: `strom diary` |
 | R1.12 | R1-research-in-brief.md | výzkum 1.40.0 | platí | Nápověda Stromu v rozhovoru: `strom ask` | Strom's help in a conversation: `strom ask` | Strom-Hilfe im Gespräch: `strom ask` | Pomoc Stromu w rozmowie: `strom ask` |
+| R1.13 | R1-research-in-brief.md | výzkum 1.41.0 | platí | Hledání ve výzkumu: `strom find` | Searching the research: `strom find` | Suche in der Forschung: `strom find` | Wyszukiwanie w badaniu: `strom find` |
 | R2 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Linie a fronta | Lines and the queue | Linien und Warteschlange | Linie i kolejka |
 | R2.1 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Linie určuje, co výzkum zkoumá | A line sets what the research investigates | Die Linie bestimmt, was die Forschung untersucht | Linia wyznacza, co badanie bada |
 | R2.1.1 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Druhy linií a meze | Kinds of lines and their limits | Arten von Linien und Grenzen | Rodzaje linii i ograniczenia |
@@ -476,6 +477,9 @@ nenapsáno) · `neplatí od <verze>`.
 | A9.9.1 | A9-using-the-app.md | aplikace 3.33.0 | platí | Co zůstává ke čtení | What stays to read | Was zum Lesen bleibt | Co zostaje do czytania |
 | A9.9.2 | A9-using-the-app.md | aplikace 3.33.0 | platí | Zapnout a vypnout | Turning it on and off | Ein- und ausschalten | Włączanie i wyłączanie |
 | A9.9.3 | A9-using-the-app.md | aplikace 3.33.0 | platí | Dárek a soubor HTML v režimu prohlížení | A gift and an HTML file in view mode | Geschenk und HTML-Datei im Ansichtsmodus | Prezent i plik HTML w trybie przeglądania |
+| A9.10 | A9-using-the-app.md | aplikace 3.36.0 | platí | Hledání ve stromu | Search of the tree | Suche im Stammbaum | Wyszukiwanie w drzewie |
+| A9.10.1 | A9-using-the-app.md | aplikace 3.36.0 | platí | Panel Výsledky hledání | The panel Search results | Panel Suchergebnisse | Panel Wyniki wyszukiwania |
+| A9.10.2 | A9-using-the-app.md | aplikace 3.36.0 | platí | Kam vede výsledek | Where a result leads | Wohin ein Ergebnis führt | Dokąd prowadzi wynik |
 | A10 | A10-shared-events.md | aplikace 3.28.0 | platí | Jedna událost u více osob | One event of several people | Ein Ereignis mehrerer Personen | Jedno wydarzenie wielu osób |
 | A10.1 | A10-shared-events.md | aplikace 3.28.0 | platí | Společná událost: Spolu s | A shared event: Shared with | Ein gemeinsames Ereignis: Gemeinsam mit | Wspólne wydarzenie: Razem z |
 | A10.1.1 | A10-shared-events.md | aplikace 3.28.0 | platí | Přidat osobu | Add a person | Person hinzufügen | Dodaj osobę |
@@ -629,6 +633,7 @@ nenapsáno) · `neplatí od <verze>`.
 | S4.5.4 | S4-research-from-the-app.md | aplikace 3.30.0, výzkum 1.35.0 | platí | Výzkum potvrdí převzatý odkaz | The research confirms a link it has taken | Die Forschung bestätigt einen übernommenen Link | Badanie potwierdza przejęty link |
 | S4.5.5 | S4-research-from-the-app.md | výzkum 1.36.0 | platí | Spouštění agenta z aplikace bez potvrzení | Starting the agent from the app without confirmation | Den Agenten aus der App ohne Bestätigung starten | Uruchamianie agenta z aplikacji bez potwierdzenia |
 | S4.6 | S4-research-from-the-app.md | aplikace 3.4.0 | platí | Co je jen v terminálu | What is only in the terminal | Was nur im Terminal geht | Co jest tylko w terminalu |
+| S4.7 | S4-research-from-the-app.md | aplikace 3.36.0, výzkum 1.41.0 | platí | Hledání ve výzkumu z aplikace | Searching the research from the app | Suche in der Forschung aus der App | Wyszukiwanie w badaniu z aplikacji |
 | S5 | S5-phone.md | výzkum 1.18.0, aplikace 3.14.0 | platí | Výzkum z jiného zařízení | Research from another device | Forschung von einem anderen Gerät | Badanie z innego urządzenia |
 | S5.1 | S5-phone.md | výzkum 1.18.0, aplikace 3.14.0 | platí | Propojení s telefonem patří počítači a zapíná ho jen člověk | The phone connection belongs to the computer and only a person turns it on | Die Verbindung mit dem Telefon gehört dem Computer und nur ein Mensch schaltet sie ein | Połączenie z telefonem należy do komputera i włącza je tylko człowiek |
 | S5.2 | S5-phone.md | výzkum 1.18.0, aplikace 3.14.0 | platí | Telefon se spáruje QR kódem z počítače | The phone is paired with a QR code from the computer | Das Telefon wird mit einem QR-Code vom Computer gekoppelt | Telefon paruje się kodem QR z komputera |

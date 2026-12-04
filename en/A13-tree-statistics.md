@@ -141,7 +141,13 @@ period and the search.
   waits (“Saves the table once it is computed”).
 - **Controls:** the window **Statistics** → **Export CSV** (on a phone the icon in the header).
 - **Since:** app 3.32.0
+- **From app 3.36.0:** the file protects the living by the mode from **Settings**
+  ([S11.3](S11-protecting-living-people.md#S11.3)). Under every mode except **Full details** it counts the scope
+  without protected living people and names the scope's person by the mode. When the scope has living people, the
+  line "Living people not counted: 3 · Initials + birth year · default from Settings" is under the description. The
+  window Statistics still counts everyone ([S11.4](S11-protecting-living-people.md#S11.4)).
 
+<!-- zdroj: 3.36.0: app:d484e066 src/ui/tree-stats-ui.ts exportTreeStatsCsv (SettingsManager.getOutputPrivacy, statsExport, note livingLeftOut, scopeDescText out.names) · strings.ts treeStats.export.livingLeftOut, privacy.originSettings · 64a62a22 OUTPUT_STEPS statsCsv (names) · dirigent:spec/151 C8, spec/166 K1.5 -->
 <!-- zdroj: app:f9722722 src/ui/tree-stats-ui.ts exportTreeStatsCsv, src/tree-stats.ts statsCsv (BOM, středník, Neuvedeno jen bez hledání, Celkem) · src/ui/tree-stats-ui.ts export (popisný řádek desc, hlavička head, none, total, toast) · strings.ts treeStats.export.btn, what, waiting, nothing, head, none, total, desc, search, toast, phone.exportAria -->
 
 <a id="A13.6"></a>

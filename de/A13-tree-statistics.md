@@ -146,7 +146,13 @@ Optionen, Umfang, Zeitraum und Suche.
   wartet die Schaltfläche („Speichert die Tabelle, sobald sie berechnet ist“).
 - **Bedienung:** Fenster **Statistik** → **CSV exportieren** (auf dem Telefon das Symbol im Kopf).
 - **Gilt seit:** App 3.32.0
+- **Ab App 3.36.0:** die Datei schützt Lebende nach der Stufe aus den **Einstellungen**
+  ([S11.3](S11-protecting-living-people.md#S11.3)). Bei jeder Stufe außer **Alle Angaben** zählt sie den Bereich ohne
+  geschützte Lebende und nennt die Person des Bereichs nach der Stufe. Hat der Bereich Lebende, steht unter der
+  Beschreibung die Zeile „Lebende Personen nicht mitgezählt: 3 · Initialen + Geburtsjahr · Standard aus den
+  Einstellungen“. Das Fenster Statistik zählt weiter alle ([S11.4](S11-protecting-living-people.md#S11.4)).
 
+<!-- zdroj: 3.36.0: app:d484e066 src/ui/tree-stats-ui.ts exportTreeStatsCsv (SettingsManager.getOutputPrivacy, statsExport, note livingLeftOut, scopeDescText out.names) · strings.ts treeStats.export.livingLeftOut, privacy.originSettings · 64a62a22 OUTPUT_STEPS statsCsv (names) · dirigent:spec/151 C8, spec/166 K1.5 -->
 <!-- zdroj: app:f9722722 src/ui/tree-stats-ui.ts exportTreeStatsCsv, src/tree-stats.ts statsCsv (BOM, středník, Neuvedeno jen bez hledání, Celkem) · src/ui/tree-stats-ui.ts export (popisný řádek desc, hlavička head, none, total, toast) · strings.ts treeStats.export.btn, what, waiting, nothing, head, none, total, desc, search, toast, phone.exportAria -->
 
 <a id="A13.6"></a>

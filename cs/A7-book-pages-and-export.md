@@ -205,6 +205,11 @@ na mapě, osu života s dějinami, výřezy z matrik a prameny a oddíl **Pro ba
   z Nastavení; okno i tisk se řídí jí. Tisk chráněné stránky má v patičce „chráněno: {režim}“. **Uložit jako HTML**
   má blok **Ochrana žijících osob** za názvem souboru a řádek „Týká se jen žijících: …“; bez žijících začne Plnými
   daty ([S11.4](S11-protecting-living-people.md#S11.4)).
+- **Od aplikace 3.36.0:** ochranu stránky osoby si pamatuje strom, jen když stránka měla žijící; okno i uložení
+  začnou příště touto volbou. Režim z Nastavení se nepamatuje a přísnější režim nastavený v Nastavení po volbě
+  vyhraje; Iniciály, které zapsala aplikace 3.35.0 bez volby, přísnější Nastavení nepřebijí
+  ([S11.3](S11-protecting-living-people.md#S11.3)). Texty hypotéz výzkumu na stránce (název, poznámka) jmenují
+  žijící jako stránka, kromě Plných dat.
 - **Od aplikace 3.33.0:** v režimu prohlížení se stránka otevře tlačítkem **Stránka osoby** ve čtecím detailu osoby
   a je bez úprav, akcí výzkumu a kontroly osoby; uložení a tisk zůstávají ([A9.9.1](A9-using-the-app.md#A9.9.1)).
 - **Od aplikace 3.35.0:** osoba s dětmi má na stránce osoby oboustranný vějíř s nejvýš 3 generacemi potomků, oddíl
@@ -222,6 +227,7 @@ na mapě, osu života s dějinami, výřezy z matrik a prameny a oddíl **Pro ba
 - **Platí od:** aplikace 3.18.0
 
 <!-- zdroj: app:5cdc90b1, d57576c1 src/person-page.ts (vějíř: linie při ≥ 2 liniích, jinak pohlaví; oboustranný s ≤ 3 generacemi potomků u osoby s dětmi; přepínač tvaru a barev pamatovaný zařízením, uložená stránka bez přepínače) · strings.ts personPage.ancestors.titleTwo, metaTwo, shapeLabel, tapHintTwo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
+<!-- zdroj: 3.36.0: app:61e88f95 src/ui/person-page-ui.ts:1658 (rememberOutputPrivacy jen s living), :1552 defaultOutputPrivacy('personPage') · src/output-privacy.ts rememberedOutputPrivacy (IMPLICIT_DEFAULT, chosen) · 8073b997 src/output-privacy-default.ts · 4f704057 src/person-page.ts (protectResearchRefs hypotéz) · dirigent:spec/151 N11, C2; spec/166 K1.4 -->
 <!-- zdroj 3.36.0: app:bec70eaa, 043aa3cf src/chronology-kin.ts (stránka osoby, rodinné stránky, kniha) · src/ui/person-page-ui.ts personPageFamilyItem (familySel, familySelNote) · dirigent:spec/164 §8, §12 -->
 <!-- zdroj: app:src/person-page.ts · strings.ts personPage.save, fan.personPage · CHANGELOG.cs.md 3.18.0 · 3.28.0: app:src/person-page-map.ts pp-map-path (jen mode app), src/ui/person-page-ui.ts personPageMapPath, commit 34e82d43 · mapPathRowHtml (bez oddílu Místa života), commit caea192a · 3.33.0: app:28099151 src/person-page.ts storyDraftTagged (c.app a links app), draftTag, coupleChapterHtml draftTag, coupleChapterLinkTip · app:43794e42 src/__tests__/couple-story-chapter.test.ts · app:d3e9cdfd e2e/person-page.spec.ts · ochrana: app:355a550d src/ui/person-page-ui.ts:718 (getPersonPageExport, jinak Nastavení), pv-compact, src/person-page.ts personPageExportPrivacy, strings.ts privacy.windowLine, personPage.privacyWho · 0ad8f5e9 windowPrintFooterCss · režim prohlížení: app:73ab67d1 src/person-page.ts ctx.browse, src/ui/person-read-ui.ts (Stránka osoby) -->
 

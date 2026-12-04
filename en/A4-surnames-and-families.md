@@ -341,7 +341,11 @@ of the name.
     compared with the tree, not in search.
 - **Controls:** the search in the toolbar, the choice of a person and the surname field in the extended filter.
 - **Since:** app 3.0.0 (married surname in search 3.13.0)
+- **From app 3.36.0:** the field in the bar is **Search the tree…** and searches other types too
+  ([A9.10](A9-using-the-app.md#A9.10)). It still finds and sorts people by this rule; people the query finds only in
+  other fields (occupation, event, marriage) are added after them.
 
+<!-- zdroj: 3.36.0: app:cc8fc500 src/person-picker.ts renderFt (filterAndSort beze změny, osoby z rejstříku za nimi) · strings.ts search.placeholderTree -->
 <!-- zdroj: app:src/name-search.ts:26 searchableSurnames · :82 surnameMatchesQuery · src/merge/matching.ts:38 normalizeName · src/person-picker.ts:18 sortByName · :28 calculateMatchScore · :98 hiddenSurnameMatchHtml · src/search-filter.ts:95 · src/given-names.ts -->
 
 <a id="A4.8.1"></a>

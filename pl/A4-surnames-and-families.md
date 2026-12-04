@@ -335,7 +335,11 @@ formami imienia i nazwiska.
     odczytanego dokumentu z drzewem, nie w wyszukiwaniu.
 - **Obsługa:** wyszukiwanie na pasku narzędzi, wybór osoby i pole nazwiska w rozszerzonym filtrze.
 - **Obowiązuje od:** aplikacja 3.0.0 (nazwisko po ślubie w wyszukiwaniu 3.13.0)
+- **Od aplikacji 3.36.0:** pole na pasku narzędzi to **Szukaj w drzewie…** i szuka także w innych typach
+  ([A9.10](A9-using-the-app.md#A9.10)). Osoby znajduje i sortuje w nim nadal ta zasada; osoby, które zapytanie
+  znajduje tylko w innych polach (zawód, wydarzenie, małżeństwo), dochodzą za nimi.
 
+<!-- zdroj: 3.36.0: app:cc8fc500 src/person-picker.ts renderFt (filterAndSort beze změny, osoby z rejstříku za nimi) · strings.ts search.placeholderTree -->
 <!-- zdroj: app:src/name-search.ts:26 searchableSurnames · :82 surnameMatchesQuery · src/merge/matching.ts:38 normalizeName · src/person-picker.ts:18 sortByName · :28 calculateMatchScore · :98 hiddenSurnameMatchHtml · src/search-filter.ts:95 · src/given-names.ts -->
 
 <a id="A4.8.1"></a>

@@ -902,6 +902,18 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 
 - **Čísla:** [A3.2.2](cs/A3-evidence-in-the-app.md#A3.2.2), [R3.4.5](cs/R3-verification-and-citation.md#R3.4.5), S2.3.1
 
+<a id="search-the-tree"></a>
+### Hledat ve stromu…
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Hledat ve stromu… (app) · Výsledky hledání (panel) · Ve výzkumu (skupina) | Pole v liště, které hledá v celém stromu: osoby, domy, vyprávění, poznámky, svazky, prameny, materiály, hypotézy a rozpory, místa a seznamy; u stromu s výzkumem i ve výzkumu. |
+| en | Search the tree… (app) · Search results (panel) · In the research (group) | The field in the bar that searches the whole tree: people, houses, stories, notes, couples, sources, materials, hypotheses and conflicts, places and lists; for a tree with a research the research too. |
+| de | Im Stammbaum suchen… (app) · Suchergebnisse (Panel) · In der Forschung (Gruppe) | Das Feld in der Leiste, das im ganzen Stammbaum sucht: Personen, Häuser, Erzählungen, Notizen, Paare, Quellen, Materialien, Hypothesen und Widersprüche, Orte und Listen; bei einem Stammbaum mit Forschung auch in der Forschung. |
+| pl | Szukaj w drzewie… (app) · Wyniki wyszukiwania (panel) · W badaniach (grupa) | Pole na pasku narzędzi, które szuka w całym drzewie: osoby, domy, opowieści, notatki, związki, źródła, materiały, hipotezy i sprzeczności, miejsca i listy; przy drzewie z badaniem także w badaniu. |
+
+- **Čísla:** [A9.10](cs/A9-using-the-app.md#A9.10), A9.10.1, A9.10.2, S4.7, R1.13
+
 <a id="hypothesis"></a>
 ### Hypotéza
 
