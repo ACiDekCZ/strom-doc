@@ -390,7 +390,9 @@ znamená hláška. Nic nemění: vysvětlí a dá přesný příkaz, který spus
   - řádek: číslo záznamu, název, pole, ve kterém text stojí (`name`, `note`, `story`, `transcript`, `occupation`,
     `what`…), a úryvek kolem první shody (nejvýš 100 znaků);
   - pořadí ve skupině: záznam, jehož číslo je dotaz, pak záznamy s dotazem v názvu (jméně), pak ostatní v pořadí
-    souborů;
+    souborů. Osoby s dotazem v kterémkoli svém jménu (i ve variantě jména) jdou před osobami, které ho mají jen
+    v textu (vyprávění, poznámka); hledání z aplikace ([S4.7](S4-research-from-the-app.md#S4.7)) toto pořadí osob
+    nemá;
   - dům se najde i podle své obce; jeho držitelé, obyvatelé a události jsou pole `holder`, `resident`
     a `timeline` (historie domu), vyprávění pole `story`.
 - **Ořez:** skupina ukáže 5 řádků a pod nimi „… 7 more: strom find mlynar --type person“. S jedním typem
@@ -411,4 +413,4 @@ znamená hláška. Nic nemění: vysvětlí a dá přesný příkaz, který spus
   ([A9.10](A9-using-the-app.md#A9.10), [S4.7](S4-research-from-the-app.md#S4.7)).
 - **Platí od:** výzkum 1.41.0 (hledání `strom find` bez skupin je starší)
 
-<!-- zdroj: research:f8f65d02, b38a5073 src/commands/analysis.ts find (FIND_SHOWN 5, row: id, label 34, field, snippet; „… N more: … --type“, jeden typ: paginate, souhrn „N found in M types · also in …“, „nothing found in the records · in …“, „nothing found for: …“, --type/--kind, unknown type, --no-files, data total/hits/groups/files, missing/queries) · src/core/find.ts FIND_ORDER, parseQuery (OPEN/CLOSE uvozovky), snippetOf (100), fieldsOf (obec domu), matchQuery (rank: ID, název, ostatní; opts.live jen most), findInFiles · src/core/searchtext.ts searchFields (NOT_SEARCHED retractedNames, retractedNotes, edits, noteEdits; tituly osob ne; fieldOf story, timeline, holder, resident) · strom help find · CHANGELOG.cs.md výzkumu 1.41.0 „Hledání seskupené podle typu“ · dirigent:spec/165 U3 · prace/1204-vyzkum-165-find, -n1 -->
+<!-- zdroj: research:f8f65d02, b38a5073 src/commands/analysis.ts find (FIND_SHOWN 5, row: id, label 34, field, snippet; „… N more: … --type“, jeden typ: paginate, souhrn „N found in M types · also in …“, „nothing found in the records · in …“, „nothing found for: …“, --type/--kind, unknown type, --no-files, data total/hits/groups/files, missing/queries) · src/core/find.ts FIND_ORDER, parseQuery (OPEN/CLOSE uvozovky), snippetOf (100), fieldsOf (obec domu), matchQuery (rank: ID, název, ostatní; opts.live jen most), findInFiles · research:912d0525 peopleNamedFirst, namedSo (osoby s dotazem v kterémkoli jménu před textem; most GET /find drží pořadí matchQuery), test/cli/find-people-named.test.ts, CHANGELOG.cs.md 1.41.0 „Nejdřív lidé toho jména“ · src/core/searchtext.ts searchFields (NOT_SEARCHED retractedNames, retractedNotes, edits, noteEdits; tituly osob ne; fieldOf story, timeline, holder, resident) · strom help find · CHANGELOG.cs.md výzkumu 1.41.0 „Hledání seskupené podle typu“ · dirigent:spec/165 U3 · prace/1204-vyzkum-165-find, -n1 -->

@@ -415,7 +415,9 @@ house no. 12) there is `strom query` ([R1.9](#R1.9)).
   - a row: the record's number, title, the field the text stands in (`name`, `note`, `story`, `transcript`,
     `occupation`, `what`…) and a snippet around the first match (at most 100 characters);
   - order in a group: the record whose number is the query, then records with the query in the title (name), then
-    the others in the order of the files;
+    the others in the order of the files. People with the query in any of their names (a variant of the name too)
+    come before people who have it only in their text (a story, a note); the search from the app
+    ([S4.7](S4-research-from-the-app.md#S4.7)) does not order people so;
   - a house is also found by its municipality; its holders, residents and events are the fields `holder`, `resident`
     and `timeline` (the house's history), a story the field `story`.
 - **Cut:** a group shows 5 rows and under them "… 7 more: strom find mlynar --type person". With one type
@@ -438,4 +440,4 @@ house no. 12) there is `strom query` ([R1.9](#R1.9)).
   ([A9.10](A9-using-the-app.md#A9.10), [S4.7](S4-research-from-the-app.md#S4.7)).
 - **Since:** research 1.41.0 (the search `strom find` without groups is older)
 
-<!-- zdroj: research:f8f65d02, b38a5073 src/commands/analysis.ts find (FIND_SHOWN 5, row: id, label 34, field, snippet; „… N more: … --type“, jeden typ: paginate, souhrn „N found in M types · also in …“, „nothing found in the records · in …“, „nothing found for: …“, --type/--kind, unknown type, --no-files, data total/hits/groups/files, missing/queries) · src/core/find.ts FIND_ORDER, parseQuery (OPEN/CLOSE uvozovky), snippetOf (100), fieldsOf (obec domu), matchQuery (rank: ID, název, ostatní; opts.live jen most), findInFiles · src/core/searchtext.ts searchFields (NOT_SEARCHED retractedNames, retractedNotes, edits, noteEdits; tituly osob ne; fieldOf story, timeline, holder, resident) · strom help find · CHANGELOG.cs.md výzkumu 1.41.0 „Hledání seskupené podle typu“ · dirigent:spec/165 U3 · prace/1204-vyzkum-165-find, -n1 -->
+<!-- zdroj: research:f8f65d02, b38a5073 src/commands/analysis.ts find (FIND_SHOWN 5, row: id, label 34, field, snippet; „… N more: … --type“, jeden typ: paginate, souhrn „N found in M types · also in …“, „nothing found in the records · in …“, „nothing found for: …“, --type/--kind, unknown type, --no-files, data total/hits/groups/files, missing/queries) · src/core/find.ts FIND_ORDER, parseQuery (OPEN/CLOSE uvozovky), snippetOf (100), fieldsOf (obec domu), matchQuery (rank: ID, název, ostatní; opts.live jen most), findInFiles · research:912d0525 peopleNamedFirst, namedSo (osoby s dotazem v kterémkoli jménu před textem; most GET /find drží pořadí matchQuery), test/cli/find-people-named.test.ts, CHANGELOG.cs.md 1.41.0 „Nejdřív lidé toho jména“ · src/core/searchtext.ts searchFields (NOT_SEARCHED retractedNames, retractedNotes, edits, noteEdits; tituly osob ne; fieldOf story, timeline, holder, resident) · strom help find · CHANGELOG.cs.md výzkumu 1.41.0 „Hledání seskupené podle typu“ · dirigent:spec/165 U3 · prace/1204-vyzkum-165-find, -n1 -->
