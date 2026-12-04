@@ -61,15 +61,18 @@ Pro všechny výstupy aplikace i výzkumu platí jedno pravidlo. Rozhoduje se v 
   i souborem GEDCOM aplikace a zpět se stejným výsledkem.
 - **Import souboru GEDCOM:** holé `DEAT`, holé `BURI` i `BURI Y` znamenají zemřelou osobu, i bez data.
 - **Hranice:**
-  - značka † u osoby ve stromu je jiné pravidlo (domněle zemřelá po 120 letech) a ochranu neřídí;
+  - značka † u osoby ve stromu byla do aplikace 3.35.0 jiné pravidlo (domněle zemřelá po 120 letech) a ochranu
+    neřídila. **Od aplikace 3.36.0** kreslí † karty i Časová osa podle tohoto pravidla (110 let): kdo není žijící,
+    má †; zástupná osoba ne. Úmrtí potomka samo předka za zemřelého neoznačí;
   - výzkum pro řízení vlastní práce (žijící se nezkoumají) má své pravidlo se 100 lety; pro výstupy neplatí;
   - zástupná osoba se mezi žijící nepočítá.
 - **Ovládání:** zaškrtávátko **Zemřel/a** v úpravě osoby; při přidání příbuzného se zaškrtne samo, když se vyplní
   datum nebo místo úmrtí. Nápověda bloku ochrany pravidlo shrne a vede sem.
 - **Platí od:** aplikace 1.2.0 (dřív jako [A7.1](A7-book-pages-and-export.md#A7.1)); pohřeb a kremace jako úmrtí,
-  rozpětí dat podle konce a výzkum: aplikace 3.33.0, výzkum 1.38.0
+  rozpětí dat podle konce a výzkum: aplikace 3.33.0, výzkum 1.38.0; † podle tohoto pravidla aplikace 3.36.0
 
 <!-- zdroj: app:61f9b492 src/privacy.ts isLivingPerson (isDeceased true/false, hasDeathRecord, bez meze = žijící, ASSUMED_MAX_AGE 110), inferBirthUpperBounds (latestYearOf, UNION_END_EVENTS, MIN_MARRIAGE_AGE 14, MIN_PARENT_AGE 12, fixpoint), countLivingPersons (bez isPlaceholder), presumedDeceasedSet · src/ui/person-modal.ts:2118 (deceasedToggled → isDeceased) · src/ged-exporter.ts:1892 (isDeceased true) · app:f7c4aabd src/__tests__/living-rule-cases.test.ts (ruční Zemřel/a → DEAT Y a zpět; holé DEAT, holé BURI, BURI Y → zemřelá) · src/ged-exporter.ts writePerson (1 DEAT Y), src/ged-parser.ts case 'DEAT' (deceased) na app:c10e7295 · strings.ts privacy.who, person.deceased · research:ccfe4110 src/gedcom/privacy.ts ASSUMED_MAX_AGE, MIN_PARENT_AGE, MIN_MARRIAGE_AGE, latestYear, OWN_FACT, ENDS, livingOf · src/core/review.ts livingBorn, DEATH_AFTER_YEARS (beze změny) · test/fixtures/living-rule-cases.json (obě repa) -->
+<!-- zdroj: 3.36.0: app:0231a5b6 src/privacy.ts presumedDeceasedSet (livingPersonIds, 110 let s mezemi narození stromu; ne zástupné; T35 úmrtí potomka předka neoznačí), src/timeline.ts · dirigent:spec/166 K2.8, C10 -->
 
 <a id="S11.2"></a>
 ## S11.2 Režimy ochrany
