@@ -294,6 +294,11 @@ Jede Ausgabe nach außen hat den Block **Schutz lebender Personen** ([S11.2](#S1
   - **Familienseiten ausgewählter Personen** (Liste, Auswahl, Familie): ist unter ihnen eine geschützte lebende
     Person, sagt die Einleitung „Seiten lebender Personen sind nicht enthalten.“, und diese Personen haben keine
     Seite.
+- **Ab App 3.37.0:** eine geschützte lebende Person und ein Paar mit ihr haben keine Marke der Verlässlichkeit; eine
+  Ausgabe, die Lebende schützt (Export HTML, JSON und GEDCOM, Seiten, Personenseite, **An Verwandte senden**,
+  Geschenk), lässt bei ihnen Status, Herkunft, Bestätigungen, Prüfungen und Importe der Angaben weg. Das Thema
+  **Belege der Angaben** in der Statistik zählt sie wie die Ausgaben: ohne die nach den Einstellungen geschützten
+  Lebenden ([S7.11.2](S7-reliability-and-verification.md#S7.11.2), [A13.7](A13-tree-statistics.md#A13.7)).
 - **Grenzen:** ohne Lebende in der Ausgabe geht alles mit allen Angaben, und es gibt keine Markierung.
 - **Gilt seit:** App 3.33.0; **Lebende weglassen** App 3.35.0; Änderungspaket mit Häusern und Listen, Drucken einer
   Ansicht, Stammbaum-Prüfung, CSV der Statistik, Export der Tabelle und Texte des Buchs App 3.36.0

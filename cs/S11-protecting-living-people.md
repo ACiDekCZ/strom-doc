@@ -257,6 +257,11 @@ Podrobnosti dialogů jsou u výstupů; tady jen to, co je u kterého jinak.
     žijící jako výstup, kromě Plných dat ([S11.2](#S11.2));
   - **stránky rodu vybraných osob** (seznam, výběr, rodina): když je mezi nimi chráněná žijící osoba, úvod řekne
     „Stránky žijících osob nejsou součástí.“ a tyto osoby stránku nemají.
+- **Od aplikace 3.37.0:** chráněná žijící osoba a pár s ní nemají značku spolehlivosti; výstup, který žijící chrání
+  (export HTML, JSON a GEDCOM, stránky, stránka osoby, **Poslat rodině**, Dárek), u nich vynechá stavy, původ,
+  potvrzení, ověření a importy údajů. Téma **Doložení údajů** ve Statistikách je počítá jako výstupy: bez chráněných
+  žijících podle Nastavení ([S7.11.2](S7-reliability-and-verification.md#S7.11.2),
+  [A13.7](A13-tree-statistics.md#A13.7)).
 - **Hranice:** bez žijících ve výstupu jde všechno s plnými daty a značky není.
 - **Platí od:** aplikace 3.33.0; **Vynechat žijící** aplikace 3.35.0; balíček změn s domy a seznamy, tisk pohledu,
   Kontrola stromu, CSV Statistik, export Tabulky a texty knihy aplikace 3.36.0

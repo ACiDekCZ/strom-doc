@@ -280,6 +280,11 @@ Every output going out has the block **Protecting living people** ([S11.2](#S11.
     ([S11.2](#S11.2));
   - **family pages of selected people** (a list, a selection, a family): when a protected living person is among
     them, the introduction says "Pages of living people are not included." and these people have no page.
+- **From app 3.37.0:** a protected living person and a couple with that person have no reliability mark; an output
+  that protects the living (HTML, JSON and GEDCOM export, pages, the person page, **Send to a relative**, the Gift)
+  leaves out the states, origin, confirmations, verifications and imports of their facts. The topic **How the facts
+  are backed** in Statistics counts them as the outputs do: without the living protected by Settings
+  ([S7.11.2](S7-reliability-and-verification.md#S7.11.2), [A13.7](A13-tree-statistics.md#A13.7)).
 - **Limits:** without living people in the output everything goes with full details and there is no mark.
 - **Since:** app 3.33.0; **Leave out the living** app 3.35.0; the change packet with houses and lists, printing a
   view, the Tree check, the CSV of Statistics, the Table's export and the book's texts app 3.36.0

@@ -235,7 +235,13 @@ Zustand vor dem Import lässt sich so zurückkehren.
 - **Ab App 3.33.0:** Sicherungen sind eine Ausgabe für sich selbst: alle Angaben aller Personen. Das Fenster
   **Sicherungsverlauf** eines Stammbaums mit Lebenden sagt das: „Enthält alle Angaben zu lebenden Personen – für die
   eigene Sicherung oder Übertragung, nicht zum Weitergeben.“ ([S11.5](S11-protecting-living-people.md#S11.5)).
+- **Ab App 3.37.0:** ein großer Stammbaum (über 20 000 Personen oder 40 MB) wird im Browser in Teilen gespeichert;
+  unter 15 000 Personen und 30 MB wieder als Ganzes. Bevor die App ihn zum ersten Mal teilt, legt sie die Sicherung
+  **Vor der Anpassung der Daten an eine neue Version** an; lässt sich die Sicherung nicht speichern, bleibt der
+  Stammbaum als Ganzes gespeichert. Einen in Teilen gespeicherten Stammbaum überschreibt eine ältere Version der App
+  nicht ([S1.6](S1-connecting-app-and-research.md#S1.6)).
 
+<!-- zdroj 3.37.0: app:6c3399f0, 7a9dece3 src/tree-parts.ts (persons 20 000, bytes 40 MB, zpět pod 15 000 a 30 MB, partSize 2000), src/tree-manager.ts backupBeforeParts (createSnapshot 'pre-migration'; selže → jeden záznam), PARTS_DATA_VERSION 29 · strings.ts snapshots pre-migration · dirigent:spec/160 U3a -->
 <!-- zdroj: app:1c9b2392 src/snapshots.ts SnapshotReason pre-import, pre-merge · src/ui/import-export.ts:818, :940 snapshotNow('pre-import') · src/data.ts:892 · src/ui/merge-ui.ts:769 · src/ui/tree-actions.ts:196 · strings.ts snapshots.menu, title, autoLabel, autoHint, inBrowser, budgetNote, createNow, restore, download · 3.27.0: app:5721b016 src/snapshots.ts SnapshotReason pre-migration, src/tree-manager.ts joinQualityOnlySourcesOf, strings.ts pre-migration · 3.32.0: app:debf50cc src/data.ts:2047 backupBeforeMerge (bez ohledu na automatické zálohy, keepFor), snapshotNow pre-import/pre-merge vždy · src/snapshots.ts planRetention (keepFor se nesmaže), retention · src/merge/write.ts:231 · strings.ts snapshots.autoHint, mergeWizard.backupLine, retentionAsk, backupFailed, vsBackup · spec 134 K0.4 · app:e2a6d712 pre-merge-undo „Před odvoláním sloučení“ (134 N5) · e4e3eeea pre-migration před odpojením kopie · 3.33.0: app:11d35186 index.html:40323 snapshots-self, src/ui/snapshots-ui.ts:76 (jen se žijícími), strings.ts privacy.selfOnly -->
 
 <a id="S6.6"></a>

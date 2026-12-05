@@ -273,6 +273,11 @@ Każdy wynik na zewnątrz ma blok **Ochrona osób żyjących** ([S11.2](#S11.2))
     (tytuł, notatka) nazywają osoby żyjące jak wynik, oprócz Pełnych danych ([S11.2](#S11.2));
   - **strony rodu wybranych osób** (lista, wybór, rodzina): gdy jest wśród nich chroniona osoba żyjąca, wstęp mówi
     „Strony osób żyjących nie są uwzględnione.” i te osoby nie mają strony.
+- **Od aplikacji 3.37.0:** chroniona osoba żyjąca i para z nią nie mają znacznika wiarygodności; wynik, który chroni
+  żyjących (eksport HTML, JSON i GEDCOM, strony, strona osoby, **Wyślij rodzinie**, prezent), pomija przy nich stany,
+  pochodzenie, potwierdzenia, weryfikacje i importy danych. Temat **Udokumentowanie danych** w Statystykach liczy je
+  jak wyniki: bez chronionych osób żyjących według Ustawień
+  ([S7.11.2](S7-reliability-and-verification.md#S7.11.2), [A13.7](A13-tree-statistics.md#A13.7)).
 - **Granice:** bez osób żyjących w wyniku wszystko idzie z pełnymi danymi i nie ma oznaczenia.
 - **Obowiązuje od:** aplikacja 3.33.0; **Pomiń żyjących** aplikacja 3.35.0; pakiet zmian z domami i listami,
   drukowanie widoku, Kontrola drzewa, CSV Statystyk, eksport Tabeli i teksty księgi aplikacja 3.36.0

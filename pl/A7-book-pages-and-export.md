@@ -128,6 +128,14 @@ Księga rodu to księga do czytania od początku: drzewo genealogiczne, rodziny 
     żadnych. Bez obrazów i dokumentów część nie jest oferowana: „Osoby wyboru nie mają obrazów ani dokumentów.”;
   - osoba w księdze ma historię za życia ([A6.3.8](A6-views.md#A6.3.8)) i te same dane co na stronie osoby
     ([A7.4.2](#A7.4.2)).
+- **Od aplikacji 3.37.0:** przełącznik **Wiarygodność danych** („Przy danych oznaczenie, kto za nimi stoi; legenda we
+  wstępie. Domyślnie według Ustawień.”) stoi razem z **Notatki osób** i **Dane dla badaczy** w wierszu
+  **Wiarygodność, notatki i dane dla badaczy**. **Dla rodziny** bierze go z Ustawień, **Dla badaczy** go włącza; stan
+  udokumentowania przy danej jest teraz znacznikiem. **Dane dla badaczy** to sprzeczności i sekcja **Dla badaczy**
+  ze strony osoby. Księga z wiarygodnością ma za częścią **Spis treści** kartę **Jak czytać tę książkę**
+  ([S7.11](S7-reliability-and-verification.md#S7.11), [S7.11.1](S7-reliability-and-verification.md#S7.11.1)).
+
+<!-- zdroj 3.37.0: app:141fe900 src/book-options.ts reliability, applyBookPreset, bookPresetOf, src/book-memory.ts, src/ui/book-ui.ts · strings.ts book.dlg.reliability, reliabilityHint, research, researchHint, notesRow, notesSummary · dirigent:spec/167 §3 -->
 
 <!-- zdroj 3.36.0: app:5e23f5d3 src/book-options.ts (část materials, výchozí zapnutá), src/book-blocks.ts (mřížka po třech, PDF jménem, každá podrobnost, ne chráněná žijící) · strings.ts book.parts.materials, book.unavailable.materials · app:59891c98 · dirigent:spec/166 C33 -->
 <!-- zdroj: app:src/book-options.ts (části, předvolby, výchozí :55) · strings.ts book.dlg.kind, book.dlg.parts, book.dlg.preset, book.dlg.lang, book.parts, book.unavailable · CHANGELOG.cs.md 3.19.0, 3.21.0 · 3.33.0 vyprávění o domě: app:28099151 src/book.ts houseStoryForOutput, src/book-houses.ts (bez štítku), src/book-options.ts housesStoryWithLiving, bookHouseStoriesLiving, src/ui/book-ui.ts book-house-stories, strings.ts book.dlg.houseStoriesLiving, houseStoriesLivingHint · ochrana: app:355a550d src/ui/book-ui.ts:1262 (strom.book.{treeId}, jinak Nastavení), strings.ts book.coverProtected · přepínač: app:51223455 src/ui/book-ui.ts:485, :1264 houseMaps, strings.ts outputHouseLocation.housesSwitch -->
@@ -238,6 +246,10 @@ nazwisk i miejscowości.
   Każda strona osoby ma historię za życia ([A6.3.8](A6-views.md#A6.3.8)), gdy w wierszu **Strony osób** jest włączona
   grupa **Historia**; wcześniej należała do sekcji dla badaczy. Osoba i rodzina mają te same dane co w księdze
   ([A7.4.2](#A7.4.2)).
+- **Od aplikacji 3.37.0:** **Strony osób** mają grupę **Wiarygodność danych** (zapamiętywana, domyślnie z Ustawień):
+  przy danych na stronach osób znacznik, legenda **Co oznaczają znaczniki** na wstępie („Przy danych na stronach osób
+  stoi oznaczenie. Mówi, kto stoi za wartością.”) i odnośnik do niej w stopce stron osób. Okno **Strony rodu**
+  w aplikacji idzie za ustawieniem karty osoby ([S7.11](S7-reliability-and-verification.md#S7.11)).
 
 <!-- zdroj 3.36.0: app:3b9f2791 src/family-pages.ts (výzkumné dějiny ke každé stránce osoby, skupina history, ne vázané na research) · app:59891c98 src/ui/family-pages-ui.ts · strings.ts familyPages.groupsRow, familyPages.groups.history · dirigent:spec/166 N1, O7 -->
 <!-- zdroj: app:src/family-pages.ts · strings.ts familyPages.menuItem, familyPages.treePages, familyPages.treePagesAction, familyPages.indexTitle · spec 026 · CHANGELOG.cs.md 3.20.0, 3.21.0 · 3.33.0 vyprávění: app:28099151 src/family-pages.ts houseStoriesLiving, src/family-pages-html.ts setStoryHouses, coupleChapterHtml bez draftTag, src/house-page.ts storyLiving, src/ui/book-ui.ts syncPages book-house-stories, src/book-memory.ts PagesChoices.houseStoriesLiving · chráněná osoba bez stránky: src/family-pages.ts isProtectedPerson · 3.33.0 ochrana: app:355a550d src/ui/book-ui.ts, src/ui/family-pages-ui.ts windowPagesPrivacyPreset, setWindowPagesMode, strings.ts familyPages.privacyWarn, privacy.compactPrefix · 0ad8f5e9 windowPrintFooterCss · přepínač: app:51223455 -->
@@ -328,9 +340,17 @@ miejsca życia na mapie, oś życia z historią, wycinki z ksiąg metrykalnych i
     to „Przed związkiem” i „Od początku związku”;
   - wykres życia ma „po rozstaniu” po końcu związku bez ślubu, „po rozwodzie” po rozwodzie; oba bez kreskowania.
     Kreskowanie i „wdowieństwo” w legendzie są tylko dla wdowieństwa.
+- **Od aplikacji 3.37.0:** przy imieniu i nazwisku, urodzeniu, zgonie, ślubie i wydarzeniach osi czasu stoi znacznik
+  wiarygodności, z wierszem o pochodzeniu osoby i legendą **Co oznaczają znaczniki**; okno idzie za **Ustawienia →
+  Karta osoby → Wiarygodność przy danych w karcie osoby**. **Zapisz jako HTML** ma wiersz **Wiarygodność danych**
+  (zapamiętywany dla drzewa, w przeciwnym razie z Ustawień). Sekcja **Dla badaczy** ma zamiast pewności danych grupę
+  **Udokumentowanie danych** („Potwierdzone źródłami: 12 z 20 informacji”)
+  ([S7.11](S7-reliability-and-verification.md#S7.11)).
 - **Obsługa:** menu karty osoby, **Strona osoby**; także z wachlarza; od aplikacji 3.35.0 także z edytora osoby,
   pierwsza pozycja menu ⋯ przy wierszu **Ród** ([A4.2](A4-surnames-and-families.md#A4.2)).
 - **Obowiązuje od:** aplikacja 3.18.0
+
+<!-- zdroj 3.37.0: app:df3582fe src/person-page.ts (značky, řádek původu, legenda, research.certainty), src/ui/person-page-ui.ts:1541 reliability (getPersonPageExport, isOutputReliability) · strings.ts personPage.research.certainty, sourced, reliability.help · dirigent:spec/167 §2 -->
 
 <!-- zdroj: app:5cdc90b1, d57576c1 src/person-page.ts (vějíř: linie při ≥ 2 liniích, jinak pohlaví; oboustranný s ≤ 3 generacemi potomků u osoby s dětmi; přepínač tvaru a barev pamatovaný zařízením, uložená stránka bez přepínače) · strings.ts personPage.ancestors.titleTwo, metaTwo, shapeLabel, tapHintTwo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
 <!-- zdroj: 3.36.0: app:61e88f95 src/ui/person-page-ui.ts:1658 (rememberOutputPrivacy jen s living), :1552 defaultOutputPrivacy('personPage') · src/output-privacy.ts rememberedOutputPrivacy (IMPLICIT_DEFAULT, chosen) · 8073b997 src/output-privacy-default.ts · 4f704057 src/person-page.ts (protectResearchRefs hypotéz) · dirigent:spec/151 N11, C2; spec/166 K1.4 -->
@@ -364,6 +384,12 @@ instalacji. **Eksportuj jako aplikację** w **Eksportuj wszystkie drzewa** umies
   z **Eksportuj jako aplikację**) to zachowuje. Ustawienia pokazują obowiązujące wartości. Każdy wybór **Wyświetlanie
   nazwiska** albo **Tytuły** w Ustawieniach znosi wyświetlanie autora we wszystkich drzewach i w otwartym pliku:
   obowiązuje wybór czytającego. Własne drzewa idą za Ustawieniami. Starsze pliki idą za Ustawieniami.
+- **Od aplikacji 3.37.0:** pole wyboru **Wiarygodność danych** za **Źródła i cytaty** (tylko HTML, nie przy szybkim
+  zapisie; zawsze z Ustawień). Włączone: plik niesie znaczniki i pokazuje je według siebie, nie według Ustawień tego,
+  kto go otwiera. Wyłączone: stany, pochodzenie, potwierdzenia, weryfikacje i importy danych do pliku nie trafiają;
+  wartości i cytaty zostają ([S7.11](S7-reliability-and-verification.md#S7.11)).
+
+<!-- zdroj 3.37.0: app:3ccfe6ca src/ui/encryption-ui.ts exportReliabilityOn, setupExportReliability, index.html export-content-reliability-row, src/privacy.ts applyReliability, obálka reliability {researchTree}, DataManager.fileReliability · dirigent:spec/167 §4 -->
 
 <!-- zdroj 3.36.0: app:c8d05006 obálka HTML names { surnameDisplay, titlesShown }, TreeMetadata.authorNames, src/person-name.ts setTreeNameDisplaySource · strings.ts settings.surnameDisplay, titles.settingLabel · dirigent:spec/166 C23 -->
 <!-- zdroj: app:strings.ts importExport.app, importExport.appDesc, importExport.exportAllApp, importExport.fromHtml, embeddedMode.* · src/ui/import-export.ts · 3.33.0: app:11d35186 src/ui/encryption-ui.ts exportPresetPrivacy (html: Nastavení), src/export.ts exportAllAsApp · 47500acc privacy · 51223455 src/ui/encryption-ui.ts setupExportHouseLocation, index.html export-house-location · 539a937f src/ui/encryption-ui.ts setupExportViewMode, readExportViewMode, src/export.ts exportApp, exportFocusAsApp, exportAllAsApp viewMode, strings.ts viewMode.exportSwitch, exportHint, banner -->
@@ -553,6 +579,14 @@ ZIP `Drzewo – <imię> – <rok>.zip` zawiera folder `Drzewo – <imię>`:
   - strony i księga prezentu mają historię za życia ([A6.3.8](A6-views.md#A6.3.8)), a strony ★ cytatu głównego
     ([A7.4.2](#A7.4.2)); osoba żyjąca, którą paczka chroni, nie ma historii. Ze zdjęciami księga prezentu ma także
     część **Materiały** ([A7.4](#A7.4)).
+- **Od aplikacji 3.37.0:** przełącznik **Wiarygodność danych** („Aplikacja, strony i księga pokazują przy danych, kto
+  za nimi stoi; list przewodni wyjaśni oznaczenia. Domyślnie według Ustawień.”) obowiązuje dla całej paczki; jest
+  zapamiętywany dla obdarowanego, przy wielu paczkach naraz jedna wartość dla wszystkich. Włączony: aplikacja,
+  strony i księga mają znaczniki. Wyłączony: żadna część nie ma znaczników, a dane aplikacji nie niosą stanów,
+  pochodzenia, potwierdzeń, weryfikacji ani importów. Kto jest chroniony albo komu paczka zabrała źródła, nie ma znacznika
+  ([S7.11.2](S7-reliability-and-verification.md#S7.11.2)). GEDCOM i wachlarz bez zmian.
+
+<!-- zdroj 3.37.0: app:001ec1a6 src/ui/gift-tree-ui.ts (krok 4 reliability), src/gift-memory.ts reliability, src/gift-package.ts · app:c87c1c87, b13eda85 src/gift-tree.ts giftSourcesTakenIds · strings.ts giftTree.pkg.reliability, reliabilityHint · dirigent:spec/167 §4 -->
 
 <!-- zdroj: app:src/gift-package.ts giftFileNames (složka, Začít zde, aplikace, stránky, kniha, vějíř na osobu u páru, Pro jiné programy/Rodokmen.ged), buildGiftPackage, estimateGiftSize · src/gift-tree.ts defaultGiftParts · src/filenames.ts unicodeFileName · strings.ts giftTree.files, giftTree.pkg.part, partsH, photosH, bookSettings, fanLook, zipH, zipNote, review.fileName · test/vysledek-1126-app-093.md (ZIP rozbalený ditto, macOS unzip) · dirigent:spec/093 K5.2, K5.3 · režim prohlížení: app:539a937f src/export.ts buildFocusAppBlob viewMode: true, src/ui/gift-tree-ui.ts review.appBrowse, dirigent:spec/153 K2.1 · 3.35.0: app:d51df223 src/ui/gift-tree-ui.ts gift-house-stories (treeHasHouses, pages nebo book; book.dlg.houseStoriesLiving, houseStoriesLivingHint), pagesSettings → showBookDialog(pages), src/gift-package.ts (settings.photos: bez webových obrázků domů a obcí a bez houseShots; bookHouseDefaults finishedHouses), src/gift-memory.ts houseStoriesLiving · strings.ts gift.pagesSettings · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T8 -->
 <!-- zdroj 3.36.0: app:5d6819d1 (čekání na fotky, waiting, Zrušit, bez fotek nečeká) · app:c3ba656e src/family-pages.ts (fotky svazků v odhadu, ne s chráněným žijícím partnerem) · app:3b9f2791, 9d1067f8, 5e23f5d3 · strings.ts photos.waiting · dirigent:spec/166 B-N11, D-a, N1, O3, B-N5, C33 -->
@@ -577,6 +611,11 @@ ZIP `Drzewo – <imię> – <rok>.zip` zawiera folder `Drzewo – <imię>`:
 - **Od aplikacji 3.36.0:** przy rozszerzonym wycinku i z aplikacją lub GEDCOM w paczce stopka ma zdanie „rodziny
   spoza drzewa są tylko w aplikacji i w GEDCOM, do dalszych badań”; **Rodowód w liczbach** liczy bez nich
   ([A7.9.7](#A7.9.7)).
+- **Od aplikacji 3.37.0:** z włączonym przełącznikiem **Wiarygodność danych** list ma sekcję o znacznikach („Przy
+  danych w aplikacji, na stronach i w księdze stoi małe oznaczenie: mówi, kto stoi za wartością.”) z legendą
+  znaczników, które paczka ma ([S7.11](S7-reliability-and-verification.md#S7.11)).
+
+<!-- zdroj 3.37.0: app:001ec1a6 src/gift-cover.ts (oddíl #znacky, outputLegendHtml) · strings.ts giftCover.marksLead · dirigent:spec/167 §4 -->
 
 <!-- zdroj: app:src/gift-cover.ts buildGiftCover, giftFacts, giftLetterTemplate, giftDefaultSalutation, giftMessage (všechny čtyři tokeny) · strings.ts giftTree.salutationToken, template.none, template.xmas, cover.*, letter.langH, langName, motif, salutationH, messageH, reinsert, dateH, numbersH, guide.signature · dirigent:prace/1126-app-093-darovat-rodokmen (rozhodnutí A3, B3b tisk A4) · dirigent:spec/093 K7.1–K7.4 -->
 

@@ -538,6 +538,7 @@ nenapsáno) · `neplatí od <verze>`.
 | A13.4 | A13-tree-statistics.md | aplikace 3.32.0 | platí | Z hodnoty do Tabulky | From a value to the Table | Von einem Wert zur Tabelle | Od wartości do Tabeli |
 | A13.5 | A13-tree-statistics.md | aplikace 3.32.0 | platí | Export CSV | CSV export | CSV-Export | Eksport CSV |
 | A13.6 | A13-tree-statistics.md | aplikace 3.33.0 | platí | Domy | Houses | Häuser | Domy |
+| A13.7 | A13-tree-statistics.md | aplikace 3.37.0 | platí | Doložení údajů | How the facts are backed | Belege der Angaben | Udokumentowanie danych |
 | A14 | A14-trees-and-structure.md | aplikace 3.32.0 | platí | Správa stromů a změna struktury | Managing trees and changing the structure | Stammbäume verwalten und die Struktur ändern | Zarządzanie drzewami i zmiana struktury |
 | A14.1 | A14-trees-and-structure.md | aplikace 3.32.0 | platí | Správa stromů | Manage trees | Stammbäume verwalten | Zarządzanie drzewami |
 | A14.2 | A14-trees-and-structure.md | aplikace 3.32.0 | platí | Změnit strukturu… | Change structure… | Struktur ändern… | Zmień strukturę… |
@@ -687,6 +688,9 @@ nenapsáno) · `neplatí od <verze>`.
 | S7.8 | S7-reliability-and-verification.md | výzkum 1.30.0, aplikace 3.26.0 | koncept | Potvrdit podle skenu: potvrzení člověkem | Confirm against the scan: confirmation by a person | Anhand des Scans bestätigen: Bestätigung durch einen Menschen | Potwierdź według skanu: potwierdzenie przez człowieka |
 | S7.9 | S7-reliability-and-verification.md | výzkum 1.30.0, aplikace 3.26.0 | koncept | Co jde s mostem a co bez něj | What works with the bridge and what without it | Was mit der Brücke geht und was ohne sie | Co działa z mostem, a co bez niego |
 | S7.10 | S7-reliability-and-verification.md | aplikace 3.31.0, výzkum 1.36.0 | koncept | Jméno jako údaj | The name as a fact | Der Name als Angabe | Imię i nazwisko jako dana |
+| S7.11 | S7-reliability-and-verification.md | aplikace 3.37.0 | platí | Značky spolehlivosti ve výstupech | Reliability marks in outputs | Verlässlichkeitsmarken in Ausgaben | Oznaczenia wiarygodności w wynikach |
+| S7.11.1 | S7-reliability-and-verification.md | aplikace 3.37.0 | platí | Kniha: Jak číst knihu | The book: How to read this book | Das Buch: So liest man dieses Buch | Książka: Jak czytać tę książkę |
+| S7.11.2 | S7-reliability-and-verification.md | aplikace 3.37.0 | platí | Chránění žijící a lidé bez pramenů ve výstupu | Protected living people and people without sources in an output | Geschützte Lebende und Personen ohne Quellen in einer Ausgabe | Chronieni żyjący i osoby bez źródeł w wyniku |
 | S8 | S8-where-the-data-are.md | aplikace 3.0.0, výzkum 1.0.0 | platí | Kde jsou data | Where the data are | Wo die Daten liegen | Gdzie są dane |
 | S8.1 | S8-where-the-data-are.md | aplikace 3.0.0 | platí | Co je jen v prohlížeči | What is only in the browser | Was nur im Browser liegt | Co jest tylko w przeglądarce |
 | S8.2 | S8-where-the-data-are.md | výzkum 1.0.0 | platí | Co je ve výzkumu a v Archivu Stromu | What is in the research and in the Strom archive | Was in der Forschung und im Strom-Archiv liegt | Co jest w badaniu i w Archiwum Strom |
@@ -732,6 +736,7 @@ nenapsáno) · `neplatí od <verze>`.
 | S10.14 | S10-houses.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Vyprávění o domě | The story of a house | Die Erzählung über das Haus | Opowieść o domu |
 | S10.14.1 | S10-houses.md | výzkum 1.38.0, aplikace 3.33.0 | platí | Kdy vyprávění vznikne: samo a na požádání | When the story is written: by itself and on request | Wann die Erzählung entsteht: von selbst und auf Anfrage | Kiedy powstaje opowieść: sama i na żądanie |
 | S10.14.2 | S10-houses.md | aplikace 3.33.0 | platí | Vyprávění ve výstupech a ochrana lidí | The story in outputs and protecting people | Die Erzählung in Ausgaben und der Schutz von Personen | Opowieść w wynikach i ochrona osób |
+| S10.15 | S10-houses.md | aplikace 3.37.0, výzkum 1.42.0 | platí | Domy mezi aplikací a výzkumem | Houses between the app and the research | Häuser zwischen App und Forschung | Domy między aplikacją a badaniem |
 | S11 | S11-protecting-living-people.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Ochrana žijících osob | Protecting living people | Schutz lebender Personen | Ochrona osób żyjących |
 | S11.1 | S11-protecting-living-people.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Kdo je žijící osoba | Who is a living person | Wer eine lebende Person ist | Kto jest osobą żyjącą |
 | S11.2 | S11-protecting-living-people.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Režimy ochrany | Protection modes | Schutzstufen | Tryby ochrony |

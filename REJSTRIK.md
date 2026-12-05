@@ -984,7 +984,7 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 | de | Hausname | Der Name eines Hauses, den ein Mensch gegeben hat (höchstens 80 Zeichen). Die Forschung überschreibt ihn nicht; in GEDCOM steht er im Datensatz `_HOUSE`. |
 | pl | nazwa domu | Nazwa domu nadana przez człowieka (najwyżej 80 znaków). Badanie jej nie nadpisuje; do GEDCOM trafia w zapisie `_HOUSE`. |
 
-- **Čísla:** [S10.1.2](cs/S10-houses.md#S10.1.2), S10.11
+- **Čísla:** [S10.1.2](cs/S10-houses.md#S10.1.2), S10.11, S10.15
 
 <a id="to-check"></a>
 ### K ověření
@@ -2236,6 +2236,55 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 | pl | Mapa nie znalazła (app) | Miejsce, którego mapa szukała po nazwie i nie znalazła. Drzewo pamięta to także po ponownym otwarciu; do badania to nie trafia. Znika, gdy miejsce dostanie położenie, zmieni nazwę albo zostanie scalone. |
 
 - **Čísla:** [A6.5.11](cs/A6-views.md#A6.5.11), A6.5.2, A6.5.10, R4.4
+
+<a id="fact-reliability-in-outputs"></a>
+### Spolehlivost údajů ve výstupech
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Spolehlivost údajů ve výstupech (Nastavení) · Spolehlivost údajů (přepínač výstupu) | Zda kniha, rodinné stránky, uložené HTML, stránka osoby a Dárek ukážou u údajů značku, kdo za hodnotou stojí, s legendou. Výchozí zapnuto; chráněná žijící osoba značku nemá. |
+| en | Fact reliability in outputs (Settings) · Fact reliability (output switch) | Whether the book, the family pages, the saved HTML, the person page and the Gift show at the facts a mark of who stands behind the value, with a legend. On by default; a protected living person has no mark. |
+| de | Verlässlichkeit der Angaben in Ausgaben (Einstellungen) · Verlässlichkeit der Angaben (Schalter der Ausgabe) | Ob Buch, Familienseiten, gespeichertes HTML, Personenseite und Geschenk bei den Angaben eine Marke zeigen, wer hinter dem Wert steht, mit Legende. Standardmäßig an; eine geschützte lebende Person hat keine Marke. |
+| pl | Wiarygodność danych w wynikach (Ustawienia) · Wiarygodność danych (przełącznik wyniku) | Czy książka, strony rodzinne, zapisany HTML, strona osoby i Prezent pokażą przy danych oznaczenie, kto stoi za wartością, z legendą. Domyślnie włączone; chroniona żyjąca osoba nie ma oznaczenia. |
+
+- **Genealogicky:** hodnocení důkazu u údaje (evidence analysis) ve výstupu.
+- **Čísla:** [S7.11](cs/S7-reliability-and-verification.md#S7.11), S7.11.1, S7.11.2, A7.4, A7.6, A7.7, A7.9.3
+
+<a id="backed-by-sources"></a>
+### Doloženo prameny
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Doloženo prameny · Bez pramene | Značka údaje ve stromu, který nezná svůj původ a má prameny: údaj cituje pramen stromu, nebo ne. Údaj s krokem ověření nebo potvrzení má značku toho kroku. |
+| en | Backed by sources · No source | The mark of a fact in a tree that does not know its origin and has sources: the fact cites a source of the tree, or not. A fact with a step of verification or confirmation has the mark of that step. |
+| de | Durch Quellen belegt · Ohne Quelle | Die Marke einer Angabe in einem Baum, der seine Herkunft nicht kennt und Quellen hat: die Angabe zitiert eine Quelle des Baums oder nicht. Eine Angabe mit einem Schritt der Prüfung oder Bestätigung hat die Marke dieses Schritts. |
+| pl | Udokumentowane źródłami · Bez źródła | Oznaczenie danej w drzewie, które nie zna swojego pochodzenia i ma źródła: dana cytuje źródło drzewa albo nie. Dana z krokiem weryfikacji lub potwierdzenia ma oznaczenie tego kroku. |
+
+- **Čísla:** [S7.1](cs/S7-reliability-and-verification.md#S7.1), S7.11, A13.7
+
+<a id="how-the-facts-are-backed"></a>
+### Doložení údajů
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Doložení údajů (Statistiky, stránka osoby) · Jak číst knihu (kniha) | Kolik údajů osob je na které úrovni spolehlivosti a kolik má pramen. Okno Statistik, CSV a tabulka v knize počítají stejně: bez chráněných žijících. |
+| en | How the facts are backed (Statistics, person page) · How to read this book (book) | How many facts of people are at which level of reliability and how many have a source. The Statistics window, the CSV and the table in the book count the same: without protected living people. |
+| de | Belege der Angaben (Statistik, Personenseite) · So liest man dieses Buch (Buch) | Wie viele Angaben von Personen auf welcher Stufe der Verlässlichkeit sind und wie viele eine Quelle haben. Das Fenster Statistik, die CSV und die Tabelle im Buch zählen gleich: ohne geschützte Lebende. |
+| pl | Udokumentowanie danych (Statystyki, strona osoby) · Jak czytać tę książkę (książka) | Ile danych osób jest na którym poziomie wiarygodności i ile ma źródło. Okno Statystyk, CSV i tabela w książce liczą tak samo: bez chronionych żyjących. |
+
+- **Čísla:** [A13.7](cs/A13-tree-statistics.md#A13.7), S7.11.1, A7.6
+
+<a id="another-house"></a>
+### Jiný dům
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Je to jiný dům… (aplikace) · Odlišeno člověkem (výzkum) | Slovo člověka, že dva zápisy nejsou tentýž dům (oddělení). Platí v aplikaci i ve výzkumu: výzkum takové domy nikdy nespojí a přečíslování mezi nimi nenavrhne. |
+| en | It is a different house… (app) · Told apart by the person (research) | A person's word that two entries are not the same house (separation). It holds in the app and in the research: the research never joins such houses and proposes no renumbering between them. |
+| de | Es ist ein anderes Haus… (App) · Von der Person unterschieden (Forschung) | Das Wort eines Menschen, dass zwei Einträge nicht dasselbe Haus sind (Trennung). Es gilt in der App und in der Forschung: die Forschung verbindet solche Häuser nie und schlägt keine Umnummerierung zwischen ihnen vor. |
+| pl | To inny dom… (aplikacja) · Rozróżnione przez osobę (badanie) | Słowo człowieka, że dwa zapisy nie są tym samym domem (rozdzielenie). Obowiązuje w aplikacji i w badaniu: badanie nigdy nie połączy takich domów i nie zaproponuje przenumerowania między nimi. |
+
+- **Čísla:** [S10.15](cs/S10-houses.md#S10.15), S10.1.2, S10.12
 
 <a id="house-story"></a>
 ### Vyprávění o domě
