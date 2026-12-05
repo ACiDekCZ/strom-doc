@@ -184,8 +184,9 @@ pokazuje miejsce pracy pierścieniem.
   - pierścień raz pulsuje, gdy śledzenie przejdzie na mapę. Mapa przesuwa się tylko wtedy, gdy miejsce pierwszej sesji
     jest poza widokiem, a mapa nie jest wstrzymana. Ręczne przesunięcie mapy ją wstrzymuje (**Przesuwanie mapy
     wstrzymane**) do **Powrót do agenta**;
-  - miejsce bez położenia pokazuje u góry wiersz „… – bez położenia na mapie” z **Wyszukać położenie** (przy drzewie
-    z badaniem **Odszukaj w badaniu**, [A6.5.2](A6-views.md#A6.5.2)); osoba bez miejsca „… – bez miejsca”;
+  - miejsce bez położenia pokazuje u góry wiersz „… – bez położenia na mapie” z **Otwórz w Miejscach** (do aplikacji
+    3.37.0 **Wyszukać położenie**), a na komputerze z badaniem **Ustal w badaniu** ([A6.5.2](A6-views.md#A6.5.2));
+    osoba bez miejsca „… – bez miejsca”;
   - legenda **Znaczenie wyróżnień** objaśnia pierścienie, ślad i pusty znacznik.
 - **Ślad sesji:** w Rodzinie, wachlarzu i na mapie osoby i miejsca, nad którymi się pracowało, bledną z wiekiem:
   najwyżej ostatnie 8 zmian, żadna starsza niż 60 minut. Na mapie to puste pierścienie, miejsca jednej sesji łączy

@@ -79,7 +79,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R4.2.1 | R4-places.md | výzkum 1.25.0 | platí | Jak údaje zapisují místo | How facts write a place | Wie Angaben einen Ort schreiben | Jak dane zapisują miejsce |
 | R4.3 | R4-places.md | výzkum 1.25.0 | platí | Polohu zadanou člověkem výzkum nemění | The research does not change a position set by a person | Eine vom Menschen eingetragene Lage ändert die Forschung nicht | Położenia wprowadzonego przez człowieka badanie nie zmienia |
 | R4.4 | R4-places.md | výzkum 1.25.0 | platí | Fronta míst | The places queue | Warteschlange der Orte | Kolejka miejsc |
-| R4.4.1 | R4-places.md | aplikace 3.21.0 | platí | Kdy aplikace hlásí Ověřit | When the app reports Check | Wann die App Prüfen meldet | Kiedy aplikacja zgłasza Do sprawdzenia |
+| R4.4.1 | R4-places.md | aplikace 3.21.0 | platí | Kdy aplikace hlásí Podezřelou polohu | When the app reports a suspicious location | Wann die App eine verdächtige Position meldet | Kiedy aplikacja zgłasza Podejrzane położenie |
 | R4.5 | R4-places.md | výzkum 1.25.0 | platí | Otázky k místům v Čeká na vyřízení | Questions about places in Awaiting action | Fragen zu Orten in Wartet auf Bearbeitung | Pytania o miejsca w Czeka na załatwienie |
 | R4.5.1 | R4-places.md | výzkum 1.25.2 | platí | Vrácení kroku | Undoing a step | Rücknahme eines Schritts | Cofnięcie kroku |
 | R4.6 | R4-places.md | výzkum 1.24.0 | platí | Místa z jiných výzkumů na tomto počítači | Places from other researches on this computer | Orte aus anderen Forschungen auf diesem Computer | Miejsca z innych badań na tym komputerze |
@@ -378,6 +378,7 @@ nenapsáno) · `neplatí od <verze>`.
 | A6.3.6 | A6-views.md | aplikace 3.36.0 | platí | Rodina osoby na ose a společný čas | A person's family on the axis and the shared time | Die Familie einer Person auf der Achse und die gemeinsame Zeit | Rodzina osoby na osi i wspólny czas |
 | A6.3.7 | A6-views.md | aplikace 3.36.0 | platí | Vztah k osobě v chronologii | The relation to the person in the chronology | Die Beziehung zur Person in der Chronologie | Relacja z osobą w chronologii |
 | A6.3.8 | A6-views.md | aplikace 3.36.0 | platí | Dějiny za života osoby | A person's history during the life | Geschichte zu Lebzeiten einer Person | Historia za życia osoby |
+| A6.3.9 | A6-views.md | aplikace 3.37.0 | platí | Sloupec jmen | The column of names | Die Namensspalte | Kolumna imion i nazwisk |
 | A6.4 | A6-views.md | aplikace 1.8.0 | platí | Vějíř | Fan | Fächer | Wachlarz |
 | A6.4.1 | A6-views.md | aplikace 3.30.0 | platí | Barvy rodů a zvýraznění rodu | Family line colours and highlighting a family line | Stammlinienfarben und Hervorheben einer Stammlinie | Kolory rodów i wyróżnienie rodu |
 | A6.4.2 | A6-views.md | aplikace 3.31.0 | platí | Vzhled vějíře | Fan appearance | Darstellung des Fächers | Wygląd wachlarza |
@@ -391,6 +392,10 @@ nenapsáno) · `neplatí od <verze>`.
 | A6.5.6 | A6-views.md | aplikace 3.28.0 | platí | Přehrát cestu k osobě | Playing the path to a person | Den Weg zu einer Person abspielen | Odtwarzanie drogi do osoby |
 | A6.5.7 | A6-views.md | aplikace 3.31.0 | platí | Mapa s rozsahem Výběr | The map with the scope Selection | Die Karte mit dem Bereich Auswahl | Mapa z zakresem Wybór |
 | A6.5.8 | A6-views.md | aplikace 3.31.0 | platí | Osoby výběru bez místa | People of the selection without a place | Personen der Auswahl ohne Ort | Osoby z wyboru bez miejsca |
+| A6.5.9 | A6-views.md | aplikace 3.37.0 | platí | Zdroj polohy | The source of a location | Herkunft der Position | Źródło położenia |
+| A6.5.10 | A6-views.md | aplikace 3.37.0 | platí | Okno Místa: stav a co je na řadě | The Places window: the state and whose turn it is | Fenster Orte: Zustand und wer an der Reihe ist | Okno Miejsca: stan i kto jest na kolei |
+| A6.5.11 | A6-views.md | aplikace 3.37.0 | platí | Mapa nenašla | Not found by the map | Von der Karte nicht gefunden | Mapa nie znalazła |
+| A6.5.12 | A6-views.md | aplikace 3.37.0 | platí | Místo v detailu osoby | A place in the person's detail | Ort im Personendetail | Miejsce w szczegółach osoby |
 | A6.6 | A6-views.md | aplikace 3.21.0 | platí | Výběr osob | The selection of people | Personenauswahl | Wybór osób |
 | A6.6.1 | A6-views.md | aplikace 3.31.0 | platí | Nabídka Výběr ▾ | The menu Selection ▾ | Das Menü Auswahl ▾ | Menu Wybór ▾ |
 | A6.6.2 | A6-views.md | aplikace 3.31.0 | platí | Skrýt ostatní | Hide others | Andere ausblenden | Ukryj pozostałe |

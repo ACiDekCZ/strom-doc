@@ -190,9 +190,9 @@ the work with a ring.
   - the ring pulses once when following comes to the map. The map moves only when the place of the first session is
     out of view and the map is not paused. Moving the map by hand pauses it (**Map panning paused**) until **Back to
     the agent**;
-  - a place without a position shows a line at the top "… – no position on the map" with **Find position** (for a
-    tree with a research **Look up in the research**, [A6.5.2](A6-views.md#A6.5.2)); a person without a place "… – no
-    place";
+  - a place without a position shows a line at the top "… – no position on the map" with **Open in Places** (up to
+    app 3.37.0 **Find position**) and on the computer with the research **Look up in the research**
+    ([A6.5.2](A6-views.md#A6.5.2)); a person without a place "… – no place";
   - the legend **What the highlights mean** explains the rings, the trail and the hollow marker.
 - **Session trail:** in Family, the fan and on the map the people and places worked on fade with age: at most the last
   8 changes, none older than 60 minutes. On the map these are empty rings; a dotted line joins the places of one

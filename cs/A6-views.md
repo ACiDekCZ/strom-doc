@@ -355,6 +355,9 @@ a bratranců.
 - **Od aplikace 3.36.0:** žijící osobu (pruh do dneška) určuje stejné pravidlo jako ve výstupech
   ([S11.1](S11-protecting-living-people.md#S11.1)); stejné pravidlo dává značku † na kartách ([A6.1](#A6.1)).
   Oddíl **Dějiny za života** v detailu osoby má jen dějiny osoby ([A6.3.4](#A6.3.4), [A6.3.8](#A6.3.8)).
+- **Od aplikace 3.37.0:** sloupec jmen je tak široký, jak jména potřebují; dlouhé jméno se nejdřív zkrátí (tituly,
+  křestní jména), pak jde na dva řádky a příjmení se neusekne. Na dotykové obrazovce ukáže podržený prst celé jméno.
+  Plakát a tisk mají sloupec podle jmen také ([A6.3.9](#A6.3.9)).
 - **Od aplikace 3.30.0:** se zapnutým **Značením linií** ([A6.1.5](#A6.1.5)) stojí před jménem osoby znak linie ve
   zvoleném tvaru (osoba v obou liniích dva znaky, u rodičů stejného pohlaví 1 a 2); najetí na znak řekne linii
   slovy. Pruh života má dál barvu pohlaví a nepodbarvuje se. Plakát časové osy kreslí znak stejně.
@@ -662,6 +665,46 @@ stránkách a v dárku.
 
 <!-- zdroj: app:b7150631, b37cbd6a, 236607e3, 3b9f2791, d45046d1, 1a84d85b (ověřeno na cc8fc500) · src/history.ts residencePoints (RESIDENCE_KINDS, první křest za narození), LIVED_MARGIN 5, PRESENT_YEARS 30, HISTORY_EARLIEST_YEAR 1600, lifeEndYear, livedSpan, placesInYear, personLived (kraj ze všech míst v letech vazby), livedYearOf (jen v lo–hi), parentResidences (jen rodiče, každý do konce svého života), lifeBounds (lo = narození ?? první údaj), computePersonHistory (každá událost jednou), computeTimelineHistory, computeTimelineDetailHistory · src/events.ts:146 NOT_RESIDENCE_EVENT_TYPES · src/person-page.ts:772 (parents jen mimo chráněnou žijící), historyNoPlace · src/book-blocks.ts:629 historyMax 3 / 6 · src/ui/history-card-ui.ts:323 · src/ui/timeline-detail-ui.ts:631–634 · src/rod-timeline.ts buildRodTimeline (členové a manželé, bez rodičů, chráněná osoba se nepočítá) · strings.ts history.byParents, byParentsNote, stateNoPlace, timeline.detail.secHist, eventTypes.* · CHANGELOG.cs.md 3.36.0 „Dějiny za života“ · dirigent:spec/166 K2.6, N8, N9, D7 -->
 
+<a id="A6.3.9"></a>
+### A6.3.9 Sloupec jmen
+
+Sloupec jmen vlevo od osy je tak široký, jak jména potřebují. Aplikace jména před každým vykreslením změří v písmu
+osy; když se písmo teprve načítá, sloupec po jeho načtení spočítá znovu. Do aplikace 3.37.0 měl sloupec pevnou šířku
+(160 px, na telefonu 96 px) a dlouhá jména usekl.
+
+- **Rozložení:** všechny řádky mají v jednom vykreslení stejnou výšku.
+  - na počítači stojí jméno a roky na jednom řádku, roky jako sloupec vpravo, když se tak vejdou všechna jména celá;
+  - jinak má každé jméno svůj řádek a pod ním malým písmem roky. Na telefonu jsou roky pod jménem vždy; u rodiny
+    osoby na ose tam místo roků stojí vztah a společný čas ([A6.3.6](#A6.3.6));
+  - roky: „1705–1760“, žijící osoba „1950–“, neznámý konec „1705–?“, bez roku narození „† 1709“.
+- **Šířka sloupce:** na počítači od 160 px do čtvrtiny šířky osy, přičemž tato horní mez je vždy mezi 220 a 300 px; na
+  telefonu od 96 px do třetiny šířky osy; v tisku 160 až 300 px. Detail osoby si svůj panel vezme před měřením.
+- **Zkracování:** jméno, které se do sloupce nevejde, se zkracuje v tomto pořadí:
+  1. bez titulů;
+  2. první křestní jméno celé, další jako iniciály („Josef V. Horák“);
+  3. všechna křestní jména jako iniciály („J. V. Horák“);
+  4. dva řádky: křestní jména nad příjmením, pak první křestní jméno s iniciálami nad příjmením, pak příjmení
+     zlomené za spojovníkem („Horáková-“ / „Vlková“), nakonec iniciály nad příjmením.
+
+  Příjmení se nezkracuje a láme se jen za spojovníkem. Výpustka „…“ přijde jen tam, kde se nevejde žádný tvar.
+  Dva řádky dostane jméno, jen když se nevejde ani zkrácené na jeden řádek; řádky celé osy jsou pak vyšší.
+- **Stejné zkrácení:** dvě osoby, jejichž jména by se zkrátila na stejný tvar, si nechají křestní jména celá (na
+  jednom řádku, nebo nad příjmením).
+- **Poznámka pod jménem:** vztah a společný čas na telefonu sloupec nerozšiřují; co se nevejde, končí výpustkou.
+  Roky pod jménem sloupec rozšíří.
+- **Otevřený řádek:** v detailu na ose ([A6.3.4](#A6.3.4)) je jméno celé, zalomené ve sloupci, a řádek je tak vysoký,
+  jak jméno potřebuje.
+- **Podržení prstu:** na dotykové obrazovce ukáže prst podržený půl sekundy na jménu nebo čáře kartičku s celým
+  jménem, jako najetí myší. Pohyb prstu o víc než 10 px nebo druhý prst (sevření) podržení zruší. Zvednutí prstu
+  kartičku skryje a detail neotevře; krátké klepnutí detail otevře jako dřív.
+- **Plakát:** sloupec jmen má šířku nejdelšího celého jména s roky a znakem linie, od 190 do 360 px; roky stojí jako
+  sloupec vpravo. Výpustka přijde až za 360 px. PDF po listech má stejný sloupec jako obrázek.
+- **Tisk** (tisk prohlížeče, Ctrl+P): celá osa bez detailu, sloupec se zkracuje stejně jako na obrazovce.
+- **Ovládání:** aplikace: pohled **Časová osa**; na dotykové obrazovce podržet prst na jménu; **Export plakátu**.
+- **Platí od:** aplikace 3.37.0
+
+<!-- zdroj: app:e28aa5cb, fd34000e, 9acab771 src/timeline-names.ts timelineLabelBounds (print 160–300, narrow 96–w/3, jinak 160–min(300, max(220, w/4))), labelYears, nameVariants, twoLineVariants, surnameBreaks, planTimelineLabels (line/under/two, rowH 30/28, 44/40, stejný tvar → celé křestní jméno, ellipsize jen když nic nesedí, poznámka spec 164 sloupec nerozšiřuje), posterLabelW (190–360) · src/renderer.ts timelineNameMeasure, timelineFontsPending, beforeprint timelinePrinting · src/timeline-chart.ts timelineRowSub, plakát labelYears vpravo · src/ui/export-image-ui.ts timelinePosterGeometry(model, meta, branches) · src/ui/timeline-detail-ui.ts wireTimelineHold (HOLD_MS 500, HOLD_MOVE_PX 10, druhý prst, swallow click), timelineOpenRow labelW · v3.36.0 renderer LABEL_W 96/160 · CHANGELOG.cs.md 3.37.0 -->
+
 <a id="A6.4"></a>
 ## A6.4 Vějíř
 
@@ -883,12 +926,16 @@ název místa, jak je zapsaný ve stromu, a jen se souhlasem. Ve stromu z výzku
 ([R4](R4-places.md)).
 
 - **Hranice:**
-  - před prvním dohledáním se aplikace zeptá (**Dohledat souřadnice online?**). Odejdou jen názvy míst, žádná jména,
-    data ani vztahy. Nejvýš jeden dotaz zhruba za sekundu;
+  - mapa hledá jen na pokyn člověka: tlačítkem **Najít N míst na mapě** ve stavovém pruhu ([A6.5.2](#A6.5.2)),
+    **Zkusit znovu** po chybě, nebo u jednoho místa v okně **Místa** a v menu místa ([A6.5.10](#A6.5.10),
+    [A6.5.12](#A6.5.12)). Otevření mapy ani okna **Místa** samo nic nehledá;
+  - před prvním hledáním se aplikace zeptá (**Najít místa na mapě online?**, tlačítko **Najít na mapě**; do aplikace
+    3.37.0 **Dohledat souřadnice online?**). Odejdou jen názvy míst, žádná jména, data ani vztahy. Nejvýš jeden dotaz
+    zhruba za sekundu;
   - souřadnice se uloží do stromu: každé místo se dohledá jednou a mapa pak funguje i bez připojení;
   - automatické dohledání vezme **první výsledek** služby pro zapsaný název. Do aplikace 3.23.0 při tom stejnojmenné
     obce nerozlišilo: místo tak mohlo padnout do obce stejného jména jinde. Polohu, která do stromu nesedí, označí
-    **Ověřit** ([R4.4.1](R4-places.md#R4.4.1));
+    **Podezřelá poloha** (do aplikace 3.37.0 **Ověřit**, [R4.4.1](R4-places.md#R4.4.1));
   - jen místo s číslem domu, které služba nenašla, se dohledá podle obce. Z obcí toho jména se vybere ta nejblíž
     ostatním místům stromu („Obec toho jména je víckrát; vybrána ta nejblíž ostatním místům stromu.“); u místa stojí
     **Poloha podle obce**;
@@ -910,7 +957,15 @@ název místa, jak je zapsaný ve stromu, a jen se souhlasem. Ve stromu z výzku
   místo jednou (komentář v kódu). Limit jednoho dotazu za sekundu je podmínka služby.
 - **Platí od:** aplikace 1.10.0; **Špatné místo? Opravit** 1.10.1; **Vyčistit osiřelá místa** 2.1.0; poloha podle obce
   3.21.0; nejbližší stejnojmenná obec u každého místa a počet obcí v kontrole 3.24.0
+- **Od aplikace 3.37.0:**
+  - polohu, kterou mapa našla sama, zapíše strom se zdrojem **Mapa (OpenStreetMap)** a mapa ji kreslí obrysovým
+    bodem, dokud ji nikdo nepotvrdí ([A6.5.9](#A6.5.9)). Do středu stromu se počítají i polohy **Vybráno z mapy**;
+  - místa, která mapa nenašla, si strom pamatuje jako **Mapa nenašla** ([A6.5.11](#A6.5.11));
+  - po hledání oznámení řekne, kolik míst mapa našla, kolik z více obcí stejného jména a kolik nenašla („Mapa našla
+    12 míst, 2 z nich z více obcí stejného jména. 3 místa nenašla.“). Když mapa něco nenašla nebo vybírala z více
+    obcí, nabídne **Zkontrolovat ›**: otevře okno **Místa** s čipem **K rozhodnutí**. Jinak nabídne **Místa**.
 
+<!-- zdroj 3.37.0: app:721227fd, a53a05b6, 9bf77959 (ověřeno na 9acab771) src/ui/map-ui.ts startGeocoding (jen mapBarAction('geocode') a busy.retry), confirmGeocoding (consentTitle, consentConfirm, consentBody podle výzkumu), stampedGeo 'map', markPlacesMissed, geocodeDone (multi), geocodeCheck → filter decide · src/geocode.ts isPersonsGeo (hand, pick, keptAt) · src/ui/places-identify-ui.ts run · strings.ts map.consentTitle, consentConfirm, geocodeDone, geocodeCheck -->
 <!-- zdroj: app:src/geocode.ts hlavička, REQUEST_INTERVAL_MS=1100, geocodePlace (limit 1, parseGeocodeResponse první výsledek), geocodeTown/pickTownHit nearestTo (od v3.21.0), geocodePlaces townFallback · app:src/strings.ts map.consentTitle, consentBody, settingLabel, wrongSpot (v1.10.1), searchLabel, attachOnly, useForOthers, cleanOrphans (v2.1.0), nearestTown, byTown, doneWithMisses · FB podnět 2026-11-04 (stejnojmenná obec) · od 3.24.0: geocode.ts treeCenter (medián, PERSONS_CENTER_MIN=3), sameNamedTowns, pickPlaceHit (townChoices), buildGeocodeUrl limit · place-check.ts multi count · strings.ts checkMulti(n) · merge-executor test (ruční poloha zůstane) · commit 046967d -->
 
 <a id="A6.5.2"></a>
@@ -919,25 +974,35 @@ název místa, jak je zapsaný ve stromu, a jen se souhlasem. Ve stromu z výzku
 U stromu s výzkumem nabízí stavový pruh mapy místa bez polohy k dohledání ve výzkumu ([R4.4](R4-places.md#R4.4)).
 Tlačítko otevře okno **Místa** s náhledem; do fronty výzkumu jdou místa až po **Zařadit**.
 
+- **Stavový pruh:**
+  - dokud mapa nehledala všechna místa bez polohy v rozsahu: „N míst na mapě, K bez polohy.“, **⌖ Najít K míst na
+    mapě**, u stromu s výzkumem **Dohledat ve výzkumu** a **Místa**. Pod tlačítky tichý řádek „Mapa hledá hned
+    a zdarma, výzkum při svém běhu.“;
+  - když už mapa hledala všechna místa bez polohy ([A6.5.11](#A6.5.11)): „N míst na mapě · K mapa nenašla“,
+    u stromu s výzkumem **Dohledat ve výzkumu (n)** a „? N k potvrzení ›“ (otevře **Čeká** v panelu výzkumu), pak
+    **Místa**. **Najít … na mapě** tam už není;
+  - **Místa** je v pruhu vždy, i když je všechno na mapě.
 - **Hranice:**
-  - před dohledáním mapou stojí v pruhu vedle dohledání mapou **Ve výzkumu**. Po dohledání, když mapa některá místa
-    nenašla, pruh ukáže „N míst na mapě · K mapa nenašla“ a **Dohledat ve výzkumu (K)**, případně „N k potvrzení ›“
-    (otevře **Čeká** v panelu výzkumu);
-  - tlačítko je jen u stromu s výzkumem a jen když je co dohledat: místo bez polohy nebo neztotožněné, které ještě
-    není ve frontě, nepracuje se na něm a nečeká na odpověď;
+  - **Dohledat ve výzkumu** je jen u stromu s výzkumem na počítači, kde výzkum běží, a jen když je co dohledat: místo
+    bez polohy (**Zatím nehledáno**, **Mapa nenašla**) nebo **Výzkum neurčil**, které ještě není ve frontě,
+    nepracuje se na něm a nečeká na odpověď;
   - okno **Místa** ukáže náhled „Dohledat ve výzkumu N míst mimo mapu“. Před **Zařadit N míst** se nic nezařadí
     a žádné místo se nezařadí dvakrát;
-  - když výzkum běží na jiném počítači, nebo jde o telefon, aplikace místo okna řekne, kde dohledání jde: „Dohledat
-    a prověřit jde ve výzkumu na počítači, kde běží. Stav míst se sem přenáší se stromem.“, na telefonu „Dohledat
-    a prověřit jde na počítači s výzkumem. Na otázky k místům jde odpovědět i odsud, v Čeká.“ Starší výzkum: „Tato
-    verze výzkumu místa ještě nedohledává.“;
+  - na jiném počítači a na telefonu tlačítko není a tichý řádek řekne „Výzkum dohledává na počítači, kde běží.“;
+    v okně bez otevřeného hlavního okna „Akce výzkumu jdou přes hlavní okno aplikace; hlavní okno teď není
+    otevřené.“; se starším výzkumem „Tato verze výzkumu místa ještě nedohledává; stav míst z výzkumu je vidět.“;
   - při sledování výzkumu na mapě ([S4.1.3](S4-research-from-the-app.md#S4.1.3)) řádek „… – bez polohy na
-    mapě“ nabízí **Dohledat ve výzkumu**: zařadí to jedno místo hned, bez náhledu; zařazení jde vrátit
-    v oznámení.
-- **Ovládání:** aplikace: mapa → stavový pruh → **Ve výzkumu**, po dohledání mapou **Dohledat ve výzkumu (K)** →
-  okno **Místa** → **Zařadit N míst**.
+    mapě“ nabízí **Otevřít v Místech** a na počítači s výzkumem **Dohledat ve výzkumu**: zařadí to jedno místo
+    hned, bez náhledu; zařazení jde vrátit v oznámení. Jinde je pod řádky stejný tichý řádek jako v pruhu.
+- **Ovládání:** aplikace: mapa → stavový pruh → **Dohledat ve výzkumu**, po hledání mapou **Dohledat ve výzkumu
+  (n)** → okno **Místa** → **Zařadit N míst**.
 - **Platí od:** aplikace 3.25.0
+- **Od aplikace 3.37.0:** tlačítko **Ve výzkumu** se jmenuje **Dohledat ve výzkumu** a dohledání mapou **Najít
+  K míst na mapě**; pruh má tichý řádek. Stav po hledání zůstane i po novém otevření stromu, protože strom si
+  pamatuje, co mapa nenašla. Na jiném počítači a na telefonu místo vysvětlujícího okna řekne totéž tichý řádek.
+  Při sledování nabízí řádek místa bez polohy **Otevřít v Místech** místo **Dohledat polohu**.
 
+<!-- zdroj 3.37.0: app:9bf77959, 43f85293 (ověřeno na 9acab771) src/place-actions.ts mapBarState (after = missingTried >= missing) · src/ui/map-ui.ts renderMapStatus (look jen stepAccess ok, stavy none/missed/undet; confirm jen po hledání; barSub, mapBarAwayLine), map-follow-ui.ts (map.locate, mapFollowAwayHtml) · strings.ts map.lookUp, missing, barSub, barSubAway, places.onMap.notFound, lookResearch, lookResearchShort, confirm; places.dialog.mainClosed, steps.old; map.locate (v3.36.0 „Dohledat polohu“) -->
 <!-- zdroj: app:src/ui/map-ui.ts (stavový pruh, lookResearch, lookable), src/ui/place-actions.ts, src/ui/places-research-ui.ts (bulkLook, bulkLookHead, bulkLookGo, nic dvakrát), src/ui/map-follow-ui.ts (noCoords + places.research.look, Undo) · strings.ts map.onMap.notFound, lookResearch, lookResearchShort, lookResearchTitle, confirm; places.dialog.elsewhere, phoneLine, oldResearch · CHANGELOG.cs.md 3.25.0 · commit 2246ca28 · spec 058 -->
 
 <a id="A6.5.3"></a>
@@ -1139,6 +1204,169 @@ souřadnic se počítá jako místo.
 - **Platí od:** aplikace 3.31.0
 
 <!-- zdroj: app:src/places.ts personHasMapPlace (narození, úmrtí, události osoby, svazek start/end/události; místo bez souřadnic se počítá) · src/ui/map-ui.ts renderMapStatus (map-status-unplaced, ne při geocodingu, chybě, offline) · src/ui/map-scope-ui.ts (Tabulka v rozsahu výběru s filter noPlace) · src/ui/table-view/table-ui.ts openTableForSelection · src/ui/table-view/table-filter.ts CHIP_ORDER noPlace · strings.ts map.selUnplaced, selUnplacedLink, table.chip.noPlace, chipNoPlaceTitle · app:2a578474, 39020cf1 · ZADANI_DEV_vyber-osob §5 · spec 120 K1.4 -->
+
+<a id="A6.5.9"></a>
+### A6.5.9 Zdroj polohy
+
+Každá poloha na mapě nese, kdo ji vybral. Podle zdroje aplikace řekne, jak je poloha jistá, a nakreslí bod plný,
+nebo jen obrysový.
+
+| Zdroj (značka) | Kdo polohu vybral | Věta v **Proč tady** |
+|---|---|---|
+| ◆ **Určil výzkum {datum}** | výzkum ze záznamů ([R4.1](R4-places.md#R4.1)) | zdůvodnění výzkumu |
+| ◆ **Rozhodnuto ve výzkumu {datum}** | člověk v odpovědi na otázku výzkumu ([R4.5](R4-places.md#R4.5)) | „Rozhodl člověk ve výzkumu, výzkum ji nezmění.“ |
+| ✛ **Umístěno ručně** | člověk pod křížem v mapě | „Umístěno v mapě {datum}. Ruční polohu nic nepřepíše.“ |
+| ⌖ **Vybráno z mapy** | člověk z výsledků hledání mapy | „Vybráno z výsledků mapy {datum}.“ |
+| ⌖ **Mapa (OpenStreetMap)** | mapa sama podle názvu ([A6.5.1](#A6.5.1)) | „Vybrala mapa sama podle názvu, nikdo nepotvrdil.“ |
+| ⇄ **Převzato odjinud** | výzkum převzal polohu z jiného zdroje | – |
+| **Zdroj polohy neuveden** (bez značky) | není zapsáno, třeba u polohy z dřívější verze aplikace | „Starší poloha, není známo, kdo ji vybral; nikdo nepotvrdil.“ |
+
+- **Plný a obrysový bod:** polohu od výzkumu nebo od člověka kreslí mapa jako plný bod. Polohu, kterou vybrala mapa
+  sama, a polohu bez zdroje, kterou nikdo nepotvrdil, kreslí jako obrysový bod, i v **Migraci v čase**.
+  **Ponechat** u podezřelé polohy ([R4.4.1](R4-places.md#R4.4.1)) ji potvrdí: bod je plný a **Proč tady** řekne
+  „Po kontrole ponecháno člověkem.“ Když se poloha změní, potvrzení neplatí.
+- **Legenda** **Body na mapě** ve stavovém pruhu: plný bod „potvrzená poloha“, obrysový „vybrala mapa sama“,
+  bod s **!** „podezřelá“. Ukáže se, jen když mapa ukazuje oba druhy bodů nebo podezřelou polohu.
+- **Bublina místa** na mapě má odznak stavu a zdroje a u každé polohy **Proč tady ›**: kdo polohu vybral a větu
+  jistoty, u polohy od výzkumu jeho zdůvodnění. U podezřelé polohy je důvod („Podezřelá poloha: …“) a **Ponechat**,
+  **Změnit polohu** a **Prověřit ve výzkumu**. Na telefonu a na jiném počítači, než kde výzkum běží, stojí místo
+  posledního tlačítka „Prověřit ve výzkumu jde na počítači s výzkumem.“
+- **Hranice:**
+  - zdroj se zapíše do stromu s polohou: mapa zapíše **Mapa (OpenStreetMap)**, výběr z výsledků **Vybráno z mapy**,
+    umístění pod křížem **Umístěno ručně**; zdroj polohy od výzkumu přijde s jejím záznamem;
+  - **Prověřit ve výzkumu** se nenabízí u polohy od člověka (**Umístěno ručně**, **Vybráno z mapy**, **Rozhodnuto
+    ve výzkumu**);
+  - výzkum dostane jen souřadnice, zdroj polohy ne ([R4.3](R4-places.md#R4.3)).
+- **Ovládání:** aplikace: mapa → bod → **Proč tady ›**, **Ponechat**, **Změnit polohu**, **Prověřit ve výzkumu**;
+  okno **Místa** → **Proč tady** ([A6.5.10](#A6.5.10)); detail osoby → značka zdroje ([A6.5.12](#A6.5.12)).
+- **Platí od:** aplikace 3.37.0 (do aplikace 3.37.0 bylo **Proč tady** jen u polohy od výzkumu a všechny body
+  byly plné)
+
+<!-- zdroj: app:721227fd, 0f9f5c38, 1f5c4013, a53a05b6, f987f2bb, abf369d6 (ověřeno na 9acab771) src/place-identity.ts PlaceOrigin, isPersonOrigin, isConfirmedLocation (map/unknown jen s keptAt = hash polohy), placeSureText, ORIGIN glyfy · src/types.ts PlaceGeo.origin · src/places-bridge.ts originOfBy (research/person→decided/adopted→other) · src/ui/map-ui.ts startGeocoding stampedGeo 'map', mapPointMarks, mapBarLegendHtml, bublina whyHere, phoneCheck · src/places-dialog.ts canCheck, hasWhyHere · strings.ts places.origin, places.sure, places.onMap.whyHere, checkMark, phoneCheck, map.legend* -->
+
+<a id="A6.5.10"></a>
+### A6.5.10 Okno Místa: stav a co je na řadě
+
+Okno **Místa** ukazuje u každého místa jeho stav a kdo je na řadě. Polohu hledají tři cesty, každá svým slovem:
+**Najít** hledá mapa, **Dohledat** výzkum, **Umístit ručně** člověk.
+
+- **Nahoře:** přepínač rozsahu (jen otevřené z mapy, [A6.5.7](#A6.5.7)), kroky **Jak se místo dostane na mapu**,
+  souhrn s čipy a hromadné akce. Kroky:
+  - ⌖ „Mapa (OpenStreetMap) hledá podle názvu – hned, zdarma, ven jde jen název.“;
+  - „Výzkum – co mapa nenajde nebo najde víckrát, ztotožní ze záznamů (fara, okres, roky) při svém běhu.“ (jen
+    u stromu s výzkumem, s odznakem AI);
+  - ✛ „Člověk – kde nesedí nic, umístí místo ručně v mapě. Ruční polohu nic nepřepíše.“; bez výzkumu „Člověk – co
+    mapa nenajde nebo najde víckrát, vybere z jejích výsledků nebo umístí ručně v mapě. …“;
+  - na jiném počítači a na telefonu poznámka „Dohledat a prověřit jde na počítači, kde výzkum běží; na otázky jde
+    odpovědět i odsud, v Čeká.“, se starším výzkumem „Tato verze výzkumu místa ještě nedohledává; stav míst
+    z výzkumu je vidět.“
+- **Kroky sbalené, nebo rozbalené:** při prvním otevření na zařízení rozbalené; rozbalené vždy, když nějaké místo čeká
+  na hledání (**Zatím nehledáno**, **Mapa nenašla**); sbalené, když je všechno na mapě, a na telefonu otočeném na
+  šířku. Na telefonu se rozbalí, jen když je tam někdo dřív rozbalil. Jinak platí poslední volba; pamatuje se na
+  zařízení.
+- **Skupiny a čipy:**
+
+| Skupina (čip) | Stavy | Věta pod nadpisem |
+|---|---|---|
+| **Čeká na rozhodnutí** (**K rozhodnutí**) | **Mapa nenašla**, **K potvrzení**, **Výzkum neurčil**, **Podezřelá poloha** | „Mapa nebo výzkum nenašly jistou polohu. Rozhoduje člověk.“ |
+| **Nehledáno** | **Zatím nehledáno** | „Nikdo zatím nehledal.“ |
+| **Čeká na výzkum** (**U výzkumu**) | **Ve frontě výzkumu**, **Výzkum hledá…** | „Spustí se při nejbližším běhu výzkumu.“ |
+| **Hotovo** | **Na mapě**, **Potvrdil výzkum {datum}**, **Poloha podle obce {obec}** | – |
+
+  - skupiny jdou v tomto pořadí. Čipy jdou v pořadí **K rozhodnutí**, **U výzkumu**, **Nehledáno**, **Hotovo**;
+    čip **U výzkumu** je jen u stromu s výzkumem. Čip se ukáže jen s nenulovým počtem, **Hotovo** vždy;
+  - nadpisy skupin s počtem jsou jen při řazení **Podle stavu** (výchozí). Nadpis **Čeká na rozhodnutí** má
+    **Vyřídit v Čeká (N) ›**, když jsou místa k potvrzení; nadpis **Čeká na výzkum** má **Spustit teď**, když je
+    fronta a výzkum běží na tomto počítači. Skupina zápisů jednoho místa se řadí podle svého nejnaléhavějšího
+    zápisu;
+  - stav **Na mapě** má zdroj vedle sebe jako samostatný odznak ([A6.5.9](#A6.5.9)).
+- **Akce u místa podle stavu:**
+
+| Stav | Akce |
+|---|---|
+| **Zatím nehledáno** | **Najít na mapě**, **Dohledat ve výzkumu** |
+| **Mapa nenašla** | **Hledat jinak**, **Dohledat ve výzkumu**, **Umístit ručně** |
+| **Ve frontě výzkumu** | **Zrušit zařazení** |
+| **Výzkum hledá…** | žádná |
+| **K potvrzení** | **Odpovědět v Čeká ›** |
+| **Výzkum neurčil** | **Proč tady**, **Dohledat znovu**, **Najít na mapě**, **Umístit ručně** |
+| **Podezřelá poloha** | **Ponechat**, **Změnit polohu**, **Prověřit ve výzkumu**, **Proč tady** |
+| **Na mapě**, **Potvrdil výzkum**, **Poloha podle obce** | **Proč tady**, **Změnit polohu**, **Prověřit ve výzkumu**, **Odebrat** (ne u polohy podle obce) |
+
+  Akce výzkumu jsou jen u stromu s výzkumem. U míst **Hotovo** je **Prověřit ve výzkumu** jen u polohy, kterou
+  nevybral člověk.
+- **Hledání u místa:** otevření okna na jednom místě (z mapy, menu místa, hledání ve stromu, dějin nebo sledování)
+  jen otevře jeho hledání; mapy se aplikace zeptá až po **Najít na mapě**, **Hledat** nebo z menu místa. Pod polem
+  hledání: „⌖ Hledá mapa OpenStreetMap, jen podle názvu. Po výběru bude poloha „Vybráno z mapy“, zápis ve stromu se
+  nemění.“
+  - výběr výsledku zapíše polohu se zdrojem **Vybráno z mapy**, stejně tak obec, která je blízko. Výsledek
+    s varováním platí rovnou jako **Ponechat**;
+  - prázdný výsledek zapíše **Mapa nenašla** ([A6.5.11](#A6.5.11)) a nabídne „Další cesty, v tomto pořadí:“ mapu
+    jinak (jiný tvar názvu nebo obec, která je blízko), výzkum a člověka. Pod výsledky je **Žádný nesedí?**;
+  - **Umístit ručně**: „✛ Umístí člověk: místo se umístí pod kříž uprostřed mapy.“ Místo bude **Umístěno ručně**
+    a výzkum ho nezmění.
+- **Hromadné akce:** **Dohledat všechna mimo mapu (n)** a **Prověřit všechny polohy (n)** (dřív **Prověřit všechna
+  přiřazení**, [R4.4](R4-places.md#R4.4)). Prověření vynechá polohy, které vybral člověk, a hromadné dohledání
+  bere i místa **Mapa nenašla**.
+- **Ovládání:** aplikace: mapa → **Místa**; **Řazení** → **Podle stavu**; čipy **K rozhodnutí** · **U výzkumu** ·
+  **Nehledáno** · **Hotovo**.
+- **Platí od:** aplikace 3.37.0 (dřív okno začínalo úvodní větou a stavy se jmenovaly **Zatím není na mapě**,
+  **Hledá se…**, **Neurčeno**, **Ověřit** a **Ověřeno výzkumem**)
+
+<!-- zdroj: app:1f5c4013, a53a05b6, f987f2bb, abf369d6, c8d6c28e, 3899773a, 9bf77959 (ověřeno na 9acab771) src/place-identity.ts placeTurn, PLACE_TURNS (decide, none, research, done), PLACE_CHIPS (decide, research, none, done), glyfy stavů · src/places-dialog.ts placeRowActions, canCheck, hasWhyHere, placesStepsOpen, DEFAULT_PLACES_SORT='state' · src/ui/places-manager-ui.ts (bez úvodní věty, kroky, nadpisy skupin jen při state, decide → waitingN, research → runNow) · src/ui/places-identify-ui.ts (run/data-run, searchWho, pick, byTown pick, prázdný výsledek → markPlacesMissed, emptyNext, noneFits, pinHead) · strings.ts places.state, places.dialog.chip, turn, turnSub, steps.*, findAgain, hand, searchWho, empty*, pinHead, research.checkAll, lookAll · v3.36.0 strings places.state -->
+
+<a id="A6.5.11"></a>
+### A6.5.11 Mapa nenašla
+
+Místo, které mapa hledala a nenašla, si strom pamatuje jako **Mapa nenašla**. Stav zůstane i po novém otevření
+stromu, takže stavový pruh mapy a okno **Místa** ukazují stav po hledání.
+
+- **Kdy se zapíše:** po hledání z lišty mapy pro každé místo, které mapa nenašla, a po prázdném výsledku hledání
+  jednoho místa v okně **Místa**. S místem se zapíše datum a vyzkoušené tvary názvu (nejvýš 5).
+- **Kdy zmizí:** místo dostane polohu (z mapy, výběrem, ručně nebo od výzkumu), místo se přejmenuje nebo se sloučí
+  s jiným. Při novém načtení stromu z výzkumu zůstane, kromě míst, která výzkum mezitím umístil.
+- **Hranice:**
+  - stav **Mapa nenašla** platí jen u místa, které výzkum nemá ve svých záznamech; jinak místo ukazuje stav výzkumu;
+  - záznam je jen ve stromu: do výzkumu nejde, nemá krok **Zpět**, nepíše se do historie změn a v režimu jen pro
+    čtení se nezapíše. Místo s polohou se nezapíše. Strom drží nejvýš 50 000 takových míst;
+  - **Najít N míst na mapě** zmizí z pruhu, až mapa hledala všechna místa bez polohy v rozsahu
+    ([A6.5.2](#A6.5.2)). Dokud mezi nimi je místo **Zatím nehledáno**, hledání vezme všechna místa bez polohy
+    v rozsahu, i ta, která mapa dřív nenašla.
+- **Ovládání:** aplikace: okno **Místa**, čip **K rozhodnutí**; u místa **Hledat jinak**, **Dohledat ve výzkumu**,
+  **Umístit ručně**.
+- **Platí od:** aplikace 3.37.0
+
+<!-- zdroj: app:a53a05b6, 9bf77959 (ověřeno na 9acab771) src/types.ts StromData.placesMissed {at, q} · src/data.ts markPlacesMissed (bez Zpět, bez záznamu změn, mimo otisk, readOnly ignoruje, místa s polohou přeskočí), dropPlacesMissed (setPlaceGeos, přejmenování :3198, sjednocení :3229), sanitizePlacesMissed (50 000, 5 tvarů) · src/quality-dismiss.ts carryOverTreeDecisions · src/place-identity.ts (missed && !rec) · src/ui/map-ui.ts startGeocoding (markPlacesMissed), mapMissingPlaces (bez vyloučení missed), renderMapStatus missingTried · src/place-actions.ts mapBarState after · src/ui/places-identify-ui.ts prázdný výsledek -->
+
+<a id="A6.5.12"></a>
+### A6.5.12 Místo v detailu osoby
+
+V událostech osoby (detail osoby, osa života) ukazuje každé místo, jak je na tom s polohou, a nabízí krok, který je
+na řadě.
+
+- **Místo bez polohy** má malý odznak stavu (**Zatím nehledáno**, **Mapa nenašla**, **Ve frontě výzkumu**…), který
+  otevře menu místa.
+- **Místo s polohou** má jen tlumenou značku zdroje (◆, ✛, ⌖, ⇄; název zdroje v popisku). Poloha bez uvedeného
+  zdroje značku nemá. Podezřelá poloha má před značkou tlačítko **! Podezřelé**, které otevře menu. Název místa
+  s polohou dál otevírá mapu.
+- **Menu místa:** v hlavičce odznak stavu a zdroje (u **Výzkum neurčil** i důvod). Položky podle stavu:
+
+| Stav | Položky |
+|---|---|
+| **Zatím nehledáno**, **Mapa nenašla** | **Najít na mapě** (hlavní), **Dohledat ve výzkumu**, **✛ Umístit ručně**, **Otevřít v Místech** |
+| **Ve frontě výzkumu** | **Zrušit zařazení**, **Otevřít v Místech** |
+| **Výzkum hledá…** | **Otevřít v Místech** |
+| **Výzkum neurčil** | **Otevřít v Místech** (hlavní), **Dohledat znovu**, **Najít na mapě**, **Umístit ručně** |
+| **Podezřelá poloha** | **Ukázat na mapě**, **Ponechat** (hlavní), **Změnit polohu**, **Prověřit ve výzkumu**, **Otevřít v Místech** |
+
+  Na konci menu je dům, když ho místo má. Akce výzkumu jsou jen u stromu s výzkumem na tomto počítači; jinde je pod
+  položkami jedna věta, kde výzkum dohledává. **Prověřit ve výzkumu** jen u polohy, kterou nevybral člověk.
+  **Ponechat** potvrdí „Poloha ponechána. Značka podezřelé polohy (!) se vrátí, jen když se poloha změní.“
+- **Hranice:** na telefonu se menu otevře jako list. Ve stromu jen pro čtení je odznak prostý a menu se neotevře.
+- **Ovládání:** aplikace: detail osoby → **Události** → odznak stavu, **! Podezřelé** nebo značka zdroje u místa.
+- **Platí od:** aplikace 3.37.0
+
+<!-- zdroj: app:d18e3f8d, b8a443ac, da29d24a (ověřeno na 9acab771) src/place-actions.ts (položky menu podle stavu) · src/ui/place-menu-ui.ts (hlavička se stavem a zdrojem, undet důvod, away věta, sheet na telefonu, dialog.kept) · src/ui/person-modal.ts (odznak stavu, značka zdroje s title, dCheck „! Podezřelé“, zamčený strom prostý odznak) · strings.ts places.dialog.dCheck, kept, map.locate -->
 
 <a id="A6.6"></a>
 ## A6.6 Výběr osob

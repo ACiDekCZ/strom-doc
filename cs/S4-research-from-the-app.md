@@ -173,8 +173,9 @@ sledování zůstane zapnuté. Vějíř se při tom nehýbe, jen označí, kde s
     Sídlo archivu to nikdy není;
   - kruh jednou pulzne, když sledování přejde na mapu. Mapa se posune jen tehdy, když je místo prvního sezení mimo
     výhled a mapa není pozastavená. Ruční posun mapy ji pozastaví (**Posun mapy pozastaven**) do **Zpět k agentovi**;
-  - místo bez polohy ukáže nahoře řádek „… – bez polohy na mapě“ s **Dohledat polohu** (u stromu s výzkumem
-    **Dohledat ve výzkumu**, [A6.5.2](A6-views.md#A6.5.2)); osoba bez místa „… – bez místa“;
+  - místo bez polohy ukáže nahoře řádek „… – bez polohy na mapě“ s **Otevřít v Místech** (do aplikace 3.37.0
+    **Dohledat polohu**) a na počítači s výzkumem **Dohledat ve výzkumu** ([A6.5.2](A6-views.md#A6.5.2)); osoba
+    bez místa „… – bez místa“;
   - legenda **Co značí zvýraznění** vysvětlí kruhy, stopu a dutou značku.
 - **Stopa sezení:** v Rodině, vějíři i na mapě slábnou osoby a místa, na kterých se pracovalo, podle stáří: nejvýš
   posledních 8 změn, žádná starší než 60 minut. Na mapě jsou to prázdné kruhy, místa jednoho sezení spojuje tečkovaná

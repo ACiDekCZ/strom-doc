@@ -204,9 +204,9 @@ markiert nur, wo gearbeitet wird; die Karte zeigt den Ort der Arbeit mit einem R
   - der Ring pulsiert einmal, wenn das Folgen auf die Karte kommt. Die Karte verschiebt sich nur, wenn der Ort der
     ersten Sitzung außerhalb der Ansicht liegt und die Karte nicht pausiert ist. Verschieben von Hand pausiert sie
     (**Kartenschwenk pausiert**) bis **Zurück zum Agenten**;
-  - ein Ort ohne Position zeigt oben die Zeile „… – ohne Position auf der Karte“ mit **Position suchen** (bei einem
-    Stammbaum mit Forschung **In der Forschung suchen**, [A6.5.2](A6-views.md#A6.5.2)); eine Person ohne Ort „… – ohne
-    Ort“;
+  - ein Ort ohne Position zeigt oben die Zeile „… – ohne Position auf der Karte“ mit **In Orte öffnen** (bis App
+    3.37.0 **Position suchen**) und am Computer mit der Forschung **In der Forschung suchen**
+    ([A6.5.2](A6-views.md#A6.5.2)); eine Person ohne Ort „… – ohne Ort“;
   - die Legende **Bedeutung der Markierungen** erklärt die Ringe, die Spur und die hohle Markierung.
 - **Sitzungsspur:** in der Familie, im Fächer und auf der Karte verblassen die bearbeiteten Personen und Orte mit dem
   Alter: höchstens die letzten 8 Änderungen, keine älter als 60 Minuten. Auf der Karte sind es leere Ringe, die Orte

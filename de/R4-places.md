@@ -21,11 +21,15 @@ ein sicherer Ort.
   Forschung sucht vom Billigen zum Teureren: zuerst der Stammbaum und seine Quellen, dann die Regeln der Schreibung,
   das Web erst zuletzt. Zur Suche gehen nur die Namen von Orten, Pfarreien und Bezirken, nie Namen von Personen oder
   ihre Lebensdaten.
-- **Bedienung:** App: Zustand des Ortes **Noch nicht auf der Karte**, **In der Warteschlange**, **Wird gesucht…**,
-  **Zu bestätigen**, **Nicht bestimmt**, **Prüfen**; Herkunft der Lage **Von der Forschung bestimmt**; im Detail
-  **Warum hier**, **Was entscheiden würde**, **Quelle** · Terminal: `strom place identify`, `strom place propose`,
-  `strom place unlocated` (Befehle des Agenten)
+- **Bedienung:** App: Zustand des Ortes **Noch nicht gesucht**, **In der Warteschlange der Forschung**, **Die
+  Forschung sucht…**, **Zu bestätigen**, **Von der Forschung nicht bestimmt**, **Verdächtige Position**; Herkunft der
+  Position **Von der Forschung bestimmt**; im Detail **Warum hier**, **Was entscheiden würde**, **Quelle** ·
+  Terminal: `strom place identify`, `strom place propose`, `strom place unlocated` (Befehle des Agenten)
 - **Gilt seit:** Forschung 1.25.0, App 3.21.0
+- **Ab App 3.37.0:** die Zustände heißen **Noch nicht gesucht** (früher **Noch nicht auf der Karte**), **Die
+  Forschung sucht…** (**Wird gesucht…**), **Von der Forschung nicht bestimmt** (**Nicht bestimmt**) und **Verdächtige
+  Position** (**Prüfen**). Das Fenster **Orte** ordnet sie danach, wer an der Reihe ist
+  ([A6.5.10](A6-views.md#A6.5.10)).
 
 <!-- zdroj: research:src/commands/placeid.ts:80 identify, :124 unlocated (why/needs ≤300), :144 propose (candidate 1–3) · research:src/brief/places.ts (tři stupně, web až nakonec) · research:assets/lang/cs.json ui.link.places.private · app:src/strings.ts cs places (v3.21.2 :9897) -->
 
@@ -109,7 +113,13 @@ Bearbeitung mit der Frage **Widerspruch der Lage**.
   Lage ändert die Forschung nicht, bei Widerspruch fragt sie in Offen.“ · Terminal: Herkunft „von Hand eingetragen“;
   `strom place verify --ok|--undecided`, `strom place propose --conflict` (Befehle des Agenten)
 - **Gilt seit:** Forschung 1.25.0, App 3.21.0
+- **Ab App 3.37.0:** die App unterscheidet bei einer Position die Herkunft (**Von Hand gesetzt**, **Aus der Karte
+  gewählt**, **Karte (OpenStreetMap)** und weitere, [A6.5.9](A6-views.md#A6.5.9)) und merkt sich, was die Karte
+  nicht gefunden hat ([A6.5.11](A6-views.md#A6.5.11)). Die Forschung bekommt nur die Koordinaten: weder die Herkunft
+  der Position noch **Von der Karte nicht gefunden** gehen an sie, und darum bleibt für sie jede Position aus der App
+  eine Position von Hand, auch eine, die die Karte selbst gewählt hat.
 
+<!-- zdroj 3.37.0: app:da29d24a e2e/places-zero-send.spec.ts (zdroj a placesMissed nejsou změna pro výzkum) · src/research-changes.ts:533 (místa jen souřadnice) · src/data.ts markPlacesMissed (mimo otisk) -->
 <!-- zdroj: research:src/core/placeid.ts personsHand (:714), proposePlace kept → place.kept · research:src/commands/sources.ts place edit ~:976 (agent refused on personsHand) · research:src/core/sync.ts:3401 byPerson · research:assets/lang/cs.json ui.wait.place.by.person · app:src/strings.ts whoHand, pvHand -->
 
 <a id="R4.4"></a>
@@ -120,22 +130,32 @@ Die Forschung arbeitet die Warteschlange in Sitzungen nach Gebieten ab, wobei ei
 Quellen des Ortes ist.
 
 - **Grenzen:** höchstens 15 Orte je Sitzung, kleine Gebiete gehen zusammen. Voran gehen die Orte, bei denen die App
-  **Prüfen** meldet, dann nach der Zeit des Einreihens. Ein Einreihen umfasst höchstens 5000 Orte. Ein Ort, der schon
+  **Verdächtige Position** (bis App 3.37.0 **Prüfen**) meldet, dann nach der Zeit des Einreihens. Ein Einreihen umfasst höchstens 5000 Orte. Ein Ort, der schon
   auf der Karte ist, wird nur zur Überprüfung eingereiht. Ein Ort, an dem gerade eine Sitzung läuft, lässt sich weder
   einreihen noch herausnehmen. Die Schätzung der Dauer erscheint sofort, die Schätzung des Preises erst nach 3
   gemessenen Sitzungen. Die Aufgabe der vom Menschen eingereihten Orte ist kurze Arbeit, die voran geht (Schlüssel 5
   in [R2.2](R2-lines-and-queue.md#R2.2)). Die Aufgabe gehört zu keiner Linie und ist darum nie Arbeit außerhalb der
   Linien.
 - **Bedienung:** App: **In der Forschung suchen**, **In der Forschung prüfen**, **Aus der Warteschlange nehmen**,
-  **Jetzt starten**, **Alle Orte ohne Karte suchen (n)**, **Alle Zuordnungen prüfen (n)** · Terminal: Aufgabe „Die
+  **Jetzt starten**, **Alle ohne Position suchen (n)**, **Alle Positionen prüfen (n)** · Terminal: Aufgabe „Die
   Orte der Angaben in der Warteschlange bestimmen (n)“; `strom place queue [--all] [--check]`,
   `strom place unqueue [--all]`
 - **Gilt seit:** Forschung 1.25.0, App 3.21.0; Sitzungen nach Gebieten seit Forschung 1.25.2
+- **Ab App 3.37.0:**
+  - **Alle Zuordnungen prüfen (n)** heißt **Alle Positionen prüfen (n)** („Die Forschung prüft die Lagen,
+    verdächtige zuerst. Erst Vorschau.“). Die Prüfung lässt Positionen von einem Menschen aus: **Von Hand gesetzt**,
+    **Aus der Karte gewählt** und **In der Forschung entschieden** (früher nur die von Hand);
+  - **In der Forschung suchen** und **Alle ohne Position suchen** nehmen auch Orte **Von der Karte nicht gefunden**
+    ([A6.5.11](A6-views.md#A6.5.11));
+  - **In der Forschung suchen** und **In der Forschung prüfen** haben das Abzeichen KI (Arbeit des Agenten über die
+    Brücke), **Aus der Warteschlange nehmen** nicht. Auf dem Telefon gibt es diese Schritte nicht, nur die Antworten
+    in Offen.
 
 <!-- zdroj: research:src/core/placeid.ts BATCH_MAX=15 (:31), REQUEST_MAX=5000, BATCH_MINUTES, MEASURED_MIN=3, PLACE_FLAGS, queueOrder (:225), raisePlacesTask (priority 5, level enrich), placesFirst · research:src/core/queue.ts rankTasks first (v1.25.2 :142–280) · research:src/commands/placeid.ts:283 queue, :320 unqueue · app:src/place-check.ts PLACE_FAR_KM=60 -->
+<!-- zdroj 3.37.0: app:0f9f5c38, 1f5c4013 (ověřeno na 9acab771) src/research-link.ts (places-queue a places-check bridgeAgent, places-unqueue none, device zakázáno) · src/place-identity.ts bulk check bez hand/pick/decided, bulkLookPreview missed jako none · strings.ts places.research.checkAll, lookAll, menuCheckSub -->
 
 <a id="R4.4.1"></a>
-### R4.4.1 Wann die App Prüfen meldet
+### R4.4.1 Wann die App eine verdächtige Position meldet
 
 Die App markiert selbst, ohne die Forschung, eine Lage, die nicht in den Stammbaum passt. Sie ändert nichts an ihr.
 
@@ -143,9 +163,15 @@ Die App markiert selbst, ohne die Forschung, eine Lage, die nicht in den Stammba
   der Forschung nennt eine andere Pfarrei oder einen anderen Bezirk; die gefundene Beschreibung ist eine Straße oder
   ein Ortsteil; die Suche fand mehrere Gemeinden dieses Namens. Eine Lage mit der Antwort **Beibehalten** und eine
   von der Forschung bestätigte Lage werden nicht gemeldet, solange sie sich nicht bewegen.
+- **Bedienung:** App: Zustand **Verdächtige Position**, auf der Karte ein Punkt mit **!**, im Personendetail
+  **! Verdächtig**; **Beibehalten**, **Position ändern**, **In der Forschung prüfen** ([A6.5.9](A6-views.md#A6.5.9),
+  [A6.5.12](A6-views.md#A6.5.12)).
 - **Gilt seit:** App 3.21.0; Grenze 60 km seit App 3.21.1
+- **Ab App 3.37.0:** der Zustand heißt **Verdächtige Position** (früher **Prüfen**), auf der Karte „Verdächtige
+  Position: …“ mit dem Grund. Eine Straße oder einen Ortsteil und mehrere Gemeinden dieses Namens meldet die App auch
+  bei einer Position **Aus der Karte gewählt** nicht (früher nur bei einer Position von Hand).
 
-<!-- zdroj: app:src/place-check.ts:1–31 PLACE_FAR_KM=60, PLACE_YEARS=20 · app CHANGELOG.cs.md 3.21.1 -->
+<!-- zdroj: app:src/place-check.ts:1–31 PLACE_FAR_KM=60, PLACE_YEARS=20 · app CHANGELOG.cs.md 3.21.1 · 3.37.0: app:43f85293, d18e3f8d src/place-check.ts:300–304 (label a multi ne u hand ani pick) · strings.ts places.state.check, onMap.checkMark, dialog.dCheck -->
 
 <a id="R4.5"></a>
 ## R4.5 Fragen zu Orten in Wartet auf Bearbeitung
@@ -165,8 +191,8 @@ Arten von Fragen: **Wo liegt** (Kandidaten), **Widerspruch der Lage** (die Lage 
 - **Grenzen:** **Keiner davon** und **Weiß nicht** nimmt die Forschung nur bei der Frage **Wo liegt** an. Die Antwort
   wird nicht erfasst, wenn sich die Frage inzwischen geändert hat; die App erneuert dann Wartet auf Bearbeitung.
   **Alle Vorschläge übernehmen (n)** nimmt bei der Frage **Wo liegt** den Kandidaten A, beim Widerspruch der Lage
-  behält es die Lage. **Alle beibehalten (n)** behält die Lage bei Widersprüchen. Eine Sammelerledigung lässt Lagen
-  von Hand aus. Ein Schritt **Rückgängig** nimmt die ganze Sammelerledigung zurück. Die Reihenfolge der Fragen unter
+  behält es die Lage. **Alle beibehalten (n)** behält die Lage bei Widersprüchen. Eine Sammelübernahme lässt Lagen
+  von Hand aus; die gehen einzeln oder mit **Alle beibehalten**. Ein Schritt **Rückgängig** nimmt die ganze Sammelerledigung zurück. Die Reihenfolge der Fragen unter
   den übrigen Dingen in Wartet auf Bearbeitung beschreibt [R6](R6-awaiting-action.md).
 - **Bedienung:** App: Fenster **Wartet auf Bearbeitung · Orte**, Gruppe **Orte**, **Antworten**, **Nach Gebiet:** ·
   Terminal: **Was wartet → Orte zu bestimmen**; `strom place answer <L…> --take c1|c2|c3|keep|unknown|none|yes|no|first`
@@ -181,8 +207,18 @@ Arten von Fragen: **Wo liegt** (Kandidaten), **Widerspruch der Lage** (die Lage 
     es dort nur mit der Forschung 1.26.0 an. **Keiner davon** bleibt nur bei der Frage **Wo liegt**;
   - **Alle Vorschläge übernehmen (n)** (`--take first`) nimmt den Kandidaten A auch beim Widerspruch der Lage. Eine
     von Hand eingegebene Lage überschreibt es nie: einen solchen Widerspruch lässt es aus.
+- **Ab App 3.37.0:**
+  - bei der Frage **Wo liegt** steht „Die Forschung schlägt Kandidaten vor, es entscheidet ein Mensch.“, und die
+    Kandidaten haben das Abzeichen **◆ Vorschlag der Forschung**;
+  - beim **Widerspruch der Lage** steht die jetzige Position mit dem Zeichen ihrer Herkunft
+    ([A6.5.9](A6-views.md#A6.5.9)). Bei einer Position von einem Menschen zusätzlich „Die Forschung ändert keine von
+    Hand gesetzte Position, es entscheidet ein Mensch.“;
+  - **Alle Vorschläge übernehmen (n)** lässt in der App alle Positionen von einem Menschen aus: **Von Hand gesetzt**,
+    **Aus der Karte gewählt** und **In der Forschung entschieden** („Von einem Menschen gesetzte oder gewählte
+    Positionen (n) bleiben: die nur einzeln oder mit Alle beibehalten.“).
 
 <!-- zdroj: research:src/commands/placeid.ts:345 answer (person only) · research:src/core/placeid.ts PLACE_TAKES, answerOne ~:1195 · research:src/core/waiting.ts:395–420 (v1.25.2) wait.group.places · research:src/cli/menu-waiting.ts:523–560 · app:src/waiting-places.ts placeQuestionChoices :40, bulkAcceptable :140, bulkKeepable, placeAreas · app:src/strings.ts waiting.* · app CHANGELOG.cs.md 3.22.0 · 1.26.0: research:src/core/placeid.ts answerOne (first: locating.by person vynechá; unknown u conflict a form), cs.json ui.wait.place.unknown/none (commit fe59fb40) · app:src/waiting-places.ts PLACES_UNKNOWN_ALL_SINCE, ui/waiting-places-ui.ts:645 take first -->
+<!-- zdroj 3.37.0: app:9bf77959 (ověřeno na 9acab771) src/waiting-places.ts conflictOrigin (geoOrigin, originOfBy), isHandConflict (isPersonOrigin), bulkAcceptable · src/ui/waiting-places-ui.ts (who, candBadge, handNote, odznak zdroje) · strings.ts waiting.who, candBadge, handNote, places.research.pvHand -->
 
 <a id="R4.5.1"></a>
 ### R4.5.1 Rücknahme eines Schritts

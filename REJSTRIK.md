@@ -331,12 +331,12 @@ konci. Všechny mají definice ve všech čtyřech jazycích.
 
 | Jazyk | Termín | Definice |
 |---|---|---|
-| cs | nedohledáno (terminal) · Neurčeno (app) | Místo, které výzkum nedokázal jistě určit. Zůstane mimo mapu se zápisem, proč a co by rozhodlo. |
-| en | not located (terminal) · Not identified (app) | A place the research could not identify with certainty. It stays off the map with a note of why and what would decide. |
-| de | nicht gefunden (terminal) · Nicht bestimmt (app) | Ein Ort, den die Forschung nicht sicher bestimmen konnte. Er bleibt ohne Karte, mit einem Eintrag, warum und was entscheiden würde. |
-| pl | nie odnaleziono (terminal) · Nieustalone (app) | Miejsce, którego badanie nie zdołało pewnie ustalić. Zostaje poza mapą z zapisem, dlaczego i co by rozstrzygnęło. |
+| cs | nedohledáno (terminal) · Výzkum neurčil (app) | Místo, které výzkum nedokázal jistě určit. Zůstane mimo mapu se zápisem, proč a co by rozhodlo. |
+| en | not located (terminal) · Not identified by the research (app) | A place the research could not identify with certainty. It stays off the map with a note of why and what would decide. |
+| de | nicht gefunden (terminal) · Von der Forschung nicht bestimmt (app) | Ein Ort, den die Forschung nicht sicher bestimmen konnte. Er bleibt ohne Karte, mit einem Eintrag, warum und was entscheiden würde. |
+| pl | nie odnaleziono (terminal) · Badanie nie ustaliło (app) | Miejsce, którego badanie nie zdołało pewnie ustalić. Zostaje poza mapą z zapisem, dlaczego i co by rozstrzygnęło. |
 
-- **Čísla:** [R4.1](cs/R4-places.md#R4.1), R4.1.2
+- **Čísla:** [R4.1](cs/R4-places.md#R4.1), R4.1.2, A6.5.10
 
 <a id="negative-search"></a>
 ### Negativní hledání
@@ -553,9 +553,9 @@ konci. Všechny mají definice ve všech čtyřech jazycích.
 | cs | zadáno ručně (terminal) · Umístěno ručně (app) | Poloha, kterou určil člověk, včetně každé polohy z aplikace. Výzkum ji nemění, jen se zeptá při rozporu. |
 | en | put there by hand (terminal) · Placed by hand (app) | A position set by a person, including every position from the app. The research does not change it; it only asks when there is a conflict. |
 | de | von Hand eingetragen (terminal) · Von Hand gesetzt (app) | Eine Lage, die der Mensch bestimmt hat, einschließlich jeder Lage aus der App. Die Forschung ändert sie nicht, sie fragt nur bei einem Widerspruch. |
-| pl | wpisane ręcznie (terminal) · Umieszczone ręcznie (app) | Położenie, które ustalił człowiek, w tym każde położenie z aplikacji. Badanie go nie zmienia, tylko pyta przy sprzeczności. |
+| pl | wpisane ręcznie (terminal) · Umieszczono ręcznie (app) | Położenie, które ustalił człowiek, w tym każde położenie z aplikacji. Badanie go nie zmienia, tylko pyta przy sprzeczności. |
 
-- **Čísla:** [R4.3](cs/R4-places.md#R4.3), R4.5
+- **Čísla:** [R4.3](cs/R4-places.md#R4.3), R4.5, A6.5.9
 
 <a id="reading-tuning"></a>
 ### Samoladění čtení
@@ -2200,6 +2200,42 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 | pl | Położenie domów w wynikach (Ustawienia) · Położenie i mapa domów (przełącznik wyniku) | Czy wyniki (księga, strony, prezent, HTML, zapisana strona domu) pokażą przy domu wycinek mapy, współrzędne i pewność. Domyślnie z Ustawień; ręcznie ukryte położenie wygrywa zawsze. |
 
 - **Čísla:** [S10.3.4](cs/S10-houses.md#S10.3.4), S10.3.2
+
+<a id="location-source"></a>
+### Zdroj polohy
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Určil výzkum · Rozhodnuto ve výzkumu · Umístěno ručně · Vybráno z mapy · Mapa (OpenStreetMap) · Převzato odjinud · Zdroj polohy neuveden (app) | Kdo vybral polohu místa na mapě. Podle něj aplikace řekne, jak je poloha jistá, a nakreslí plný, nebo obrysový bod. Výzkum dostane jen souřadnice, zdroj ne. |
+| en | Identified by the research · Decided in the research · Placed by hand · Picked from the map · Map (OpenStreetMap) · Taken from elsewhere · Source of the location unknown (app) | Who picked a place's location on the map. By it the app says how sure the location is and draws a full or an outline point. The research gets only the coordinates, not the source. |
+| de | Von der Forschung bestimmt · In der Forschung entschieden · Von Hand gesetzt · Aus der Karte gewählt · Karte (OpenStreetMap) · Von anderswo übernommen · Herkunft der Position unbekannt (app) | Wer die Position eines Ortes auf der Karte gewählt hat. Danach sagt die App, wie sicher die Position ist, und zeichnet einen vollen oder einen umrissenen Punkt. Die Forschung bekommt nur die Koordinaten, die Herkunft nicht. |
+| pl | Ustalone przez badanie · Rozstrzygnięto w badaniu · Umieszczono ręcznie · Wybrano z mapy · Mapa (OpenStreetMap) · Przejęto z innego źródła · Źródło położenia nieznane (app) | Kto wybrał położenie miejsca na mapie. Według niego aplikacja mówi, jak pewne jest położenie, i rysuje punkt pełny albo konturowy. Badanie dostaje tylko współrzędne, źródła nie. |
+
+- **Čísla:** [A6.5.9](cs/A6-views.md#A6.5.9), A6.5.1, A6.5.12, R4.3
+
+<a id="suspicious-location"></a>
+### Podezřelá poloha
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Podezřelá poloha (app) | Poloha, která do stromu nesedí: leží daleko od ostatních míst rodiny, záznam výzkumu jmenuje jinou faru nebo okres, je to ulice nebo část obce, nebo mapa našla víc obcí toho jména. Aplikace na ní nic nemění; člověk ji ponechá, změní, nebo dá prověřit výzkumu. |
+| en | Suspicious location (app) | A location that does not fit the tree: it lies far from the family's other places, a research record names another parish or district, it is a street or part of a town, or the map found several towns of the name. The app changes nothing on it; a person keeps it, changes it or has the research check it. |
+| de | Verdächtige Position (app) | Eine Position, die nicht in den Stammbaum passt: Sie liegt weit von den anderen Orten der Familie, ein Eintrag der Forschung nennt eine andere Pfarrei oder einen anderen Bezirk, sie ist eine Straße oder ein Ortsteil, oder die Karte fand mehrere Orte dieses Namens. Die App ändert nichts daran; der Mensch behält sie, ändert sie oder lässt sie von der Forschung prüfen. |
+| pl | Podejrzane położenie (app) | Położenie, które nie pasuje do drzewa: leży daleko od innych miejsc rodziny, zapis badania wymienia inną parafię lub powiat, jest to ulica lub część miejscowości albo mapa znalazła kilka miejscowości o tej nazwie. Aplikacja nic w nim nie zmienia; człowiek je zostawia, zmienia albo zleca sprawdzenie badaniu. |
+
+- **Čísla:** [R4.4.1](cs/R4-places.md#R4.4.1), A6.5.9, A6.5.10, A6.5.12, R4.4
+
+<a id="not-found-by-the-map"></a>
+### Mapa nenašla
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Mapa nenašla (app) | Místo, které mapa hledala podle názvu a nenašla. Strom si to pamatuje i po novém otevření, do výzkumu to nejde. Zmizí, když místo dostane polohu, přejmenuje se nebo se sloučí. |
+| en | Not found by the map (app) | A place the map searched for by its name and did not find. The tree remembers it also after it is opened again; it does not go to the research. It disappears when the place gets a location, is renamed or merged. |
+| de | Von der Karte nicht gefunden (app) | Ein Ort, den die Karte nach seinem Namen gesucht und nicht gefunden hat. Der Stammbaum merkt es sich auch nach dem erneuten Öffnen; zur Forschung geht es nicht. Es verschwindet, wenn der Ort eine Position bekommt, umbenannt oder zusammengeführt wird. |
+| pl | Mapa nie znalazła (app) | Miejsce, którego mapa szukała po nazwie i nie znalazła. Drzewo pamięta to także po ponownym otwarciu; do badania to nie trafia. Znika, gdy miejsce dostanie położenie, zmieni nazwę albo zostanie scalone. |
+
+- **Čísla:** [A6.5.11](cs/A6-views.md#A6.5.11), A6.5.2, A6.5.10, R4.4
 
 <a id="house-story"></a>
 ### Vyprávění o domě

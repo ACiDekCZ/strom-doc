@@ -16,10 +16,14 @@ Proto má ztotožnění tři stupně a souřadnice dostane jen jisté místo.
 - **Hranice:** nejvýš 3 kandidáti. Důvod a „co by rozhodlo“ mají každý nejvýš 300 znaků. Výzkum hledá od levného
   k dražšímu: nejdřív strom a jeho prameny, potom pravidla zápisu, web až nakonec. K vyhledávání jdou jen názvy míst,
   far a okresů, nikdy jména osob ani data jejich života.
-- **Ovládání:** aplikace: stav místa **Zatím není na mapě**, **Ve frontě výzkumu**, **Hledá se…**, **K potvrzení**,
-  **Neurčeno**, **Ověřit**; původ polohy **Určil výzkum**; v detailu **Proč tady**, **Co by rozhodlo**, **Zdroj** ·
-  terminál: `strom place identify`, `strom place propose`, `strom place unlocated` (příkazy agenta)
+- **Ovládání:** aplikace: stav místa **Zatím nehledáno**, **Ve frontě výzkumu**, **Výzkum hledá…**, **K potvrzení**,
+  **Výzkum neurčil**, **Podezřelá poloha**; zdroj polohy **Určil výzkum**; v detailu **Proč tady**, **Co by
+  rozhodlo**, **Zdroj** · terminál: `strom place identify`, `strom place propose`, `strom place unlocated` (příkazy
+  agenta)
 - **Platí od:** výzkum 1.25.0, aplikace 3.21.0
+- **Od aplikace 3.37.0:** stavy se jmenují **Zatím nehledáno** (dřív **Zatím není na mapě**), **Výzkum hledá…**
+  (**Hledá se…**), **Výzkum neurčil** (**Neurčeno**), **Podezřelá poloha** (**Ověřit**) a **Potvrdil výzkum**
+  (**Ověřeno výzkumem**). Okno **Místa** je řadí podle toho, kdo je na řadě ([A6.5.10](A6-views.md#A6.5.10)).
 
 <!-- zdroj: research:src/commands/placeid.ts:80 identify, :124 unlocated (why/needs ≤300), :144 propose (candidate 1–3) · research:src/brief/places.ts (tři stupně, web až nakonec) · research:assets/lang/cs.json ui.link.places.private · app:src/strings.ts cs places (v3.21.2 :9897) -->
 
@@ -93,7 +97,12 @@ Když záznamy říkají něco jiného, zeptá se v Čeká na vyřízení otázk
   jen se zeptá v Čeká, když najde rozpor.“ · terminál: původ „zadáno ručně“; `strom place verify --ok|--undecided`,
   `strom place propose --conflict` (příkazy agenta)
 - **Platí od:** výzkum 1.25.0, aplikace 3.21.0
+- **Od aplikace 3.37.0:** aplikace u polohy rozlišuje zdroj (**Umístěno ručně**, **Vybráno z mapy**, **Mapa
+  (OpenStreetMap)** a další, [A6.5.9](A6-views.md#A6.5.9)) a pamatuje si, co mapa nenašla
+  ([A6.5.11](A6-views.md#A6.5.11)). Výzkum dostane dál jen souřadnice: zdroj polohy ani **Mapa nenašla** do něj
+  nejdou, a proto pro něj zůstává ruční každá poloha z aplikace, i ta, kterou vybrala mapa sama.
 
+<!-- zdroj 3.37.0: app:da29d24a e2e/places-zero-send.spec.ts (zdroj a placesMissed nejsou změna pro výzkum) · src/research-changes.ts:533 (místa jen souřadnice) · src/data.ts markPlacesMissed (mimo otisk) -->
 <!-- zdroj: research:src/core/placeid.ts personsHand (:714), proposePlace kept → place.kept · research:src/commands/sources.ts place edit ~:976 (agent refused on personsHand) · research:src/core/sync.ts:3401 byPerson · research:assets/lang/cs.json ui.wait.place.by.person · app:src/strings.ts whoHand, pvHand -->
 
 <a id="R4.4"></a>
@@ -102,29 +111,45 @@ Když záznamy říkají něco jiného, zeptá se v Čeká na vyřízení otázk
 Místa ke ztotožnění zařazuje člověk. Zařazení samo nic nezapíše a agent při něm nepracuje. Výzkum frontu zpracuje v sezeních po oblastech, kde
 oblast je archiv většiny pramenů místa.
 
-- **Hranice:** nejvýš 15 míst na sezení, malé oblasti jdou spolu. Napřed jdou místa, u kterých aplikace hlásí **Ověřit**,
+- **Hranice:** nejvýš 15 míst na sezení, malé oblasti jdou spolu. Napřed jdou místa, u kterých aplikace hlásí
+  **Podezřelá poloha** (do aplikace 3.37.0 **Ověřit**),
   potom podle času zařazení. Jedno zařazení má nejvýš 5000 míst. Místo už na mapě se zařazuje jen k prověření.
   Místo, na kterém právě běží sezení, nejde zařadit ani vyřadit. Odhad trvání se ukáže hned, odhad ceny až po 3 změřených
   sezeních. Úkol míst zařazených člověkem je krátká práce, která jde napřed (klíč 5 v
   [R2.2](R2-lines-and-queue.md#R2.2)). Úkol nepatří k žádné linii, proto nikdy není práce mimo linie.
 - **Ovládání:** aplikace: **Dohledat ve výzkumu**, **Prověřit ve výzkumu**, **Zrušit zařazení**, **Spustit teď**,
-  **Dohledat všechna mimo mapu (n)**, **Prověřit všechna přiřazení (n)** · terminál: úkol „Ztotožnit místa údajů
+  **Dohledat všechna mimo mapu (n)**, **Prověřit všechny polohy (n)** · terminál: úkol „Ztotožnit místa údajů
   ve frontě (n)“; `strom place queue [--all] [--check]`, `strom place unqueue [--all]`
 - **Platí od:** výzkum 1.25.0, aplikace 3.21.0; sezení po oblastech od výzkumu 1.25.2
+- **Od aplikace 3.37.0:**
+  - **Prověřit všechna přiřazení (n)** se jmenuje **Prověřit všechny polohy (n)** („Výzkum prověří polohy na mapě,
+    napřed podezřelé. Nejdřív náhled.“). Prověření vynechá polohy od člověka: **Umístěno ručně**, **Vybráno
+    z mapy** a **Rozhodnuto ve výzkumu** (dřív jen ruční);
+  - **Dohledat ve výzkumu** a **Dohledat všechna mimo mapu** berou i místa **Mapa nenašla**
+    ([A6.5.11](A6-views.md#A6.5.11));
+  - **Dohledat ve výzkumu** a **Prověřit ve výzkumu** mají odznak AI (práce agenta přes most), **Zrušit zařazení**
+    ne. Na telefonu tyto kroky nejsou, jen odpovědi v Čeká.
 
 <!-- zdroj: research:src/core/placeid.ts BATCH_MAX=15 (:31), REQUEST_MAX=5000, BATCH_MINUTES, MEASURED_MIN=3, PLACE_FLAGS, queueOrder (:225), raisePlacesTask (priority 5, level enrich), placesFirst · research:src/core/queue.ts rankTasks first (v1.25.2 :142–280) · research:src/commands/placeid.ts:283 queue, :320 unqueue · app:src/place-check.ts PLACE_FAR_KM=60 -->
+<!-- zdroj 3.37.0: app:0f9f5c38, 1f5c4013 (ověřeno na 9acab771) src/research-link.ts (places-queue a places-check bridgeAgent, places-unqueue none, device zakázáno) · src/place-identity.ts bulk check bez hand/pick/decided, bulkLookPreview missed jako none · strings.ts places.research.checkAll, lookAll, menuCheckSub -->
 
 <a id="R4.4.1"></a>
-### R4.4.1 Kdy aplikace hlásí Ověřit
+### R4.4.1 Kdy aplikace hlásí Podezřelou polohu
 
 Aplikace sama, bez výzkumu, označí polohu, která do stromu nesedí. Nic na ní nemění.
 
 - **Hranice:** místo leží dál než 60 km od všech ostatních míst rodiny v rozmezí ±20 let; záznam výzkumu jmenuje jinou
   faru nebo okres; nalezený popis je ulice nebo část obce; hledání našlo víc obcí toho jména. Poloha s odpovědí
   **Ponechat** a poloha potvrzená výzkumem se nehlásí, dokud se nepohnou.
+- **Ovládání:** aplikace: stav **Podezřelá poloha**, na mapě bod s **!**, v detailu osoby **! Podezřelé**;
+  **Ponechat**, **Změnit polohu**, **Prověřit ve výzkumu** ([A6.5.9](A6-views.md#A6.5.9),
+  [A6.5.12](A6-views.md#A6.5.12)).
 - **Platí od:** aplikace 3.21.0; hranice 60 km od aplikace 3.21.1
+- **Od aplikace 3.37.0:** stav se jmenuje **Podezřelá poloha** (dřív **Ověřit**), na mapě „Podezřelá poloha: …“
+  s důvodem. Ulici nebo část obce a víc obcí toho jména aplikace nehlásí ani u polohy **Vybráno z mapy** (dřív jen
+  u ruční polohy).
 
-<!-- zdroj: app:src/place-check.ts:1–31 PLACE_FAR_KM=60, PLACE_YEARS=20 · app CHANGELOG.cs.md 3.21.1 -->
+<!-- zdroj: app:src/place-check.ts:1–31 PLACE_FAR_KM=60, PLACE_YEARS=20 · app CHANGELOG.cs.md 3.21.1 · 3.37.0: app:43f85293, d18e3f8d src/place-check.ts:300–304 (label a multi ne u hand ani pick) · strings.ts places.state.check, onMap.checkMark, dialog.dCheck -->
 
 <a id="R4.5"></a>
 ## R4.5 Otázky k místům v Čeká na vyřízení
@@ -143,7 +168,7 @@ Na otázky k místům odpovídá jen člověk, v aplikaci nebo v terminálu. Age
 - **Hranice:** **Žádný z nich** a **Nevím** výzkum přijme jen u otázky **Kde je**. Odpověď se nezapíše, když se
   otázka mezitím změnila; aplikace pak Čeká obnoví. **Přijmout všechny navržené (n)** vezme u otázky **Kde je**
   kandidáta A, u rozporu polohy polohu ponechá. **Ponechat všechny (n)** ponechá polohu u rozporů. Hromadné
-  vyřízení vynechá ruční polohy. Jeden krok **Zpět** vrátí celé hromadné vyřízení. Pořadí otázek mezi ostatními
+  přijetí vynechá ruční polohy; ty jdou jednotlivě nebo **Ponechat všechny**. Jeden krok **Zpět** vrátí celé hromadné vyřízení. Pořadí otázek mezi ostatními
   věcmi v Čeká popisuje [R6](R6-awaiting-action.md).
 - **Ovládání:** aplikace: okno **Čeká na vyřízení · Místa**, skupina **Místa**, **Odpovědět**, **Po oblastech:** ·
   terminál: **Co čeká → Místa ke ztotožnění**; `strom place answer <L…> --take c1|c2|c3|keep|unknown|none|yes|no|first`
@@ -157,8 +182,17 @@ Na otázky k místům odpovídá jen člověk, v aplikaci nebo v terminálu. Age
     zůstává jen u otázky **Kde je**;
   - **Přijmout všechny navržené (n)** (`--take first`) vezme kandidáta A i u rozporu polohy. Ručně zadanou polohu
     nepřepíše nikdy: takový rozpor vynechá.
+- **Od aplikace 3.37.0:**
+  - u otázky **Kde je** stojí „Výzkum navrhuje kandidáty, rozhoduje člověk.“ a kandidáti mají odznak **◆ Návrh
+    výzkumu**;
+  - u **Rozporu polohy** je současná poloha se značkou zdroje ([A6.5.9](A6-views.md#A6.5.9)). U polohy od člověka
+    navíc „Ruční polohu výzkum nezmění, rozhoduje člověk.“;
+  - **Přijmout všechny navržené (n)** vynechá v aplikaci všechny polohy od člověka: **Umístěno ručně**, **Vybráno
+    z mapy** i **Rozhodnuto ve výzkumu** („Polohy umístěné nebo vybrané člověkem (n) se nemění: ty jdou jen
+    jednotlivě nebo Ponechat všechny.“).
 
 <!-- zdroj: research:src/commands/placeid.ts:345 answer (person only) · research:src/core/placeid.ts PLACE_TAKES, answerOne ~:1195 · research:src/core/waiting.ts:395–420 (v1.25.2) wait.group.places · research:src/cli/menu-waiting.ts:523–560 · app:src/waiting-places.ts placeQuestionChoices :40, bulkAcceptable :140, bulkKeepable, placeAreas · app:src/strings.ts waiting.* · app CHANGELOG.cs.md 3.22.0 · 1.26.0: research:src/core/placeid.ts answerOne (first: locating.by person vynechá; unknown u conflict a form), cs.json ui.wait.place.unknown/none (commit fe59fb40) · app:src/waiting-places.ts PLACES_UNKNOWN_ALL_SINCE, ui/waiting-places-ui.ts:645 take first -->
+<!-- zdroj 3.37.0: app:9bf77959 (ověřeno na 9acab771) src/waiting-places.ts conflictOrigin (geoOrigin, originOfBy), isHandConflict (isPersonOrigin), bulkAcceptable · src/ui/waiting-places-ui.ts (who, candBadge, handNote, odznak zdroje) · strings.ts waiting.who, candBadge, handNote, places.research.pvHand -->
 
 <a id="R4.5.1"></a>
 ### R4.5.1 Vrácení kroku
