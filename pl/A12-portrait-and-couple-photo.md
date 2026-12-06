@@ -135,7 +135,8 @@ z etykietą **Portret**, dlatego kadr można w dowolnej chwili zmienić bez utra
     do 1024 px panel od dołu z imieniem osoby, na telefonie trzymanym poziomo panel po prawej. Zamyka go Escape,
     kliknięcie obok i wybór zdjęcia.
   - **Stany wyboru:** gdy badanie nie działa, brakuje zdjęć tylko w badaniu, a wybór mówi „Zdjęcia z badania (3) są
-    dostępne, gdy badanie działa.”, na komputerze z **Uruchom badanie**. Ze starszym badaniem, bez badania i przy
+    dostępne, gdy badanie działa.”, a pod nim znacznik **Badanie wyłączone · Włącz**
+    (od aplikacji 3.37.0, wcześniej **Uruchom badanie**; [S1.11](S1-connecting-app-and-research.md#S1.11)). Ze starszym badaniem, bez badania i przy
     dotyku oferuje tylko zdjęcia drzewa, bez tego zdania. Plik drzewa, który po otwarciu drzewa jeszcze nie
     przyszedł ([S1.4.1](S1-connecting-app-and-research.md#S1.4.1)), się wczytuje i nie da się go wybrać; plik, który
     nie przyszedł, w wyborze nie jest. Wybrane zdjęcie z badania wczytuje się w wyborze („Wczytywanie zdjęcia

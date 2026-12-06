@@ -824,8 +824,9 @@ S výzkumem, který u úkolů uvádí druh práce, má **Fronta** v Přehledu v�
 čip pro každý druh, který má ve frontě úkol, s počtem („Ověřování 12“). Druh určuje výzkum
 ([R2.2](R2-lines-and-queue.md#R2.2)).
 
-- **Druhy** v tomto pořadí: **Ověřování**, **Matriky**, **Sčítání lidu**, **Materiál**, **Místa**, **Zdroje mimo
-  matriky**, **Dotazy**, **Vyprávění**, **Dějiny**, **Ostatní**.
+- **Druhy** v tomto pořadí: **Ověřování**, **Pokyny**, **Matriky**, **Sčítání lidu**, **Materiál**, **Místa**,
+  **Zdroje mimo matriky**, **Dotazy**, **Vyprávění**, **Dějiny**, **Domy**, **Ostatní**. **Domy** jsou od aplikace
+  3.33.0 s výzkumem 1.38.0, **Pokyny** (úkoly s pokynem člověka, [S4.9](#S4.9)) od aplikace 3.37.0 s výzkumem 1.42.0.
 - **Hranice:**
   - vybraný čip zúží frontu na úkoly toho druhu a ukáže ×; druhé kliknutí výběr zruší („Ukázat všechny druhy
     úkolů“). Vybraný druh zůstane v řadě i s nulou, když jeho poslední úkol zmizí;
@@ -842,7 +843,7 @@ S výzkumem, který u úkolů uvádí druh práce, má **Fronta** v Přehledu v�
   **Ukázat ve frontě**. Terminál: `strom task list --kind verify` ([R2.2](R2-lines-and-queue.md#R2.2)).
 - **Platí od:** aplikace 3.31.0, výzkum 1.36.0
 
-<!-- zdroj: dirigent:spec/065-spolehlivost-a-znovu-overeni K7.4 · app:53ef9cbe src/ui/queue-kind-ui.ts (queueKindChips: jen druhy s úkolem v pevném pořadí, vybraný i s 0; queueKindRow aria-pressed, ×, taskKindClear; volba pro bridge.base) · src/research-link.ts QUEUE_KIND_FEATURE queue.kind, QUEUE_TASK_KINDS · src/research-queue-pages.ts (kind= s linií, větví a q) · src/ui/research-ui.ts queueSearchInKind, queueSearchNoneKind, queueSearchAllKinds · src/ui/verify-person-ui.ts verifyRowsHtml (pendingQueue, bez značky), showOverviewQueueKind('verify') · strings.ts live.taskKinds, taskKindLabel, taskKindClear, queueSearchFound, verify.pendingQueue · research:7116bb60 src/core/taskkind.ts, GET /queue?kind=, queueCounts.kind · CHANGELOG.cs.md 3.31.0 · sčítání: app:6edc7dc7 src/research-link.ts QUEUE_TASK_KINDS (census za records), CENSUS_FEATURE · src/research-queue-pages.ts queuePageQuery (kind=census jen s funkcí census, other + known=census) · strings.ts live.taskKinds.census · research:c7b117cd src/core/taskkind.ts (census, KINDS_065, kindMatches known) -->
+<!-- zdroj: dirigent:spec/065-spolehlivost-a-znovu-overeni K7.4 · app:53ef9cbe src/ui/queue-kind-ui.ts (queueKindChips: jen druhy s úkolem v pevném pořadí, vybraný i s 0; queueKindRow aria-pressed, ×, taskKindClear; volba pro bridge.base) · src/research-link.ts QUEUE_KIND_FEATURE queue.kind, QUEUE_TASK_KINDS · src/research-queue-pages.ts (kind= s linií, větví a q) · src/ui/research-ui.ts queueSearchInKind, queueSearchNoneKind, queueSearchAllKinds · src/ui/verify-person-ui.ts verifyRowsHtml (pendingQueue, bez značky), showOverviewQueueKind('verify') · strings.ts live.taskKinds, taskKindLabel, taskKindClear, queueSearchFound, verify.pendingQueue · research:7116bb60 src/core/taskkind.ts, GET /queue?kind=, queueCounts.kind · CHANGELOG.cs.md 3.31.0 · sčítání: app:6edc7dc7 src/research-link.ts QUEUE_TASK_KINDS (census za records), CENSUS_FEATURE · domy: app:8c0888c5 (v3.33.0) QUEUE_TASK_KINDS house, research:cc83c7f4 (1.38.0) taskkind.ts house · pokyny: app:ad159e8c…ffb56015 QUEUE_TASK_KINDS instruction za verify, strings.ts live.taskKinds.instruction, research:7520279b taskkind.ts instruction · src/research-queue-pages.ts queuePageQuery (kind=census jen s funkcí census, other + known=census) · strings.ts live.taskKinds.census · research:c7b117cd src/core/taskkind.ts (census, KINDS_065, kindMatches known) -->
 
 <a id="S4.3"></a>
 ## S4.3 Linie v aplikaci
@@ -2035,7 +2036,8 @@ Každé místo má stav vlastních dějin: **Dějiny místa:** **nehledané**, *
     samy** jen na počítači („Naplánovat jde jen na počítači s výzkumem.“, [S5.12](S5-phone.md#S5.12));
   - výzkum jako archiv: „Výzkum je archiv: dějiny se v něm nehledají ani neplánují. Skrývat a mazat jde.“;
   - výzkum bez připojeného agenta: „Plánovat jde, až bude agent připojený.“; skrývat a mazat jde;
-  - výzkum neběží: okno ukáže poslední známý stav („Stav z … Výzkum teď neběží.“) a jde jen skrývat; skrytí se
+  - výzkum neběží: okno ukáže poslední známý stav („Stav z …“) se značkou **Výzkum vypnutý · Zapnout**
+    ([S1.11](S1-connecting-app-and-research.md#S1.11)) a jde jen skrývat; skrytí se
     zapíše, až výzkum poběží;
   - starší výzkum, který hromadně mazat neumí: vybrané jde skrýt, smazat po jedné události v jejím ⋯; úkoly
     a **Hledání** se neukážou.
@@ -2043,3 +2045,139 @@ Každé místo má stav vlastních dějin: **Dějiny místa:** **nehledané**, *
 - **Platí od:** aplikace 3.37.0, výzkum 1.42.0
 
 <!-- zdroj: app:90781add, a90ae34d src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, manageArchive, planWaitAgent, pickNoBridge, pickOlder, statusAsOf, manageNoBridge, manageNoBridgeNote · src/history-manage.ts:1333 · dirigent:spec/171 K7, K8, O-B -->
+
+<a id="S4.9"></a>
+## S4.9 Úkol pro agenta
+
+Agentovi výzkumu jde z aplikace zadat úkol vlastními slovy, s materiály, kterých se týká, nebo bez nich: například
+„Zpracovat kresbu rodokmenu Horáků, osoby doplnit do stromu“. Úkol jde ve frontě dopředu, agent na něm jen
+doplňuje a po skončení je vidět, co ve stromu změnil; jeho změny jde vrátit celé. Pravidla výzkumu: [R11.8](R11-material-from-the-user.md#R11.8).
+
+- **Hranice:**
+  - **Úkol pro agenta…** (značka AI, bez terminálu) je jen u výzkumu s připojeným agentem, který úkol s pokynem umí,
+    na počítači s výzkumem a u stromu, který jde upravovat. Nemá ho Archiv Stromu, výzkum, který čeká na agenta,
+    telefon a další zařízení, režim prohlížení a strom jen ke čtení. Šířka okna nerozhoduje;
+  - když výzkum neběží, je položka v Materiálech šedá („Úkol pro agenta jde zadat, když výzkum běží.“) a ve Frontě
+    chybí;
+  - aplikace nic nespouští: úkol vezme agent při nejbližší práci na frontě;
+  - se starším výzkumem se akce neukáže; úkol pro agenta umí výzkum od verze 1.42.
+- **Ovládání:** aplikace: okno **Materiály** → výběr → **Úkol pro agenta…** (v úzkém okně nebo když se nevejde,
+  v ⋯ lišty výběru jako první); detail materiálu → **Úkol pro agenta…**; **Přehled výzkumu** → **Fronta** → nadpis
+  → **Úkol pro agenta…** (když se nevejde, v ⋯ **Další akce fronty**), i u prázdné fronty. Samostatné okno Přehledu
+  otevře dialog v hlavním okně. Terminál: `strom task add "<pokyn>" --instruction` ([R11.8](R11-material-from-the-user.md#R11.8)).
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:ad159e8c…ca76c362, ffb56015 src/ui/agent-task-ui.ts agentTaskGate (agent, onComputer, features task.instruction, researchDeviceAllows agent-task, ne isReadOnly; bridgeUp → on, jinak offRun), agentTaskSelWhy, src/ui/materials-window.ts (lišta výběru, ⋯), detail materiálu, research-overview-ui.ts (nadpis Fronty, headMore, queueEmpty) · strings.ts agentTask.act, offRun, headMore, queueEmpty, helpVersion · CHANGELOG.cs.md 3.37.0 „Úkol pro agenta a vypnutý výzkum na první pohled“ · research:7520279b src/core/live.ts POST /tasks, features task.instruction, task.undo · dirigent:spec/173 K1.1–K1.7 -->
+
+<a id="S4.9.1"></a>
+### S4.9.1 Dialog Úkol pro agenta
+
+Dialog **Úkol pro agenta** má pod nadpisem „Obecný úkol“ nebo „N materiálů přiloženo“, pole **Pokyn pro agenta**,
+přiložené materiály a větu, kam úkol ve frontě přijde.
+
+- **Pokyn:** povinný, nejvýš 2 000 znaků; počítadlo („1 736 / 2 000“) se ukáže od 1 600 znaků. Pod polem stojí:
+  „Agent údaje jen doplní: nic nepřepíše ani nesmaže, rozdílný údaj zapíše jako alternativu nebo hypotézu s citací.
+  Pokyn nemění, co výzkum smí.“
+- **Materiály:** **Přiložené materiály · N** s náhledy; × materiál z úkolu odebere. Najednou jde přiložit nejvýš
+  100 materiálů („Najednou jde přiložit nejvýš 100 materiálů.“). Přiložit jde i materiál, jehož návrh třídění už
+  byl přijat. Nepřiloží se a dialog to řekne:
+  - soubor, který je jen ve stromu („N souborů je jen ve stromu, k úkolu se nepřiloží.“);
+  - soubor rodokmenu („Soubor rodokmenu se nepřiloží.“);
+  - skrytý soubor („N skrytých souborů se nepřiloží.“).
+
+  Z Fronty se úkol zadává bez materiálů: „Materiály jde přiložit v okně Materiály: výběr › Úkol pro agenta…“.
+  Materiál, který výzkum mezitím skryl nebo smazal, výzkum odmítne; v dialogu zešedne.
+- **Kam úkol přijde:**
+  - agent pracuje: „Úkol přijde na řadu hned po úkolu, na kterém agent pracuje.“;
+  - agent nepracuje: „Úkol bude ve frontě první.“;
+  - čekají dřív zadané pokyny: „Úkol přijde na řadu po dříve zadaném pokynu, před ostatními úkoly ve frontě.“
+    (u více pokynů s jejich počtem).
+- Dál dialog říká „Co agent otevře, odchází k poskytovateli modelu.“ a „Čerpá předplatné nebo kredit.“; druhou
+  větu ne, když výzkum třídí bez dotazu ([R11.5.3](R11-material-from-the-user.md#R11.5.3)).
+- **Zadat úkol** (také Ctrl+Enter, ⌘+Enter). Escape s napsaným pokynem se zeptá „Zahodit pokyn?“ („Napsaný pokyn se
+  neuloží.“) s **Psát dál** a **Zahodit**. Když výzkum úkol odmítne, dialog ukáže jeho větu a pokyn zůstane.
+- **Po zadání** oznámení s **Ve frontě ›**:
+  - „Úkol zadán. Přijde na řadu hned po běžícím úkolu.“;
+  - „Úkol zadán. Přijde na řadu po dříve zadaných pokynech.“;
+  - „Úkol zadán. Agent ho vezme při nejbližší práci na frontě.“, kde to jde, s **Pracovat na frontě…**
+    ([S4.2.3](#S4.2.3)).
+
+  Když úkol skončí, oznámení řekne, co přibylo („Úkol pro agenta hotov: 4 osoby, 5 vztahů, 3 údaje.“), s **Zobrazit
+  změny** ([S4.9.3](#S4.9.3)).
+- **Ovládání:** aplikace: dialog **Úkol pro agenta**
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskSplit (treeOnly, treeFile, hidden), agentTaskLeftNotes, agentTaskCountText (AGENT_TASK_COUNT_FROM 1600), agentTaskWhereText (whereAfter, whereBusy, whereIdle), agentTaskRefusalText, agentTaskRefusedIds (task.material), :287 sortAsksCost, :421 toastAfter/toastBusy/toastIdle + queueWork · src/agent-task-bridge.ts AGENT_TASK_MAX_MATERIALS 100 · src/research-link.ts TASK_INSTRUCTION_MAX 2000 · strings.ts agentTask.*, materials.agentSort.privacy, cost · research:7520279b src/core/instruction.ts (2 000 znaků, 100 materiálů, task.material) · dirigent:spec/173 K1.2–K1.4 -->
+
+<a id="S4.9.2"></a>
+### S4.9.2 Úkol ve Frontě a v Materiálech
+
+- **Fronta:** úkol s pokynem má štítek **Pokyn** a v řadě **Druh úkolu** čip **Pokyny** ([S4.2.4](#S4.2.4)). Druhý
+  řádek: počet materiálů a „Zadáno v aplikaci …“ nebo „Zadáno v terminálu …“. **Celý pokyn** rozbalí text pokynu
+  s náhledy materiálů (**Méně** ho sbalí); materiál, který už ve výzkumu není: „Materiál „…“ už ve výzkumu není.“
+  Úkol vpředu má štítek „jako další“ a ⋯ úkolu jako jiné úkoly ([S4.2.2](#S4.2.2)). Štítek **Pokyn** má úkol i v **Teď**.
+- **Hotové úkoly pro agenta (N):** pod frontou úkoly s pokynem, které skončily za posledních 14 dní, se stavem
+  a **Zobrazit změny**. Stavy: čeká, běží, hotovo, čeká na vyřízení, odloženo, zrušeno, nepovedlo se, změny vráceny.
+- **Deník:** sezení úkolu s pokynem má štítek **Pokyn** a **Zobrazit změny**.
+- **Materiály:** materiál přiložený k úkolu má na náhledu a v seznamu (jako první) štítek „Úkol agenta: čeká“
+  (běží, hotovo, vráceno, odloženo, zrušeno); u více úkolů jejich počet. Detail materiálu má řádek **Úkoly pro
+  agenta**: stav a čas, pokyn s **Celý pokyn**, u čekajícího úkolu **Vyřadit z fronty**, u skončeného **Zobrazit
+  změny**, u vráceného „Změny vráceny …“.
+- **Hranice:** úkoly souboru a hotové úkoly ukazuje aplikace za 14 dní; otevřené úkoly vždy.
+- **Ovládání:** aplikace: **Přehled výzkumu** → **Fronta**, **Deník**; okno **Materiály**. Terminál:
+  `strom task list --kind instruction`, `strom task show T…`.
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts (listAgentTasks days 14, showQueueTask), src/agent-task-bridge.ts:53 (GET /material tasks 14 dní), :368 listAgentTasks · src/research-link.ts QUEUE_TASK_KINDS instruction · strings.ts agentTask.kind, mats, madeApp, madeTerm, whole, less, gone, doneHead, st, showChanges, tag, tagSt, tagMore, tasksRow, dropQ, undoneAt, live.taskKinds.instruction · research:7520279b GET /tasks?days=1…90, /status queue[].instruction, GET /material tasks · dirigent:spec/173 K1.5, K1.6 -->
+
+<a id="S4.9.3"></a>
+### S4.9.3 Co úkol změnil
+
+**Zobrazit změny** otevře přehled **Co úkol změnil**: „Úkol pro agenta · skončil … · N změn“ a změny po skupinách.
+
+- **Skupiny** v tomto pořadí, prázdné se neukážou: **Přidané osoby**, **Přidané vztahy**, **Doplněné údaje
+  a události**, **Alternativy**, **Prameny**, **Hypotézy**, **Místa**, **Založené úkoly**. Osoba má štítek
+  **žijící**, údaj zapsaný jako stopa štítek **stopa**. Alternativa ukáže oba údaje: „stávající: … · z materiálu: …“.
+  Po 10 řádcích skupiny **Další (n) ▸**.
+- Pod přehledem: „Změny jsou ve výzkumu, strom je převezme při příští aktualizaci.“ Úkol bez změn: „Úkol skončil bez
+  změn ve stromu.“
+- Po vrácení: „Změny vráceny …. Přehled zůstává ke čtení.“
+- **Ovládání:** aplikace: **Zobrazit změny** ve **Frontě**, v **Hotových úkolech pro agenta**, v **Deníku**,
+  v detailu materiálu a v oznámení o konci úkolu. Terminál: `strom task show T…`.
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts (přehled změn, more po 10), src/agent-task-bridge.ts GET /tasks/<T…>/changes · strings.ts agentTask.chTitle, chSub, groups, living, lead, alt, pending, none, undoneTop, more · research:7520279b, 4614407f src/core/taskchanges.ts (groups persons, families, facts, sources, hypotheses, conflicts, places, tasks; prázdné vynechány) · dirigent:spec/173 K1.6 -->
+
+<a id="S4.9.4"></a>
+### S4.9.4 Vrátit změny úkolu
+
+**Vrátit změny úkolu…** v přehledu změn vrátí všechno, co úkol udělal, najednou. Nejdřív ukáže náhled.
+
+- **Náhled:** „Vrátit změny úkolu?“, „Vrátí se všechny změny, které úkol udělal:“ s počty a „Před vrácením výzkum
+  uloží zálohu.“; **Vrátit změny**. Po vrácení oznámení „Změny úkolu vráceny.“
+- **Navázané změny:** když na změny úkolu od té doby něco navázalo (jiné sezení, člověk, odeslání ze stromu změnilo
+  tytéž záznamy nebo jmenuje, co úkol přidal), náhled místo počtů ukáže „Na změny úkolu navázaly další“, nejvýš
+  5 takových změn (co a kdo: „v aplikaci“, „v terminálu“, „agent“, „odesláním ze stromu“) a „a další N“, pod nimi
+  „Proto se změny teď vrátit nedají. Půjde to, až se navázané změny vrátí nebo upraví ve výzkumu.“ **Vrátit změny**
+  je pak vypnuté; napůl se nevrací nic.
+- **Hranice:**
+  - jen skončený úkol, který ještě vrácený nebyl, a jen na počítači s výzkumem (na zařízení: „Vrátit jde na počítači
+    s výzkumem.“); když výzkum neběží, je tlačítko šedé („Vrátit změny úkolu jde, když výzkum běží.“);
+  - vrácení vrácení aplikace nenabízí; jde v terminálu `strom history back <head>` ([R11.8.2](R11-material-from-the-user.md#R11.8.2));
+  - úkol, který ještě nezačal, nic nezapsal: stačí ho vyřadit z fronty.
+- **Ovládání:** aplikace: **Co úkol změnil** → **Vrátit změny úkolu…**. Terminál: `strom task undo T…`, `--yes`.
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskUndoGate (task.undo), náhled GET /tasks/<T…>/undo, blocked[] po 5 (uDepMore), by.via app/terminal, byAgent, bySend · strings.ts agentTask.undo, undoOff, undoPhone, uTitle, uLead, uBackup, uGo, uDepTitle, byApp, byTerminal, byAgent, bySend, uDepMore, uDepNote, uRunErr, toastUndone · research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (task.undo.blocked, running, done, state, inbox, unsaved; blocked[].what, by.via) · dirigent:spec/173 K1.7, V5 -->
+
+<a id="S4.9.5"></a>
+### S4.9.5 Úkol pro agenta na zařízení
+
+Na telefonu a dalším spárovaném zařízení se úkoly pro agenta jen čtou: štítky u materiálů, řádky ve **Frontě**,
+**Hotové úkoly pro agenta** a přehled **Co úkol změnil**. Zadat úkol ani vrátit jeho změny tam nejde; most to
+zařízení odmítne.
+
+- **Ovládání:** zařízení: **Fronta**, **Materiály**, **Zobrazit změny**
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskReadOn (i na zařízení, ne viewMode), agentTaskGate (researchDeviceAllows agent-task), undoPhone · research:7520279b, 5ab372d2 (GET /tasks… zařízení, POST /tasks a /undo jen počítač, device.computer-only) · dirigent:spec/173 K1.7, spec 157 -->

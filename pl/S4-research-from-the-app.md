@@ -890,8 +890,10 @@ Przy badaniu, które przy zadaniach podaje rodzaj pracy, **Kolejka** w Przegląd
 **Rodzaj zadania**: chip dla każdego rodzaju, który ma zadanie w kolejce, z liczbą („Weryfikacja 12”). Rodzaj ustala
 badanie ([R2.2](R2-lines-and-queue.md#R2.2)).
 
-- **Rodzaje** w tej kolejności: **Weryfikacja**, **Metryki**, **Spis ludności**, **Materiał**, **Miejsca**, **Źródła
-  poza metrykami**, **Zapytania**, **Opowieści**, **Historia**, **Inne**.
+- **Rodzaje** w tej kolejności: **Weryfikacja**, **Polecenia**, **Metryki**, **Spis ludności**, **Materiał**,
+  **Miejsca**, **Źródła poza metrykami**, **Zapytania**, **Opowieści**, **Historia**, **Domy**, **Inne**. **Domy** są
+  od aplikacji 3.33.0 z badaniem 1.38.0, **Polecenia** (zadania z poleceniem człowieka, [S4.9](#S4.9)) od aplikacji
+  3.37.0 z badaniem 1.42.0.
 - **Granice:**
   - wybrany chip zawęża kolejkę do zadań tego rodzaju i pokazuje ×; drugie kliknięcie wybór anuluje („Pokaż wszystkie
     rodzaje zadań”). Wybrany rodzaj zostaje w rzędzie także z zerem, gdy zniknie jego ostatnie zadanie;
@@ -909,7 +911,7 @@ badanie ([R2.2](R2-lines-and-queue.md#R2.2)).
   **Weryfikacja** → **Pokaż w kolejce**. Terminal: `strom task list --kind verify` ([R2.2](R2-lines-and-queue.md#R2.2)).
 - **Obowiązuje od:** aplikacja 3.31.0, badanie 1.36.0
 
-<!-- zdroj: dirigent:spec/065-spolehlivost-a-znovu-overeni K7.4 · app:53ef9cbe src/ui/queue-kind-ui.ts (queueKindChips: jen druhy s úkolem v pevném pořadí, vybraný i s 0; queueKindRow aria-pressed, ×, taskKindClear; volba pro bridge.base) · src/research-link.ts QUEUE_KIND_FEATURE queue.kind, QUEUE_TASK_KINDS · src/research-queue-pages.ts (kind= s linií, větví a q) · src/ui/research-ui.ts queueSearchInKind, queueSearchNoneKind, queueSearchAllKinds · src/ui/verify-person-ui.ts verifyRowsHtml (pendingQueue, bez značky), showOverviewQueueKind('verify') · strings.ts live.taskKinds, taskKindLabel, taskKindClear, queueSearchFound, verify.pendingQueue · research:7116bb60 src/core/taskkind.ts, GET /queue?kind=, queueCounts.kind · CHANGELOG.cs.md 3.31.0 · sčítání: app:6edc7dc7 src/research-link.ts QUEUE_TASK_KINDS (census za records), CENSUS_FEATURE · src/research-queue-pages.ts queuePageQuery (kind=census jen s funkcí census, other + known=census) · strings.ts live.taskKinds.census · research:c7b117cd src/core/taskkind.ts (census, KINDS_065, kindMatches known) -->
+<!-- zdroj: dirigent:spec/065-spolehlivost-a-znovu-overeni K7.4 · app:53ef9cbe src/ui/queue-kind-ui.ts (queueKindChips: jen druhy s úkolem v pevném pořadí, vybraný i s 0; queueKindRow aria-pressed, ×, taskKindClear; volba pro bridge.base) · src/research-link.ts QUEUE_KIND_FEATURE queue.kind, QUEUE_TASK_KINDS · src/research-queue-pages.ts (kind= s linií, větví a q) · src/ui/research-ui.ts queueSearchInKind, queueSearchNoneKind, queueSearchAllKinds · src/ui/verify-person-ui.ts verifyRowsHtml (pendingQueue, bez značky), showOverviewQueueKind('verify') · strings.ts live.taskKinds, taskKindLabel, taskKindClear, queueSearchFound, verify.pendingQueue · research:7116bb60 src/core/taskkind.ts, GET /queue?kind=, queueCounts.kind · CHANGELOG.cs.md 3.31.0 · sčítání: app:6edc7dc7 src/research-link.ts QUEUE_TASK_KINDS (census za records), CENSUS_FEATURE · domy: app:8c0888c5 (v3.33.0) QUEUE_TASK_KINDS house, research:cc83c7f4 (1.38.0) taskkind.ts house · pokyny: app:ad159e8c…ffb56015 QUEUE_TASK_KINDS instruction za verify, strings.ts live.taskKinds.instruction, research:7520279b taskkind.ts instruction · src/research-queue-pages.ts queuePageQuery (kind=census jen s funkcí census, other + known=census) · strings.ts live.taskKinds.census · research:c7b117cd src/core/taskkind.ts (census, KINDS_065, kindMatches known) -->
 
 <a id="S4.3"></a>
 ## S4.3 Linie w aplikacji
@@ -2211,11 +2213,157 @@ do regionu**.
   - badanie jako archiwum: „Badanie jest archiwum: historii się w nim nie szuka ani nie planuje. Ukrywać i usuwać
     można.”;
   - badanie bez podłączonego agenta: „Planować będzie można, gdy agent zostanie podłączony.”; ukrywać i usuwać można;
-  - badanie nie działa: okno pokazuje ostatni znany stan („Stan na … Badanie teraz nie działa.”) i można tylko
-    ukrywać; ukrycie zapisze się, gdy badanie zacznie działać;
+  - badanie nie działa: okno pokazuje ostatni znany stan („Stan na …”) ze znacznikiem **Badanie wyłączone · Włącz**
+    ([S1.11](S1-connecting-app-and-research.md#S1.11)) i można tylko ukrywać; ukrycie zapisze się, gdy badanie zacznie działać;
   - starsze badanie, które nie usuwa zbiorczo: wybrane można ukryć, usuwać pojedynczo w ⋯ wydarzenia; zadania
     i **Wyszukiwanie** się nie pokazują.
 - **Obsługa:** aplikacja: okno **Historia miejsc**
 - **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
 
 <!-- zdroj: app:90781add, a90ae34d src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, manageArchive, planWaitAgent, pickNoBridge, pickOlder, statusAsOf, manageNoBridge, manageNoBridgeNote · src/history-manage.ts:1333 · dirigent:spec/171 K7, K8, O-B -->
+
+<a id="S4.9"></a>
+## S4.9 Zadanie dla agenta
+
+Agentowi badania można z aplikacji zlecić zadanie własnymi słowami, z materiałami, których dotyczy, albo bez nich: na
+przykład „Opracować rysunek drzewa genealogicznego Horáków, osoby uzupełnić w drzewie”. Zadanie idzie w kolejce na
+przód, agent przy nim tylko uzupełnia, a po zakończeniu widać, co w drzewie zmienił; jego zmiany można cofnąć
+w całości. Zasady badania: [R11.8](R11-material-from-the-user.md#R11.8).
+
+- **Granice:**
+  - **Zadanie dla agenta…** (oznaczenie AI, bez terminala) jest tylko przy badaniu z podłączonym agentem, które umie
+    zadanie z poleceniem, na komputerze z badaniem i przy drzewie, które można edytować. Nie ma go Archiwum Strom,
+    badanie, które czeka na agenta, telefon i inne urządzenia, tryb przeglądania ani drzewo tylko do odczytu.
+    Szerokość okna nie decyduje;
+  - gdy badanie nie działa, pozycja w Materiałach jest wyszarzona („Zadanie dla agenta można zlecić, gdy badanie
+    działa.”), a w Kolejce jej nie ma;
+  - aplikacja niczego nie uruchamia: zadanie weźmie agent przy najbliższej pracy nad kolejką;
+  - ze starszym badaniem działanie się nie pokazuje; zadania dla agenta badanie przyjmuje od wersji 1.42.
+- **Obsługa:** aplikacja: okno **Materiały** → zaznaczenie → **Zadanie dla agenta…** (w wąskim oknie albo gdy się
+  nie mieści, w ⋯ paska zaznaczenia jako pierwsze); szczegóły materiału → **Zadanie dla agenta…**; **Przegląd
+  badania** → **Kolejka** → nagłówek → **Zadanie dla agenta…** (gdy się nie mieści, w ⋯ **Więcej działań kolejki**),
+  także przy pustej kolejce. Osobne okno Przeglądu otwiera okno zadania w oknie głównym. Terminal:
+  `strom task add "<polecenie>" --instruction` ([R11.8](R11-material-from-the-user.md#R11.8)).
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:ad159e8c…ca76c362, ffb56015 src/ui/agent-task-ui.ts agentTaskGate (agent, onComputer, features task.instruction, researchDeviceAllows agent-task, ne isReadOnly; bridgeUp → on, jinak offRun), agentTaskSelWhy, src/ui/materials-window.ts (lišta výběru, ⋯), detail materiálu, research-overview-ui.ts (nadpis Fronty, headMore, queueEmpty) · strings.ts agentTask.act, offRun, headMore, queueEmpty, helpVersion · CHANGELOG.cs.md 3.37.0 „Úkol pro agenta a vypnutý výzkum na první pohled“ · research:7520279b src/core/live.ts POST /tasks, features task.instruction, task.undo · dirigent:spec/173 K1.1–K1.7 -->
+
+<a id="S4.9.1"></a>
+### S4.9.1 Okno Zadanie dla agenta
+
+Okno **Zadanie dla agenta** ma pod nagłówkiem „Zadanie ogólne” albo „N materiałów dołączonych”, pole **Polecenie dla
+agenta**, dołączone materiały i zdanie, gdzie zadanie trafi w kolejce.
+
+- **Polecenie:** obowiązkowe, najwyżej 2 000 znaków; licznik („1 736 / 2 000”) pokazuje się od 1 600 znaków. Pod polem
+  stoi: „Agent tylko uzupełnia: niczego nie nadpisuje ani nie usuwa, odmienną informację zapisuje jako alternatywę lub
+  hipotezę z cytatem. Polecenie nie zmienia uprawnień badania.”
+- **Materiały:** **Dołączone materiały · N** z podglądami; × usuwa materiał z zadania. Naraz można dołączyć najwyżej
+  100 materiałów („Naraz można dołączyć najwyżej 100 materiałów.”). Dołączyć można także materiał, którego propozycja
+  porządkowania została już przyjęta. Nie zostaje dołączony, a okno to mówi:
+  - plik, który jest tylko w drzewie („N plików jest tylko w drzewie i nie zostanie dołączonych.”);
+  - plik drzewa genealogicznego („Plik drzewa nie zostanie dołączony.”);
+  - ukryty plik („N ukrytych plików nie zostanie dołączonych.”).
+
+  Z Kolejki zadanie zleca się bez materiałów: „Materiały dołącza się w oknie Materiały: zaznaczenie › Zadanie dla
+  agenta…”. Materiał, który badanie w międzyczasie ukryło lub usunęło, badanie odrzuca; w oknie zostaje wyszarzony.
+- **Gdzie zadanie trafi:**
+  - agent pracuje: „Zadanie przyjdzie zaraz po tym, nad którym agent pracuje.”;
+  - agent nie pracuje: „Zadanie będzie pierwsze w kolejce.”;
+  - czekają wcześniej wydane polecenia: „Zadanie przyjdzie po wcześniej wydanym poleceniu, przed pozostałymi zadaniami
+    w kolejce.” (przy kilku poleceniach z ich liczbą).
+- Dalej okno mówi „To, co agent otworzy, trafia do dostawcy modelu.” i „Zużywa subskrypcję lub kredyt.”; drugiego
+  zdania nie, gdy badanie porządkuje bez pytania ([R11.5.3](R11-material-from-the-user.md#R11.5.3)).
+- **Zlecenie zadania** (także Ctrl+Enter, ⌘+Enter). Escape z napisanym poleceniem pyta „Odrzucić polecenie?”
+  („Napisane polecenie nie zostanie zachowane.”) z **Pisanie dalej** i **Odrzucenie**. Gdy badanie zadanie odrzuci,
+  okno pokazuje jego zdanie, a polecenie zostaje.
+- **Po zleceniu** powiadomienie z **W kolejce ›**:
+  - „Zadanie zlecone. Przyjdzie zaraz po bieżącym zadaniu.”;
+  - „Zadanie zlecone. Przyjdzie po wcześniej wydanych poleceniach.”;
+  - „Zadanie zlecone. Agent weźmie je przy najbliższej pracy nad kolejką.”, gdzie to możliwe, z **Praca nad
+    kolejką…** ([S4.2.3](#S4.2.3)).
+
+  Gdy zadanie się zakończy, powiadomienie mówi, co przybyło („Zadanie dla agenta gotowe: 4 osoby, 5 relacji,
+  3 dane.”), z **Zmiany zadania** ([S4.9.3](#S4.9.3)).
+- **Obsługa:** aplikacja: okno **Zadanie dla agenta**
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskSplit (treeOnly, treeFile, hidden), agentTaskLeftNotes, agentTaskCountText (AGENT_TASK_COUNT_FROM 1600), agentTaskWhereText (whereAfter, whereBusy, whereIdle), agentTaskRefusalText, agentTaskRefusedIds (task.material), :287 sortAsksCost, :421 toastAfter/toastBusy/toastIdle + queueWork · src/agent-task-bridge.ts AGENT_TASK_MAX_MATERIALS 100 · src/research-link.ts TASK_INSTRUCTION_MAX 2000 · strings.ts agentTask.*, materials.agentSort.privacy, cost · research:7520279b src/core/instruction.ts (2 000 znaků, 100 materiálů, task.material) · dirigent:spec/173 K1.2–K1.4 -->
+
+<a id="S4.9.2"></a>
+### S4.9.2 Zadanie w Kolejce i w Materiałach
+
+- **Kolejka:** zadanie z poleceniem ma etykietę **Polecenie**, a w rzędzie **Rodzaj zadania** chip **Polecenia**
+  ([S4.2.4](#S4.2.4)). Drugi wiersz: liczba materiałów i „Zlecone w aplikacji …” albo „Zlecone w terminalu …”.
+  **Całe polecenie** rozwija tekst polecenia z podglądami materiałów (**Mniej** go zwija); materiał, którego nie ma
+  już w badaniu: „Materiału „…” nie ma już w badaniu.” Zadanie z przodu ma etykietę „jako następne” i ⋯ zadania jak
+  inne zadania ([S4.2.2](#S4.2.2)). Etykietę **Polecenie** ma zadanie także w **Teraz**.
+- **Zakończone zadania dla agenta (N):** pod kolejką zadania z poleceniem, które zakończyły się w ostatnich 14 dniach,
+  ze stanem i **Zmiany zadania**. Stany: czeka, trwa, gotowe, czeka na decyzję, odłożone, anulowane, nie powiodło się,
+  zmiany cofnięte.
+- **Dziennik:** sesja zadania z poleceniem ma etykietę **Polecenie** i **Zmiany zadania**.
+- **Materiały:** materiał dołączony do zadania ma na podglądzie i na liście (jako pierwszą) etykietę „Zadanie agenta:
+  czeka” (trwa, gotowe, cofnięte, odłożone, anulowane); przy kilku zadaniach ich liczbę. Szczegóły materiału mają
+  wiersz **Zadania dla agenta**: stan i czas, polecenie z **Całe polecenie**, przy czekającym zadaniu **Usunięcie
+  z kolejki**, przy zakończonym **Zmiany zadania**, przy cofniętym „Zmiany cofnięte …”.
+- **Granice:** zadania pliku i zakończone zadania aplikacja pokazuje z 14 dni; otwarte zadania zawsze.
+- **Obsługa:** aplikacja: **Przegląd badania** → **Kolejka**, **Dziennik**; okno **Materiały**. Terminal:
+  `strom task list --kind instruction`, `strom task show T…`.
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts (listAgentTasks days 14, showQueueTask), src/agent-task-bridge.ts:53 (GET /material tasks 14 dní), :368 listAgentTasks · src/research-link.ts QUEUE_TASK_KINDS instruction · strings.ts agentTask.kind, mats, madeApp, madeTerm, whole, less, gone, doneHead, st, showChanges, tag, tagSt, tagMore, tasksRow, dropQ, undoneAt, live.taskKinds.instruction · research:7520279b GET /tasks?days=1…90, /status queue[].instruction, GET /material tasks · dirigent:spec/173 K1.5, K1.6 -->
+
+<a id="S4.9.3"></a>
+### S4.9.3 Co zmieniło zadanie
+
+**Zmiany zadania** otwiera przegląd **Co zmieniło zadanie**: „Zadanie dla agenta · zakończone … · N zmian” i zmiany
+w grupach.
+
+- **Grupy** w tej kolejności, puste się nie pokazują: **Dodane osoby**, **Dodane relacje**, **Uzupełnione dane
+  i wydarzenia**, **Alternatywy**, **Źródła**, **Hipotezy**, **Miejsca**, **Utworzone zadania**. Osoba ma etykietę
+  **żyjąca**, dana zapisana jako wskazówka etykietę **trop**. Alternatywa pokazuje obie dane: „obecnie: … · z materiału:
+  …”. Po 10 wierszach grupy **Więcej (n) ▸**.
+- Pod przeglądem: „Zmiany są w badaniu; drzewo przejmie je przy następnej aktualizacji.” Zadanie bez zmian: „Zadanie
+  zakończyło się bez zmian w drzewie.”
+- Po cofnięciu: „Zmiany cofnięte …. Przegląd pozostaje do odczytu.”
+- **Obsługa:** aplikacja: **Zmiany zadania** w **Kolejce**, w **Zakończonych zadaniach dla agenta**, w **Dzienniku**,
+  w szczegółach materiału i w powiadomieniu o końcu zadania. Terminal: `strom task show T…`.
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts (přehled změn, more po 10), src/agent-task-bridge.ts GET /tasks/<T…>/changes · strings.ts agentTask.chTitle, chSub, groups, living, lead, alt, pending, none, undoneTop, more · research:7520279b, 4614407f src/core/taskchanges.ts (groups persons, families, facts, sources, hypotheses, conflicts, places, tasks; prázdné vynechány) · dirigent:spec/173 K1.6 -->
+
+<a id="S4.9.4"></a>
+### S4.9.4 Cofnięcie zmian zadania
+
+**Cofnięcie zmian zadania…** w przeglądzie zmian cofa naraz wszystko, co zadanie zrobiło. Najpierw pokazuje podgląd.
+
+- **Podgląd:** „Cofnąć zmiany zadania?”, „Cofnięte zostaną wszystkie zmiany zadania:” z liczbami i „Przed cofnięciem
+  badanie zapisze kopię zapasową.”; **Cofnięcie zmian**. Po cofnięciu powiadomienie „Zmiany zadania cofnięte.”
+- **Zmiany oparte na zadaniu:** gdy na zmianach zadania od tego czasu coś się oparło (inna sesja, człowiek, wysyłka
+  z drzewa zmieniły te same rekordy albo wymieniają to, co zadanie dodało), podgląd zamiast liczb pokazuje „Na zmianach
+  zadania oparły się kolejne”, najwyżej 5 takich zmian (co i kto: „w aplikacji”, „w terminalu”, „agent”, „wysłane
+  z drzewa”) i „i N kolejnych”, a pod nimi „Dlatego zmian nie da się teraz cofnąć. Będzie to możliwe po cofnięciu lub
+  poprawieniu kolejnych zmian w badaniu.” **Cofnięcie zmian** jest wtedy wyłączone; połowicznie nie wraca nic.
+- **Granice:**
+  - tylko zakończone zadanie, które jeszcze nie zostało cofnięte, i tylko na komputerze z badaniem (na urządzeniu:
+    „Cofnięcie jest możliwe na komputerze z badaniem.”); gdy badanie nie działa, przycisk jest wyszarzony („Zmiany
+    zadania można cofnąć, gdy badanie działa.”);
+  - cofnięcia cofnięcia aplikacja nie oferuje; jest możliwe w terminalu `strom history back <head>`
+    ([R11.8.2](R11-material-from-the-user.md#R11.8.2));
+  - zadanie, które jeszcze się nie zaczęło, niczego nie zapisało: wystarczy usunąć je z kolejki.
+- **Obsługa:** aplikacja: **Co zmieniło zadanie** → **Cofnięcie zmian zadania…**. Terminal: `strom task undo T…`,
+  `--yes`.
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskUndoGate (task.undo), náhled GET /tasks/<T…>/undo, blocked[] po 5 (uDepMore), by.via app/terminal, byAgent, bySend · strings.ts agentTask.undo, undoOff, undoPhone, uTitle, uLead, uBackup, uGo, uDepTitle, byApp, byTerminal, byAgent, bySend, uDepMore, uDepNote, uRunErr, toastUndone · research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (task.undo.blocked, running, done, state, inbox, unsaved; blocked[].what, by.via) · dirigent:spec/173 K1.7, V5 -->
+
+<a id="S4.9.5"></a>
+### S4.9.5 Zadanie dla agenta na urządzeniu
+
+Na telefonie i innym sparowanym urządzeniu zadania dla agenta można tylko czytać: etykiety przy materiałach, wiersze
+w **Kolejce**, **Zakończone zadania dla agenta** i przegląd **Co zmieniło zadanie**. Zlecić zadania ani cofnąć jego
+zmian tam nie można; most urządzeniu odmawia.
+
+- **Obsługa:** urządzenie: **Kolejka**, **Materiały**, **Zmiany zadania**
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskReadOn (i na zařízení, ne viewMode), agentTaskGate (researchDeviceAllows agent-task), undoPhone · research:7520279b, 5ab372d2 (GET /tasks… zařízení, POST /tasks a /undo jen počítač, device.computer-only) · dirigent:spec/173 K1.7, spec 157 -->

@@ -364,6 +364,11 @@ ukrywa działanie („Tylko na komputerze z badaniem.”).
   wiele naraz, oraz kolejność, odłożenie i anulowanie zadań historii w kolejce
   ([S4.8](S4-research-from-the-app.md#S4.8)). Tylko na komputerze: **Zaplanuj**, **Wyszukiwanie** i **Historia miejsc
   sama** („Planować można tylko na komputerze z badaniem.”, [S4.8.7](S4-research-from-the-app.md#S4.8.7)).
+  Zadania dla agenta tylko do odczytu: etykiety przy materiałach, **Kolejka**, **Zakończone zadania dla agenta** i **Co
+  zmieniło zadanie**; zlecić zadania ani cofnąć jego zmian z urządzenia nie można
+  ([S4.9.5](S4-research-from-the-app.md#S4.9.5)). Znacznik **Badanie wyłączone** mówi na urządzeniu, że badanie na
+  komputerze nie działa albo komputer nie odpowiada, i niczego nie oferuje
+  ([S1.11.2](S1-connecting-app-and-research.md#S1.11.2)).
 
 <!-- zdroj 1.42.0: app:9ae66a9a, 90781add src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, searchSetDevice · dirigent:spec/171 K7, O-B -->
 <!-- zdroj: research:fd3172b6 src/core/device-allow.ts (houses request/confirm/material/story, POST houses = houses.auto odmítnuto; queue; runs/stop {finish}) · src/core/live.ts device.houses, queue.state, run.finish · app:a85c48b3 src/research-link.ts DEVICE_ALLOWS (houses-read … house-story s device.houses, run-finish, queue-state; houses-auto, offline-tree, waiting-file, waiting-import, waiting-fix, book-aside, branch-mode, history-place, media-send, read-document false) · src/house-bridge.ts · CHANGELOG.cs.md 3.35.0 „Zařízení“ · dirigent:spec/157 K1.1–K1.4, K2.2, K2.3, K3.3 -->

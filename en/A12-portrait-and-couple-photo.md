@@ -139,8 +139,9 @@ tagged **Portrait**, and so the crop can be changed at any time without losing s
     touch and in a window up to 1024 px a sheet from below with the person's name, on a phone held sideways a panel
     on the right. Escape, a click beside it and choosing a photo close it.
   - **States of the picker:** while the research does not run, photos only in the research are missing and the
-    picker says "Photos from the research (3) are available while the research runs.", on a computer with **Start
-    the research**. With an older research, without a research and on touch it offers only the tree's photos, without
+    picker says "Photos from the research (3) are available while the research runs." and below it the mark
+    **Research off · Switch on** (since app 3.37.0, before **Start the research**;
+    [S1.11](S1-connecting-app-and-research.md#S1.11)). With an older research, without a research and on touch it offers only the tree's photos, without
     the sentence. A tree's file that has not come yet after the tree opened
     ([S1.4.1](S1-connecting-app-and-research.md#S1.4.1)) is loading and cannot be chosen; a file that did not come is
     not in the picker. A chosen photo from the research loads in the picker ("Loading the photo from the

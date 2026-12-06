@@ -125,7 +125,8 @@ Portrét si pamatuje, ze které fotky a jak byl vyříznutý. Celá fotka zůsta
   - **Vzhled výběru:** na počítači s myší v okně širším než 1024 px okénko u tlačítka; na dotyku a v okně do 1024 px
     list zespodu se jménem osoby, na telefonu na šířku panel vpravo. Zavře ho Escape, klik vedle a volba fotky.
   - **Stavy výběru:** když výzkum neběží, fotky jen ve výzkumu chybí a výběr řekne „Fotky z výzkumu (3) jsou
-    dostupné, když výzkum běží.“, na počítači s **Spustit výzkum**. Se starším výzkumem, bez výzkumu a na dotyku
+    dostupné, když výzkum běží.“ a pod ní značka **Výzkum vypnutý · Zapnout**
+    (od aplikace 3.37.0, dřív **Spustit výzkum**; [S1.11](S1-connecting-app-and-research.md#S1.11)). Se starším výzkumem, bez výzkumu a na dotyku
     nabízí jen fotky stromu, bez věty. Soubor stromu, který po otevření stromu ještě nepřišel
     ([S1.4.1](S1-connecting-app-and-research.md#S1.4.1)), se načítá a nejde zvolit; soubor, který nepřišel, ve
     výběru není. Zvolená fotka z výzkumu se načítá ve výběru („Načítá se fotka z výzkumu…“); když se nenačte, výběr

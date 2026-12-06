@@ -233,8 +233,9 @@ The app asks it for them at every check and waits at most 4 s.
   - An archive and the sample research have no directions, queue, requests, direction verification, branch ends or
     task waiting.
   - Without research rows the choice says why: "The research's own checks come with a newer Strom Research." (the
-    research cannot do it), "The research's own checks are missing: the research is not running now.", for a tree
-    without research "More built-in checks come with a linked Strom Research."
+    research cannot do it), when the research is not running the mark **Research off · Switch on** with "The research’s
+    own checks complete once the research runs." (since app 3.37.0; after switching on only the research's checks
+    complete, [S1.11](S1-connecting-app-and-research.md#S1.11)), for a tree without research "More built-in checks come with a linked Strom Research."
   - When the research is not running, a research step has its button disabled ("The research is not running now.").
     After an import the check is not sent to the research.
 - **Controls:** terminal `strom health` ([A5.9](#A5.9)); connecting with the research
@@ -648,7 +649,8 @@ wait for the answer. The research assesses only people who have its number (P…
   - Pairs **Two people** go aside into the row **Told apart by the research: n** and are not counted.
   - A verdict that arrives into an open group only adds a label. It is re-sorted at the next opening.
   - Under the group is **The research is assessing…** or **Assessed by the research**. When the research that assessed
-    at the last connection is not running: "Not assessed by the research – the research is not running." A research
+    at the last connection is not running: the mark **Research off · Switch on** with "The research adds its assessment
+    of the pairs once it runs." (since app 3.37.0, [S1.11](S1-connecting-app-and-research.md#S1.11)). A research
     that cannot assess is not mentioned.
 - **Controls:** at a verdict **Merge…** (merging people) or **Load the new version** · terminal:
   `strom person compare P… P…`, for many pairs `--pairs-from`. Connection with the research:

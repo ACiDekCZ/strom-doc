@@ -220,7 +220,8 @@ při každé kontrole a čeká nejvýš 4 s.
     strom (řádek má „celý strom“).
   - Archiv a ukázkový výzkum nemají linie, frontu, žádosti, ověření linií, konce větví ani čekání úkolů.
   - Bez řádků výzkumu řekne volba proč: „Vlastní kontroly výzkumu přinese novější Strom Výzkum.“ (výzkum to neumí),
-    „Vlastní kontroly výzkumu chybí: výzkum teď neběží.“, u stromu bez výzkumu „Další zabudované kontroly přidá
+    když výzkum neběží, značka **Výzkum vypnutý · Zapnout** s „Vlastní kontroly výzkumu doběhnou, až výzkum poběží.“
+    (od aplikace 3.37.0; po zapnutí doběhnou jen kontroly výzkumu, [S1.11](S1-connecting-app-and-research.md#S1.11)), u stromu bez výzkumu „Další zabudované kontroly přidá
     propojený Strom Výzkum.“
   - Když výzkum neběží, má krok výzkumu tlačítko vypnuté („Výzkum teď neběží.“). Po importu se výzkumu kontrola
     neposílá.
@@ -609,7 +610,8 @@ Výzkum posoudí jen osoby, které mají jeho číslo (P…). Rozhoduje první p
   - Dvojice **Dvě osoby** jdou stranou do řádku **Výzkum je rozlišil: n** a nepočítají se.
   - Verdikt, který přijde do otevřené skupiny, jen přidá štítek. Přeřadí se až při dalším otevření.
   - Pod skupinou je **Výzkum posuzuje…** nebo **Posouzeno výzkumem**. Neběží-li výzkum, který posuzoval při
-    posledním spojení: „Bez posouzení výzkumu – výzkum neběží.“ Výzkum, který posuzovat neumí, se nezmiňuje.
+    posledním spojení: značka **Výzkum vypnutý · Zapnout** s „Posouzení dvojic výzkumem doplní výzkum, až poběží.“
+    (od aplikace 3.37.0, [S1.11](S1-connecting-app-and-research.md#S1.11)). Výzkum, který posuzovat neumí, se nezmiňuje.
 - **Ovládání:** u verdiktu **Sloučit…** (sloučení osob) nebo **Načíst novou verzi** · terminál:
   `strom person compare P… P…`, pro mnoho dvojic `--pairs-from`. Spojení s výzkumem:
   [S1](S1-connecting-app-and-research.md).

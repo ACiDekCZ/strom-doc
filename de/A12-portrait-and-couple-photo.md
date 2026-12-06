@@ -149,9 +149,11 @@ Markierung **Porträt** bei der Person, und der Ausschnitt lässt sich deshalb j
     Schaltfläche; bei Berührung und in einem Fenster bis 1024 px ein Blatt von unten mit dem Namen der Person, auf
     einem quer gehaltenen Telefon ein Panel rechts. Escape, ein Klick daneben und die Wahl eines Fotos schließen sie.
   - **Zustände der Auswahl:** läuft die Forschung nicht, fehlen Fotos nur in der Forschung und die Auswahl sagt
-    „Fotos aus der Forschung (3) sind verfügbar, wenn die Forschung läuft.“, am Computer mit **Forschung starten**.
-    Mit einer älteren Forschung, ohne Forschung und bei Berührung bietet sie nur Fotos des Stammbaums an, ohne den
-    Satz. Eine Datei des Stammbaums, die nach dem Öffnen des Stammbaums noch nicht gekommen ist
+    „Fotos aus der Forschung (3) sind verfügbar, wenn die Forschung läuft.“ und darunter die Markierung **Forschung
+    aus · Einschalten** (ab App 3.37.0, vorher **Forschung starten**;
+    [S1.11](S1-connecting-app-and-research.md#S1.11)). Mit einer älteren Forschung, ohne Forschung und bei Berührung
+    bietet sie nur Fotos des Stammbaums an, ohne den Satz. Eine Datei des Stammbaums, die nach dem Öffnen des
+    Stammbaums noch nicht gekommen ist
     ([S1.4.1](S1-connecting-app-and-research.md#S1.4.1)), lädt und lässt sich nicht wählen; eine Datei, die nicht
     gekommen ist, ist nicht in der Auswahl. Ein gewähltes Foto aus der Forschung lädt in der Auswahl („Das Foto wird
     aus der Forschung geladen…“); lädt es nicht, bleibt die Auswahl offen mit „Das Foto ließ sich nicht laden.“ und

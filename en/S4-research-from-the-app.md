@@ -913,8 +913,10 @@ With a research that gives the kind of work of its tasks, the **Queue** in the R
 type** under the direction chips: a chip for each type that has a task in the queue, with its count (“Verification
 12”). The type is set by the research ([R2.2](R2-lines-and-queue.md#R2.2)).
 
-- **Types** in this order: **Verification**, **Registers**, **Census**, **Material**, **Places**, **Beyond the
-  registers**, **Requests**, **Stories**, **History**, **Other**.
+- **Types** in this order: **Verification**, **Instructions**, **Registers**, **Census**, **Material**, **Places**,
+  **Beyond the registers**, **Requests**, **Stories**, **History**, **Houses**, **Other**. **Houses** since app 3.33.0
+  with research 1.38.0, **Instructions** (tasks with a person's instruction, [S4.9](#S4.9)) since app 3.37.0 with
+  research 1.42.0.
 - **Limits:**
   - the chosen chip narrows the queue to tasks of that type and shows ×; a second click clears the choice (“Show all
     task types”). The chosen type stays in the row even at zero when its last task goes;
@@ -932,7 +934,7 @@ type** under the direction chips: a chip for each type that has a task in the qu
   **Verifying** → **Show in the queue**. Terminal: `strom task list --kind verify` ([R2.2](R2-lines-and-queue.md#R2.2)).
 - **Since:** app 3.31.0, research 1.36.0
 
-<!-- zdroj: dirigent:spec/065-spolehlivost-a-znovu-overeni K7.4 · app:53ef9cbe src/ui/queue-kind-ui.ts (queueKindChips: jen druhy s úkolem v pevném pořadí, vybraný i s 0; queueKindRow aria-pressed, ×, taskKindClear; volba pro bridge.base) · src/research-link.ts QUEUE_KIND_FEATURE queue.kind, QUEUE_TASK_KINDS · src/research-queue-pages.ts (kind= s linií, větví a q) · src/ui/research-ui.ts queueSearchInKind, queueSearchNoneKind, queueSearchAllKinds · src/ui/verify-person-ui.ts verifyRowsHtml (pendingQueue, bez značky), showOverviewQueueKind('verify') · strings.ts live.taskKinds, taskKindLabel, taskKindClear, queueSearchFound, verify.pendingQueue · research:7116bb60 src/core/taskkind.ts, GET /queue?kind=, queueCounts.kind · CHANGELOG.cs.md 3.31.0 · sčítání: app:6edc7dc7 src/research-link.ts QUEUE_TASK_KINDS (census za records), CENSUS_FEATURE · src/research-queue-pages.ts queuePageQuery (kind=census jen s funkcí census, other + known=census) · strings.ts live.taskKinds.census · research:c7b117cd src/core/taskkind.ts (census, KINDS_065, kindMatches known) -->
+<!-- zdroj: dirigent:spec/065-spolehlivost-a-znovu-overeni K7.4 · app:53ef9cbe src/ui/queue-kind-ui.ts (queueKindChips: jen druhy s úkolem v pevném pořadí, vybraný i s 0; queueKindRow aria-pressed, ×, taskKindClear; volba pro bridge.base) · src/research-link.ts QUEUE_KIND_FEATURE queue.kind, QUEUE_TASK_KINDS · src/research-queue-pages.ts (kind= s linií, větví a q) · src/ui/research-ui.ts queueSearchInKind, queueSearchNoneKind, queueSearchAllKinds · src/ui/verify-person-ui.ts verifyRowsHtml (pendingQueue, bez značky), showOverviewQueueKind('verify') · strings.ts live.taskKinds, taskKindLabel, taskKindClear, queueSearchFound, verify.pendingQueue · research:7116bb60 src/core/taskkind.ts, GET /queue?kind=, queueCounts.kind · CHANGELOG.cs.md 3.31.0 · sčítání: app:6edc7dc7 src/research-link.ts QUEUE_TASK_KINDS (census za records), CENSUS_FEATURE · domy: app:8c0888c5 (v3.33.0) QUEUE_TASK_KINDS house, research:cc83c7f4 (1.38.0) taskkind.ts house · pokyny: app:ad159e8c…ffb56015 QUEUE_TASK_KINDS instruction za verify, strings.ts live.taskKinds.instruction, research:7520279b taskkind.ts instruction · src/research-queue-pages.ts queuePageQuery (kind=census jen s funkcí census, other + known=census) · strings.ts live.taskKinds.census · research:c7b117cd src/core/taskkind.ts (census, KINDS_065, kindMatches known) -->
 
 <a id="S4.3"></a>
 ## S4.3 Directions in the app
@@ -2243,11 +2245,160 @@ Each place has the state of its own history: **Local history:** **not looked for
   - a research as an archive: "The research is an archive: history is neither searched nor planned in it. Hiding and
     deleting work.";
   - a research without a connected agent: "Planning works once the agent is connected."; hiding and deleting work;
-  - the research is not running: the window shows the last known state ("Status as of … The research is not running
-    now.") and only hiding works; hiding is written once the research runs;
+  - the research is not running: the window shows the last known state ("Status as of …") with the mark **Research
+    off · Switch on** ([S1.11](S1-connecting-app-and-research.md#S1.11)) and only hiding works; hiding is written once the research runs;
   - an older research that cannot delete in bulk: the selection can be hidden, deleted one event at a time in its ⋯;
     tasks and **Searching** are not shown.
 - **Controls:** app: the window **History of places**
 - **Since:** app 3.37.0, research 1.42.0
 
 <!-- zdroj: app:90781add, a90ae34d src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, manageArchive, planWaitAgent, pickNoBridge, pickOlder, statusAsOf, manageNoBridge, manageNoBridgeNote · src/history-manage.ts:1333 · dirigent:spec/171 K7, K8, O-B -->
+
+<a id="S4.9"></a>
+## S4.9 Task for the agent
+
+A task can be given to the research's agent from the app in one's own words, with the materials it concerns or without
+them: for example "Process the drawing of the Horák family tree, add the people to the tree". The task goes to the
+front of the queue, the agent only adds on it, and after it ends what it changed in the tree is visible; its changes
+can be undone as a whole. The research's rules: [R11.8](R11-material-from-the-user.md#R11.8).
+
+- **Limits:**
+  - **Task for the agent…** (AI mark, no terminal) is only at a research with a connected agent that can take a task
+    with an instruction, on the computer with the research and at a tree that can be edited. A Strom archive, a
+    research waiting for an agent, a phone and other devices, browsing and a read-only tree do not have it. The width
+    of the window does not matter;
+  - when the research is not running, the item in Materials is greyed ("A task for the agent can be given while the
+    research is running.") and missing in the Queue;
+  - the app starts nothing: the agent takes the task at the next work on the queue;
+  - with an older research the action does not show; the research can take a task for the agent from version 1.42.
+- **Controls:** app: the window **Materials** → selection → **Task for the agent…** (in a narrow window or when it
+  does not fit, in the ⋯ of the selection bar as the first); a material's detail → **Task for the agent…**; **Research
+  overview** → **Queue** → heading → **Task for the agent…** (when it does not fit, in ⋯ **More queue actions**), also
+  at an empty queue. The separate window of the Overview opens the dialog in the main window. Terminal:
+  `strom task add "<instruction>" --instruction` ([R11.8](R11-material-from-the-user.md#R11.8)).
+- **Since:** app 3.37.0, research 1.42.0
+
+<!-- zdroj: app:ad159e8c…ca76c362, ffb56015 src/ui/agent-task-ui.ts agentTaskGate (agent, onComputer, features task.instruction, researchDeviceAllows agent-task, ne isReadOnly; bridgeUp → on, jinak offRun), agentTaskSelWhy, src/ui/materials-window.ts (lišta výběru, ⋯), detail materiálu, research-overview-ui.ts (nadpis Fronty, headMore, queueEmpty) · strings.ts agentTask.act, offRun, headMore, queueEmpty, helpVersion · CHANGELOG.cs.md 3.37.0 „Úkol pro agenta a vypnutý výzkum na první pohled“ · research:7520279b src/core/live.ts POST /tasks, features task.instruction, task.undo · dirigent:spec/173 K1.1–K1.7 -->
+
+<a id="S4.9.1"></a>
+### S4.9.1 The dialog Task for the agent
+
+The dialog **Task for the agent** has "General task" or "N materials attached" under the heading, the field
+**Instruction for the agent**, the attached materials and a sentence saying where in the queue the task comes.
+
+- **Instruction:** required, at most 2,000 characters; the counter ("1,736 / 2,000") shows from 1,600 characters. Under
+  the field: "The agent only adds: nothing is overwritten or deleted, a differing detail is recorded as an alternative
+  or a hypothesis with a citation. The instruction does not change what the research may do."
+- **Materials:** **Attached materials · N** with thumbnails; × removes a material from the task. At most 100 materials
+  can be attached at once ("At most 100 materials can be attached at once."). A material whose sorting proposal was
+  already accepted can be attached too. Not attached, and the dialog says so:
+  - a file that is only in the tree ("N files are only in the tree and are not attached.");
+  - the family tree file ("The family tree file is not attached.");
+  - a hidden file ("N hidden files are not attached.").
+
+  From the Queue a task is given without materials: "Materials are attached in the Materials window: selection › Task
+  for the agent…". A material the research has hidden or deleted meanwhile is refused by the research; in the dialog it
+  greys out.
+- **Where the task comes:**
+  - the agent is working: "The task comes right after the one the agent is working on.";
+  - the agent is not working: "The task will be first in the queue.";
+  - instructions given earlier are waiting: "The task comes after the instruction given earlier, before the other
+    tasks in the queue." (with their number for more instructions).
+- The dialog also says "What the agent opens goes to the model provider." and "Uses the subscription or credit."; not
+  the second sentence when the research sorts without asking ([R11.5.3](R11-material-from-the-user.md#R11.5.3)).
+- **Give the task** (also Ctrl+Enter, ⌘+Enter). Escape with an instruction written asks "Discard the instruction?"
+  ("The written instruction is not kept.") with **Keep writing** and **Discard**. When the research refuses the task,
+  the dialog shows its sentence and the instruction stays.
+- **After giving** a notice with **In the queue ›**:
+  - "Task given. It comes right after the running task.";
+  - "Task given. It comes after the instructions given earlier.";
+  - "Task given. The agent takes it at the next work on the queue.", where possible with **Work on the queue…**
+    ([S4.2.3](#S4.2.3)).
+
+  When the task ends, a notice says what was added ("Task for the agent done: 4 people, 5 relationships, 3 details.")
+  with **Show changes** ([S4.9.3](#S4.9.3)).
+- **Controls:** app: the dialog **Task for the agent**
+- **Since:** app 3.37.0, research 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskSplit (treeOnly, treeFile, hidden), agentTaskLeftNotes, agentTaskCountText (AGENT_TASK_COUNT_FROM 1600), agentTaskWhereText (whereAfter, whereBusy, whereIdle), agentTaskRefusalText, agentTaskRefusedIds (task.material), :287 sortAsksCost, :421 toastAfter/toastBusy/toastIdle + queueWork · src/agent-task-bridge.ts AGENT_TASK_MAX_MATERIALS 100 · src/research-link.ts TASK_INSTRUCTION_MAX 2000 · strings.ts agentTask.*, materials.agentSort.privacy, cost · research:7520279b src/core/instruction.ts (2 000 znaků, 100 materiálů, task.material) · dirigent:spec/173 K1.2–K1.4 -->
+
+<a id="S4.9.2"></a>
+### S4.9.2 The task in the Queue and in Materials
+
+- **Queue:** a task with an instruction has the label **Instruction** and in the row **Task type** the chip
+  **Instructions** ([S4.2.4](#S4.2.4)). Second line: the number of materials and "Given in the app …" or "Given in the
+  terminal …". **Whole instruction** opens the text of the instruction with thumbnails of the materials (**Less**
+  closes it); a material no longer in the research: "The material “…” is no longer in the research." A task in front
+  has the label "next" and the task's ⋯ like other tasks ([S4.2.2](#S4.2.2)). The task has the label **Instruction**
+  in **Now** too.
+- **Finished tasks for the agent (N):** under the queue the tasks with an instruction that ended in the last 14 days,
+  with their state and **Show changes**. States: waiting, running, done, waiting for an answer, set aside, dropped,
+  failed, changes undone.
+- **Diary:** a session of a task with an instruction has the label **Instruction** and **Show changes**.
+- **Materials:** a material attached to a task has on its thumbnail and in the list (as the first) the label "Agent
+  task: waiting" (running, done, undone, set aside, dropped); for more tasks their number. A material's detail has the
+  row **Tasks for the agent**: state and time, the instruction with **Whole instruction**, at a waiting task **Drop
+  from the queue**, at an ended one **Show changes**, at an undone one "Changes undone …".
+- **Limits:** a file's tasks and finished tasks are shown by the app for 14 days; open tasks always.
+- **Controls:** app: **Research overview** → **Queue**, **Diary**; the window **Materials**. Terminal:
+  `strom task list --kind instruction`, `strom task show T…`.
+- **Since:** app 3.37.0, research 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts (listAgentTasks days 14, showQueueTask), src/agent-task-bridge.ts:53 (GET /material tasks 14 dní), :368 listAgentTasks · src/research-link.ts QUEUE_TASK_KINDS instruction · strings.ts agentTask.kind, mats, madeApp, madeTerm, whole, less, gone, doneHead, st, showChanges, tag, tagSt, tagMore, tasksRow, dropQ, undoneAt, live.taskKinds.instruction · research:7520279b GET /tasks?days=1…90, /status queue[].instruction, GET /material tasks · dirigent:spec/173 K1.5, K1.6 -->
+
+<a id="S4.9.3"></a>
+### S4.9.3 What the task changed
+
+**Show changes** opens the overview **What the task changed**: "Task for the agent · ended … · N changes" and the
+changes by groups.
+
+- **Groups** in this order, empty ones do not show: **Added people**, **Added relationships**, **Added details and
+  events**, **Alternatives**, **Sources**, **Hypotheses**, **Places**, **Tasks created**. A person has the label
+  **living**, a detail recorded as a lead the label **lead**. An alternative shows both details: "current: … · from the
+  material: …". After 10 rows of a group **More (n) ▸**.
+- Under the overview: "The changes are in the research; the tree takes them at the next update." A task without
+  changes: "The task ended without changes to the tree."
+- After undoing: "Changes undone …. The overview stays to read."
+- **Controls:** app: **Show changes** in the **Queue**, in **Finished tasks for the agent**, in the **Diary**, in a
+  material's detail and in the notice about the end of the task. Terminal: `strom task show T…`.
+- **Since:** app 3.37.0, research 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts (přehled změn, more po 10), src/agent-task-bridge.ts GET /tasks/<T…>/changes · strings.ts agentTask.chTitle, chSub, groups, living, lead, alt, pending, none, undoneTop, more · research:7520279b, 4614407f src/core/taskchanges.ts (groups persons, families, facts, sources, hypotheses, conflicts, places, tasks; prázdné vynechány) · dirigent:spec/173 K1.6 -->
+
+<a id="S4.9.4"></a>
+### S4.9.4 Undo the task's changes
+
+**Undo the task's changes…** in the overview of changes undoes everything the task did at once. It shows a preview
+first.
+
+- **Preview:** "Undo the task's changes?", "All changes the task made are undone:" with counts and "The research saves
+  a backup before undoing."; **Undo changes**. After undoing the notice "The task's changes undone."
+- **Later changes:** when something has built on the task's changes since (another session, a person, a send from the
+  tree changed the same records or names what the task added), the preview shows instead of counts "Later changes
+  build on the task's changes", at most 5 such changes (what and by whom: "in the app", "in the terminal", "the agent",
+  "sent from the tree") and "and N more", under them "So the changes cannot be undone now. It becomes possible once
+  the later changes are undone or adjusted in the research." **Undo changes** is then disabled; nothing is undone by
+  half.
+- **Limits:**
+  - only an ended task not undone yet, and only on the computer with the research (on a device: "Undoing is possible
+    on the computer with the research."); when the research is not running the button is greyed ("The task's changes
+    can be undone while the research is running.");
+  - the app does not offer undoing an undo; it works in the terminal `strom history back <head>`
+    ([R11.8.2](R11-material-from-the-user.md#R11.8.2));
+  - a task that has not started has written nothing: dropping it from the queue is enough.
+- **Controls:** app: **What the task changed** → **Undo the task's changes…**. Terminal: `strom task undo T…`, `--yes`.
+- **Since:** app 3.37.0, research 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskUndoGate (task.undo), náhled GET /tasks/<T…>/undo, blocked[] po 5 (uDepMore), by.via app/terminal, byAgent, bySend · strings.ts agentTask.undo, undoOff, undoPhone, uTitle, uLead, uBackup, uGo, uDepTitle, byApp, byTerminal, byAgent, bySend, uDepMore, uDepNote, uRunErr, toastUndone · research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (task.undo.blocked, running, done, state, inbox, unsaved; blocked[].what, by.via) · dirigent:spec/173 K1.7, V5 -->
+
+<a id="S4.9.5"></a>
+### S4.9.5 A task for the agent on a device
+
+On a phone and another paired device the tasks for the agent are only read: the labels at materials, rows in the
+**Queue**, **Finished tasks for the agent** and the overview **What the task changed**. Giving a task or undoing its
+changes is not possible there; the bridge refuses it to the device.
+
+- **Controls:** device: **Queue**, **Materials**, **Show changes**
+- **Since:** app 3.37.0, research 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskReadOn (i na zařízení, ne viewMode), agentTaskGate (researchDeviceAllows agent-task), undoPhone · research:7520279b, 5ab372d2 (GET /tasks… zařízení, POST /tasks a /undo jen počítač, device.computer-only) · dirigent:spec/173 K1.7, spec 157 -->

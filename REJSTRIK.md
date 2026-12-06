@@ -2079,6 +2079,18 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 
 - **Čísla:** [R6.9](cs/R6-awaiting-action.md#R6.9), R6.9.1, R6.9.2, [S4.4.8](cs/S4-research-from-the-app.md#S4.4.8), S4.4.9
 
+<a id="agent-task"></a>
+### Úkol pro agenta
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Úkol pro agenta (aplikace) · úkol s pokynem, `strom task add --instruction` (terminál) | Úkol, který člověk zadá agentovi výzkumu vlastními slovy, s materiály nebo bez nich. Jde ve frontě dopředu, agent na něm jen doplňuje a jeho změny jde vrátit jen celé, dokud na ně nic nenavázalo. |
+| en | Task for the agent (app) · task with an instruction, `strom task add --instruction` (terminal) | A task a person gives the research's agent in their own words, with materials or without. It goes to the front of the queue, the agent only adds on it, and its changes can be undone only as a whole while nothing has built on them. |
+| de | Aufgabe für den Agenten (App) · Aufgabe mit Anweisung, `strom task add --instruction` (Terminal) | Eine Aufgabe, die der Mensch dem Agenten der Forschung in eigenen Worten gibt, mit oder ohne Materialien. Sie kommt in der Warteschlange nach vorn, der Agent ergänzt an ihr nur, und ihre Änderungen lassen sich nur als Ganzes zurücknehmen, solange nichts auf ihnen aufbaut. |
+| pl | Zadanie dla agenta (aplikacja) · zadanie z poleceniem, `strom task add --instruction` (terminal) | Zadanie, które człowiek daje agentowi badania własnymi słowami, z materiałami lub bez. Idzie w kolejce na przód, agent przy nim tylko uzupełnia, a jego zmiany można cofnąć tylko w całości, dopóki nic na nich nie bazuje. |
+
+- **Čísla:** [S4.9](cs/S4-research-from-the-app.md#S4.9), S4.9.1–S4.9.5, [R11.8](cs/R11-material-from-the-user.md#R11.8), R11.8.1, R11.8.2, R2.2
+
 <a id="central-person"></a>
 ### Ústřední osoba
 
@@ -2357,6 +2369,18 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 | pl | Badanie nie przyjęło zmian | Badanie odrzuciło wysłanie w całości (rozmiar, inne badanie, cudze drzewo genealogiczne, puste drzewo). Zmiany zostają w aplikacji. |
 
 - **Čísla:** [S2.5](cs/S2-edits-from-the-app.md#S2.5)
+
+<a id="research-off-mark"></a>
+### Výzkum vypnutý (značka)
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Výzkum vypnutý · Zapnout | Značka u okna, kterému chybí část od výzkumu, protože výzkum neběží. Na počítači s výzkumem ho zapne a okno se doplní; kde to nejde, řekne proč. |
+| en | Research off · Switch on | A mark at a window that misses the part from the research because the research is not running. On the computer with the research it switches it on and the window fills in; where that is not possible, it says why. |
+| de | Forschung aus · Einschalten | Eine Markierung an einem Fenster, dem der Teil von der Forschung fehlt, weil die Forschung nicht läuft. Am Computer mit der Forschung schaltet sie sie ein und das Fenster ergänzt sich; wo das nicht geht, sagt sie warum. |
+| pl | Badanie wyłączone · Włącz | Znacznik przy oknie, któremu brakuje części z badania, bo badanie nie działa. Na komputerze z badaniem włącza je i okno się uzupełnia; gdzie się nie da, mówi dlaczego. |
+
+- **Čísla:** [S1.11](cs/S1-connecting-app-and-research.md#S1.11), S1.11.1, S1.11.2, S1.11.3, S1.9
 
 <a id="fan-appearance"></a>
 ### Vzhled vějíře

@@ -396,6 +396,11 @@ nicht darf, lehnt die Forschung ab, und die App blendet die Aktion aus („Nur a
   in der Warteschlange ([S4.8](S4-research-from-the-app.md#S4.8)). Nur am Computer: **Planen**, **Suche** und
   **Ortsgeschichte von selbst** („Planen geht nur auf dem Computer mit der Forschung.“,
   [S4.8.7](S4-research-from-the-app.md#S4.8.7)).
+  Aufgaben für den Agenten nur zum Lesen: Etiketten an Materialien, **Warteschlange**, **Erledigte Aufgaben für den
+  Agenten** und **Was die Aufgabe geändert hat**; eine Aufgabe stellen oder ihre Änderungen rückgängig machen geht vom
+  Gerät aus nicht ([S4.9.5](S4-research-from-the-app.md#S4.9.5)). Die Markierung **Forschung aus** sagt auf einem
+  Gerät, dass die Forschung auf dem Computer nicht läuft oder der Computer nicht antwortet, und bietet nichts an
+  ([S1.11.2](S1-connecting-app-and-research.md#S1.11.2)).
 
 <!-- zdroj 1.42.0: app:9ae66a9a, 90781add src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, searchSetDevice · dirigent:spec/171 K7, O-B -->
 <!-- zdroj: research:fd3172b6 src/core/device-allow.ts (houses request/confirm/material/story, POST houses = houses.auto odmítnuto; queue; runs/stop {finish}) · src/core/live.ts device.houses, queue.state, run.finish · app:a85c48b3 src/research-link.ts DEVICE_ALLOWS (houses-read … house-story s device.houses, run-finish, queue-state; houses-auto, offline-tree, waiting-file, waiting-import, waiting-fix, book-aside, branch-mode, history-place, media-send, read-document false) · src/house-bridge.ts · CHANGELOG.cs.md 3.35.0 „Zařízení“ · dirigent:spec/157 K1.1–K1.4, K2.2, K2.3, K3.3 -->

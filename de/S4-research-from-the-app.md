@@ -989,8 +989,10 @@ Forschungsübersicht unter den Chips der Richtungen eine Reihe **Aufgabenart**: 
 in der Warteschlange hat, mit der Anzahl („Prüfung 12“). Die Art bestimmt die Forschung
 ([R2.2](R2-lines-and-queue.md#R2.2)).
 
-- **Arten** in dieser Reihenfolge: **Prüfung**, **Kirchenbücher**, **Volkszählung**, **Material**, **Orte**,
-  **Quellen außer Kirchenbüchern**, **Anfragen**, **Erzählungen**, **Zeitgeschehen**, **Sonstiges**.
+- **Arten** in dieser Reihenfolge: **Prüfung**, **Anweisungen**, **Kirchenbücher**, **Volkszählung**, **Material**,
+  **Orte**, **Quellen außer Kirchenbüchern**, **Anfragen**, **Erzählungen**, **Zeitgeschehen**, **Häuser**,
+  **Sonstiges**. **Häuser** gibt es ab App 3.33.0 mit Forschung 1.38.0, **Anweisungen** (Aufgaben mit einer Anweisung
+  des Menschen, [S4.9](#S4.9)) ab App 3.37.0 mit Forschung 1.42.0.
 - **Grenzen:**
   - der gewählte Chip schränkt die Warteschlange auf Aufgaben dieser Art ein und zeigt ×; ein zweiter Klick hebt die
     Wahl auf („Alle Aufgabenarten zeigen“). Die gewählte Art bleibt auch mit null in der Reihe, wenn ihre letzte
@@ -1011,7 +1013,7 @@ in der Warteschlange hat, mit der Anzahl („Prüfung 12“). Die Art bestimmt d
   ([R2.2](R2-lines-and-queue.md#R2.2)).
 - **Gilt seit:** App 3.31.0, Forschung 1.36.0
 
-<!-- zdroj: dirigent:spec/065-spolehlivost-a-znovu-overeni K7.4 · app:53ef9cbe src/ui/queue-kind-ui.ts (queueKindChips: jen druhy s úkolem v pevném pořadí, vybraný i s 0; queueKindRow aria-pressed, ×, taskKindClear; volba pro bridge.base) · src/research-link.ts QUEUE_KIND_FEATURE queue.kind, QUEUE_TASK_KINDS · src/research-queue-pages.ts (kind= s linií, větví a q) · src/ui/research-ui.ts queueSearchInKind, queueSearchNoneKind, queueSearchAllKinds · src/ui/verify-person-ui.ts verifyRowsHtml (pendingQueue, bez značky), showOverviewQueueKind('verify') · strings.ts live.taskKinds, taskKindLabel, taskKindClear, queueSearchFound, verify.pendingQueue · research:7116bb60 src/core/taskkind.ts, GET /queue?kind=, queueCounts.kind · CHANGELOG.cs.md 3.31.0 · sčítání: app:6edc7dc7 src/research-link.ts QUEUE_TASK_KINDS (census za records), CENSUS_FEATURE · src/research-queue-pages.ts queuePageQuery (kind=census jen s funkcí census, other + known=census) · strings.ts live.taskKinds.census · research:c7b117cd src/core/taskkind.ts (census, KINDS_065, kindMatches known) -->
+<!-- zdroj: dirigent:spec/065-spolehlivost-a-znovu-overeni K7.4 · app:53ef9cbe src/ui/queue-kind-ui.ts (queueKindChips: jen druhy s úkolem v pevném pořadí, vybraný i s 0; queueKindRow aria-pressed, ×, taskKindClear; volba pro bridge.base) · src/research-link.ts QUEUE_KIND_FEATURE queue.kind, QUEUE_TASK_KINDS · src/research-queue-pages.ts (kind= s linií, větví a q) · src/ui/research-ui.ts queueSearchInKind, queueSearchNoneKind, queueSearchAllKinds · src/ui/verify-person-ui.ts verifyRowsHtml (pendingQueue, bez značky), showOverviewQueueKind('verify') · strings.ts live.taskKinds, taskKindLabel, taskKindClear, queueSearchFound, verify.pendingQueue · research:7116bb60 src/core/taskkind.ts, GET /queue?kind=, queueCounts.kind · CHANGELOG.cs.md 3.31.0 · sčítání: app:6edc7dc7 src/research-link.ts QUEUE_TASK_KINDS (census za records), CENSUS_FEATURE · domy: app:8c0888c5 (v3.33.0) QUEUE_TASK_KINDS house, research:cc83c7f4 (1.38.0) taskkind.ts house · pokyny: app:ad159e8c…ffb56015 QUEUE_TASK_KINDS instruction za verify, strings.ts live.taskKinds.instruction, research:7520279b taskkind.ts instruction · src/research-queue-pages.ts queuePageQuery (kind=census jen s funkcí census, other + known=census) · strings.ts live.taskKinds.census · research:c7b117cd src/core/taskkind.ts (census, KINDS_065, kindMatches known) -->
 
 <a id="S4.3"></a>
 ## S4.3 Linien in der App
@@ -2403,11 +2405,173 @@ Zuordnung zu einer Region**.
     Ausblenden und Löschen gehen.“;
   - eine Forschung ohne verbundenen Agenten: „Planen geht, sobald der Agent verbunden ist.“; ausblenden und löschen
     lässt sich;
-  - die Forschung läuft nicht: das Fenster zeigt den letzten bekannten Stand („Stand vom … Die Forschung läuft gerade
-    nicht.“), und es lässt sich nur ausblenden; das Ausblenden wird gespeichert, sobald die Forschung läuft;
+  - die Forschung läuft nicht: das Fenster zeigt den letzten bekannten Stand („Stand vom …“) mit der Markierung
+    **Forschung aus · Einschalten** ([S1.11](S1-connecting-app-and-research.md#S1.11)), und es lässt sich nur
+    ausblenden; das Ausblenden wird gespeichert, sobald die Forschung läuft;
   - eine ältere Forschung, die nicht gesammelt löschen kann: die Auswahl lässt sich ausblenden, gelöscht wird einzeln
     im ⋯ des Ereignisses; Aufgaben und **Suche** erscheinen nicht.
 - **Bedienung:** App: Fenster **Geschichte der Orte**
 - **Gilt seit:** App 3.37.0, Forschung 1.42.0
 
 <!-- zdroj: app:90781add, a90ae34d src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, manageArchive, planWaitAgent, pickNoBridge, pickOlder, statusAsOf, manageNoBridge, manageNoBridgeNote · src/history-manage.ts:1333 · dirigent:spec/171 K7, K8, O-B -->
+
+<a id="S4.9"></a>
+## S4.9 Aufgabe für den Agenten
+
+Dem Agenten der Forschung lässt sich aus der App eine Aufgabe in eigenen Worten geben, mit den Materialien, die sie
+betrifft, oder ohne sie: zum Beispiel „Die Zeichnung des Stammbaums der Horáks verarbeiten, die Personen im Stammbaum
+ergänzen“. Die Aufgabe kommt in der Warteschlange nach vorn, der Agent ergänzt an ihr nur, und nach dem Ende ist zu
+sehen, was sie im Stammbaum geändert hat; ihre Änderungen lassen sich als Ganzes rückgängig machen. Regeln der
+Forschung: [R11.8](R11-material-from-the-user.md#R11.8).
+
+- **Grenzen:**
+  - **Aufgabe für den Agenten…** (Marke KI, ohne Terminal) gibt es nur bei einer Forschung mit verbundenem Agenten,
+    die eine Aufgabe mit Anweisung kann, am Computer mit der Forschung und bei einem Stammbaum, der sich bearbeiten
+    lässt. Es fehlt im Strom-Archiv, bei einer Forschung, die auf den Agenten wartet, auf Telefon und weiteren
+    Geräten, im Ansichtsmodus und bei einem schreibgeschützten Stammbaum. Die Breite des Fensters entscheidet nicht;
+  - läuft die Forschung nicht, ist der Eintrag in Materialien grau („Eine Aufgabe für den Agenten lässt sich stellen,
+    wenn die Forschung läuft.“) und fehlt in der Warteschlange;
+  - die App startet nichts: die Aufgabe nimmt der Agent bei der nächsten Arbeit an der Warteschlange;
+  - mit einer älteren Forschung erscheint die Aktion nicht; Aufgaben für den Agenten kann die Forschung ab Version
+    1.42.
+- **Bedienung:** App: Fenster **Materialien** → Auswahl → **Aufgabe für den Agenten…** (in einem schmalen Fenster
+  oder wenn es nicht passt, im ⋯ der Leiste der Auswahl als Erstes); Details eines Materials → **Aufgabe für den
+  Agenten…**; **Forschungsübersicht** → **Warteschlange** → Überschrift → **Aufgabe für den Agenten…** (wenn es nicht
+  passt, im ⋯ **Weitere Aktionen der Warteschlange**), auch bei leerer Warteschlange. Ein eigenes Fenster der
+  Übersicht öffnet den Dialog im Hauptfenster. Terminal: `strom task add "<Anweisung>" --instruction`
+  ([R11.8](R11-material-from-the-user.md#R11.8)).
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:ad159e8c…ca76c362, ffb56015 src/ui/agent-task-ui.ts agentTaskGate (agent, onComputer, features task.instruction, researchDeviceAllows agent-task, ne isReadOnly; bridgeUp → on, jinak offRun), agentTaskSelWhy, src/ui/materials-window.ts (lišta výběru, ⋯), detail materiálu, research-overview-ui.ts (nadpis Fronty, headMore, queueEmpty) · strings.ts agentTask.act, offRun, headMore, queueEmpty, helpVersion · CHANGELOG.cs.md 3.37.0 „Úkol pro agenta a vypnutý výzkum na první pohled“ · research:7520279b src/core/live.ts POST /tasks, features task.instruction, task.undo · dirigent:spec/173 K1.1–K1.7 -->
+
+<a id="S4.9.1"></a>
+### S4.9.1 Der Dialog Aufgabe für den Agenten
+
+Der Dialog **Aufgabe für den Agenten** hat unter der Überschrift „Allgemeine Aufgabe“ oder „N Materialien
+angehängt“, das Feld **Anweisung für den Agenten**, die angehängten Materialien und einen Satz, wohin die Aufgabe in
+der Warteschlange kommt.
+
+- **Anweisung:** Pflicht, höchstens 2 000 Zeichen; der Zähler („1.736 / 2.000“) erscheint ab 1 600 Zeichen. Unter dem
+  Feld steht: „Der Agent ergänzt nur: Er überschreibt und löscht nichts, eine abweichende Angabe trägt er als
+  Alternative oder Hypothese mit Zitat ein. Die Anweisung ändert nicht, was die Forschung darf.“
+- **Materialien:** **Angehängte Materialien · N** mit Vorschauen; × nimmt ein Material aus der Aufgabe. Auf einmal
+  lassen sich höchstens 100 Materialien anhängen („Höchstens 100 Materialien lassen sich auf einmal anhängen.“).
+  Anhängen lässt sich auch ein Material, dessen Sortiervorschlag schon übernommen wurde. Nicht angehängt wird, und
+  der Dialog sagt es:
+  - eine Datei, die nur im Stammbaum ist („N Dateien sind nur im Stammbaum und werden nicht angehängt.“);
+  - die Stammbaumdatei („Die Stammbaumdatei wird nicht angehängt.“);
+  - eine ausgeblendete Datei („N ausgeblendete Dateien werden nicht angehängt.“).
+
+  Aus der Warteschlange wird die Aufgabe ohne Materialien gestellt: „Materialien lassen sich im Fenster Materialien
+  anhängen: Auswahl › Aufgabe für den Agenten…“. Ein Material, das die Forschung inzwischen ausgeblendet oder gelöscht
+  hat, lehnt die Forschung ab; im Dialog wird es grau.
+- **Wohin die Aufgabe kommt:**
+  - der Agent arbeitet: „Die Aufgabe kommt direkt nach der Aufgabe an die Reihe, an der der Agent gerade arbeitet.“;
+  - der Agent arbeitet nicht: „Die Aufgabe steht in der Warteschlange an erster Stelle.“;
+  - früher gegebene Anweisungen warten: „Die Aufgabe kommt nach der zuvor gegebenen Anweisung an die Reihe, vor den
+    übrigen Aufgaben der Warteschlange.“ (bei mehreren Anweisungen mit ihrer Zahl).
+- Weiter sagt der Dialog „Was der Agent öffnet, geht an den Modellanbieter.“ und „Nutzt das Abo oder Guthaben.“; den
+  zweiten Satz nicht, wenn die Forschung ohne Nachfrage sortiert
+  ([R11.5.3](R11-material-from-the-user.md#R11.5.3)).
+- **Aufgabe stellen** (auch Strg+Enter, ⌘+Enter). Escape mit geschriebener Anweisung fragt „Anweisung verwerfen?“
+  („Die geschriebene Anweisung wird nicht gespeichert.“) mit **Weiterschreiben** und **Verwerfen**. Lehnt die
+  Forschung die Aufgabe ab, zeigt der Dialog ihren Satz, und die Anweisung bleibt.
+- **Nach dem Stellen** eine Meldung mit **In der Warteschlange ›**:
+  - „Aufgabe gestellt. Die Aufgabe kommt direkt nach der laufenden an die Reihe.“;
+  - „Aufgabe gestellt. Die Aufgabe kommt nach den zuvor gegebenen Anweisungen an die Reihe.“;
+  - „Aufgabe gestellt. Der Agent nimmt sie bei der nächsten Arbeit an der Warteschlange.“, wo es geht, mit **An der
+    Warteschlange arbeiten…** ([S4.2.3](#S4.2.3)).
+
+  Wenn die Aufgabe endet, sagt eine Meldung, was hinzukam („Aufgabe für den Agenten erledigt: 4 Personen,
+  5 Beziehungen, 3 Angaben.“), mit **Änderungen anzeigen** ([S4.9.3](#S4.9.3)).
+- **Bedienung:** App: Dialog **Aufgabe für den Agenten**
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskSplit (treeOnly, treeFile, hidden), agentTaskLeftNotes, agentTaskCountText (AGENT_TASK_COUNT_FROM 1600), agentTaskWhereText (whereAfter, whereBusy, whereIdle), agentTaskRefusalText, agentTaskRefusedIds (task.material), :287 sortAsksCost, :421 toastAfter/toastBusy/toastIdle + queueWork · src/agent-task-bridge.ts AGENT_TASK_MAX_MATERIALS 100 · src/research-link.ts TASK_INSTRUCTION_MAX 2000 · strings.ts agentTask.*, materials.agentSort.privacy, cost · research:7520279b src/core/instruction.ts (2 000 znaků, 100 materiálů, task.material) · dirigent:spec/173 K1.2–K1.4 -->
+
+<a id="S4.9.2"></a>
+### S4.9.2 Die Aufgabe in der Warteschlange und in Materialien
+
+- **Warteschlange:** eine Aufgabe mit Anweisung hat das Etikett **Anweisung** und in der Reihe **Aufgabenart** den
+  Chip **Anweisungen** ([S4.2.4](#S4.2.4)). Zweite Zeile: die Zahl der Materialien und „In der App gestellt …“ oder
+  „Im Terminal gestellt …“. **Ganze Anweisung** klappt den Text der Anweisung mit Vorschauen der Materialien auf
+  (**Weniger** klappt ihn zu); ein Material, das nicht mehr in der Forschung ist: „Das Material „…“ ist nicht mehr in
+  der Forschung.“ Die Aufgabe vorn hat das Etikett „als Nächstes“ und das ⋯ der Aufgabe wie andere Aufgaben
+  ([S4.2.2](#S4.2.2)). Das Etikett **Anweisung** hat die Aufgabe auch in **Jetzt**.
+- **Erledigte Aufgaben für den Agenten (N):** unter der Warteschlange die Aufgaben mit Anweisung, die in den letzten
+  14 Tagen endeten, mit Zustand und **Änderungen anzeigen**. Zustände: wartet, läuft, erledigt, wartet auf Klärung,
+  zurückgestellt, abgebrochen, fehlgeschlagen, Änderungen rückgängig.
+- **Tagebuch:** eine Sitzung einer Aufgabe mit Anweisung hat das Etikett **Anweisung** und **Änderungen anzeigen**.
+- **Materialien:** ein an eine Aufgabe angehängtes Material hat auf der Vorschau und in der Liste (als erstes) das
+  Etikett „Agentenaufgabe: wartet“ (läuft, erledigt, zurückgenommen, zurückgestellt, abgebrochen); bei mehreren
+  Aufgaben ihre Zahl. Die Details des Materials haben die Zeile **Aufgaben für den Agenten**: Zustand und Zeit, die
+  Anweisung mit **Ganze Anweisung**, bei einer wartenden Aufgabe **Aus der Warteschlange nehmen**, bei einer beendeten
+  **Änderungen anzeigen**, bei einer rückgängig gemachten „Änderungen am … rückgängig gemacht“.
+- **Grenzen:** die Aufgaben einer Datei und die erledigten Aufgaben zeigt die App für 14 Tage; offene Aufgaben immer.
+- **Bedienung:** App: **Forschungsübersicht** → **Warteschlange**, **Tagebuch**; Fenster **Materialien**. Terminal:
+  `strom task list --kind instruction`, `strom task show T…`.
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts (listAgentTasks days 14, showQueueTask), src/agent-task-bridge.ts:53 (GET /material tasks 14 dní), :368 listAgentTasks · src/research-link.ts QUEUE_TASK_KINDS instruction · strings.ts agentTask.kind, mats, madeApp, madeTerm, whole, less, gone, doneHead, st, showChanges, tag, tagSt, tagMore, tasksRow, dropQ, undoneAt, live.taskKinds.instruction · research:7520279b GET /tasks?days=1…90, /status queue[].instruction, GET /material tasks · dirigent:spec/173 K1.5, K1.6 -->
+
+<a id="S4.9.3"></a>
+### S4.9.3 Was die Aufgabe geändert hat
+
+**Änderungen anzeigen** öffnet die Übersicht **Was die Aufgabe geändert hat**: „Aufgabe für den Agenten · beendet … ·
+N Änderungen“ und die Änderungen in Gruppen.
+
+- **Gruppen** in dieser Reihenfolge, leere erscheinen nicht: **Hinzugefügte Personen**, **Hinzugefügte Beziehungen**,
+  **Ergänzte Angaben und Ereignisse**, **Alternativen**, **Quellen**, **Hypothesen**, **Orte**, **Angelegte
+  Aufgaben**. Eine Person hat das Etikett **lebend**, eine als Spur eingetragene Angabe das Etikett **Spur**. Eine
+  Alternative zeigt beide Angaben: „bisher: … · aus dem Material: …“. Nach 10 Zeilen einer Gruppe **Weitere (n) ▸**.
+- Unter der Übersicht: „Die Änderungen sind in der Forschung, der Stammbaum übernimmt sie bei der nächsten
+  Aktualisierung.“ Eine Aufgabe ohne Änderungen: „Die Aufgabe endete ohne Änderungen im Stammbaum.“
+- Nach dem Rückgängigmachen: „Änderungen … rückgängig gemacht. Die Übersicht bleibt lesbar.“
+- **Bedienung:** App: **Änderungen anzeigen** in der **Warteschlange**, in **Erledigte Aufgaben für den Agenten**, im
+  **Tagebuch**, in den Details des Materials und in der Meldung über das Ende der Aufgabe. Terminal:
+  `strom task show T…`.
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts (přehled změn, more po 10), src/agent-task-bridge.ts GET /tasks/<T…>/changes · strings.ts agentTask.chTitle, chSub, groups, living, lead, alt, pending, none, undoneTop, more · research:7520279b, 4614407f src/core/taskchanges.ts (groups persons, families, facts, sources, hypotheses, conflicts, places, tasks; prázdné vynechány) · dirigent:spec/173 K1.6 -->
+
+<a id="S4.9.4"></a>
+### S4.9.4 Änderungen der Aufgabe rückgängig machen
+
+**Änderungen der Aufgabe rückgängig machen…** in der Übersicht der Änderungen macht alles, was die Aufgabe getan hat,
+auf einmal rückgängig. Zuerst zeigt es eine Vorschau.
+
+- **Vorschau:** „Änderungen der Aufgabe rückgängig machen?“, „Rückgängig gemacht werden alle Änderungen der Aufgabe:“
+  mit Zahlen und „Vorher legt die Forschung eine Sicherung an.“; **Rückgängig machen**. Danach die Meldung
+  „Änderungen der Aufgabe rückgängig gemacht.“
+- **Aufbauende Änderungen:** hat seitdem etwas auf den Änderungen der Aufgabe aufgebaut (eine andere Sitzung, der
+  Mensch, ein Senden aus dem Stammbaum hat dieselben Einträge geändert oder nennt, was die Aufgabe hinzugefügt hat),
+  zeigt die Vorschau statt der Zahlen „Auf den Änderungen bauen weitere auf“, höchstens 5 solche Änderungen (was und
+  wer: „in der App“, „im Terminal“, „Agent“, „aus dem Stammbaum gesendet“) und „und N weitere“, darunter „Deshalb
+  lassen sich die Änderungen jetzt nicht rückgängig machen. Das geht, sobald die aufbauenden Änderungen in der
+  Forschung rückgängig gemacht oder angepasst sind.“ **Rückgängig machen** ist dann ausgeschaltet; halb wird nichts
+  rückgängig gemacht.
+- **Grenzen:**
+  - nur eine beendete Aufgabe, die noch nicht rückgängig gemacht wurde, und nur am Computer mit der Forschung (auf
+    einem Gerät: „Rückgängig machen geht am Computer mit der Forschung.“); läuft die Forschung nicht, ist die
+    Schaltfläche grau („Änderungen der Aufgabe lassen sich rückgängig machen, wenn die Forschung läuft.“);
+  - das Rückgängigmachen des Rückgängigmachens bietet die App nicht an; es geht im Terminal mit
+    `strom history back <head>` ([R11.8.2](R11-material-from-the-user.md#R11.8.2));
+  - eine Aufgabe, die noch nicht begonnen hat, hat nichts geschrieben: es genügt, sie aus der Warteschlange zu nehmen.
+- **Bedienung:** App: **Was die Aufgabe geändert hat** → **Änderungen der Aufgabe rückgängig machen…**. Terminal:
+  `strom task undo T…`, `--yes`.
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskUndoGate (task.undo), náhled GET /tasks/<T…>/undo, blocked[] po 5 (uDepMore), by.via app/terminal, byAgent, bySend · strings.ts agentTask.undo, undoOff, undoPhone, uTitle, uLead, uBackup, uGo, uDepTitle, byApp, byTerminal, byAgent, bySend, uDepMore, uDepNote, uRunErr, toastUndone · research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (task.undo.blocked, running, done, state, inbox, unsaved; blocked[].what, by.via) · dirigent:spec/173 K1.7, V5 -->
+
+<a id="S4.9.5"></a>
+### S4.9.5 Aufgabe für den Agenten auf einem Gerät
+
+Auf dem Telefon und einem weiteren gekoppelten Gerät werden Aufgaben für den Agenten nur gelesen: die Etiketten an
+Materialien, die Zeilen in der **Warteschlange**, **Erledigte Aufgaben für den Agenten** und die Übersicht **Was die
+Aufgabe geändert hat**. Eine Aufgabe stellen oder ihre Änderungen rückgängig machen geht dort nicht; die Brücke lehnt
+es vom Gerät ab.
+
+- **Bedienung:** Gerät: **Warteschlange**, **Materialien**, **Änderungen anzeigen**
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskReadOn (i na zařízení, ne viewMode), agentTaskGate (researchDeviceAllows agent-task), undoPhone · research:7520279b, 5ab372d2 (GET /tasks… zařízení, POST /tasks a /undo jen počítač, device.computer-only) · dirigent:spec/173 K1.7, spec 157 -->

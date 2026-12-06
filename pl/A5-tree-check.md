@@ -235,7 +235,9 @@ je o nie przy każdej kontroli i czeka najwyżej 4 s.
   - Archiwum i badanie przykładowe nie mają linii, kolejki, próśb, weryfikacji linii, końców gałęzi ani czekania
     zadań.
   - Bez wierszy badań wybór mówi dlaczego: „Własne kontrole badań przyjdą z nowszym Strom Research.” (badanie tego
-    nie potrafi), „Brak własnych kontroli badań: badania teraz nie działają.”, przy drzewie bez badania „Kolejne
+    nie potrafi), gdy badanie nie działa, znacznik **Badanie wyłączone · Włącz** z „Własne kontrole badania wykonają
+    się, gdy badanie będzie działać.” (od aplikacji 3.37.0; po włączeniu wykonają się tylko kontrole badania,
+    [S1.11](S1-connecting-app-and-research.md#S1.11)), przy drzewie bez badania „Kolejne
     wbudowane kontrole doda połączone Strom Research.”
   - Gdy badanie nie działa, krok badania ma wyłączony przycisk („Badania teraz nie działają.”). Po imporcie kontroli
     nie wysyła się do badania.
@@ -649,7 +651,8 @@ Badanie ocenia tylko osoby, które mają jego numer (P…). Rozstrzyga pierwsza 
   - Werdykt, który przyjdzie do otwartej grupy, tylko dodaje etykietę. Kolejność zmieni się dopiero przy kolejnym
     otwarciu.
   - Pod grupą jest **Badanie ocenia…** lub **Ocenione przez badanie**. Gdy nie działa badanie, które oceniało przy
-    ostatnim połączeniu: „Bez oceny badania – badanie nie działa.” Badania, które oceniać nie umie, się nie wymienia.
+    ostatnim połączeniu: znacznik **Badanie wyłączone · Włącz** z „Ocenę par uzupełni badanie, gdy będzie działać.”
+    (od aplikacji 3.37.0, [S1.11](S1-connecting-app-and-research.md#S1.11)). Badania, które oceniać nie umie, się nie wymienia.
 - **Obsługa:** przy werdykcie **Scal…** (scalenie osób) lub **Wczytaj nową wersję** · terminal:
   `strom person compare P… P…`, dla wielu par `--pairs-from`. Połączenie z badaniem:
   [S1](S1-connecting-app-and-research.md).

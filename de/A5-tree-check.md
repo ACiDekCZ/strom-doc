@@ -241,9 +241,10 @@ Schritte hinzu. Die App fragt sie bei jeder Prüfung danach und wartet höchsten
   - Ein Archiv und die Beispielforschung haben keine Richtungen, Warteschlange, Anfragen, Abgleich von Richtungen,
     Enden der Zweige und kein Warten von Aufgaben.
   - Ohne Zeilen der Forschung sagt die Wahl, warum: „Die eigenen Prüfungen der Forschung kommen mit einer neueren
-    Strom-Forschung.“ (die Forschung kann es nicht), „Die eigenen Prüfungen der Forschung fehlen: Die Forschung läuft
-    gerade nicht.“, bei einem Stammbaum ohne Forschung „Weitere eingebaute Prüfungen kommen mit einem verbundenen
-    Strom Research.“
+    Strom-Forschung.“ (die Forschung kann es nicht), wenn die Forschung nicht läuft, die Markierung **Forschung aus ·
+    Einschalten** mit „Die eigenen Prüfungen der Forschung laufen, sobald die Forschung läuft.“ (ab App 3.37.0; nach
+    dem Einschalten laufen nur die Prüfungen der Forschung, [S1.11](S1-connecting-app-and-research.md#S1.11)), bei
+    einem Stammbaum ohne Forschung „Weitere eingebaute Prüfungen kommen mit einem verbundenen Strom Research.“
   - Läuft die Forschung nicht, ist die Schaltfläche eines Schritts der Forschung ausgeschaltet („Die Forschung läuft
     gerade nicht.“). Nach einem Import geht die Prüfung nicht an die Forschung.
 - **Bedienung:** Terminal `strom health` ([A5.9](#A5.9)); Verbindung mit der Forschung
@@ -683,8 +684,9 @@ die erste Regel, die gilt:
   - Ein Urteil, das in eine offene Gruppe kommt, fügt nur ein Etikett hinzu. Neu eingeordnet wird erst beim nächsten
     Öffnen.
   - Unter der Gruppe steht **Die Forschung bewertet…** oder **Von der Forschung bewertet**. Läuft eine Forschung
-    nicht, die bei der letzten Verbindung bewertet hat: „Ohne Bewertung der Forschung – die Forschung läuft nicht.“
-    Eine Forschung, die nicht bewerten kann, wird nicht erwähnt.
+    nicht, die bei der letzten Verbindung bewertet hat: die Markierung **Forschung aus · Einschalten** mit „Die
+    Bewertung der Paare ergänzt die Forschung, sobald sie läuft.“ (ab App 3.37.0,
+    [S1.11](S1-connecting-app-and-research.md#S1.11)). Eine Forschung, die nicht bewerten kann, wird nicht erwähnt.
 - **Bedienung:** beim Urteil **Zusammenführen…** (Zusammenführen von Personen) oder **Neue Version laden** ·
   Terminal: `strom person compare P… P…`, für viele Paare `--pairs-from`. Verbindung mit der Forschung:
   [S1](S1-connecting-app-and-research.md).

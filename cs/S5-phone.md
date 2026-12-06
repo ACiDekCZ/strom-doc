@@ -345,6 +345,10 @@ počítači s výzkumem.“).
   a pořadí, odklad a zrušení úkolů dějin ve frontě ([S4.8](S4-research-from-the-app.md#S4.8)). Jen na počítači:
   **Naplánovat**, **Hledání** a **Dějiny míst samy** („Naplánovat jde jen na počítači s výzkumem.“,
   [S4.8.7](S4-research-from-the-app.md#S4.8.7)).
+  Úkoly pro agenta jen ke čtení: štítky u materiálů, **Fronta**, **Hotové úkoly pro agenta** a **Co úkol změnil**;
+  zadat úkol ani vrátit jeho změny ze zařízení nejde ([S4.9.5](S4-research-from-the-app.md#S4.9.5)). Značka **Výzkum
+  vypnutý** řekne na zařízení, že výzkum na počítači neběží nebo počítač neodpovídá, a nic nenabízí
+  ([S1.11.2](S1-connecting-app-and-research.md#S1.11.2)).
 
 <!-- zdroj 1.42.0: app:9ae66a9a, 90781add src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, searchSetDevice · dirigent:spec/171 K7, O-B -->
 <!-- zdroj: research:fd3172b6 src/core/device-allow.ts (houses request/confirm/material/story, POST houses = houses.auto odmítnuto; queue; runs/stop {finish}) · src/core/live.ts device.houses, queue.state, run.finish · app:a85c48b3 src/research-link.ts DEVICE_ALLOWS (houses-read … house-story s device.houses, run-finish, queue-state; houses-auto, offline-tree, waiting-file, waiting-import, waiting-fix, book-aside, branch-mode, history-place, media-send, read-document false) · src/house-bridge.ts · CHANGELOG.cs.md 3.35.0 „Zařízení“ · dirigent:spec/157 K1.1–K1.4, K2.2, K2.3, K3.3 -->
