@@ -359,6 +359,38 @@ nenapsáno) · `neplatí od <verze>`.
 | A5.9 | A5-tree-check.md | výzkum 1.38.0 | platí | `strom health` v terminálu | `strom health` in the terminal | `strom health` im Terminal | `strom health` w terminalu |
 | A5.9.1 | A5-tree-check.md | výzkum 1.38.0 | platí | AI kontroly v terminálu: `strom health --ai` a `strom audit` | AI checks in the terminal: `strom health --ai` and `strom audit` | KI-Prüfungen im Terminal: `strom health --ai` und `strom audit` | Kontrole AI w terminalu: `strom health --ai` i `strom audit` |
 | A5.10 | A5-tree-check.md | aplikace 3.33.0 | platí | Domy v kontrole | Houses in the check | Häuser in der Prüfung | Domy w kontroli |
+| A5.11 | A5-tree-check.md | aplikace 3.33.0 | platí | Co hledá která zabudovaná kontrola aplikace | What each built-in check of the app looks for | Was jede eingebaute Prüfung der App sucht | Czego szuka każda wbudowana kontrola aplikacji |
+| A5.11.1 | A5-tree-check.md | aplikace 3.33.0 | platí | Chyby v datech | Data issues | Fehler in den Daten | Błędy w danych |
+| A5.11.2 | A5-tree-check.md | aplikace 3.33.0 | platí | Úplnost a doklady | Completeness and evidence | Vollständigkeit und Belege | Kompletność i dowody |
+| A5.11.3 | A5-tree-check.md | aplikace 3.33.0 | platí | Struktura | Structure | Struktur | Struktura |
+| A5.11.4 | A5-tree-check.md | aplikace 3.33.0 | platí | Bezpečí dat | Data safety | Datensicherheit | Bezpieczeństwo danych |
+| A5.11.5 | A5-tree-check.md | aplikace 3.33.0 | platí | Pokrytí předků | Ancestor coverage | Abdeckung der Vorfahren | Pokrycie przodków |
+| A5.11.6 | A5-tree-check.md | aplikace 3.33.0 | platí | Místa k určení | Places to identify | Zu bestimmende Orte | Miejsca do określenia |
+| A5.11.7 | A5-tree-check.md | aplikace 3.33.0 | platí | Domy | Houses | Häuser | Domy |
+| A5.12 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Co hledají řádky výzkumu | What the research's rows look for | Was die Zeilen der Forschung suchen | Czego szukają wiersze badania |
+| A5.12.1 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Jistota údajů z výzkumu | Certainty of research facts | Sicherheit der Forschungsangaben | Pewność danych z badań |
+| A5.12.2 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Čeká na vyřízení a audit úkolů | Awaiting action and task audit | Ausstehend und Prüfung der Aufgaben | Oczekujące i audyt zadań |
+| A5.12.3 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Linie a fronta | Directions and queue | Richtungen und Warteschlange | Linie i kolejka |
+| A5.12.4 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Opravy Stromu | Strom fixes | Strom-Korrekturen | Poprawki Stromu |
+| A5.12.5 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Ověření proti originálům | Verification against originals | Abgleich mit Originalen | Weryfikacja z oryginałami |
+| A5.12.6 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Rozhodnutí | Decisions | Entscheidungen | Decyzje |
+| A5.12.7 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Konce větví | Branch ends | Enden der Zweige | Końce gałęzi |
+| A5.12.8 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Materiály a dávky | Material and batches | Material und Stapel | Materiały i partie |
+| A5.12.9 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Konzistence výzkumu | Research consistency | Konsistenz der Forschung | Spójność badań |
+| A5.12.10 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Růst stromu | Tree growth | Wachstum des Stammbaums | Wzrost drzewa |
+| A5.13 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Co dělá která AI kontrola | What each AI check does | Was jede KI-Prüfung tut | Co robi każda kontrola AI |
+| A5.13.1 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | G · Kde hledat dál | G · Where to search next | G · Wo weitersuchen | G · Gdzie szukać dalej |
+| A5.13.2 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | A · Vyprávění a poznámky | A · Stories and notes | A · Erzählungen und Notizen | A · Opowieści i notatki |
+| A5.13.3 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | B · Hypotézy a rozpory | B · Hypotheses and conflicts | B · Hypothesen und Widersprüche | B · Hipotezy i sprzeczności |
+| A5.13.4 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | C · Nedokončený převod | C · Unfinished import | C · Unvollständige Übernahme | C · Niedokończony import |
+| A5.13.5 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | D · Místa | D · Places | D · Orte | D · Miejsca |
+| A5.13.6 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | H · Prameny | H · Sources | H · Quellen | H · Źródła |
+| A5.13.7 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | I · Jména v rodu | I · Names in a family line | I · Namen im Geschlecht | I · Nazwiska w rodzie |
+| A5.13.8 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | L · Domy | L · Houses | L · Häuser | L · Domy |
+| A5.13.9 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | E · Možné duplicity | E · Possible duplicates | E · Mögliche Dubletten | E · Możliwe duplikaty |
+| A5.13.10 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | F · Citace proti přepisu | F · Citation against transcript | F · Zitat gegen Abschrift | F · Cytat a odpis |
+| A5.13.11 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | J · Rodiny a mezery | J · Families and gaps | J · Familien und Lücken | J · Rodziny i luki |
+| A5.13.12 | A5-tree-check.md | aplikace 3.33.0, výzkum 1.38.0 | platí | K · Životopis a čas | K · Life and time | K · Lebenslauf und Zeit | K · Życiorys i czas |
 | A6 | A6-views.md | aplikace 1.0.0 | platí | Pohledy a výběr osob | Views and the choice of people | Ansichten und Auswahl der Personen | Widoki i wybór osób |
 | A6.1 | A6-views.md | aplikace 1.0.0 | platí | Okolí ústřední osoby v pohledu Rodina | The surroundings of the central person in the Family view | Umfeld der zentralen Person in der Ansicht Familie | Otoczenie osoby w centrum w widoku Rodzina |
 | A6.1.1 | A6-views.md | aplikace 1.0.0 | platí | Výchozí osoba a pohled | Default person and view | Standardperson und -ansicht | Domyślna osoba i widok |

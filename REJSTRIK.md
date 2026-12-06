@@ -1104,7 +1104,7 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 | de | Stammbaum-Prüfung · Stammbaum prüfen… · Fehler in den Daten | Ein Bericht über den ganzen Stammbaum, eine Richtung oder eine Person: Übersicht, was das Wachstum bremst, empfohlene Schritte und die Fehler in den Daten (Verbindungen, Daten, Alter, Quellen, Hinweise und Häuser), mit der Forschung auch ihre Zeilen und KI-Prüfungen. Sie ändert den Stammbaum nicht; die Korrektur macht ein Mensch. |
 | pl | Kontrola drzewa · Sprawdź drzewo… · Błędy w danych | Raport o całym drzewie, linii lub osobie: podsumowanie, co hamuje rozwój drzewa, zalecane kroki i błędy w danych (powiązania, daty, wiek, źródła, wskazówki i domy), z badaniem także jego wiersze i kontrole AI. Drzewa nie zmienia; poprawkę robi człowiek. |
 
-- **Čísla:** [A5.1](cs/A5-tree-check.md#A5.1), A5.1.1, A5.1.2, A5.1.3, A5.1.4, A5.1.5, A5.8, A5.9, A5.1.6, A5.1.7, A5.1.8, A5.1.9, A5.9.1, A5.10
+- **Čísla:** [A5.1](cs/A5-tree-check.md#A5.1), A5.1.1, A5.1.2, A5.1.3, A5.1.4, A5.1.5, A5.8, A5.9, A5.1.6, A5.1.7, A5.1.8, A5.1.9, A5.9.1, A5.10, A5.11, A5.12
 
 <a id="ai-checks"></a>
 ### AI kontroly · Nálezy AI
@@ -1116,7 +1116,7 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 | de | KI-Prüfungen · Prüfung starten · KI-Befunde · Annehmen · Ablehnen | Ein wählbarer Teil der Stammbaum-Prüfung bei einem Stammbaum mit laufender Forschung: der Agent der Forschung liest die Daten und schlägt Korrekturen vor; er ändert nichts. Ein Lauf schreibt höchstens 30 Befunde. Ein angenommener Befund wird eine Aufgabe in der Warteschlange der Forschung, ein abgelehnter wird nicht mehr gemeldet. Es entscheidet ein Mensch, in der App oder mit `strom audit`. |
 | pl | Kontrole AI · Rozpocznij kontrolę · Ustalenia AI · Akceptuj · Odrzuć | Wybierana część kontroli drzewa przy drzewie z działającym badaniem: agent badania czyta dane i proponuje poprawki; niczego nie zmienia. Jeden przebieg zapisuje najwyżej 30 ustaleń. Zaakceptowane ustalenie staje się zadaniem w kolejce badania, odrzucone nie jest już zgłaszane. Decyduje człowiek, w aplikacji lub przez `strom audit`. |
 
-- **Čísla:** [A5.1.6](cs/A5-tree-check.md#A5.1.6), A5.1.7, A5.1.8, A5.1.9, A5.9.1
+- **Čísla:** [A5.1.6](cs/A5-tree-check.md#A5.1.6), A5.1.7, A5.1.8, A5.1.9, A5.9.1, A5.13
 
 <a id="gedcom-conversion"></a>
 ### Konverze GEDCOM
