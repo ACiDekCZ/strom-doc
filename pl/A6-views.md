@@ -644,7 +644,10 @@ syn Josef Horák”, „Zmarła córka Marie Horáková (2 lata)”, „Ślub �
   o krewnym „Związała się córka Marie Horáková”. Jego koniec to rozstanie.
 - **Obsługa:** bez ustawień; obowiązuje w języku aplikacji.
 - **Obowiązuje od:** aplikacja 3.36.0
+- **Od aplikacji 3.37.0:** wiek krewnego przy zgonie z niepewną datą to „(ok. 28)”, jak na stronach rodu; gdy daty
+  wieku nie dają („>1880”), żaden.
 
+<!-- zdroj 3.37.0: app:c4756970 src/chronology-kin.ts (ageReached, card.ageAbout místo ageBetween) -->
 <!-- zdroj: app:bec70eaa, 043aa3cf, d5146892 src/chronology-kin.ts kinWordFor (dítě, rodič, partnerTerm: married/divorced → manžel/manželka, jinak partner; ostatní findRelationship), familyRelTerm, twinNames, afterName (kinTwin, kinAge, shielded bez roku a věku), kinPointHtml, kinCoupleEventHtml, kinNamesHtml (vztah jen u příbuzných), fillKin (span.ev-rel, nezlomitelná mezera) · strings.ts personModal.kinBorn, kinDied, kinDiedBuried, kinBuried, kinMarried, kinDivorced, kinParted, kinAge, kinTwin, lifelineMarried, sectionLifeline · CHANGELOG.cs.md 3.36.0 „Vztah v chronologii“ · app:640827fa · dirigent:spec/164 §12, K1.7 -->
 <!-- zdroj: app:82793dbc src/chronology-kin.ts:236 (unmarried → kinPartnered), :241 (lifelinePartnership, lifelinePartnershipUnknown) · strings.ts personModal.kinPartnered, lifelinePartnership, lifelinePartnershipUnknown · dirigent:spec/166 D2 -->
 

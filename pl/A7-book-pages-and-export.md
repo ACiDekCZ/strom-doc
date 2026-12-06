@@ -134,6 +134,8 @@ Księga rodu to księga do czytania od początku: drzewo genealogiczne, rodziny 
   udokumentowania przy danej jest teraz znacznikiem. **Dane dla badaczy** to sprzeczności i sekcja **Dla badaczy**
   ze strony osoby. Księga z wiarygodnością ma za częścią **Spis treści** kartę **Jak czytać tę książkę**
   ([S7.11](S7-reliability-and-verification.md#S7.11), [S7.11.1](S7-reliability-and-verification.md#S7.11.1)).
+- **Od aplikacji 3.37.0:** część **Wachlarz przodków** zaraz za częścią **Drzewo rodu**: strona z połową wachlarza
+  przodków jednej osoby, domyślnie wyłączona ([A7.4.3](#A7.4.3)).
 
 <!-- zdroj 3.37.0: app:141fe900 src/book-options.ts reliability, applyBookPreset, bookPresetOf, src/book-memory.ts, src/ui/book-ui.ts · strings.ts book.dlg.reliability, reliabilityHint, research, researchHint, notesRow, notesSummary · dirigent:spec/167 §3 -->
 
@@ -201,7 +203,9 @@ Księga rodu, strony rodu oraz strony i księga prezentu mówią o osobie i rodz
     razem** w rodzinie, która stanowi większość gospodarstwa, nawet gdy nie są w niej wszyscy; osoba spoza rodziny
     jest podana pełnym imieniem i nazwiskiem. Osie czasu partnerów go nie mają;
   - rodziny rodu, wyboru i członka oraz partnerzy idą w kolejności małżeństw ([A6.1.7](A6-views.md#A6.1.7));
-  - związek bez ślubu jest związkiem: śluby w księdze i **Inne rodziny** mają przy nim ⚯, nie obrączki.
+  - związek bez ślubu jest związkiem: śluby w księdze i **Inne rodziny** mają przy nim ⚯, nie obrączki. Od aplikacji
+    3.37.0 związek zaczyna się na stronach rodu i w księdze słowami („początek związku 1852”), nie znakiem ⚯, który
+    drobnym pismem czytał się jak „oo”.
 - **Źródła:** cytat główny danej ma ★ i wiarygodność jak na stronie osoby
   ([A3.2.2](A3-evidence-in-the-app.md#A3.2.2)); strony rodu i strony prezentu przejmują ★.
 - **Daty:** rok, który nie jest pewny, zostaje zapisany ze swoją niepewnością: „~1798”, „<1798”, „>1919”, rozpiętość
@@ -215,7 +219,43 @@ Księga rodu, strony rodu oraz strony i księga prezentu mówią o osobie i rodz
   stron, wiersz **Strony osób**; w prezencie **Ustawienia księgi…** i **Ustawienia stron…** ([A7.9.3](#A7.9.3)).
 - **Obowiązuje od:** aplikacja 3.36.0
 
-<!-- zdroj: app:cc5dbd22 src/book-blocks.ts:608–611 (book-aka), src/family-pages-html.ts:1100, src/person-page.ts:1500 · strings.ts personPage.alsoKnown · app:3b9f2791, d45046d1 (dějiny, historyNoPlace) · app:4bc0a758 src/book-blocks.ts (kmotr, svědek v ose osoby) · app:592ef990 (Běžně: sčítání, vojsko, naturalizace, sdílené) · app:fe968c07 (vztah dítěte, poznámka sňatku, příčina úmrtí, fotka svazku, Rodina spolu s poznámkou) · app:ceab1338 (sčítání pod Rodina spolu v rodině většiny) · app:f08db634 · app:ca7b442f (⚯ ve sňatcích a Další rodiny) · app:57f056f5, 9d1067f8 (★ hlavní citace) · app:94e9ca05, b69a0ca9, c638b6a2 src/dates.ts shownYear, lifeYears, formatFlexDate · strings.ts familyPages.familyTogether, card.ageAbout · dirigent:spec/166 C19, C21, C25, C26, B-N1–B-N5, N1, O3, X2 -->
+<!-- zdroj: app:cc5dbd22 src/book-blocks.ts:608–611 (book-aka), src/family-pages-html.ts:1100, src/person-page.ts:1500 · strings.ts personPage.alsoKnown · app:3b9f2791, d45046d1 (dějiny, historyNoPlace) · app:4bc0a758 src/book-blocks.ts (kmotr, svědek v ose osoby) · app:592ef990 (Běžně: sčítání, vojsko, naturalizace, sdílené) · app:fe968c07 (vztah dítěte, poznámka sňatku, příčina úmrtí, fotka svazku, Rodina spolu s poznámkou) · app:ceab1338 (sčítání pod Rodina spolu v rodině většiny) · app:f08db634 · app:ca7b442f (⚯ ve sňatcích a Další rodiny) · 3.37.0: app:8ce89328 strings.ts unionStart „začátek vztahu“ · app:57f056f5, 9d1067f8 (★ hlavní citace) · app:94e9ca05, b69a0ca9, c638b6a2 src/dates.ts shownYear, lifeYears, formatFlexDate · strings.ts familyPages.familyTogether, card.ageAbout · dirigent:spec/166 C19, C21, C25, C26, B-N1–B-N5, N1, O3, X2 -->
+
+<a id="A7.4.3"></a>
+### A7.4.3 Wachlarz przodków w księdze i na stronach rodziny
+
+Księga rodu może mieć stronę z połową wachlarza przodków jednej osoby. Strony rodu mają wachlarz nad tabelą strony
+**Przodkowie osoby**.
+
+- **Księga:**
+  - część **Wachlarz przodków** jest w **Części księgi** zaraz za częścią **Drzewo rodu**; domyślnie jest wyłączona,
+    a ustawienia wstępne jej nie zmieniają. **Pokoleń:** 4–6, domyślnie 5 („Połowa wachlarza na stronie A4
+    w poziomie.”); przy 6 zewnętrzny pierścień ma tylko imiona;
+  - osoba w środku: główna osoba księgi (**Przodkowie osoby**, **Potomkowie osoby**, **Rodowód osoby**, **Rodzina
+    osoby**); pozostałe księgi mają wybór **Osoba w środku:**, domyślnie osoba w centrum drzewa. Księga domu
+    wachlarza nie ma („Książka domu nie ma wachlarza: dom nie ma jednej osoby w środku.”). Osoba bez znanych rodziców:
+    „… nie ma znanych rodziców; wachlarz nie zostanie wydrukowany.”;
+  - strona **Wachlarz przodków – imię** stoi za częścią **Spis treści** i kartą **Jak czytać tę książkę**, przed
+    pierwszym rozdziałem, z własną pozycją w spisie treści; drukuje się na osobnej stronie A4 w poziomie, czcionką
+    co najmniej 6 punktów. Szacunek stron ją liczy;
+  - kolory zawsze według rodu z legendą rodów, styl i numery przodków z domyślnego wyglądu wachlarza w Ustawieniach
+    ([A6.4.3](A6-views.md#A6.4.3)); imię i lata, bez portretów;
+  - wachlarz pokazuje wszystkich znanych przodków drzewa, także tych bez rozdziału w księdze. W oknie księgi wycinek
+    z rozdziałem otwiera rozdział („Dotknięcie przodka otwiera jego rozdział.”), ramka ma lupę ＋ − ⛶; w druku
+    odnośników nie ma.
+- **Strony rodu:** strona **Przodkowie osoby** ma wachlarz nad tabelą od 3 pokoleń. Pierścieni jest tyle, ile pokoleń
+  strony i znanych przodków, najwyżej 10; przy wyborze wszystkich pokoleń w drzewie głębszym niż 10 zdanie „Wachlarz
+  pokazuje najwyżej 10 pokoleń, kolejne są w tabeli poniżej.” (także w druku). Wycinek prowadzi na stronę przodka;
+  lupa ＋ − ⛶.
+- **Granice:** ochrona osób żyjących jak w reszcie wyniku ([S11.2](S11-protecting-living-people.md#S11.2)): chroniona
+  osoba żyjąca ma w wycinku to samo imię co w tekście (**Inicjały + rok urodzenia** inicjały, **Tylko nazwisko**
+  i **Ukryj imiona i nazwiska** „Osoba żyjąca”); **Pomiń żyjących** zostawia ich wycinki puste (osoba żyjąca w środku
+  bez imienia w nagłówku); wiersz z liczbami liczy tylko to, co widać.
+- **Obsługa:** okno księgi: **Części księgi** → **Wachlarz przodków**, **Pokoleń:**, **Osoba w środku:**; prezent:
+  **Ustawienia księgi…** ([A7.9.3](#A7.9.3)); strony rodu: strona **Przodkowie osoby**
+- **Obowiązuje od:** aplikacja 3.37.0
+
+<!-- zdroj: app:45b976a7, 3a879886, 10a33a96, ce887c72, 567256c0, 27fa5d5c, 009b2ab8, c126625a src/book-options.ts:36 BOOK_PART_KEYS (fan za tree), :45 OPTIONAL_PARTS, :51 fan vždy vypnutý, :54 generace 4–6 výchozí 5, :304 bookFanCenter (hlavní osoba, fanCenter, focusId), :332 dům bez vějíře · src/book.ts (stránka za Obsahem a Jak číst knihu, #book-fan, @page fan, písmo ≥ 6 pt, odhad +1) · src/family-pages-html.ts:558–640 ancestorsFanFor (FAN_MIN_GENERATIONS 3, FAN_MAX_GENERATIONS 10, rings = min(hloubka, 10, nejhlubší), capped, omitFanData, Žijící osoba), src/fan-chart.ts:54–55 · strings.ts book.parts.fan, book.fanTitle, fanTap, fanNoParents, fanNoParentsTree, book.unavailable.fanHouse, book.dlg.fanCenter, fanGens, fanHint, fanHint6, familyPages.ancFanCap · CHANGELOG.cs.md 3.37.0 „Vějíř předků v rodinné knize“ · dirigent:spec/169 §1–§7, ZADANI_DEV_vejir-v-knize -->
 
 <a id="A7.5"></a>
 ## A7.5 Strony rodu i strony drzewa
@@ -250,6 +290,7 @@ nazwisk i miejscowości.
   przy danych na stronach osób znacznik, legenda **Co oznaczają znaczniki** na wstępie („Przy danych na stronach osób
   stoi oznaczenie. Mówi, kto stoi za wartością.”) i odnośnik do niej w stopce stron osób. Okno **Strony rodu**
   w aplikacji idzie za ustawieniem karty osoby ([S7.11](S7-reliability-and-verification.md#S7.11)).
+- **Od aplikacji 3.37.0:** strona **Przodkowie osoby** ma nad tabelą wachlarz przodków ([A7.4.3](#A7.4.3)).
 
 <!-- zdroj 3.36.0: app:3b9f2791 src/family-pages.ts (výzkumné dějiny ke každé stránce osoby, skupina history, ne vázané na research) · app:59891c98 src/ui/family-pages-ui.ts · strings.ts familyPages.groupsRow, familyPages.groups.history · dirigent:spec/166 N1, O7 -->
 <!-- zdroj: app:src/family-pages.ts · strings.ts familyPages.menuItem, familyPages.treePages, familyPages.treePagesAction, familyPages.indexTitle · spec 026 · CHANGELOG.cs.md 3.20.0, 3.21.0 · 3.33.0 vyprávění: app:28099151 src/family-pages.ts houseStoriesLiving, src/family-pages-html.ts setStoryHouses, coupleChapterHtml bez draftTag, src/house-page.ts storyLiving, src/ui/book-ui.ts syncPages book-house-stories, src/book-memory.ts PagesChoices.houseStoriesLiving · chráněná osoba bez stránky: src/family-pages.ts isProtectedPerson · 3.33.0 ochrana: app:355a550d src/ui/book-ui.ts, src/ui/family-pages-ui.ts windowPagesPrivacyPreset, setWindowPagesMode, strings.ts familyPages.privacyWarn, privacy.compactPrefix · 0ad8f5e9 windowPrintFooterCss · přepínač: app:51223455 -->
@@ -340,6 +381,12 @@ miejsca życia na mapie, oś życia z historią, wycinki z ksiąg metrykalnych i
     to „Przed związkiem” i „Od początku związku”;
   - wykres życia ma „po rozstaniu” po końcu związku bez ślubu, „po rozwodzie” po rozwodzie; oba bez kreskowania.
     Kreskowanie i „wdowieństwo” w legendzie są tylko dla wdowieństwa.
+- **Od aplikacji 3.37.0:**
+  - karty, etykiety i podpisy związków drzewa na stronie osoby oraz wachlarz przodków piszą rok jak inne wyniki
+    („~1775–1840”, „1802–1804 – <1850”, „⚭ ~1888”), nie słowami („ok. 1775 – 1840”); wachlarz w aplikacji słowa
+    zostawia;
+  - wdowieństwo jest tylko po ślubie: po śmierci partnera, z którym osoba nie była w małżeństwie, wykres życia ma „po
+    śmierci partnera” („po śmierci partnerki”), bez kreskowania.
 - **Od aplikacji 3.37.0:** przy imieniu i nazwisku, urodzeniu, zgonie, ślubie i wydarzeniach osi czasu stoi znacznik
   wiarygodności, z wierszem o pochodzeniu osoby i legendą **Co oznaczają znaczniki**; okno idzie za **Ustawienia →
   Karta osoby → Wiarygodność przy danych w karcie osoby**. **Zapisz jako HTML** ma wiersz **Wiarygodność danych**
@@ -350,6 +397,7 @@ miejsca życia na mapie, oś życia z historią, wycinki z ksiąg metrykalnych i
   pierwsza pozycja menu ⋯ przy wierszu **Ród** ([A4.2](A4-surnames-and-families.md#A4.2)).
 - **Obowiązuje od:** aplikacja 3.18.0
 
+<!-- zdroj 3.37.0: app:59769ebc, ffcd00aa src/person-page.ts (karty, čipy a štítky svazků, vějíř předků: krátký tvar roku), d28f9c9d (bereaved „po smrti partnera“, bez šrafy) · strings.ts personPage.chart.bereaved · CHANGELOG.cs.md 3.37.0 „Jednotné výstupy“ -->
 <!-- zdroj 3.37.0: app:df3582fe src/person-page.ts (značky, řádek původu, legenda, research.certainty), src/ui/person-page-ui.ts:1541 reliability (getPersonPageExport, isOutputReliability) · strings.ts personPage.research.certainty, sourced, reliability.help · dirigent:spec/167 §2 -->
 
 <!-- zdroj: app:5cdc90b1, d57576c1 src/person-page.ts (vějíř: linie při ≥ 2 liniích, jinak pohlaví; oboustranný s ≤ 3 generacemi potomků u osoby s dětmi; přepínač tvaru a barev pamatovaný zařízením, uložená stránka bez přepínače) · strings.ts personPage.ancestors.titleTwo, metaTwo, shapeLabel, tapHintTwo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
@@ -585,6 +633,8 @@ ZIP `Drzewo – <imię> – <rok>.zip` zawiera folder `Drzewo – <imię>`:
   strony i księga mają znaczniki. Wyłączony: żadna część nie ma znaczników, a dane aplikacji nie niosą stanów,
   pochodzenia, potwierdzeń, weryfikacji ani importów. Kto jest chroniony albo komu paczka zabrała źródła, nie ma znacznika
   ([S7.11.2](S7-reliability-and-verification.md#S7.11.2)). GEDCOM i wachlarz bez zmian.
+- **Od aplikacji 3.37.0:** księga prezentu może mieć część **Wachlarz przodków** z obdarowanym w środku
+  ([A7.4.3](#A7.4.3)); jest wyłączona, dopóki darczyńca nie włączy jej w **Ustawienia księgi…**.
 
 <!-- zdroj 3.37.0: app:001ec1a6 src/ui/gift-tree-ui.ts (krok 4 reliability), src/gift-memory.ts reliability, src/gift-package.ts · app:c87c1c87, b13eda85 src/gift-tree.ts giftSourcesTakenIds · strings.ts giftTree.pkg.reliability, reliabilityHint · dirigent:spec/167 §4 -->
 

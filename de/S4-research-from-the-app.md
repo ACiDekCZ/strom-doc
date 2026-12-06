@@ -2217,3 +2217,197 @@ Gruppen des Stammbaums; Erzählungen und Geschichte eines Hauses, das der Stammb
 - **Gilt seit:** App 3.36.0, Forschung 1.41.0
 
 <!-- zdroj: app:cc8fc500 src/research-find.ts (FIND_TYPES, FIND_TIMEOUT_MS 4000, FIND_FIRST_TIMEOUT_MS 15000, FIND_DEBOUNCE_MS 300, FIND_LIMIT_LIST 20, FIND_LIMIT_PANEL 50, FIND_SUBS task/search/input/lesson/session/other, sortFindReply: TREE_TYPES a TREE_LETTERS nikdy, dům stromu story/timeline do Vyprávění a Domů) · src/ui/fulltext-research-ui.ts ftResearchBase (ne isBrowse, ne isBridgelessWindow, aktivní výzkum, researchBridgeUp, findFeature; zařízení v domácí síti ne), openFtResearchHit (dům → openHouse section story/timeline, úkol čekající → Čeká na vyřízení, úkol → Fronta, ostatní open&show, soubory open&grep) · src/fulltext/fulltext-research-rows.ts FT_RES_SUB_LIMIT 3, ftResNoteHtml (researchPending, researchFailed + busy.retry) · src/person-picker.ts renderFt (dotaz jen při ftQueryReady) · strings.ts search.ft.group.inres, res.*, inclResearch, researchPending, researchFailed, openInResearch, inQueue, files, busy.retry · research:f8f65d02, b38a5073, 7f516092 src/core/live.ts GET /find (q 1…200, limit 1…50 výchozí 20, bez odvolaných, archiv bez session/lesson/task, 503 research.busy, nezapisuje se, zařízení 403) · src/core/livefind.ts (vlastní vlákno, rejstřík pro commit, jen změněné záznamy, zastavené dotazy, FIND_IDLE_MS) · src/core/find.ts FIND_NOT_IN_ARCHIVE, matchQuery opts.live · CHANGELOG.cs.md výzkumu 1.41.0 „Aplikace hledá ve výzkumu“ · dirigent:spec/165 §7, U3 -->
+
+<a id="S4.8"></a>
+## S4.8 Geschichte der Orte aus der App
+
+Das Fenster **Geschichte der Orte** zeigt, was die Forschung über die Geschichte der Regionen und Orte des Stammbaums
+gefunden hat, und verwaltet es: ausblenden, löschen, wiederherstellen, die Suche planen und die Reihenfolge ihrer
+Aufgaben in der Warteschlange. Regeln der Forschung: [R4.7](R4-places.md#R4.7).
+
+- **Grenzen:**
+  - der Umschalter **Regionalgeschichte** / **Ortsgeschichte**; die Reiter **Regionen**, **Orte**, **Ausgeblendet**,
+    **Gelöscht**;
+  - ein Ereignis der Geschichte gehört nicht zu den Daten des Stammbaums: Ausblenden und Löschen ändern den Stammbaum
+    nicht;
+  - eine Aktion, die die laufende Forschung nicht beherrscht, erscheint im Fenster nicht;
+  - Arbeit des Agenten (KI) haben nur **Planen** und das Einschalten von **Ortsgeschichte von selbst**; die übrigen
+    Aktionen gehen über die Brücke und öffnen nichts ([S4.5.1](#S4.5.1)).
+- **Bedienung:** App: Menü und Legende der Geschichte auf der Zeitleiste des Lebens einer Person → **Geschichte der
+  Orte verwalten ›** ([A6.3](A6-views.md#A6.3)); Karte der Geschichte → Ort; **Geschichte: … ›** in der
+  **Warteschlange** ([S4.8.3](#S4.8.3))
+- **Gilt seit:** App 3.17.0 (Fenster, Reiter, **Als Erstes suchen**, **Für diesen Stammbaum nicht suchen**, **Region
+  zuordnen**); App 3.37.0 mit Forschung 1.42.0 (Detail des Ortes, Auswahl, Aufgaben, **Suche**)
+
+<!-- zdroj: app:31ff572d…2f7c4345 src/ui/history-manage-ui.ts openHistoryManage (tab regions/places/hidden/deleted, site:, region), src/ui/history-card-ui.ts:563, :580, :950 manageOpen, src/ui/history-map-ui.ts:502 · strings.ts history.manage, manageOpen, switchRegions, switchPlaces, tabRegions, tabPlaces, tabHidden, tabDeleted · features history.tasks, history.plan, history.drop.keep, history.delete.bulk, history.hide.bulk, experiments.historyMode, experiments.historyPlaces.on · CHANGELOG.cs.md 3.37.0 „Správa dějin míst“ · dirigent:spec/171 K1–K8, ZADANI_DEV_sprava-dejin-2 -->
+
+<a id="S4.8.1"></a>
+### S4.8.1 Detail eines Ortes
+
+Die Zeile eines Ortes öffnet sein Detail: den Kopf (Regionen, Zahl der Personen und Ereignisse), die Zeile
+**Ortsgeschichte und Umgebung:** mit dem Zustand (**noch nicht gesucht**, **erledigt** mit Datum) und die Ereignisse des
+Ortes in Gruppen nach Herkunft.
+
+| Gruppe | Was sie enthält |
+|---|---|
+| **Ortsgeschichte und Umgebung** | Ereignisse, die die Forschung für den Ort und die Umgebung bis 10 km gefunden hat |
+| **Geschichte der Region …** | Ereignisse der Regionen, zu denen der Ort gehört, mit Jahren („… gehört 1850–1918 zur Region“) und dem Link **Ganze Region ›** |
+| **Aus Forschungsquellen** | lokale Funde aus den Quellen der Forschung beim Ort |
+
+- **Grenzen:**
+  - der Filter **Herkunft**: **alle**, **Ortsgeschichte und Umgebung**, **Region …**, **aus Forschungsquellen**;
+  - das Löschen eines Ereignisses der Region aus dem Detail des Ortes fragt nach (**Ereignis der Region löschen?**):
+    das Ereignis verschwindet an allen Orten der Region und aus allen Stammbäumen auf diesem Computer. Die zweite Wahl
+    ist **Nur am Ort … ausblenden**;
+  - ein gelöschtes Ereignis holt der Reiter **Gelöscht** zurück.
+- **Bedienung:** App: Fenster **Geschichte der Orte** → **Orte** → Zeile des Ortes
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:31ff572d, 40a7bbc5, b8a79b3c src/ui/history-manage-ui.ts (site:<key>, skupiny podle původu) · strings.ts history.siteSub, siteMeta, siteOwnLine, siteStateNone, siteStateDone, groupPlace, groupRegion, groupLocal, groupRegionYears, wholeRegion, filterOrigin, originAll, originPlace, originRegion, originLocal, deleteRegionFromSiteTitle, deleteRegionFromSite, hideAtPlaceOnly · dirigent:spec/171 K1 -->
+
+<a id="S4.8.2"></a>
+### S4.8.2 Mehrere Ereignisse auswählen: ausblenden, löschen, wiederherstellen
+
+**Auswählen** im Detail einer Region oder eines Ortes, unter **Ausgeblendet** und unter **Gelöscht** schaltet die
+Liste auf Auswahl um.
+
+- **Auswahl:** **Alle auswählen (n)**, mit Filter **Alles auswählen, was der Filter zeigt (n)**; **n ausgewählt**,
+  **Auswahl aufheben**, **Außerhalb des Filters abwählen**; **Fertig** beendet die Auswahl.
+- **Ausblenden:** im Detail der Region **In diesem Stammbaum ausblenden**, im Detail des Ortes **Am Ort … ausblenden**,
+  oder **Ausblenden…** mit der Wahl **Am Ort …** / **Im ganzen Stammbaum**. Ausblenden fragt nicht und lässt sich
+  zurücknehmen (**Ausgewählte wieder anzeigen**).
+- **Löschen…** fragt mit der Zahl (**n Ereignisse löschen?**): Ereignisse der Region gehen aus dem Katalog der Region
+  und verschwinden aus allen Stammbäumen auf diesem Computer; lokale Ereignisse aus den Quellen nur in diesem
+  Stammbaum. Die Forschung sucht sie nicht wieder.
+- **Alles der Region löschen…**: der ganze Katalog der Region; die Geschichte der Region lässt sich später erneut
+  planen. **Alles am Ort löschen…**: die Ortsgeschichte und Umgebung und die Funde aus den Quellen; Ereignisse der
+  Regionen bleiben (löschen lassen sie sich nur durch Auswählen, oder am Ort ausblenden).
+- **Wiederherstellen:** unter **Gelöscht** **Ausgewählte wiederherstellen** und **Alle wiederherstellen (n)**.
+- **Grenzen:**
+  - eine Aktion schreibt die ganze Auswahl auf einmal (höchstens 500 Ereignisse, [R4.7.4](R4-places.md#R4.7.4));
+  - lässt sich ein Teil nicht löschen, sagt die App „k von n gelöscht; …“, und die nicht gelöschten bleiben
+    ausgewählt;
+  - die Forschung läuft nicht: Ausblenden wird gespeichert, sobald sie läuft (bis dahin nur in diesem Browser);
+    löschen lässt sich nur bei laufender Forschung ([S4.8.7](#S4.8.7)).
+- **Bedienung:** App: **Auswählen** im Detail der Region und des Ortes, unter **Ausgeblendet** und **Gelöscht**
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:f3244345, 57e0f549 src/ui/history-manage-ui.ts (pick, jedno volání pro výběr) · strings.ts history.pick, pickDone, pickAll, pickAllShown, picked, pickClear, pickOutsideClear, pickHideTree, pickHidePlace, pickHide, pickHideAtPlace, pickHideWholeTree, pickDelete, deleteNTitle, deleteNBody, deleteNLocal, deleteAllRegion, deleteAllPlace, deleteAllRegionBody, deleteAllPlaceBody, deleteAllPlaceKeep, deletedPartly, pickNoBridge · research:65cf0c95 (nejvýš 500) · dirigent:spec/171 K2 -->
+
+<a id="S4.8.3"></a>
+### S4.8.3 Geschichtsaufgaben im Fenster und in der Warteschlange
+
+Die Zeile einer Region und eines Ortes zeigt die Aufgabe zur Geschichte in der Warteschlange der Forschung: Nummer
+(T…), Art (**Suche der Region**, **Ergänzung der Jahre**, **Ergänzung der Arten**, **Ortsgeschichte und Umgebung**) und
+Zustand.
+
+| Zustand | Text in der Zeile |
+|---|---|
+| wartet in der Warteschlange | **Geplant · an n. Stelle** |
+| als Erstes | **Geplant · nächste Sitzung** |
+| zurückgestellt | **Zurückgestellt bis …** / **Zurückgestellt** |
+| abgebrochen | **Aufgabe abgebrochen** |
+| erledigt | Datum mit **zuletzt** |
+
+- **Grenzen:**
+  - mehrere Aufgaben bei einer Region: die erste in der Zeile, weitere als „+n“; das Detail der Region hat den Block
+    **Aufgaben in der Warteschlange · n**;
+  - der Kopf des Fensters fasst zusammen: „In der Warteschlange: n Aufgaben zur Geschichte · r laufen“;
+  - ein Klick auf die Nummer der Aufgabe (**In der Warteschlange der Forschung öffnen**) schließt das Fenster und öffnet
+    die **Warteschlange** mit dieser Aufgabe;
+  - eine Aufgabe zur Geschichte in der **Warteschlange** hat einen Weg zurück, in der Zeile und im ⋯ der Aufgabe:
+    **Geschichte: … ›** (Region), **Ortsgeschichte: … ›** (Ort), **Zuordnung der Orte ›**.
+- **Bedienung:** App: Fenster **Geschichte der Orte**, **Warteschlange** ([S4.2](#S4.2))
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:058020c1, 520ee55b, 6c48126f src/ui/history-manage-ui.ts:333–342 (cesta zpět), :1353 openQueueSearch · strings.ts history.taskTitle, taskPos, taskNextSession, taskParked, taskParkedNoDate, taskDropped, taskLast, taskWhat, tasksTitle, queueSummary, queueBackRegion, queueBackPlace, queueBackMapping · dirigent:spec/171 K3 -->
+
+<a id="S4.8.4"></a>
+### S4.8.4 Planen und die Aktionen einer Aufgabe
+
+Das ⋯ einer Region oder eines Ortes bietet Aktionen nach dem Zustand ihrer Aufgabe ([R4.7.2](R4-places.md#R4.7.2)).
+
+| Zustand | Aktionen |
+|---|---|
+| ohne Aufgabe | **Planen** (KI, eine Aufgabe an üblicher Stelle in der Warteschlange), **Als Erstes planen** (KI, in der nächsten Sitzung der Forschung) |
+| wartet in der Warteschlange | **Als Erstes**, **Zurückstellen ›** (**Für eine Woche**, **Für einen Monat**, **Ohne Datum**, **Grund (optional)**), **Aufgabe abbrechen…** |
+| als Erstes | **Zurück an die übliche Stelle** |
+| zurückgestellt | **Zurück in die Warteschlange** |
+| läuft | nur der Satz „Die Aufgabe läuft gerade: Reihenfolge, Zurückstellen oder Abbrechen gehen nicht mehr.“ |
+| Region nicht gesucht | **Wieder suchen** |
+
+- **Grenzen:**
+  - eine Region wird sofort geplant: eine Meldung mit der Nummer der Aufgabe und „in etwa k Sitzungen“ (Platz in der
+    Warteschlange geteilt durch die Häufigkeit der Geschichte) und **Rückgängig**, das die Aufgabe sofort abbricht;
+  - ein Ort wird mit der Bestätigung **Ortsgeschichte von … und Umgebung planen?** geplant: Umgebung, Schätzung (eine
+    Sitzung, etwa Minuten, verbraucht das Abo des KI-Agenten der Forschung) und das Häkchen **Als Erstes**;
+  - **Aufgabe abbrechen…** fragt nach: die Forschung legt die Aufgabe nicht von selbst wieder an, die Region lässt sich
+    jederzeit planen. Damit die Region gar nicht gesucht wird, gibt es im ⋯ **Für diesen Stammbaum nicht suchen**;
+  - ein Ort ohne Region: „Die Ortsgeschichte lässt sich planen, sobald der Ort einer Region zugeordnet ist.“; eine
+    Region, in der in ihren Jahren niemand aus dem Stammbaum lebte: „… Es gibt nichts zu suchen.“; eine erledigte
+    Suche: „Die Suche ist bereits erledigt.“ (erneut nur im Terminal, [R4.7.2](R4-places.md#R4.7.2));
+  - hat die Aufgabe inzwischen zu laufen begonnen, schließt sich das Menü („Die Aufgabe … hat inzwischen begonnen;
+    das Menü wurde geschlossen.“).
+- **Bedienung:** App: ⋯ in der Zeile der Region, des Ortes und der Aufgabe
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:20c4be61, 2b93ed45, 2f7c4345 src/ui/history-manage-ui.ts (menu podle stavu, :1702 toastPlannedRegion s undo → setTaskState drop), src/ui/history-place-ui.ts:124–160 (planPlaceTitle, placeCost, planFirstCheck) · src/research-link.ts:4027 historyPlaceEstimate · strings.ts history.plan, planFirst, planHint, planFirstHint, taskNext, taskNextHint, taskDefault, taskPark, parkWeek, parkMonth, parkNoDate, parkReason, taskWake, taskCancel, cancelTaskBody, cancelTaskNot, taskRunning, toastPlannedRegion, undo, errUnlocated, errNobody, errTaskDone, taskChanged · ZADANI_DEV_sprava-dejin-2 (tabulka akcí podle stavu) · dirigent:spec/171 K4 -->
+
+<a id="S4.8.5"></a>
+### S4.8.5 Suche: Automatisch oder Nur Geplantes
+
+Der Rahmen **Suche** im Kopf des Fensters fasst zusammen, wie die Forschung Geschichte sucht (z. B. „automatisch,
+gelegentlich · Regionen und Orte · alle 9 Arten“), und ändert es nach dem Öffnen ([R4.7.3](R4-places.md#R4.7.3)).
+
+- **Suchen:** **Automatisch** (die Forschung sucht selbst, nach der Häufigkeit) / **Nur Geplantes** (die Forschung
+  sucht nichts, was hier nicht geplant ist; Orte ordnet sie weiterhin selbst Regionen zu).
+- Nach dem Umschalten auf **Nur Geplantes** sagt die App, wie viele Aufgaben zur Geschichte in der Warteschlange
+  bleiben, mit **Aufgaben zur Geschichte in der Warteschlange zeigen**; der Kopf sagt dann „Die Forschung sucht nur die
+  hier geplante Geschichte.“
+- **Ortsgeschichte von selbst** wird mit **Einschalten** (KI) eingeschaltet: die Forschung wählt selbst die Orte mit den
+  meisten Personen (höchstens 3 zugleich) und sucht ihre Geschichte und Umgebung.
+- **Grenzen:** die Sucheinstellungen lassen sich nur auf dem Computer mit der Forschung ändern; sie werden sofort in die
+  Einstellungen nur dieser Forschung geschrieben (`--for-tree`, [R4.7.3](R4-places.md#R4.7.3)).
+- **Bedienung:** App: Fenster **Geschichte der Orte** → **Suche**
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:3cf4c20e, 3fe90110 src/ui/history-manage-ui.ts (searchSet) · strings.ts history.searchSet, setSumAuto, setSumPlanned, setSumBoth, setSumKinds, modeLabel, modeAuto, modePlanned, modeAutoNote, modePlannedNote, planOnlyQueued, planOnlyShow, switchPlacesSelf, placesSelfNote, switchOn, pacePlanned, managePlanned, searchSetDevice · research:84e429e7 src/core/live.ts:7572–7581 POST /experiments {historyMode}, {historyPlaces} → config set … --for-tree · dirigent:spec/171 K5 -->
+
+<a id="S4.8.6"></a>
+### S4.8.6 Ortsgeschichte im Reiter Orte und auf der Personenkarte
+
+Jeder Ort hat einen Zustand seiner eigenen Geschichte: **Ortsgeschichte:** **noch nicht gesucht**, **geplant**, **als
+Erstes**, **wird gesucht**, **erledigt · n**, **nichts belegt**, **wartet**, **Aufgabe abgebrochen**, **erst nach
+Zuordnung zu einer Region**.
+
+- **Reiter Orte:** der Filter **Ortsgeschichte:** **alle**, **noch nicht gesucht (n)**, **geplant (n)**, **erledigt
+  (n)**. Ortsgeschichte und Umgebung wird an geplanten Orten gesucht; von selbst nur mit eingeschalteter
+  **Ortsgeschichte von selbst**.
+- **Personenkarte:** die Zeile **Ortsgeschichte der Person:** mit den erledigten und geplanten Orten der Person und
+  ihrem Zustand, „k von n erledigt oder in der Warteschlange“ und dem Link **n Orte ohne Geschichte ›**. Er öffnet
+  **Orte der Person ohne Ortsgeschichte**, jeder mit **Ortsgeschichte planen…** (Bestätigung mit Kostenschätzung,
+  [S4.8.4](#S4.8.4)).
+- **Bedienung:** App: Fenster **Geschichte der Orte** → **Orte**; Personenkarte
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:23636997, 93b7fd8b src/ui/history-manage-ui.ts (places filter), src/ui/history-card-ui.ts (personPlaces) · strings.ts history.placeLine, placeLineNone…placeLineUnlocated, placesHowNote, placesFilterLabel, placesFilterAll, placesFilterNone, placesFilterPlanned, placesFilterDone, personPlaces, personPlacesMissing, personPlacesShort, personPlacesMenu, planPlaceItem, planPlaceItemHint · dirigent:spec/171 K6 -->
+
+<a id="S4.8.7"></a>
+### S4.8.7 Gerät, Archiv, eine nicht laufende oder ältere Forschung
+
+- **Grenzen:**
+  - auf einem Gerät lassen sich Ereignisse ausblenden, löschen, wiederherstellen und die Reihenfolge der Aufgaben
+    ändern; **Planen**, **Suche** und **Ortsgeschichte von selbst** nur am Computer („Planen geht nur auf dem Computer
+    mit der Forschung.“, [S5.12](S5-phone.md#S5.12));
+  - die Forschung als Archiv: „Die Forschung ist ein Archiv: Geschichte wird darin weder gesucht noch geplant.
+    Ausblenden und Löschen gehen.“;
+  - eine Forschung ohne verbundenen Agenten: „Planen geht, sobald der Agent verbunden ist.“; ausblenden und löschen
+    lässt sich;
+  - die Forschung läuft nicht: das Fenster zeigt den letzten bekannten Stand („Stand vom … Die Forschung läuft gerade
+    nicht.“), und es lässt sich nur ausblenden; das Ausblenden wird gespeichert, sobald die Forschung läuft;
+  - eine ältere Forschung, die nicht gesammelt löschen kann: die Auswahl lässt sich ausblenden, gelöscht wird einzeln
+    im ⋯ des Ereignisses; Aufgaben und **Suche** erscheinen nicht.
+- **Bedienung:** App: Fenster **Geschichte der Orte**
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+
+<!-- zdroj: app:90781add, a90ae34d src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, manageArchive, planWaitAgent, pickNoBridge, pickOlder, statusAsOf, manageNoBridge, manageNoBridgeNote · src/history-manage.ts:1333 · dirigent:spec/171 K7, K8, O-B -->

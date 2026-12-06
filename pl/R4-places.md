@@ -255,5 +255,130 @@ człowiek ją włączy. Badanie przypisuje w tym celu miejsca do regionów histo
   do którego miejsce należało) albo `--unlocated --why "…"`, `strom history list --event <id>` (jedno wydarzenie
   historii)
 - **Obowiązuje od:** badanie 1.22.0; `history list --event` 1.33.0
+- **Od badania 1.42.0:** historię można planować jako zadania kolejki ([R4.7.1](#R4.7.1), [R4.7.2](#R4.7.2)), badanie
+  może szukać tylko zaplanowanej ([R4.7.3](#R4.7.3)), a wiele wydarzeń można usunąć, przywrócić albo ukryć naraz
+  ([R4.7.4](#R4.7.4)). To samo z aplikacji: okno **Historia miejsc** ([S4.8](S4-research-from-the-app.md#S4.8)).
 
 <!-- zdroj: research:src/core/pastevents.ts PACE_EVERY (:2621), experiments.historyPace · research:src/core/placehistory.ts · research:src/commands/history.ts place, map --unlocated, adopt · research:assets/lang/cs.json ui.alone.title, ui.alone.history · app:src/strings.ts history.* (v3.21.2 :13121–13235) · CHANGELOG.cs.md 1.22.0 (l.229) · 1.33.0: research:926375ea history list --event · c50f80f5 history map bez --region (nápověda celého řádku) · strom help history map, history list -->
+
+<a id="R4.7.1"></a>
+### R4.7.1 Zadania historii w kolejce
+
+Historii szuka się w zadaniach kolejki badania. Każde zadanie należy do jednego regionu albo jednego miejsca; aplikacja
+pokazuje przy regionie i miejscu jego zadanie z numerem (T…) i stanem.
+
+| Zadanie | Czego szuka | Kiedy powstaje samo |
+|---|---|---|
+| wyszukiwanie regionu | historii regionu w latach, w których mieszkał w nim ktoś z drzewa | przy włączonej historii regionów, gdy regionu jeszcze nie szukano |
+| uzupełnianie lat | lat regionu, których wyszukiwanie jeszcze nie przeszło (drzewo rozrosło się o kolejne lata) | przy gotowym regionie, gdy przybędą lata |
+| uzupełnianie rodzajów | rodzajów wydarzeń, które dodano do wyszukiwania ([A6.3.2](A6-views.md#A6.3.2)) | po dodaniu rodzaju |
+| historia miejsca i okolic | miejsca i okolic mniej więcej do 10 km | tylko z **Historią miejsc samą** ([R4.7.3](#R4.7.3)) |
+| przypisanie miejsc | przypisania miejsc danych do regionów | zawsze, gdy są miejsca bez regionu |
+
+- **Granice:**
+  - zadanie historii przychodzi na kolej według częstotliwości historii (klucz 3 w [R2.2](R2-lines-and-queue.md#R2.2)):
+    mniej więcej co 5. sesję, rzadko co 10., albo tylko wtedy, gdy nie zostaje inna praca; zadanie **jako pierwsze**
+    idzie przed innymi ([R4.7.2](#R4.7.2));
+  - zadania, które anulował człowiek, badanie samo ponownie nie zakłada; region lub miejsce czeka wtedy, aż człowiek
+    je zaplanuje, przywróci do kolejki albo poprosi o nowe wyszukiwanie. Zadanie anulowane przez agenta takiej wagi
+    nie ma;
+  - **Historia miejsc sama** nie zakłada zadania miejsca, którego ostatnie zadanie zostało anulowane (przez
+    kogokolwiek), dopóki człowiek znowu o miejsce nie poprosi.
+- **Obsługa:** aplikacja: wiersz regionu i miejsca w oknie **Historia miejsc**
+  ([S4.8.3](S4-research-from-the-app.md#S4.8.3)), **Kolejka** z rodzajem **Historia**
+  ([S4.2.4](S4-research-from-the-app.md#S4.2.4)) · terminal: `strom task list --kind history`, `strom history status`
+- **Obowiązuje od:** badanie 1.42.0 (anulowane zadanie samo się nie zakłada; zadania przy regionie i miejscu
+  w aplikacji); zadania historii badanie 1.22.0
+
+<!-- zdroj: research:65cf0c95 src/core/pastevents.ts raiseHistoryTasks (:3236 droppedBy person ≥ redo → nic), src/core/model.ts:998 Task.droppedBy, src/commands/tasks.ts:2071 (drop člověkem → droppedBy person), src/core/placehistory.ts raisePlaceTasks (:736 jen historyPlacesAuto a ne planned; dropped kýmkoli ≥ redo → nic), src/core/live.ts:3142 droppedOf · app:strings.ts history.taskWhat (hledání regionu, doplnění let, doplnění druhů, dějiny místa a okolí), queueBackMapping · CHANGELOG.cs.md výzkum 1.42.0 „Dějiny podle plánu člověka“ -->
+
+<a id="R4.7.2"></a>
+### R4.7.2 Zaplanować, jako pierwsze, odłożyć, anulować
+
+Wyszukiwanie historii regionu lub miejsca można zaplanować jako zadanie. Zadanie można potem dać jako pierwsze,
+odłożyć albo anulować jak inne zadania kolejki.
+
+- **Zaplanuj** stawia zadanie na zwykłym miejscu w kolejce. Zadanie powstaje także tam, gdzie człowiek je wcześniej
+  anulował, i także wtedy, gdy badanie szuka tylko zaplanowanego. Żywe zadanie (czeka, trwa, odłożone) zostaje, nowe
+  nie przybywa.
+- **Jako pierwsze** stawia zadanie na początku całej kolejki, zaraz za zadaniem, które właśnie trwa (kilka zadań jako
+  pierwsze: najnowsze pierwsze); bierze je następna sesja. **Z powrotem na zwykłe miejsce** je przywraca.
+- **Odłóż:** do daty albo bez daty, z powodem albo bez niego. **Z powrotem do kolejki** je przywraca.
+- **Anuluj zadanie** anuluje tylko to zadanie: region lub miejsce zostaje i można je w każdej chwili zaplanować
+  ponownie. **Nie szukaj** to inny wybór: regionu w drzewie nie szuka się wcale, ani uzupełniania lat i rodzajów;
+  znalezione zostaje.
+- **Granice:**
+  - gotowego regionu lub miejsca szuka się ponownie tylko na wyraźne słowo (`--redo`); znalezione zostaje. Bez niego
+    badanie odmawia (aplikacja: „Wyszukiwanie jest już gotowe.”);
+  - miejsca bez regionu nie można zaplanować: najpierw trzeba przypisać region (`strom history assign`). Historia
+    miejsca z karty miejsca w aplikacji ([R4.7](#R4.7)) regionu nie potrzebuje;
+  - zadaniu, które już trwa, kolejności, odłożenia ani anulowania się nie zmienia;
+  - planowanie to słowo człowieka: agent go nie daje.
+- **Obsługa:** aplikacja: ⋯ regionu i miejsca w oknie **Historia miejsc**
+  ([S4.8.4](S4-research-from-the-app.md#S4.8.4)) · terminal: `strom history plan --region <id>` (`--gaps`: tylko
+  nieprzeszukane lata), `strom history plan --place <L…>`, `--first` (jako pierwsze), `--redo` (ponownie gotowe);
+  `strom history first <region>`; `strom task order <T…> --default` (z powrotem na zwykłe miejsce),
+  `strom task park <T…>`, `strom task drop <T…>`, `strom task wake <T…>`
+- **Obowiązuje od:** badanie 1.42.0; `strom history first` badanie 1.22.0 (od 1.42.0 jako pierwsze w całej kolejce)
+
+<!-- zdroj: research:65cf0c95 src/commands/history.ts plan (planRegion, planPlace; --region, --place, --gaps, --first, --redo), 73939b73 src/core/queue.ts (own next i pro úkoly dějin, víc next nejnovější první), askFirst, askPlace firstInQueue, planPlace bez regionu → history.region (nápověda strom history assign), skrytá --without-region jen pro POST /history/place · src/core/live.ts:7469 (úkol i po zrušení, i v planned) · strom help history plan, history first · app:strings.ts history.errTaskDone „Hledání je už hotové.“, taskRunning, taskCancelHint, skipHint · dirigent:spec/171 O4, O-E, prace/1206-vyzkum-171-n1n3 N1, N3 -->
+
+<a id="R4.7.3"></a>
+### R4.7.3 Czego badanie szuka samo: Automatycznie czy Tylko zaplanowane
+
+Wybór `experiments.historyMode` decyduje, czy badanie szuka historii samo, czy tylko tego, co zaplanuje człowiek.
+
+| Wybór | Czego szuka badanie |
+|---|---|
+| **Automatycznie** (`auto`, domyślnie) | regionów, ich nieprzeszukanych lat i rodzajów, z **Historią miejsc samą** także miejsc, według częstotliwości historii |
+| **Tylko zaplanowane** (`planned`) | tylko zaplanowanych zadań ([R4.7.2](#R4.7.2)); miejsca do regionów nadal przypisuje samo |
+
+- **Historia miejsc sama** (`experiments.historyPlaces`): badanie samo wybiera miejsca z największą liczbą osób drzewa
+  (tylko miejsca z położeniem, najwyżej 3 rozpoczęte naraz) i szuka ich historii i okolic. Obowiązuje tylko przy
+  wyborze **Automatycznie**.
+- **Granice:**
+  - przełączenie na **Tylko zaplanowane** nie anuluje zadań, które już są w kolejce; anulować je można w **Kolejce**;
+  - zaplanowane zadania zajmują miejsce w kolejce według częstotliwości historii, poza zadaniem jako pierwsze;
+  - na **Tylko zaplanowane** może przełączyć każdy (także agent); z powrotem na **Automatycznie** i włączyć **Historię
+    miejsc samą** tylko człowiek (wyszukiwanie zużywa sesje);
+  - wybór obowiązuje dla wszystkich badań na tym komputerze, z `--for-tree` tylko dla jednego drzewa; wartość drzewa
+    wygrywa.
+- **Obsługa:** aplikacja: **Wyszukiwanie ▾** w oknie **Historia miejsc** ([S4.8.5](S4-research-from-the-app.md#S4.8.5)) ·
+  terminal: **Ustawienia → Samodzielna praca agenta → Historia → Czego się szuka**;
+  `strom config set experiments.historyMode planned`, `strom config set experiments.historyPlaces on`
+- **Obowiązuje od:** badanie 1.42.0; `experiments.historyPlaces` badanie 1.22.0
+
+<!-- zdroj: research:65cf0c95, 84e429e7 src/core/config.ts:278, :434–436 experiments.historyMode (auto | planned; planned je kohokoli, auto zpět jen člověka; --for-tree, hodnota stromu vyhrává), historyMode() :1096 · src/core/placehistory.ts:736 raisePlaceTasks (AUTO_OPEN, coords, řazení podle počtu osob) · src/core/live.ts:7563–7580 POST /experiments {historyMode} · research:assets/lang/cs.json ui.history.menu.mode „Co se hledá“, ui.history.mode.auto/planned, ui.consent.history.mode · app:strings.ts history.modeAutoNote, modePlannedNote, placesSelfNote („nejvýš 3 najednou“), planOnlyQueued, pacePlanned · prace/1206-vyzkum-171-most „Jak vyzkoušet“ 3 (menu Dějiny [4] Co se hledá) -->
+
+<a id="R4.7.4"></a>
+### R4.7.4 Usuwanie, przywracanie i ukrywanie wielu wydarzeń naraz
+
+Wydarzenie historii można usunąć, przywrócić, ukryć i znowu pokazać pojedynczo i całymi grupami.
+
+| Polecenie | Czego dotyczy |
+|---|---|
+| `strom history delete <wydarzenie> …` | wybranych wydarzeń (najwyżej 500, także z pliku `--events-from`) |
+| `strom history delete --region <id>` | wszystkich wydarzeń katalogu regionu |
+| `strom history delete --place <L…>` | historii miejsca i okolic oraz lokalnych wydarzeń ze źródeł przy miejscu; nigdy wydarzenia regionu |
+| `strom history restore <wydarzenie> …`, `--all` | wybranych albo wszystkich wydarzeń, które usunął człowiek |
+| `strom history hide` / `show <wydarzenia> --tree` albo `--place <miejsce>` | wielu wydarzeń w całym drzewie albo przy miejscu (najwyżej 500) |
+| `strom history hide` / `show --region <id>` | wszystkiego z regionu |
+
+- **Granice:**
+  - wydarzenie regionu lub miejsca usuwa się z jego katalogu, który dzieli każde badanie na tym komputerze: znika ze
+    wszystkich drzew. Lokalne wydarzenie ze źródeł (L…) znika tylko z tego drzewa;
+  - usuniętego wydarzenia badanie ponownie nie zapisze, dopóki człowiek go nie przywróci; ten sam rodzaj i lata tylko
+    ze strony pod innym adresem. Katalogu w ten sposób opróżnionego nie szuka się ponownie (nowe wyszukiwanie:
+    `strom history plan --redo`);
+  - usunięcie całego regionu lub miejsca pyta w terminalu człowieka z liczbą wydarzeń; bez terminala (skrypt) tylko
+    z `--yes`, w przeciwnym razie nic się nie usuwa. Agent usuwać nie może, nawet z `--yes`;
+  - `restore --all` przywraca bez pytania; ukrywanie nie pyta (można je cofnąć);
+  - wydarzenie, które wycofało badanie (`strom history retract`), nie jest usunięte przez człowieka: przywracanie
+    zostawia je, jak jest;
+  - nieznane wydarzenie na liście zostaje zgłoszone, pozostałe się wykonują.
+- **Obsługa:** aplikacja: **Wybierz** w szczegółach regionu i miejsca, **Usuń wszystko z regionu…**, **Usuń wszystko
+  przy miejscu…**, zakładki **Ukryte** i **Usunięte** ([S4.8.2](S4-research-from-the-app.md#S4.8.2)) · terminal:
+  polecenia w tabeli
+- **Obowiązuje od:** badanie 1.42.0; usuwanie i przywracanie pojedynczego wydarzenia badanie 1.22.0
+
+<!-- zdroj: research:65cf0c95 src/commands/history.ts delete, restore, hide, show (--region, --place, --events-from, nejvýš 500, refuseDeleted), 8d378474 (bez TTY jen --yes, rc 3; agent rc 4; most posílá --yes sám; restore --all bez otázky; hide/show bez otázky) · strom help history delete, restore, hide, show · CHANGELOG.cs.md výzkum 1.42.0 „Víc událostí najednou“, 1.22.0 (smazaná událost se znovu nezapíše) -->

@@ -2036,3 +2036,186 @@ drzewo zna, dochodzą do grup **Opowieści** i **Domy** z „· wraz z badaniami
 - **Obowiązuje od:** aplikacja 3.36.0, badanie 1.41.0
 
 <!-- zdroj: app:cc8fc500 src/research-find.ts (FIND_TYPES, FIND_TIMEOUT_MS 4000, FIND_FIRST_TIMEOUT_MS 15000, FIND_DEBOUNCE_MS 300, FIND_LIMIT_LIST 20, FIND_LIMIT_PANEL 50, FIND_SUBS task/search/input/lesson/session/other, sortFindReply: TREE_TYPES a TREE_LETTERS nikdy, dům stromu story/timeline do Vyprávění a Domů) · src/ui/fulltext-research-ui.ts ftResearchBase (ne isBrowse, ne isBridgelessWindow, aktivní výzkum, researchBridgeUp, findFeature; zařízení v domácí síti ne), openFtResearchHit (dům → openHouse section story/timeline, úkol čekající → Čeká na vyřízení, úkol → Fronta, ostatní open&show, soubory open&grep) · src/fulltext/fulltext-research-rows.ts FT_RES_SUB_LIMIT 3, ftResNoteHtml (researchPending, researchFailed + busy.retry) · src/person-picker.ts renderFt (dotaz jen při ftQueryReady) · strings.ts search.ft.group.inres, res.*, inclResearch, researchPending, researchFailed, openInResearch, inQueue, files, busy.retry · research:f8f65d02, b38a5073, 7f516092 src/core/live.ts GET /find (q 1…200, limit 1…50 výchozí 20, bez odvolaných, archiv bez session/lesson/task, 503 research.busy, nezapisuje se, zařízení 403) · src/core/livefind.ts (vlastní vlákno, rejstřík pro commit, jen změněné záznamy, zastavené dotazy, FIND_IDLE_MS) · src/core/find.ts FIND_NOT_IN_ARCHIVE, matchQuery opts.live · CHANGELOG.cs.md výzkumu 1.41.0 „Aplikace hledá ve výzkumu“ · dirigent:spec/165 §7, U3 -->
+
+<a id="S4.8"></a>
+## S4.8 Historia miejsc z aplikacji
+
+Okno **Historia miejsc** pokazuje, co badanie znalazło o historii regionów i miejsc drzewa, i tym zarządza: ukryć,
+usunąć, przywrócić, zaplanować wyszukiwanie i kolejność jego zadań w kolejce. Zasady badania:
+[R4.7](R4-places.md#R4.7).
+
+- **Granice:**
+  - przełącznik **Historia regionów** / **Historia miejsc**; zakładki **Regiony**, **Miejsca**, **Ukryte**,
+    **Usunięte**;
+  - wydarzenie historii to nie dane drzewa: ani ukrycie, ani usunięcie drzewa nie zmienia;
+  - działanie, którego działające badanie nie obsługuje, w oknie się nie pokazuje;
+  - pracę agenta (AI) mają tylko **Zaplanuj** i włączenie **Historii miejsc samej**; pozostałe działania idą przez most
+    i niczego nie otwierają ([S4.5.1](#S4.5.1)).
+- **Obsługa:** aplikacja: menu i legenda historii na osi czasu życia osoby → **Zarządzaj historią miejsc ›**
+  ([A6.3](A6-views.md#A6.3)); mapa historii → miejsce; **Historia: … ›** w **Kolejce** ([S4.8.3](#S4.8.3))
+- **Obowiązuje od:** aplikacja 3.17.0 (okno, zakładki, **Znajdź najpierw**, **Nie szukaj dla tego drzewa**,
+  **Przypisz region**); aplikacja 3.37.0 z badaniem 1.42.0 (szczegóły miejsca, wybór, zadania, **Wyszukiwanie**)
+
+<!-- zdroj: app:31ff572d…2f7c4345 src/ui/history-manage-ui.ts openHistoryManage (tab regions/places/hidden/deleted, site:, region), src/ui/history-card-ui.ts:563, :580, :950 manageOpen, src/ui/history-map-ui.ts:502 · strings.ts history.manage, manageOpen, switchRegions, switchPlaces, tabRegions, tabPlaces, tabHidden, tabDeleted · features history.tasks, history.plan, history.drop.keep, history.delete.bulk, history.hide.bulk, experiments.historyMode, experiments.historyPlaces.on · CHANGELOG.cs.md 3.37.0 „Správa dějin míst“ · dirigent:spec/171 K1–K8, ZADANI_DEV_sprava-dejin-2 -->
+
+<a id="S4.8.1"></a>
+### S4.8.1 Szczegóły miejsca
+
+Wiersz miejsca otwiera jego szczegóły: nagłówek (regiony, liczba osób i wydarzeń), wiersz **Historia miejsca
+i okolic:** ze stanem (**bez wyszukiwania**, **gotowe** z datą) i wydarzenia miejsca w grupach według pochodzenia.
+
+| Grupa | Co w niej jest |
+|---|---|
+| **Historia miejsca i okolic** | wydarzenia, które badanie znalazło dla miejsca i okolic do 10 km |
+| **Historia regionu …** | wydarzenia regionów, do których miejsce należy, z latami („… należy do regionu w latach 1850–1918”) i odnośnikiem **Cały region ›** |
+| **Ze źródeł badania** | lokalne znaleziska ze źródeł badania przy miejscu |
+
+- **Granice:**
+  - filtr **Pochodzenie**: **wszystkie**, **historia miejsca i okolic**, **region …**, **ze źródeł badania**;
+  - usunięcie wydarzenia regionu ze szczegółów miejsca pyta (**Usunąć wydarzenie regionu?**): wydarzenie znika przy
+    wszystkich miejscach regionu i ze wszystkich drzew na tym komputerze. Drugi wybór to **Tylko ukryj przy
+    miejscu …**;
+  - usunięte wydarzenie przywraca zakładka **Usunięte**.
+- **Obsługa:** aplikacja: okno **Historia miejsc** → **Miejsca** → wiersz miejsca
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:31ff572d, 40a7bbc5, b8a79b3c src/ui/history-manage-ui.ts (site:<key>, skupiny podle původu) · strings.ts history.siteSub, siteMeta, siteOwnLine, siteStateNone, siteStateDone, groupPlace, groupRegion, groupLocal, groupRegionYears, wholeRegion, filterOrigin, originAll, originPlace, originRegion, originLocal, deleteRegionFromSiteTitle, deleteRegionFromSite, hideAtPlaceOnly · dirigent:spec/171 K1 -->
+
+<a id="S4.8.2"></a>
+### S4.8.2 Wybór wielu wydarzeń: ukryć, usunąć, przywrócić
+
+**Wybierz** w szczegółach regionu lub miejsca, w **Ukrytych** i w **Usuniętych** przełącza listę na wybór.
+
+- **Wybór:** **Wybierz wszystko (n)**, z filtrem **Wybierz wszystko, co pokazuje filtr (n)**; **Wybrano n**,
+  **Wyczyść wybór**, **Odznacz poza filtrem**; **Gotowe** kończy wybór.
+- **Ukryj:** w szczegółach regionu **Ukryj w tym drzewie**, w szczegółach miejsca **Ukryj przy miejscu …** albo
+  **Ukryj…** z wyborem **Przy miejscu …** / **W całym tym drzewie**. Ukrycie nie pyta i można je cofnąć (**Pokaż
+  ponownie wybrane**).
+- **Usuń…** pyta z liczbą (**Usunąć n wydarzeń?**): wydarzenia regionu idą z katalogu regionu i znikają ze wszystkich
+  drzew na tym komputerze; lokalne wydarzenia ze źródeł tylko w tym drzewie. Badanie nie szuka ich ponownie.
+- **Usuń wszystko z regionu…**: cały katalog regionu; historię regionu można później zaplanować ponownie.
+  **Usuń wszystko przy miejscu…**: historia miejsca i okolic oraz znaleziska ze źródeł; wydarzenia regionów zostają
+  (usunąć je można tylko przez wybranie albo ukryć przy miejscu).
+- **Przywróć:** w **Usuniętych** **Przywróć wybrane** i **Przywróć wszystko (n)**.
+- **Granice:**
+  - jedno działanie zapisuje cały wybór naraz (najwyżej 500 wydarzeń, [R4.7.4](R4-places.md#R4.7.4));
+  - gdy części nie da się usunąć, aplikacja mówi „Usunięto k z n; …”, a nieusunięte zostają wybrane;
+  - badanie nie działa: ukrycie zapisze się, gdy zacznie działać (do tego czasu tylko w tej przeglądarce); usuwać
+    można tylko przy działającym badaniu ([S4.8.7](#S4.8.7)).
+- **Obsługa:** aplikacja: **Wybierz** w szczegółach regionu i miejsca, w **Ukrytych** i **Usuniętych**
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:f3244345, 57e0f549 src/ui/history-manage-ui.ts (pick, jedno volání pro výběr) · strings.ts history.pick, pickDone, pickAll, pickAllShown, picked, pickClear, pickOutsideClear, pickHideTree, pickHidePlace, pickHide, pickHideAtPlace, pickHideWholeTree, pickDelete, deleteNTitle, deleteNBody, deleteNLocal, deleteAllRegion, deleteAllPlace, deleteAllRegionBody, deleteAllPlaceBody, deleteAllPlaceKeep, deletedPartly, pickNoBridge · research:65cf0c95 (nejvýš 500) · dirigent:spec/171 K2 -->
+
+<a id="S4.8.3"></a>
+### S4.8.3 Zadania historii w oknie i w Kolejce
+
+Wiersz regionu i miejsca pokazuje zadanie historii w kolejce badania: numer (T…), rodzaj (**wyszukiwanie regionu**,
+**uzupełnianie lat**, **uzupełnianie rodzajów**, **historia miejsca i okolic**) i stan.
+
+| Stan | Tekst w wierszu |
+|---|---|
+| czeka w kolejce | **W kolejce · n. w kolejności** |
+| jako pierwsze | **W kolejce · następna sesja** |
+| odłożone | **Odłożono do …** / **Odłożono** |
+| anulowane | **Zadanie anulowane** |
+| gotowe | data z **ostatnio** |
+
+- **Granice:**
+  - kilka zadań przy jednym regionie: pierwsze w wierszu, kolejne jako „+n”; szczegóły regionu mają blok **Zadania
+    w kolejce · n**;
+  - nagłówek okna podsumowuje „W kolejce: n zadań historii · w toku: r”;
+  - kliknięcie numeru zadania (**Otwórz w Kolejce badania**) zamyka okno i otwiera **Kolejkę** z tym zadaniem;
+  - zadanie historii w **Kolejce** ma drogę z powrotem, w wierszu i w ⋯ zadania: **Historia: … ›** (region),
+    **Historia miejsca: … ›** (miejsce), **Przypisanie miejsc ›**.
+- **Obsługa:** aplikacja: okno **Historia miejsc**, **Kolejka** ([S4.2](#S4.2))
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:058020c1, 520ee55b, 6c48126f src/ui/history-manage-ui.ts:333–342 (cesta zpět), :1353 openQueueSearch · strings.ts history.taskTitle, taskPos, taskNextSession, taskParked, taskParkedNoDate, taskDropped, taskLast, taskWhat, tasksTitle, queueSummary, queueBackRegion, queueBackPlace, queueBackMapping · dirigent:spec/171 K3 -->
+
+<a id="S4.8.4"></a>
+### S4.8.4 Zaplanować i działania zadania
+
+⋯ regionu lub miejsca oferuje działania według stanu jego zadania ([R4.7.2](R4-places.md#R4.7.2)).
+
+| Stan | Działania |
+|---|---|
+| bez zadania | **Zaplanuj** (AI, zadanie na zwykłym miejscu w kolejce), **Zaplanuj jako pierwsze** (AI, przy najbliższej sesji badania) |
+| czeka w kolejce | **Jako pierwsze**, **Odłóż ›** (**Na tydzień**, **Na miesiąc**, **Bez daty**, **Powód (opcjonalnie)**), **Anuluj zadanie…** |
+| jako pierwsze | **Z powrotem na zwykłe miejsce** |
+| odłożone | **Z powrotem do kolejki** |
+| trwa | tylko zdanie „Zadanie właśnie trwa: kolejności, odłożenia ani anulowania nie można już zmienić.” |
+| regionu się nie szuka | **Szukaj ponownie** |
+
+- **Granice:**
+  - region planuje się od razu: komunikat z numerem zadania i „mniej więcej za k sesji” (pozycja w kolejce podzielona
+    przez częstotliwość historii) oraz **Cofnij**, które zadanie od razu anuluje;
+  - miejsce planuje się z potwierdzeniem **Zaplanować historię miejsca … i okolic?**: okolice, szacunek (jedna sesja,
+    mniej więcej minuty, korzysta z subskrypcji agenta AI badania) i pole wyboru **Jako pierwsze**;
+  - **Anuluj zadanie…** pyta: badanie samo zadania ponownie nie założy, region można zaplanować w każdej chwili. Żeby
+    regionu nie szukać wcale, w ⋯ jest **Nie szukaj dla tego drzewa**;
+  - miejsce bez regionu: „Historię miejsca można zaplanować, gdy miejsce zostanie przypisane do regionu.”; region,
+    w którym w jego latach nikt z drzewa nie mieszkał: „… nie ma czego szukać.”; gotowe wyszukiwanie: „Wyszukiwanie
+    jest już gotowe.” (ponownie tylko z terminala, [R4.7.2](R4-places.md#R4.7.2));
+  - gdy zadanie w międzyczasie zaczęło trwać, menu się zamyka („Zadanie … w międzyczasie się rozpoczęło; menu zostało
+    zamknięte.”).
+- **Obsługa:** aplikacja: ⋯ w wierszu regionu, miejsca i zadania
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:20c4be61, 2b93ed45, 2f7c4345 src/ui/history-manage-ui.ts (menu podle stavu, :1702 toastPlannedRegion s undo → setTaskState drop), src/ui/history-place-ui.ts:124–160 (planPlaceTitle, placeCost, planFirstCheck) · src/research-link.ts:4027 historyPlaceEstimate · strings.ts history.plan, planFirst, planHint, planFirstHint, taskNext, taskNextHint, taskDefault, taskPark, parkWeek, parkMonth, parkNoDate, parkReason, taskWake, taskCancel, cancelTaskBody, cancelTaskNot, taskRunning, toastPlannedRegion, undo, errUnlocated, errNobody, errTaskDone, taskChanged · ZADANI_DEV_sprava-dejin-2 (tabulka akcí podle stavu) · dirigent:spec/171 K4 -->
+
+<a id="S4.8.5"></a>
+### S4.8.5 Wyszukiwanie: Automatycznie czy Tylko zaplanowane
+
+Ramka **Wyszukiwanie** w nagłówku okna podsumowuje, jak badanie szuka historii (np. „automatycznie, czasem · regiony
+i miejsca · wszystkie 9 rodzajów”), a po otwarciu to zmienia ([R4.7.3](R4-places.md#R4.7.3)).
+
+- **Szukaj:** **Automatycznie** (badanie szuka samo, według częstotliwości) / **Tylko zaplanowane** (badanie nie szuka
+  niczego, czego tu nie zaplanowano; miejsca do regionów nadal przypisuje samo).
+- Po przełączeniu na **Tylko zaplanowane** aplikacja mówi, ile zadań historii zostaje w kolejce, z **Pokaż zadania
+  historii w kolejce**; nagłówek mówi potem „Badanie szuka tylko historii zaplanowanej tutaj.”
+- **Historia miejsc sama**, **Włącz** (AI): badanie samo wybiera miejsca z największą liczbą osób (najwyżej 3 naraz)
+  i szuka ich historii i okolic.
+- **Granice:** ustawienia wyszukiwania można zmieniać tylko na komputerze z badaniem; zapisują się od razu do ustawień
+  tylko tego badania (`--for-tree`, [R4.7.3](R4-places.md#R4.7.3)).
+- **Obsługa:** aplikacja: okno **Historia miejsc** → **Wyszukiwanie**
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:3cf4c20e, 3fe90110 src/ui/history-manage-ui.ts (searchSet) · strings.ts history.searchSet, setSumAuto, setSumPlanned, setSumBoth, setSumKinds, modeLabel, modeAuto, modePlanned, modeAutoNote, modePlannedNote, planOnlyQueued, planOnlyShow, switchPlacesSelf, placesSelfNote, switchOn, pacePlanned, managePlanned, searchSetDevice · research:84e429e7 src/core/live.ts:7572–7581 POST /experiments {historyMode}, {historyPlaces} → config set … --for-tree · dirigent:spec/171 K5 -->
+
+<a id="S4.8.6"></a>
+### S4.8.6 Historia miejsca w zakładce Miejsca i na karcie osoby
+
+Każde miejsce ma stan własnej historii: **Historia miejsca:** **bez wyszukiwania**, **w kolejce**, **jako pierwsza**,
+**trwa wyszukiwanie**, **gotowe · n**, **nic udokumentowanego**, **czeka**, **zadanie anulowane**, **po przypisaniu
+do regionu**.
+
+- **Zakładka Miejsca:** filtr **Historia miejsca:** **wszystkie**, **bez wyszukiwania (n)**, **zaplanowane (n)**,
+  **gotowe (n)**. Historii miejsca i okolic szuka się przy zaplanowanych miejscach; samodzielnie tylko z włączoną
+  **Historią miejsc samą**.
+- **Karta osoby:** wiersz **Historia miejsc osoby:** z gotowymi i zaplanowanymi miejscami osoby i ich stanem, „k z n
+  gotowe lub w kolejce” i odnośnikiem **n miejsc bez historii ›**. Otwiera on **Miejsca osoby bez historii miejsca**,
+  każde z **Zaplanuj historię miejsca…** (potwierdzenie z szacunkiem kosztu, [S4.8.4](#S4.8.4)).
+- **Obsługa:** aplikacja: okno **Historia miejsc** → **Miejsca**; karta osoby
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:23636997, 93b7fd8b src/ui/history-manage-ui.ts (places filter), src/ui/history-card-ui.ts (personPlaces) · strings.ts history.placeLine, placeLineNone…placeLineUnlocated, placesHowNote, placesFilterLabel, placesFilterAll, placesFilterNone, placesFilterPlanned, placesFilterDone, personPlaces, personPlacesMissing, personPlacesShort, personPlacesMenu, planPlaceItem, planPlaceItemHint · dirigent:spec/171 K6 -->
+
+<a id="S4.8.7"></a>
+### S4.8.7 Urządzenie, archiwum, badanie niedziałające lub starsze
+
+- **Granice:**
+  - na urządzeniu można ukrywać, usuwać, przywracać i zmieniać kolejność zadań; **Zaplanuj**, **Wyszukiwanie**
+    i **Historia miejsc sama** tylko na komputerze („Planować można tylko na komputerze z badaniem.”,
+    [S5.12](S5-phone.md#S5.12));
+  - badanie jako archiwum: „Badanie jest archiwum: historii się w nim nie szuka ani nie planuje. Ukrywać i usuwać
+    można.”;
+  - badanie bez podłączonego agenta: „Planować będzie można, gdy agent zostanie podłączony.”; ukrywać i usuwać można;
+  - badanie nie działa: okno pokazuje ostatni znany stan („Stan na … Badanie teraz nie działa.”) i można tylko
+    ukrywać; ukrycie zapisze się, gdy badanie zacznie działać;
+  - starsze badanie, które nie usuwa zbiorczo: wybrane można ukryć, usuwać pojedynczo w ⋯ wydarzenia; zadania
+    i **Wyszukiwanie** się nie pokazują.
+- **Obsługa:** aplikacja: okno **Historia miejsc**
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:90781add, a90ae34d src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, manageArchive, planWaitAgent, pickNoBridge, pickOlder, statusAsOf, manageNoBridge, manageNoBridgeNote · src/history-manage.ts:1333 · dirigent:spec/171 K7, K8, O-B -->

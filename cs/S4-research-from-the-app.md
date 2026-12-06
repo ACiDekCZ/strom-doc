@@ -1870,3 +1870,176 @@ do skupin **Vyprávění** a **Domy** s „· včetně výzkumu“.
 - **Platí od:** aplikace 3.36.0, výzkum 1.41.0
 
 <!-- zdroj: app:cc8fc500 src/research-find.ts (FIND_TYPES, FIND_TIMEOUT_MS 4000, FIND_FIRST_TIMEOUT_MS 15000, FIND_DEBOUNCE_MS 300, FIND_LIMIT_LIST 20, FIND_LIMIT_PANEL 50, FIND_SUBS task/search/input/lesson/session/other, sortFindReply: TREE_TYPES a TREE_LETTERS nikdy, dům stromu story/timeline do Vyprávění a Domů) · src/ui/fulltext-research-ui.ts ftResearchBase (ne isBrowse, ne isBridgelessWindow, aktivní výzkum, researchBridgeUp, findFeature; zařízení v domácí síti ne), openFtResearchHit (dům → openHouse section story/timeline, úkol čekající → Čeká na vyřízení, úkol → Fronta, ostatní open&show, soubory open&grep) · src/fulltext/fulltext-research-rows.ts FT_RES_SUB_LIMIT 3, ftResNoteHtml (researchPending, researchFailed + busy.retry) · src/person-picker.ts renderFt (dotaz jen při ftQueryReady) · strings.ts search.ft.group.inres, res.*, inclResearch, researchPending, researchFailed, openInResearch, inQueue, files, busy.retry · research:f8f65d02, b38a5073, 7f516092 src/core/live.ts GET /find (q 1…200, limit 1…50 výchozí 20, bez odvolaných, archiv bez session/lesson/task, 503 research.busy, nezapisuje se, zařízení 403) · src/core/livefind.ts (vlastní vlákno, rejstřík pro commit, jen změněné záznamy, zastavené dotazy, FIND_IDLE_MS) · src/core/find.ts FIND_NOT_IN_ARCHIVE, matchQuery opts.live · CHANGELOG.cs.md výzkumu 1.41.0 „Aplikace hledá ve výzkumu“ · dirigent:spec/165 §7, U3 -->
+
+<a id="S4.8"></a>
+## S4.8 Dějiny míst z aplikace
+
+Okno **Dějiny míst** ukazuje, co výzkum našel o dějinách regionů a míst stromu, a spravuje to: skrýt, smazat,
+obnovit, naplánovat hledání a pořadí jeho úkolů ve frontě. Pravidla výzkumu: [R4.7](R4-places.md#R4.7).
+
+- **Hranice:**
+  - přepínač **Dějiny regionů** / **Dějiny míst**; záložky **Regiony**, **Místa**, **Skryté**, **Smazané**;
+  - událost dějin nejsou data stromu: skrytí ani smazání strom nemění;
+  - akce, kterou běžící výzkum neumí, se v okně neukáže;
+  - práci agenta (AI) mají jen **Naplánovat** a zapnutí **Dějiny míst samy**; ostatní akce jdou přes most
+    a nic neotevřou ([S4.5.1](#S4.5.1)).
+- **Ovládání:** aplikace: nabídka a legenda dějin na časové ose života osoby → **Spravovat dějiny míst ›**
+  ([A6.3](A6-views.md#A6.3)); mapa dějin → místo; **Dějiny: … ›** ve **Frontě** ([S4.8.3](#S4.8.3))
+- **Platí od:** aplikace 3.17.0 (okno, záložky, **Najít jako první**, **Nehledat u tohoto stromu**, **Přiřadit region**);
+  aplikace 3.37.0 s výzkumem 1.42.0 (detail místa, výběr, úkoly, **Hledání**)
+
+<!-- zdroj: app:31ff572d…2f7c4345 src/ui/history-manage-ui.ts openHistoryManage (tab regions/places/hidden/deleted, site:, region), src/ui/history-card-ui.ts:563, :580, :950 manageOpen, src/ui/history-map-ui.ts:502 · strings.ts history.manage, manageOpen, switchRegions, switchPlaces, tabRegions, tabPlaces, tabHidden, tabDeleted · features history.tasks, history.plan, history.drop.keep, history.delete.bulk, history.hide.bulk, experiments.historyMode, experiments.historyPlaces.on · CHANGELOG.cs.md 3.37.0 „Správa dějin míst“ · dirigent:spec/171 K1–K8, ZADANI_DEV_sprava-dejin-2 -->
+
+<a id="S4.8.1"></a>
+### S4.8.1 Detail místa
+
+Řádek místa otevře jeho detail: hlavička (regiony, počet osob a událostí), řádek **Dějiny místa a okolí:** se stavem
+(**nehledané**, **hotovo** s datem) a události místa ve skupinách podle původu.
+
+| Skupina | Co v ní je |
+|---|---|
+| **Dějiny místa a okolí** | události, které výzkum našel pro místo a okolí do 10 km |
+| **Dějiny regionu …** | události regionů, k nimž místo patří, s roky („… patří k regionu 1850–1918“) a odkazem **Celý region ›** |
+| **Z pramenů výzkumu** | místní nálezy z pramenů výzkumu u místa |
+
+- **Hranice:**
+  - filtr **Původ**: **všechny**, **dějiny místa a okolí**, **region …**, **z pramenů výzkumu**;
+  - smazání události regionu z detailu místa se ptá (**Smazat událost regionu?**): událost zmizí u všech míst
+    regionu a ze všech stromů na tomto počítači. Druhá volba je **Jen skrýt u místa …**;
+  - smazanou událost vrátí záložka **Smazané**.
+- **Ovládání:** aplikace: okno **Dějiny míst** → **Místa** → řádek místa
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:31ff572d, 40a7bbc5, b8a79b3c src/ui/history-manage-ui.ts (site:<key>, skupiny podle původu) · strings.ts history.siteSub, siteMeta, siteOwnLine, siteStateNone, siteStateDone, groupPlace, groupRegion, groupLocal, groupRegionYears, wholeRegion, filterOrigin, originAll, originPlace, originRegion, originLocal, deleteRegionFromSiteTitle, deleteRegionFromSite, hideAtPlaceOnly · dirigent:spec/171 K1 -->
+
+<a id="S4.8.2"></a>
+### S4.8.2 Výběr víc událostí: skrýt, smazat, obnovit
+
+**Vybrat** v detailu regionu nebo místa, ve **Skrytých** a ve **Smazaných** přepne seznam na výběr.
+
+- **Výběr:** **Vybrat vše (n)**, s filtrem **Vybrat vše, co ukazuje filtr (n)**; **Vybráno n**, **Zrušit výběr**,
+  **Odznačit mimo filtr**; **Hotovo** výběr ukončí.
+- **Skrýt:** v detailu regionu **Skrýt v tomto stromu**, v detailu místa **Skrýt u místa …**, nebo **Skrýt…** s volbou
+  **U místa …** / **V celém tomto stromu**. Skrytí se neptá a jde vrátit (**Zobrazit znovu vybrané**).
+- **Smazat…** se ptá s počtem (**Smazat n událostí?**): události regionu jdou z katalogu regionu a zmizí ze všech stromů
+  na tomto počítači; místní události z pramenů jen v tomto stromu. Výzkum je znovu nehledá.
+- **Smazat vše u regionu…**: celý katalog regionu; dějiny regionu jdou později znovu naplánovat.
+  **Smazat vše u místa…**: dějiny místa a okolí a nálezy z pramenů; události regionů zůstanou (smazat je jde jen
+  vybráním, nebo skrýt u místa).
+- **Obnovit:** ve **Smazaných** **Obnovit vybrané** a **Obnovit vše (n)**.
+- **Hranice:**
+  - jedna akce zapíše celý výběr najednou (nejvýš 500 událostí, [R4.7.4](R4-places.md#R4.7.4));
+  - když část smazat nejde, aplikace řekne „Smazáno k z n; …“ a nesmazané zůstanou vybrané;
+  - výzkum neběží: skrytí se zapíše, až poběží (do té doby jen v tomto prohlížeči); smazat jde jen s běžícím
+    výzkumem ([S4.8.7](#S4.8.7)).
+- **Ovládání:** aplikace: **Vybrat** v detailu regionu a místa, ve **Skrytých** a **Smazaných**
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:f3244345, 57e0f549 src/ui/history-manage-ui.ts (pick, jedno volání pro výběr) · strings.ts history.pick, pickDone, pickAll, pickAllShown, picked, pickClear, pickOutsideClear, pickHideTree, pickHidePlace, pickHide, pickHideAtPlace, pickHideWholeTree, pickDelete, deleteNTitle, deleteNBody, deleteNLocal, deleteAllRegion, deleteAllPlace, deleteAllRegionBody, deleteAllPlaceBody, deleteAllPlaceKeep, deletedPartly, pickNoBridge · research:65cf0c95 (nejvýš 500) · dirigent:spec/171 K2 -->
+
+<a id="S4.8.3"></a>
+### S4.8.3 Úkoly dějin v okně a ve Frontě
+
+Řádek regionu i místa ukáže úkol dějin ve frontě výzkumu: číslo (T…), druh (**hledání regionu**, **doplnění let**,
+**doplnění druhů**, **dějiny místa a okolí**) a stav.
+
+| Stav | Text v řádku |
+|---|---|
+| čeká ve frontě | **Na řadě · n. v pořadí** |
+| jako první | **Na řadě · příští sezení** |
+| odložený | **Odloženo do …** / **Odloženo** |
+| zrušený | **Úkol zrušen** |
+| hotový | datum s **naposledy** |
+
+- **Hranice:**
+  - víc úkolů u jednoho regionu: první v řádku, další jako „+n“; detail regionu má blok **Úkoly ve frontě · n**;
+  - hlavička okna shrne „Ve frontě n úkolů dějin · r běží“;
+  - klik na číslo úkolu (**Otevřít ve Frontě výzkumu**) zavře okno a otevře **Frontu** s tím úkolem;
+  - úkol dějin ve **Frontě** má cestu zpět, v řádku i v ⋯ úkolu: **Dějiny: … ›** (region), **Dějiny místa: … ›**
+    (místo), **Přiřazení míst ›**.
+- **Ovládání:** aplikace: okno **Dějiny míst**, **Fronta** ([S4.2](#S4.2))
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:058020c1, 520ee55b, 6c48126f src/ui/history-manage-ui.ts:333–342 (cesta zpět), :1353 openQueueSearch · strings.ts history.taskTitle, taskPos, taskNextSession, taskParked, taskParkedNoDate, taskDropped, taskLast, taskWhat, tasksTitle, queueSummary, queueBackRegion, queueBackPlace, queueBackMapping · dirigent:spec/171 K3 -->
+
+<a id="S4.8.4"></a>
+### S4.8.4 Naplánovat a akce úkolu
+
+⋯ regionu nebo místa nabídne akce podle stavu jeho úkolu ([R4.7.2](R4-places.md#R4.7.2)).
+
+| Stav | Akce |
+|---|---|
+| bez úkolu | **Naplánovat** (AI, úkol na běžné místo ve frontě), **Naplánovat jako první** (AI, při nejbližším sezení výzkumu) |
+| čeká ve frontě | **Jako první**, **Odložit ›** (**Na týden**, **Na měsíc**, **Bez data**, **Důvod (nepovinný)**), **Zrušit úkol…** |
+| jako první | **Zpět na běžné místo** |
+| odložený | **Vrátit do fronty** |
+| běží | jen věta „Úkol právě běží: pořadí, odklad ani zrušení už nejdou.“ |
+| region nehledaný | **Znovu hledat** |
+
+- **Hranice:**
+  - region se naplánuje hned: oznámení s číslem úkolu a „zhruba za k sezení“ (pořadí ve frontě děleno frekvencí
+    dějin) a **Vrátit**, které úkol hned zruší;
+  - místo se plánuje s potvrzením **Naplánovat dějiny místa … a okolí?**: okolí, odhad (jedno sezení, zhruba
+    minut, čerpá předplatné AI agenta výzkumu) a zaškrtnutí **Jako první**;
+  - **Zrušit úkol…** se ptá: výzkum úkol sám znovu nezaloží, region jde kdykoli naplánovat. Aby se region nehledal
+    vůbec, je v ⋯ **Nehledat u tohoto stromu**;
+  - místo bez regionu: „Dějiny místa jde naplánovat, až bude místo přiřazené k regionu.“; region, kde v jeho letech
+    nikdo ze stromu nežil: „… není co hledat.“; hotové hledání: „Hledání je už hotové.“ (znovu jen terminálem,
+    [R4.7.2](R4-places.md#R4.7.2));
+  - když úkol mezitím začal běžet, nabídka se zavře („Úkol … mezitím začal běžet; nabídka se zavřela.“).
+- **Ovládání:** aplikace: ⋯ v řádku regionu, místa a úkolu
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:20c4be61, 2b93ed45, 2f7c4345 src/ui/history-manage-ui.ts (menu podle stavu, :1702 toastPlannedRegion s undo → setTaskState drop), src/ui/history-place-ui.ts:124–160 (planPlaceTitle, placeCost, planFirstCheck) · src/research-link.ts:4027 historyPlaceEstimate · strings.ts history.plan, planFirst, planHint, planFirstHint, taskNext, taskNextHint, taskDefault, taskPark, parkWeek, parkMonth, parkNoDate, parkReason, taskWake, taskCancel, cancelTaskBody, cancelTaskNot, taskRunning, toastPlannedRegion, undo, errUnlocated, errNobody, errTaskDone, taskChanged · ZADANI_DEV_sprava-dejin-2 (tabulka akcí podle stavu) · dirigent:spec/171 K4 -->
+
+<a id="S4.8.5"></a>
+### S4.8.5 Hledání: Automaticky, nebo Jen co naplánuji
+
+Rámeček **Hledání** v hlavičce okna shrne, jak výzkum dějiny hledá (např. „automaticky, občas · regiony i místa ·
+všech 9 druhů“), a po otevření ho mění ([R4.7.3](R4-places.md#R4.7.3)).
+
+- **Hledat:** **Automaticky** (výzkum hledá sám, podle frekvence) / **Jen co naplánuji** (výzkum nehledá nic, co tu
+  není naplánované; místa k regionům dál přiřazuje sám).
+- Po přepnutí na **Jen co naplánuji** aplikace řekne, kolik úkolů dějin zůstává ve frontě, s **Ukázat úkoly dějin ve
+  frontě**; hlavička pak říká „Výzkum hledá jen dějiny, které se tu naplánují.“
+- **Dějiny míst samy** se **Zapnout** (AI): výzkum sám vybírá místa s nejvíc osobami (nejvýš 3 najednou) a hledá
+  jejich dějiny a okolí.
+- **Hranice:** nastavení hledání jde měnit jen na počítači s výzkumem; zapíše se hned do nastavení jen tohoto výzkumu
+  (`--for-tree`, [R4.7.3](R4-places.md#R4.7.3)).
+- **Ovládání:** aplikace: okno **Dějiny míst** → **Hledání**
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:3cf4c20e, 3fe90110 src/ui/history-manage-ui.ts (searchSet) · strings.ts history.searchSet, setSumAuto, setSumPlanned, setSumBoth, setSumKinds, modeLabel, modeAuto, modePlanned, modeAutoNote, modePlannedNote, planOnlyQueued, planOnlyShow, switchPlacesSelf, placesSelfNote, switchOn, pacePlanned, managePlanned, searchSetDevice · research:84e429e7 src/core/live.ts:7572–7581 POST /experiments {historyMode}, {historyPlaces} → config set … --for-tree · dirigent:spec/171 K5 -->
+
+<a id="S4.8.6"></a>
+### S4.8.6 Dějiny místa v záložce Místa a na kartě osoby
+
+Každé místo má stav vlastních dějin: **Dějiny místa:** **nehledané**, **na řadě**, **jako první**, **hledá se**,
+**hotovo · n**, **nic doloženého**, **čeká**, **úkol zrušen**, **až po přiřazení regionu**.
+
+- **Záložka Místa:** filtr **Dějiny místa:** **všechna**, **nehledané (n)**, **naplánované (n)**, **hotové (n)**.
+  Dějiny místa a okolí se hledají u naplánovaných míst; samy jen se zapnutými **Dějinami míst samy**.
+- **Karta osoby:** řádek **Dějiny míst osoby:** s hotovými a naplánovanými místy osoby a jejich stavem, „k z n hotové
+  nebo ve frontě“ a odkazem **n místa bez dějin ›**. Ten otevře **Místa osoby bez dějin místa**, každé
+  s **Naplánovat dějiny místa…** (potvrzení s odhadem ceny, [S4.8.4](#S4.8.4)).
+- **Ovládání:** aplikace: okno **Dějiny míst** → **Místa**; karta osoby
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:23636997, 93b7fd8b src/ui/history-manage-ui.ts (places filter), src/ui/history-card-ui.ts (personPlaces) · strings.ts history.placeLine, placeLineNone…placeLineUnlocated, placesHowNote, placesFilterLabel, placesFilterAll, placesFilterNone, placesFilterPlanned, placesFilterDone, personPlaces, personPlacesMissing, personPlacesShort, personPlacesMenu, planPlaceItem, planPlaceItemHint · dirigent:spec/171 K6 -->
+
+<a id="S4.8.7"></a>
+### S4.8.7 Zařízení, archiv, neběžící nebo starší výzkum
+
+- **Hranice:**
+  - na zařízení jde skrývat, mazat, obnovovat a měnit pořadí úkolů; **Naplánovat**, **Hledání** a **Dějiny míst
+    samy** jen na počítači („Naplánovat jde jen na počítači s výzkumem.“, [S5.12](S5-phone.md#S5.12));
+  - výzkum jako archiv: „Výzkum je archiv: dějiny se v něm nehledají ani neplánují. Skrývat a mazat jde.“;
+  - výzkum bez připojeného agenta: „Plánovat jde, až bude agent připojený.“; skrývat a mazat jde;
+  - výzkum neběží: okno ukáže poslední známý stav („Stav z … Výzkum teď neběží.“) a jde jen skrývat; skrytí se
+    zapíše, až výzkum poběží;
+  - starší výzkum, který hromadně mazat neumí: vybrané jde skrýt, smazat po jedné události v jejím ⋯; úkoly
+    a **Hledání** se neukážou.
+- **Ovládání:** aplikace: okno **Dějiny míst**
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+
+<!-- zdroj: app:90781add, a90ae34d src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, manageArchive, planWaitAgent, pickNoBridge, pickOlder, statusAsOf, manageNoBridge, manageNoBridgeNote · src/history-manage.ts:1333 · dirigent:spec/171 K7, K8, O-B -->

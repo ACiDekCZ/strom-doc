@@ -269,5 +269,140 @@ der Mensch sie einschaltet. Die Forschung ordnet dazu die Orte Regionen der Gesc
   zu der der Ort gehörte) oder `--unlocated --why "…"`, `strom history list --event <id>` (ein Ereignis der
   Geschichte)
 - **Gilt seit:** Forschung 1.22.0; `history list --event` 1.33.0
+- **Ab Forschung 1.42.0:** Geschichte lässt sich als Aufgaben der Warteschlange planen ([R4.7.1](#R4.7.1),
+  [R4.7.2](#R4.7.2)), die Forschung kann nur Geplantes suchen ([R4.7.3](#R4.7.3)), und mehrere Ereignisse lassen sich
+  auf einmal löschen, wiederherstellen oder ausblenden ([R4.7.4](#R4.7.4)). Dasselbe aus der App: das Fenster
+  **Geschichte der Orte** ([S4.8](S4-research-from-the-app.md#S4.8)).
 
 <!-- zdroj: research:src/core/pastevents.ts PACE_EVERY (:2621), experiments.historyPace · research:src/core/placehistory.ts · research:src/commands/history.ts place, map --unlocated, adopt · research:assets/lang/cs.json ui.alone.title, ui.alone.history · app:src/strings.ts history.* (v3.21.2 :13121–13235) · CHANGELOG.cs.md 1.22.0 (l.229) · 1.33.0: research:926375ea history list --event · c50f80f5 history map bez --region (nápověda celého řádku) · strom help history map, history list -->
+
+<a id="R4.7.1"></a>
+### R4.7.1 Geschichtsaufgaben in der Warteschlange
+
+Geschichte wird in Aufgaben der Warteschlange der Forschung gesucht. Jede Aufgabe gehört zu einer Region oder einem
+Ort; die App zeigt bei Region und Ort ihre Aufgabe mit Nummer (T…) und Zustand.
+
+| Aufgabe | Was sie sucht | Wann sie von selbst entsteht |
+|---|---|---|
+| Suche der Region | die Geschichte der Region in den Jahren, in denen jemand aus dem Stammbaum in ihr lebte | bei eingeschalteter Geschichte der Regionen, wenn die Region noch nicht gesucht ist |
+| Ergänzung der Jahre | Jahre der Region, die die Suche noch nicht durchgegangen ist (der Stammbaum ist in weitere Jahre gewachsen) | bei einer erledigten Region, wenn Jahre hinzukommen |
+| Ergänzung der Arten | Arten von Ereignissen, die zur Suche hinzugekommen sind ([A6.3.2](A6-views.md#A6.3.2)) | nach dem Hinzufügen einer Art |
+| Ortsgeschichte und Umgebung | der Ort und die Umgebung bis etwa 10 km | nur mit **Ortsgeschichte von selbst** ([R4.7.3](#R4.7.3)) |
+| Zuordnung der Orte | die Orte der Angaben zu Regionen | immer, wenn es Orte ohne Region gibt |
+
+- **Grenzen:**
+  - eine Aufgabe zur Geschichte kommt nach der Häufigkeit der Geschichte an die Reihe (Schlüssel 3 in
+    [R2.2](R2-lines-and-queue.md#R2.2)): etwa jede 5. Sitzung, selten jede 10., oder nur, wenn keine andere Arbeit
+    übrig ist; eine Aufgabe **als Erstes** geht vor ([R4.7.2](#R4.7.2));
+  - eine Aufgabe, die ein Mensch abgebrochen hat, legt die Forschung nicht von selbst wieder an; die Region oder der
+    Ort wartet dann, bis ein Mensch sie plant, in die Warteschlange zurückholt oder um eine neue Suche bittet. Eine vom
+    Agenten abgebrochene Aufgabe hat dieses Gewicht nicht;
+  - **Ortsgeschichte von selbst** legt keine Aufgabe für einen Ort an, dessen letzte Aufgabe abgebrochen wurde (von
+    wem auch immer), bis ein Mensch erneut um den Ort bittet.
+- **Bedienung:** App: Zeile der Region und des Ortes im Fenster **Geschichte der Orte**
+  ([S4.8.3](S4-research-from-the-app.md#S4.8.3)), **Warteschlange** mit der Art **Zeitgeschehen**
+  ([S4.2.4](S4-research-from-the-app.md#S4.2.4)) · Terminal: `strom task list --kind history`, `strom history status`
+- **Gilt seit:** Forschung 1.42.0 (eine abgebrochene Aufgabe wird nicht von selbst angelegt; Aufgaben bei Region und
+  Ort in der App); Aufgaben zur Geschichte Forschung 1.22.0
+
+<!-- zdroj: research:65cf0c95 src/core/pastevents.ts raiseHistoryTasks (:3236 droppedBy person ≥ redo → nic), src/core/model.ts:998 Task.droppedBy, src/commands/tasks.ts:2071 (drop člověkem → droppedBy person), src/core/placehistory.ts raisePlaceTasks (:736 jen historyPlacesAuto a ne planned; dropped kýmkoli ≥ redo → nic), src/core/live.ts:3142 droppedOf · app:strings.ts history.taskWhat (hledání regionu, doplnění let, doplnění druhů, dějiny místa a okolí), queueBackMapping · CHANGELOG.cs.md výzkum 1.42.0 „Dějiny podle plánu člověka“ -->
+
+<a id="R4.7.2"></a>
+### R4.7.2 Planen, als Erstes, zurückstellen, abbrechen
+
+Die Suche nach der Geschichte einer Region oder eines Ortes lässt sich als Aufgabe planen. Die Aufgabe lässt sich dann
+wie andere Aufgaben der Warteschlange als Erstes stellen, zurückstellen oder abbrechen.
+
+- **Planen** reiht die Aufgabe an der üblichen Stelle der Warteschlange ein. Die Aufgabe entsteht auch dort, wo ein
+  Mensch sie früher abgebrochen hat, und auch dann, wenn die Forschung nur Geplantes sucht. Eine lebende Aufgabe
+  (wartet, läuft, zurückgestellt) bleibt, eine neue kommt nicht hinzu.
+- **Als Erstes** stellt die Aufgabe an den Anfang der ganzen Warteschlange, gleich hinter die Aufgabe, die gerade läuft
+  (mehrere Aufgaben als Erstes: die neueste zuerst); die nächste Sitzung nimmt sie. **Zurück an die übliche Stelle**
+  bringt sie zurück.
+- **Zurückstellen:** bis zu einem Datum oder ohne Datum, mit Grund oder ohne. **Zurück in die Warteschlange** holt sie
+  zurück.
+- **Aufgabe abbrechen** bricht nur diese Aufgabe ab: die Region oder der Ort bleibt und lässt sich jederzeit wieder
+  planen. **Nicht suchen** ist eine andere Wahl: die Region wird für den Stammbaum gar nicht gesucht, auch keine
+  Ergänzung der Jahre und Arten; Gefundenes bleibt.
+- **Grenzen:**
+  - eine erledigte Region oder ein erledigter Ort wird nur auf ausdrückliches Wort erneut gesucht (`--redo`);
+    Gefundenes bleibt. Ohne es lehnt die Forschung ab (App: „Die Suche ist bereits erledigt.“);
+  - ein Ort ohne Region lässt sich nicht planen: zuerst eine Region zuordnen (`strom history assign`). Die
+    Ortsgeschichte aus der Karte des Ortes in der App ([R4.7](#R4.7)) braucht keine Region;
+  - eine Aufgabe, die schon läuft, ändern Reihenfolge, Zurückstellen und Abbrechen nicht;
+  - Planen ist das Wort eines Menschen: der Agent gibt es nicht.
+- **Bedienung:** App: ⋯ der Region und des Ortes im Fenster **Geschichte der Orte**
+  ([S4.8.4](S4-research-from-the-app.md#S4.8.4)) · Terminal: `strom history plan --region <id>` (`--gaps`: nur nicht
+  durchsuchte Jahre), `strom history plan --place <L…>`, `--first` (als Erstes), `--redo` (Erledigtes erneut);
+  `strom history first <region>`; `strom task order <T…> --default` (zurück an die übliche Stelle),
+  `strom task park <T…>`, `strom task drop <T…>`, `strom task wake <T…>`
+- **Gilt seit:** Forschung 1.42.0; `strom history first` Forschung 1.22.0 (ab 1.42.0 als Erstes in der ganzen
+  Warteschlange)
+
+<!-- zdroj: research:65cf0c95 src/commands/history.ts plan (planRegion, planPlace; --region, --place, --gaps, --first, --redo), 73939b73 src/core/queue.ts (own next i pro úkoly dějin, víc next nejnovější první), askFirst, askPlace firstInQueue, planPlace bez regionu → history.region (nápověda strom history assign), skrytá --without-region jen pro POST /history/place · src/core/live.ts:7469 (úkol i po zrušení, i v planned) · strom help history plan, history first · app:strings.ts history.errTaskDone „Hledání je už hotové.“, taskRunning, taskCancelHint, skipHint · dirigent:spec/171 O4, O-E, prace/1206-vyzkum-171-n1n3 N1, N3 -->
+
+<a id="R4.7.3"></a>
+### R4.7.3 Was die Forschung selbst sucht: Automatisch oder Nur Geplantes
+
+Die Einstellung `experiments.historyMode` bestimmt, ob die Forschung Geschichte selbst sucht oder nur das, was ein
+Mensch plant.
+
+| Wahl | Was die Forschung sucht |
+|---|---|
+| **Automatisch** (`auto`, Standard) | Regionen, ihre nicht durchsuchten Jahre und Arten, mit **Ortsgeschichte von selbst** auch Orte, nach der Häufigkeit der Geschichte |
+| **Nur Geplantes** (`planned`) | nur geplante Aufgaben ([R4.7.2](#R4.7.2)); Orte ordnet sie weiterhin selbst Regionen zu |
+
+- **Ortsgeschichte von selbst** (`experiments.historyPlaces`): die Forschung wählt selbst die Orte mit den meisten
+  Personen des Stammbaums (nur Orte mit Position, höchstens 3 zugleich in Arbeit) und sucht ihre Geschichte und
+  Umgebung. Gilt nur bei der Wahl **Automatisch**.
+- **Grenzen:**
+  - das Umschalten auf **Nur Geplantes** bricht Aufgaben, die schon in der Warteschlange sind, nicht ab; abbrechen
+    lassen sie sich in der **Warteschlange**;
+  - geplante Aufgaben nehmen ihren Platz in der Warteschlange nach der Häufigkeit der Geschichte ein, außer einer
+    Aufgabe als Erstes;
+  - auf **Nur Geplantes** darf jeder umschalten (auch der Agent); zurück auf **Automatisch** und **Ortsgeschichte von
+    selbst** einschalten nur ein Mensch (die Suche verbraucht Sitzungen);
+  - die Einstellung gilt für alle Forschungen auf diesem Computer, mit `--for-tree` nur für einen Stammbaum; der Wert
+    des Stammbaums gewinnt.
+- **Bedienung:** App: **Suche ▾** im Fenster **Geschichte der Orte** ([S4.8.5](S4-research-from-the-app.md#S4.8.5)) ·
+  Terminal: **Einstellungen → Der Agent allein → Geschichte → Was gesucht wird**;
+  `strom config set experiments.historyMode planned`, `strom config set experiments.historyPlaces on`
+- **Gilt seit:** Forschung 1.42.0; `experiments.historyPlaces` Forschung 1.22.0
+
+<!-- zdroj: research:65cf0c95, 84e429e7 src/core/config.ts:278, :434–436 experiments.historyMode (auto | planned; planned je kohokoli, auto zpět jen člověka; --for-tree, hodnota stromu vyhrává), historyMode() :1096 · src/core/placehistory.ts:736 raisePlaceTasks (AUTO_OPEN, coords, řazení podle počtu osob) · src/core/live.ts:7563–7580 POST /experiments {historyMode} · research:assets/lang/cs.json ui.history.menu.mode „Co se hledá“, ui.history.mode.auto/planned, ui.consent.history.mode · app:strings.ts history.modeAutoNote, modePlannedNote, placesSelfNote („nejvýš 3 najednou“), planOnlyQueued, pacePlanned · prace/1206-vyzkum-171-most „Jak vyzkoušet“ 3 (menu Dějiny [4] Co se hledá) -->
+
+<a id="R4.7.4"></a>
+### R4.7.4 Viele Ereignisse auf einmal löschen, wiederherstellen und ausblenden
+
+Ein Ereignis der Geschichte lässt sich einzeln und in ganzen Gruppen löschen, wiederherstellen, ausblenden und wieder
+anzeigen.
+
+| Befehl | Was er trifft |
+|---|---|
+| `strom history delete <Ereignis> …` | die gewählten Ereignisse (höchstens 500, auch aus der Datei `--events-from`) |
+| `strom history delete --region <id>` | alle Ereignisse des Katalogs der Region |
+| `strom history delete --place <L…>` | die Ortsgeschichte und Umgebung und die lokalen Ereignisse aus den Quellen beim Ort; ein Ereignis der Region nie |
+| `strom history restore <Ereignis> …`, `--all` | die gewählten oder alle Ereignisse, die ein Mensch gelöscht hat |
+| `strom history hide` / `show <Ereignisse> --tree` oder `--place <Ort>` | mehrere Ereignisse im ganzen Stammbaum oder beim Ort (höchstens 500) |
+| `strom history hide` / `show --region <id>` | alles aus der Region |
+
+- **Grenzen:**
+  - ein Ereignis einer Region oder eines Ortes wird aus dessen Katalog gelöscht, den jede Forschung auf diesem
+    Computer teilt: es verschwindet aus allen Stammbäumen. Ein lokales Ereignis aus den Quellen (L…) verschwindet nur
+    aus diesem Stammbaum;
+  - ein gelöschtes Ereignis schreibt die Forschung nicht wieder, bis ein Mensch es wiederherstellt; dieselbe Art und
+    dieselben Jahre nur von einer Seite unter einer anderen Adresse. Ein so geleerter Katalog wird nicht erneut
+    gesucht (neue Suche: `strom history plan --redo`);
+  - das Löschen einer ganzen Region oder eines ganzen Ortes fragt im Terminal eines Menschen mit der Zahl der
+    Ereignisse; ohne Terminal (Skript) nur mit `--yes`, sonst wird nichts gelöscht. Der Agent darf nicht löschen,
+    auch nicht mit `--yes`;
+  - `restore --all` stellt ohne Frage wieder her; Ausblenden fragt nicht (lässt sich zurücknehmen);
+  - ein Ereignis, das die Forschung zurückgenommen hat (`strom history retract`), ist nicht von einem Menschen
+    gelöscht: die Wiederherstellung lässt es, wie es ist;
+  - ein unbekanntes Ereignis in der Liste wird gemeldet, die übrigen werden ausgeführt.
+- **Bedienung:** App: **Auswählen** im Detail der Region und des Ortes, **Alles der Region löschen…**, **Alles am Ort
+  löschen…**, Reiter **Ausgeblendet** und **Gelöscht** ([S4.8.2](S4-research-from-the-app.md#S4.8.2)) · Terminal:
+  Befehle in der Tabelle
+- **Gilt seit:** Forschung 1.42.0; Löschen und Wiederherstellen einzelner Ereignisse Forschung 1.22.0
+
+<!-- zdroj: research:65cf0c95 src/commands/history.ts delete, restore, hide, show (--region, --place, --events-from, nejvýš 500, refuseDeleted), 8d378474 (bez TTY jen --yes, rc 3; agent rc 4; most posílá --yes sám; restore --all bez otázky; hide/show bez otázky) · strom help history delete, restore, hide, show · CHANGELOG.cs.md výzkum 1.42.0 „Víc událostí najednou“, 1.22.0 (smazaná událost se znovu nezapíše) -->

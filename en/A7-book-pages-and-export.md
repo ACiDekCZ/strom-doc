@@ -138,6 +138,8 @@ The family book is a book to read from the start: a family tree, families by gen
   researchers** of the person page. A book with reliability has the sheet **How to read this book** after the
   **Contents** ([S7.11](S7-reliability-and-verification.md#S7.11),
   [S7.11.1](S7-reliability-and-verification.md#S7.11.1)).
+- **From app 3.37.0:** the part **Ancestor fan** right after the **Family line tree**: a page with a half fan of one
+  person's ancestors, off by default ([A7.4.3](#A7.4.3)).
 
 <!-- zdroj 3.37.0: app:141fe900 src/book-options.ts reliability, applyBookPreset, bookPresetOf, src/book-memory.ts, src/ui/book-ui.ts · strings.ts book.dlg.reliability, reliabilityHint, research, researchHint, notesRow, notesSummary · dirigent:spec/167 §3 -->
 
@@ -209,7 +211,8 @@ person page ([A7.6](#A7.6)). A family on the pages is like the family's chapter 
   - the families of a line, a selection and a member and the partners go in the order of the marriages
     ([A6.1.7](A6-views.md#A6.1.7));
   - a union without a marriage is a relationship: the book's marriages and **Other families** have ⚯ for it, not
-    rings.
+    rings. From app 3.37.0 a relationship on the family pages and in the book begins in words ("relationship began
+    1852"), not with the sign ⚯, which in small print read as "oo".
 - **Sources:** a fact's main citation has ★ and the reliability as on the person page
   ([A3.2.2](A3-evidence-in-the-app.md#A3.2.2)); the family pages and the gift's pages take the ★ over.
 - **Dates:** a year that is not certain stays written with its uncertainty: "~1798", "<1798", ">1919", a range
@@ -224,7 +227,44 @@ person page ([A7.6](#A7.6)). A family on the pages is like the family's chapter 
   row **Person pages**; the gift's **Book settings…** and **Pages settings…** ([A7.9.3](#A7.9.3)).
 - **Since:** app 3.36.0
 
-<!-- zdroj: app:cc5dbd22 src/book-blocks.ts:608–611 (book-aka), src/family-pages-html.ts:1100, src/person-page.ts:1500 · strings.ts personPage.alsoKnown · app:3b9f2791, d45046d1 (dějiny, historyNoPlace) · app:4bc0a758 src/book-blocks.ts (kmotr, svědek v ose osoby) · app:592ef990 (Běžně: sčítání, vojsko, naturalizace, sdílené) · app:fe968c07 (vztah dítěte, poznámka sňatku, příčina úmrtí, fotka svazku, Rodina spolu s poznámkou) · app:ceab1338 (sčítání pod Rodina spolu v rodině většiny) · app:f08db634 · app:ca7b442f (⚯ ve sňatcích a Další rodiny) · app:57f056f5, 9d1067f8 (★ hlavní citace) · app:94e9ca05, b69a0ca9, c638b6a2 src/dates.ts shownYear, lifeYears, formatFlexDate · strings.ts familyPages.familyTogether, card.ageAbout · dirigent:spec/166 C19, C21, C25, C26, B-N1–B-N5, N1, O3, X2 -->
+<!-- zdroj: app:cc5dbd22 src/book-blocks.ts:608–611 (book-aka), src/family-pages-html.ts:1100, src/person-page.ts:1500 · strings.ts personPage.alsoKnown · app:3b9f2791, d45046d1 (dějiny, historyNoPlace) · app:4bc0a758 src/book-blocks.ts (kmotr, svědek v ose osoby) · app:592ef990 (Běžně: sčítání, vojsko, naturalizace, sdílené) · app:fe968c07 (vztah dítěte, poznámka sňatku, příčina úmrtí, fotka svazku, Rodina spolu s poznámkou) · app:ceab1338 (sčítání pod Rodina spolu v rodině většiny) · app:f08db634 · app:ca7b442f (⚯ ve sňatcích a Další rodiny) · 3.37.0: app:8ce89328 strings.ts unionStart „začátek vztahu“ · app:57f056f5, 9d1067f8 (★ hlavní citace) · app:94e9ca05, b69a0ca9, c638b6a2 src/dates.ts shownYear, lifeYears, formatFlexDate · strings.ts familyPages.familyTogether, card.ageAbout · dirigent:spec/166 C19, C21, C25, C26, B-N1–B-N5, N1, O3, X2 -->
+
+<a id="A7.4.3"></a>
+### A7.4.3 The ancestor fan in the book and on the family pages
+
+The family book can have a page with a half fan of one person's ancestors. The family pages have the fan above the
+table of the page **Ancestors of a person**.
+
+- **The book:**
+  - the part **Ancestor fan** is in the **Parts of the book** right after the **Family line tree**; it is off by
+    default and the presets do not change it. **Generations:** 4–6, 5 by default ("Half fan on an A4 landscape
+    page."); with 6 the outer ring has names only;
+  - the person in the centre: the book's main person (**Ancestors of a person**, **Descendants of a person**,
+    **Person’s family tree**, **Family of a person**); the other books have the choice **Person in the centre:**, by
+    default the person in focus. A house book has no fan ("A house book has no fan: a house has no one person in the
+    centre."). A person without known parents: "… has no known parents; the fan is not printed.";
+  - the page **Ancestor fan – name** stands after the **Contents** and the sheet **How to read this book**, before the
+    first chapter, with its own entry in the contents; it is printed on its own A4 landscape page, the type at least
+    6 points. The page estimate counts it;
+  - colours always by family line with the legend of the lines, the style and the ancestor numbers from the fan's
+    default look in Settings ([A6.4.3](A6-views.md#A6.4.3)); name and years, without portraits;
+  - the fan shows all known ancestors of the tree, also those without a chapter in the book. In the book window
+    a sector with a chapter opens the chapter ("Tapping an ancestor opens their chapter."), the frame has the zoom
+    ＋ − ⛶; the print has no links.
+- **The family pages:** the page **Ancestors of a person** has the fan above the table from 3 generations. There are
+  as many rings as the page's generations and known ancestors, at most 10; with the choice of all generations in
+  a tree deeper than 10 the sentence "The fan shows at most 10 generations; the rest are in the table below." (also
+  in print). A sector leads to the ancestor's page; the zoom ＋ − ⛶.
+- **Limits:** the protection of the living as in the rest of the output
+  ([S11.2](S11-protecting-living-people.md#S11.2)): a protected living person has the same name in the sector as in
+  the text (**Initials + birth year** initials, **Surname only** and **Hide names** "Living person"); **Leave out the
+  living** leaves their sectors empty (a living person in the centre without a name in the title); the row with the
+  counts counts only what is seen.
+- **Controls:** the book dialog: **Parts of the book** → **Ancestor fan**, **Generations:**, **Person in the
+  centre:**; the gift: **Book settings…** ([A7.9.3](#A7.9.3)); the family pages: the page **Ancestors of a person**
+- **Since:** app 3.37.0
+
+<!-- zdroj: app:45b976a7, 3a879886, 10a33a96, ce887c72, 567256c0, 27fa5d5c, 009b2ab8, c126625a src/book-options.ts:36 BOOK_PART_KEYS (fan za tree), :45 OPTIONAL_PARTS, :51 fan vždy vypnutý, :54 generace 4–6 výchozí 5, :304 bookFanCenter (hlavní osoba, fanCenter, focusId), :332 dům bez vějíře · src/book.ts (stránka za Obsahem a Jak číst knihu, #book-fan, @page fan, písmo ≥ 6 pt, odhad +1) · src/family-pages-html.ts:558–640 ancestorsFanFor (FAN_MIN_GENERATIONS 3, FAN_MAX_GENERATIONS 10, rings = min(hloubka, 10, nejhlubší), capped, omitFanData, Žijící osoba), src/fan-chart.ts:54–55 · strings.ts book.parts.fan, book.fanTitle, fanTap, fanNoParents, fanNoParentsTree, book.unavailable.fanHouse, book.dlg.fanCenter, fanGens, fanHint, fanHint6, familyPages.ancFanCap · CHANGELOG.cs.md 3.37.0 „Vějíř předků v rodinné knize“ · dirigent:spec/169 §1–§7, ZADANI_DEV_vejir-v-knize -->
 
 <a id="A7.5"></a>
 ## A7.5 Family pages and tree pages
@@ -261,6 +301,7 @@ of people, families, surnames and towns.
   facts on the person pages. It says who stands behind the value.”) and a link to it in the footer of the person
   pages. The window **Family pages** in the app follows the person card setting
   ([S7.11](S7-reliability-and-verification.md#S7.11)).
+- **From app 3.37.0:** the page **Ancestors of a person** has the ancestor fan above the table ([A7.4.3](#A7.4.3)).
 
 <!-- zdroj 3.36.0: app:3b9f2791 src/family-pages.ts (výzkumné dějiny ke každé stránce osoby, skupina history, ne vázané na research) · app:59891c98 src/ui/family-pages-ui.ts · strings.ts familyPages.groupsRow, familyPages.groups.history · dirigent:spec/166 N1, O7 -->
 <!-- zdroj: app:src/family-pages.ts · strings.ts familyPages.menuItem, familyPages.treePages, familyPages.treePagesAction, familyPages.indexTitle · spec 026 · CHANGELOG.cs.md 3.20.0, 3.21.0 · 3.33.0 vyprávění: app:28099151 src/family-pages.ts houseStoriesLiving, src/family-pages-html.ts setStoryHouses, coupleChapterHtml bez draftTag, src/house-page.ts storyLiving, src/ui/book-ui.ts syncPages book-house-stories, src/book-memory.ts PagesChoices.houseStoriesLiving · chráněná osoba bez stránky: src/family-pages.ts isProtectedPerson · 3.33.0 ochrana: app:355a550d src/ui/book-ui.ts, src/ui/family-pages-ui.ts windowPagesPrivacyPreset, setWindowPagesMode, strings.ts familyPages.privacyWarn, privacy.compactPrefix · 0ad8f5e9 windowPrintFooterCss · přepínač: app:51223455 -->
@@ -355,6 +396,12 @@ the places of the life on a map, a life axis with history, clippings from regist
     segments are "Before the relationship" and "Since the relationship began";
   - the life chart has "after the separation" after the end of a union without a marriage, "after divorce" after a
     divorce; both without hatching. The hatching and "widowhood" in the legend are for widowhood only.
+- **From app 3.37.0:**
+  - the cards, labels and union captions of the family tree on the person page and the ancestor fan write the year
+    as the other outputs do ("~1775–1840", "1802–1804 – <1850", "⚭ ~1888"), not in words ("about 1775 – 1840"); the
+    fan in the app keeps the words;
+  - widowhood is only after a marriage: after the death of a partner the person was not married to, the life chart
+    has "after the partner’s death", without hatching.
 - **From app 3.37.0:** a reliability mark stands at the name, birth, death, marriage and the events of the timeline,
   with the person's origin row and the legend **What the marks mean**; the window follows **Settings → Person card →
   Reliability at facts in the person card**. **Save as HTML** has the row **Fact reliability** (remembered for the
@@ -365,6 +412,7 @@ the places of the life on a map, a life axis with history, clippings from regist
   editor, the first item of the ⋯ menu at the row **Family line** ([A4.2](A4-surnames-and-families.md#A4.2)).
 - **Since:** app 3.18.0
 
+<!-- zdroj 3.37.0: app:59769ebc, ffcd00aa src/person-page.ts (karty, čipy a štítky svazků, vějíř předků: krátký tvar roku), d28f9c9d (bereaved „po smrti partnera“, bez šrafy) · strings.ts personPage.chart.bereaved · CHANGELOG.cs.md 3.37.0 „Jednotné výstupy“ -->
 <!-- zdroj 3.37.0: app:df3582fe src/person-page.ts (značky, řádek původu, legenda, research.certainty), src/ui/person-page-ui.ts:1541 reliability (getPersonPageExport, isOutputReliability) · strings.ts personPage.research.certainty, sourced, reliability.help · dirigent:spec/167 §2 -->
 
 <!-- zdroj: app:5cdc90b1, d57576c1 src/person-page.ts (vějíř: linie při ≥ 2 liniích, jinak pohlaví; oboustranný s ≤ 3 generacemi potomků u osoby s dětmi; přepínač tvaru a barev pamatovaný zařízením, uložená stránka bez přepínače) · strings.ts personPage.ancestors.titleTwo, metaTwo, shapeLabel, tapHintTwo · CHANGELOG.cs.md 3.35.0 „Vějíř“ · dirigent:spec/158 -->
@@ -606,6 +654,8 @@ The ZIP `Family tree – <name> – <year>.zip` holds the folder `Family tree �
   app's data carry no states, origin, confirmations, verifications or imports. Whoever is protected or whose sources
   the package took away has no mark ([S7.11.2](S7-reliability-and-verification.md#S7.11.2)). GEDCOM and the fan do
   not change.
+- **From app 3.37.0:** the gift's book can have the part **Ancestor fan** with the recipient in the centre
+  ([A7.4.3](#A7.4.3)); it is off until the giver turns it on in **Book settings…**.
 
 <!-- zdroj 3.37.0: app:001ec1a6 src/ui/gift-tree-ui.ts (krok 4 reliability), src/gift-memory.ts reliability, src/gift-package.ts · app:c87c1c87, b13eda85 src/gift-tree.ts giftSourcesTakenIds · strings.ts giftTree.pkg.reliability, reliabilityHint · dirigent:spec/167 §4 -->
 

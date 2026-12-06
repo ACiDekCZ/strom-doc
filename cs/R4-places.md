@@ -239,5 +239,120 @@ Výzkum k tomu přiřadí místa k regionům dějin.
   `strom history map "<místo>" --region <id>[:<od>-<do>]` (jednou za každý region, ke kterému místo patřilo) nebo
   `--unlocated --why "…"`, `strom history list --event <id>` (jedna událost dějin)
 - **Platí od:** výzkum 1.22.0; `history list --event` 1.33.0
+- **Od výzkumu 1.42.0:** dějiny jdou plánovat jako úkoly fronty ([R4.7.1](#R4.7.1), [R4.7.2](#R4.7.2)), výzkum
+  může hledat jen naplánované ([R4.7.3](#R4.7.3)) a víc událostí jde smazat, obnovit nebo skrýt najednou
+  ([R4.7.4](#R4.7.4)). Totéž z aplikace: okno **Dějiny míst** ([S4.8](S4-research-from-the-app.md#S4.8)).
 
 <!-- zdroj: research:src/core/pastevents.ts PACE_EVERY (:2621), experiments.historyPace · research:src/core/placehistory.ts · research:src/commands/history.ts place, map --unlocated, adopt · research:assets/lang/cs.json ui.alone.title, ui.alone.history · app:src/strings.ts history.* (v3.21.2 :13121–13235) · CHANGELOG.cs.md 1.22.0 (l.229) · 1.33.0: research:926375ea history list --event · c50f80f5 history map bez --region (nápověda celého řádku) · strom help history map, history list -->
+
+<a id="R4.7.1"></a>
+### R4.7.1 Úkoly dějin ve frontě
+
+Dějiny se hledají v úkolech fronty výzkumu. Každý úkol patří k jednomu regionu nebo jednomu místu; aplikace u
+regionu a místa ukáže jeho úkol s číslem (T…) a stavem.
+
+| Úkol | Co hledá | Kdy vznikne sám |
+|---|---|---|
+| hledání regionu | dějiny regionu v letech, kdy v něm žil někdo ze stromu | při zapnutých dějinách regionů, když region ještě hledaný není |
+| doplnění let | roky regionu, které hledání ještě neprošlo (strom se rozrostl do dalších let) | u hotového regionu, když přibudou roky |
+| doplnění druhů | druhy událostí, které se k hledání přidaly ([A6.3.2](A6-views.md#A6.3.2)) | po přidání druhu |
+| dějiny místa a okolí | místo a okolí zhruba do 10 km | jen s **Dějinami míst samy** ([R4.7.3](#R4.7.3)) |
+| přiřazení míst | místa údajů k regionům | vždy, když jsou místa bez regionu |
+
+- **Hranice:**
+  - úkol dějin přijde na řadu podle frekvence dějin (klíč 3 v [R2.2](R2-lines-and-queue.md#R2.2)): zhruba každé
+    5. sezení, řídce každé 10., nebo jen když jiná práce nezbývá; úkol **jako první** jde napřed ([R4.7.2](#R4.7.2));
+  - úkol, který člověk zrušil, výzkum sám znovu nezaloží; region nebo místo pak čeká, až ho člověk naplánuje,
+    vrátí do fronty nebo požádá o nové hledání. Úkol zrušený agentem takovou váhu nemá;
+  - **Dějiny míst samy** nezaloží úkol místa, jehož poslední úkol byl zrušený (kýmkoli), dokud o místo člověk znovu
+    nepožádá.
+- **Ovládání:** aplikace: řádek regionu a místa v okně **Dějiny míst** ([S4.8.3](S4-research-from-the-app.md#S4.8.3)),
+  **Fronta** s druhem **Dějiny** ([S4.2.4](S4-research-from-the-app.md#S4.2.4)) · terminál: `strom task list --kind history`,
+  `strom history status`
+- **Platí od:** výzkum 1.42.0 (zrušený úkol se sám nezaloží; úkoly u regionu a místa v aplikaci); úkoly dějin
+  výzkum 1.22.0
+
+<!-- zdroj: research:65cf0c95 src/core/pastevents.ts raiseHistoryTasks (:3236 droppedBy person ≥ redo → nic), src/core/model.ts:998 Task.droppedBy, src/commands/tasks.ts:2071 (drop člověkem → droppedBy person), src/core/placehistory.ts raisePlaceTasks (:736 jen historyPlacesAuto a ne planned; dropped kýmkoli ≥ redo → nic), src/core/live.ts:3142 droppedOf · app:strings.ts history.taskWhat (hledání regionu, doplnění let, doplnění druhů, dějiny místa a okolí), queueBackMapping · CHANGELOG.cs.md výzkum 1.42.0 „Dějiny podle plánu člověka“ -->
+
+<a id="R4.7.2"></a>
+### R4.7.2 Naplánovat, jako první, odložit, zrušit
+
+Hledání dějin regionu nebo místa jde naplánovat jako úkol. Úkol pak jde dát jako první, odložit nebo zrušit
+jako jiné úkoly fronty.
+
+- **Naplánovat** zařadí úkol na běžné místo ve frontě. Úkol vznikne i tam, kde ho člověk dřív zrušil, a i když
+  výzkum hledá jen naplánované. Živý úkol (čeká, běží, odložený) zůstane, nový nepřibude.
+- **Jako první** dá úkol na začátek celé fronty, hned za úkol, který právě běží (víc úkolů jako první: nejnovější
+  první); vezme ho příští sezení. **Zpět na běžné místo** ho vrátí.
+- **Odložit:** do data nebo bez data, s důvodem nebo bez něj. **Vrátit do fronty** ho vrátí.
+- **Zrušit úkol** zruší jen ten úkol: region nebo místo zůstává a jde kdykoli znovu naplánovat. **Nehledat** je
+  jiná volba: region se u stromu vůbec nehledá, ani doplnění let a druhů; nalezené zůstává.
+- **Hranice:**
+  - hotový region nebo místo se znovu hledá jen na výslovné slovo (`--redo`); nalezené zůstává. Bez něj výzkum
+    odmítne (aplikace: „Hledání je už hotové.“);
+  - místo bez regionu naplánovat nejde: nejdřív přiřadit region (`strom history assign`). Dějiny místa z karty
+    místa v aplikaci ([R4.7](#R4.7)) region nepotřebují;
+  - úkol, který už běží, pořadí, odklad ani zrušení nemění;
+  - plánování je slovo člověka: agent ho nedává.
+- **Ovládání:** aplikace: ⋯ regionu a místa v okně **Dějiny míst** ([S4.8.4](S4-research-from-the-app.md#S4.8.4)) ·
+  terminál: `strom history plan --region <id>` (`--gaps`: jen neprohledané roky), `strom history plan --place <L…>`,
+  `--first` (jako první), `--redo` (znovu hotové); `strom history first <region>`; `strom task order <T…> --default`
+  (zpět na běžné místo), `strom task park <T…>`, `strom task drop <T…>`, `strom task wake <T…>`
+- **Platí od:** výzkum 1.42.0; `strom history first` výzkum 1.22.0 (od 1.42.0 jako první v celé frontě)
+
+<!-- zdroj: research:65cf0c95 src/commands/history.ts plan (planRegion, planPlace; --region, --place, --gaps, --first, --redo), 73939b73 src/core/queue.ts (own next i pro úkoly dějin, víc next nejnovější první), askFirst, askPlace firstInQueue, planPlace bez regionu → history.region (nápověda strom history assign), skrytá --without-region jen pro POST /history/place · src/core/live.ts:7469 (úkol i po zrušení, i v planned) · strom help history plan, history first · app:strings.ts history.errTaskDone „Hledání je už hotové.“, taskRunning, taskCancelHint, skipHint · dirigent:spec/171 O4, O-E, prace/1206-vyzkum-171-n1n3 N1, N3 -->
+
+<a id="R4.7.3"></a>
+### R4.7.3 Co výzkum hledá sám: Automaticky, nebo Jen co naplánuji
+
+Volba `experiments.historyMode` určuje, jestli výzkum dějiny hledá sám, nebo jen to, co člověk naplánuje.
+
+| Volba | Co výzkum hledá |
+|---|---|
+| **Automaticky** (`auto`, výchozí) | regiony, jejich neprohledané roky a druhy, s **Dějinami míst samy** i místa, podle frekvence dějin |
+| **Jen co naplánuji** (`planned`) | jen naplánované úkoly ([R4.7.2](#R4.7.2)); místa k regionům dál přiřazuje sám |
+
+- **Dějiny míst samy** (`experiments.historyPlaces`): výzkum sám vybírá místa s nejvíc osobami stromu (jen místa
+  s polohou, nejvýš 3 rozpracovaná najednou) a hledá jejich dějiny a okolí. Platí jen při volbě **Automaticky**.
+- **Hranice:**
+  - přepnutí na **Jen co naplánuji** úkoly, které už jsou ve frontě, nezruší; zrušit jdou ve **Frontě**;
+  - naplánované úkoly berou místo ve frontě podle frekvence dějin, kromě úkolu jako první;
+  - na **Jen co naplánuji** smí přepnout kdokoli (i agent); zpět na **Automaticky** a zapnout **Dějiny míst samy**
+    jen člověk (hledání čerpá sezení);
+  - volba platí pro všechny výzkumy na tomto počítači, s `--for-tree` jen pro jeden strom; hodnota stromu vyhrává.
+- **Ovládání:** aplikace: **Hledání ▾** v okně **Dějiny míst** ([S4.8.5](S4-research-from-the-app.md#S4.8.5)) ·
+  terminál: **Nastavení → Samostatná práce agenta → Dějiny → Co se hledá**; `strom config set experiments.historyMode planned`,
+  `strom config set experiments.historyPlaces on`
+- **Platí od:** výzkum 1.42.0; `experiments.historyPlaces` výzkum 1.22.0
+
+<!-- zdroj: research:65cf0c95, 84e429e7 src/core/config.ts:278, :434–436 experiments.historyMode (auto | planned; planned je kohokoli, auto zpět jen člověka; --for-tree, hodnota stromu vyhrává), historyMode() :1096 · src/core/placehistory.ts:736 raisePlaceTasks (AUTO_OPEN, coords, řazení podle počtu osob) · src/core/live.ts:7563–7580 POST /experiments {historyMode} · research:assets/lang/cs.json ui.history.menu.mode „Co se hledá“, ui.history.mode.auto/planned, ui.consent.history.mode · app:strings.ts history.modeAutoNote, modePlannedNote, placesSelfNote („nejvýš 3 najednou“), planOnlyQueued, pacePlanned · prace/1206-vyzkum-171-most „Jak vyzkoušet“ 3 (menu Dějiny [4] Co se hledá) -->
+
+<a id="R4.7.4"></a>
+### R4.7.4 Smazat, obnovit a skrýt víc událostí najednou
+
+Událost dějin jde smazat, obnovit, skrýt a znovu ukázat po jedné i po celých skupinách.
+
+| Příkaz | Co zasáhne |
+|---|---|
+| `strom history delete <událost> …` | vybrané události (nejvýš 500, i ze souboru `--events-from`) |
+| `strom history delete --region <id>` | všechny události katalogu regionu |
+| `strom history delete --place <L…>` | dějiny místa a okolí a místní události z pramenů u místa; událost regionu nikdy |
+| `strom history restore <událost> …`, `--all` | vybrané nebo všechny události, které člověk smazal |
+| `strom history hide` / `show <události> --tree` nebo `--place <místo>` | víc událostí v celém stromu nebo u místa (nejvýš 500) |
+| `strom history hide` / `show --region <id>` | vše z regionu |
+
+- **Hranice:**
+  - událost regionu nebo místa se maže z jeho katalogu, který sdílí každý výzkum na tomto počítači: zmizí ze všech
+    stromů. Místní událost z pramenů (L…) zmizí jen z tohoto stromu;
+  - smazanou událost výzkum znovu nezapíše, dokud ji člověk neobnoví; tentýž druh a roky jen ze stránky na jiné
+    adrese. Katalog takto vyprázdněný se znovu nehledá (nové hledání: `strom history plan --redo`);
+  - smazání celého regionu nebo místa se v terminálu člověka ptá s počtem událostí; bez terminálu (skript) jen
+    s `--yes`, jinak se nic nesmaže. Agent mazat nesmí, ani s `--yes`;
+  - `restore --all` obnoví bez otázky; skrývání se neptá (jde vrátit);
+  - událost, kterou vzal zpět výzkum (`strom history retract`), není smazaná člověkem: obnova ji nechá, jak je;
+  - neznámá událost v seznamu se ohlásí, ostatní se provedou.
+- **Ovládání:** aplikace: **Vybrat** v detailu regionu a místa, **Smazat vše u regionu…**, **Smazat vše u místa…**,
+  záložky **Skryté** a **Smazané** ([S4.8.2](S4-research-from-the-app.md#S4.8.2)) · terminál: příkazy v tabulce
+- **Platí od:** výzkum 1.42.0; mazání a obnova po jedné události výzkum 1.22.0
+
+<!-- zdroj: research:65cf0c95 src/commands/history.ts delete, restore, hide, show (--region, --place, --events-from, nejvýš 500, refuseDeleted), 8d378474 (bez TTY jen --yes, rc 3; agent rc 4; most posílá --yes sám; restore --all bez otázky; hide/show bez otázky) · strom help history delete, restore, hide, show · CHANGELOG.cs.md výzkum 1.42.0 „Víc událostí najednou“, 1.22.0 (smazaná událost se znovu nezapíše) -->

@@ -366,7 +366,13 @@ and the app hides the action ("Only on the computer with the research.").
   a book's file set aside, the mode of a branch outside the lines, the history of a place, the agent's reading of
   a document and the tree's file sent to the research directly. With an older research none of this shows on
   a device.
+- **From research 1.42.0 (app 3.37.0):** the history of places from a device: hiding, deleting and restoring events,
+  also many at once, and the order, parking and cancelling of history tasks in the queue
+  ([S4.8](S4-research-from-the-app.md#S4.8)). Only on the computer: **Plan**, **Searching** and **Local history by
+  itself** ("Planning is possible only on the computer with the research.",
+  [S4.8.7](S4-research-from-the-app.md#S4.8.7)).
 
+<!-- zdroj 1.42.0: app:9ae66a9a, 90781add src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, searchSetDevice · dirigent:spec/171 K7, O-B -->
 <!-- zdroj: research:fd3172b6 src/core/device-allow.ts (houses request/confirm/material/story, POST houses = houses.auto odmítnuto; queue; runs/stop {finish}) · src/core/live.ts device.houses, queue.state, run.finish · app:a85c48b3 src/research-link.ts DEVICE_ALLOWS (houses-read … house-story s device.houses, run-finish, queue-state; houses-auto, offline-tree, waiting-file, waiting-import, waiting-fix, book-aside, branch-mode, history-place, media-send, read-document false) · src/house-bridge.ts · CHANGELOG.cs.md 3.35.0 „Zařízení“ · dirigent:spec/157 K1.1–K1.4, K2.2, K2.3, K3.3 -->
 <!-- zdroj: research:1.38.0 src/core/device-allow.ts (allowlist, 403 device.computer-only) · src/core/device-gateway.ts conflict.decide, hypothesis.decide · src/core/phrases.ts device.decided · app:3.33.0 src/research-link.ts DEVICE_ALLOWS · src/ui/device-mode-ui.ts · strings.ts device.onlyComputer, device.onlyComputerAll, device.notHere · dirigent:spec/094 K3.5 -->
 
