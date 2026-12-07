@@ -565,8 +565,9 @@ které úkoly se vyřadí, a co vrácení brání.
     a stav před ní zůstane v historii jako záloha; cesta zpět je `strom history back <head>`;
   - když na změny úkolu něco navázalo (jiné sezení, člověk, odeslání z aplikace Strom změnilo tytéž záznamy nebo
     jmenuje, co úkol přidal), výzkum vrácení odmítne celé a vypíše každou takovou změnu, kdo ji udělal a kdy
-    (u člověka „ručně v aplikaci Strom“ nebo „ručně v terminálu“). Nic se nevrátí napůl. Zápisy úkolů, které už byly
-    vrácené, vrácení nebrání;
+    (u člověka „ručně v aplikaci Strom“ nebo „ručně v terminálu“). Čas změny je místní čas počítače (např.
+    „2026-12-07 14:32“), jak ho ukazuje aplikace. Nic se nevrátí napůl. Zápisy úkolů, které už byly vrácené, vrácení
+    nebrání;
   - výzkum odmítne i úkol, na kterém se pracuje, úkol, který ještě nezačal (stačí ho vyřadit), už vrácený úkol
     („Změny úkolu T… už byly vráceny.“), a vrácení, když ve výzkumu čeká nezapsané odeslání z aplikace (nejdřív ho
     zapsat nebo zahodit);
@@ -575,4 +576,5 @@ které úkoly se vyřadí, a co vrácení brání.
   vráceny: … Cesta zpět: strom history back …“. Aplikace: **Vrátit změny úkolu…** ([S4.9.4](S4-research-from-the-app.md#S4.9.4)).
 - **Platí od:** výzkum 1.42.0
 
+<!-- zdroj: research:9c8ed4ae src/commands/tasks.ts localAt (čas navázané změny místním časem, dřív UTC bez označení) -->
 <!-- zdroj: research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (UndoCode task.none, running, done, state, unsaved, inbox, blocked; records back/out/drop; blocked[].what, by.via), src/commands/tasks.ts undo (--yes, user-only) · assets/lang/cs.json ui.task.undo.preview, done, by.person.app, by.person.terminal · strom help task undo · CHANGELOG.cs.md 1.42.0 „Úkol vlastními slovy“ · dirigent:spec/173 V5 -->

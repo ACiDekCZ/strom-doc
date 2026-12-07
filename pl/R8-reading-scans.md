@@ -534,6 +534,10 @@ ustawień badania. Wynik przy każdym odczycie mówi, kto czytał.
     komputerze. Domyślnie jest **według ustawień agenta**; zmiana zostaje zapamiętana dla kolejnych odczytów
     (**Domyślne** przywraca ustawienia badania);
   - bez wyboru czyta model badania do skanów (`model.vision`), nigdy tańszy model;
+  - dokładność czytelnika bez wyboru: agent badania czyta z głębokością rozumowania z ustawień badania
+    (`model.effort`, [R12.11](R12-where-the-agent-works.md#R12.11)), w przeciwnym razie według ustawień agenta. Inny
+    agent, któremu człowiek głębokości nie ustawił, czyta z zalecaną głębokością: od badania 1.42.0 **zwykła**
+    (`medium`), wcześniej **wyższa** (`high`).
   - drugi czytelnik czyta na ślepo i nie widzi pierwszego odczytu ([R3.5](R3-verification-and-citation.md#R3.5));
   - agent, który teraz nie może czytać (logowanie wygasło, limit wyczerpany), jest oferowany z powodem, a czytelnika
     z nim nie można uruchomić. Model, którego zainstalowany Codex nie zna, kończy odczyt jako niepowodzenie czytelnika
@@ -549,6 +553,7 @@ ustawień badania. Wynik przy każdym odczycie mówi, kto czytał.
   --blind-effort` (czytelnik na ślepo), `--readers 2`.
 - **Obowiązuje od:** badanie 1.29.0, aplikacja 3.25.0
 
+<!-- zdroj: research:ab2c7b2c src/core/readchoice.ts readerDefault (said ?? RECOMMENDED_EFFORT jen u jiného agenta než výzkumu), src/agents/effort.ts RECOMMENDED_EFFORT medium (dřív high) · app:strings.ts read.thorough (low rychlá, medium běžná, high vyšší, xhigh nejvyšší) -->
 <!-- zdroj: app:6bd8609e src/strings.ts read.c1/c1Sub/c2/c2Sub/readersWhy, refine, readerN, colProgram, colModel, colThorough, thorough.*, bySettings, changed, reset, agentWhyAuth/agentWhyLimit, downRow, readBy, readerView, whoLine, whoSame · research:c2a690ea strom help document read (--agent/--model/--effort, --blind-agent/--blind-model/--blind-effort: „default model.vision — never weaker for handwriting“) · assets/lang/cs.json read.source.same · CHANGELOG.cs.md 1.29.0 · spec 059 K1.2, K2.1, K2.2, K6.6 -->
 
 <a id="R8.8.2"></a>

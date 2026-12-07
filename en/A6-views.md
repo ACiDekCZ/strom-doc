@@ -2059,11 +2059,17 @@ saves a custom view.
   in the change history. They go with the tree into the backup (JSON) and, when a part of the tree is separated, into
   the new tree too. GEDCOM does not carry them; a tree from the research keeps them when a new version is loaded.
   A damaged view is left out when loading.
+- **From app 3.37.0 (research 1.42.0):** views go with a send to the research, the research gives them back in every
+  next version of the tree and a device has them as the computer does ([S2.2.4](S2-edits-from-the-app.md#S2.2.4),
+  [S5.18](S5-phone.md#S5.18)). When a version from the research is loaded, views are merged one by one: the newer
+  change wins, a deletion holds on the other side too. GEDCOM carries them only in the export **To share with
+  others** with the mode **Full data** and the whole tree ([S6.6](S6-tree-from-another-program.md#S6.6)).
 - **Limits:** an older app (from 3.19.0) opens a tree saved by app 3.27.0 read-only and never saves it; after the app
   is updated the tree can be changed again.
 - **Controls:** the menu **View** in the table's bar (**Built-in**, **Custom**, **Save as new…**, **Rename…**,
   **Delete**).
 
+<!-- zdroj: app:0a1c0a22, c34a8e7a src/ged-lists.ts _STROM_VIEW, mergeAppItems (_UPD, _DEL), src/data.ts tableViewsDeleted · src/ui/import-export.ts wholeFile · research:9e415881, 1d553cdc src/core/apprecords.ts views.json · spec/168 K1.1, O4 -->
 <!-- zdroj: app:src/ui/table-view/table-views.ts BUILTIN_VIEWS (9: overview, births, marriages, deaths, sources, gaps, checks, events, allSources), defaultViewId (události → Všechny události, prameny → Všechny prameny), defaultViewId, viewFromState, viewChanged, uniqueViewName, customViews (podle jména), workStorageKey strom.table.{treeId}, readTableWork, writeTableWork · table-columns.ts výchozí sloupce pohledů (:683 Sňatky, DEFAULT_VIEWS.events, .sources) · src/table-views-data.ts sanitizeTableView, keepTableViews (verze z výzkumu ponechá pohledy) · src/data.ts:298 sanitizeTableViews při načtení, :1720 saveTableView, deleteTableView (krok zpět, historie změn) · src/subtree.ts:148 · src/types.ts STROM_DATA_VERSION 17, StromData.tableViews · src/tree-manager.ts:630 isTreeNewer, src/data.ts:649 isNewerData (jen ke čtení, od aplikace 3.19.0) · src/ui/research-ui.ts, conflict-decide-ui.ts keepTableViews · strings.ts table.view, views.*, viewName.* (events, allSources), changed, save, saveAs, discard, builtinNote, saveAsMenu, renameMenu, deleteMenu, builtinLocked, viewWhat, deleteConfirm · commity d19a5942, c2d48747, 8ca649ff · neuložené změny všech pohledů v pracovním stavu (localStorage) se sanitizací: commit b1cbe546 (T54 G9, varianta c) -->
 
 <a id="A6.7.8"></a>

@@ -1321,6 +1321,8 @@ do výzkumu, takže platí stejně jako v terminálu.
     („Opraveno: 2 úkoly“); když se úkoly mezitím změnily, náhled se načte znovu a řekne to. Pak **Vrátit opravu
     (N)** („Oprava je vrácená.“; úkol, který se od opravy změnil, zůstane, jak je);
   - Escape nebo **Zrušit** náhled zavře bez zápisu; během „Ukládá se do výzkumu…“ jsou tlačítka nedostupná;
+  - od výzkumu 1.42.0 ukáže skupina po volbě, opravě i vrácení opravy hned nový stav (volbu, počet úkolů
+    s opačným způsobem stažení, **Vrátit opravu**), nikdy stav z doby před zápisem;
   - jen na počítači s výzkumem: zařízení přepínač ani opravu nemá.
 - **Hranice:** jen s výzkumem, který knihy posílá; ne u Archivu Stromu ani u výzkumu, který čeká na agenta. Když se
   výzkum mezitím přepne na Archiv Stromu, skupina zmizí. **Celá kniha ke stažení** jen s výzkumem, který přepínač
@@ -1330,6 +1332,7 @@ do výzkumu, takže platí stejně jako v terminálu.
   [R6.8.5](R6-awaiting-action.md#R6.8.5).
 - **Platí od:** výzkum 1.35.0, aplikace 3.30.0; **Celá kniha ke stažení** výzkum 1.40.0, aplikace 3.35.0
 
+<!-- zdroj: research:90583779 src/core/livestatus.ts forget(wait) (po /books/whole a /books/fix čeká /status na nový stav), src/core/live.ts archive s fix a undoable · dirigent:spec/105 U7 -->
 <!-- zdroj: app:d3347e3f, 9e638576 src/ui/research-tree-settings-ui.ts (Celá kniha ke stažení, náhled opravy, Escape/Zrušit, razítko, Vrátit opravu), src/ui/books-setting-view.ts (segment, šipky), src/research-link.ts POST books/whole, books/fix, src/history-bridge.ts (books/whole a books/fix jen počítač), src/ui/research-overview-ui.ts (Stažení: …, Celá kniha) · strings.ts researchTree.whole.* (title, desc, yes, no, byTerms, terms, own, fixHint, fix, undo, changes, toWhole, toImages, now, after, remains, note, confirm, fixed, undone, undoChanged, changed), live.books.get, detailWhole, wholeHave · CHANGELOG.cs.md 3.35.0 „Celá kniha archivu“ -->
 <!-- zdroj: app:224a1358 src/ui/books-setting-view.ts (pole, (výchozí), Vrátit výchozí, přepínač) · src/ui/research-tree-settings-ui.ts showResearchTreeSettings group books, booksBody, překreslení mimo fokus · src/research-link.ts booksSettings, POST books (400 books.body, 409 directions.archive → skupina zmizí, 503 research.busy) · strings.ts researchTree.booksGroup, booksSum, minTasks*, sameBook*, resetDefault, booksOk, booksBusyErr, booksRetry · research:b1749433 src/core/live.ts POST /books · ZADANI_DEV_knihy-ukolu.md §4 -->
 
@@ -1978,8 +1981,9 @@ obnovit, naplánovat hledání a pořadí jeho úkolů ve frontě. Pravidla výz
 | region nehledaný | **Znovu hledat** |
 
 - **Hranice:**
-  - region se naplánuje hned: oznámení s číslem úkolu a „zhruba za k sezení“ (pořadí ve frontě děleno frekvencí
-    dějin) a **Vrátit**, které úkol hned zruší;
+  - region se naplánuje hned: oznámení s číslem úkolu a „zhruba za k sezení“ (pořadí ve frontě bez úkolů, na kterých
+    se právě pracuje) a **Vrátit**, které úkol hned zruší. Úkol, který přijde na řadu jako další (i **Naplánovat jako
+    první** za úkolem, který právě běží), oznámení řekne „při nejbližším sezení“. Totéž platí pro místo;
   - místo se plánuje s potvrzením **Naplánovat dějiny místa … a okolí?**: okolí, odhad (jedno sezení, zhruba
     minut, čerpá předplatné AI agenta výzkumu) a zaškrtnutí **Jako první**;
   - **Zrušit úkol…** se ptá: výzkum úkol sám znovu nezaloží, region jde kdykoli naplánovat. Aby se region nehledal
@@ -1991,6 +1995,7 @@ obnovit, naplánovat hledání a pořadí jeho úkolů ve frontě. Pravidla výz
 - **Ovládání:** aplikace: ⋯ v řádku regionu, místa a úkolu
 - **Platí od:** aplikace 3.37.0, výzkum 1.42.0
 
+<!-- zdroj: app:104ddd51 src/history-manage.ts planSessions(pos, atWork), tasksAtWork (status working) · strings.ts history.toastPlannedRegion, toastPlannedPlace (k 1: „při nejbližším sezení“), placesSelfNote -->
 <!-- zdroj: app:20c4be61, 2b93ed45, 2f7c4345 src/ui/history-manage-ui.ts (menu podle stavu, :1702 toastPlannedRegion s undo → setTaskState drop), src/ui/history-place-ui.ts:124–160 (planPlaceTitle, placeCost, planFirstCheck) · src/research-link.ts:4027 historyPlaceEstimate · strings.ts history.plan, planFirst, planHint, planFirstHint, taskNext, taskNextHint, taskDefault, taskPark, parkWeek, parkMonth, parkNoDate, parkReason, taskWake, taskCancel, cancelTaskBody, cancelTaskNot, taskRunning, toastPlannedRegion, undo, errUnlocated, errNobody, errTaskDone, taskChanged · ZADANI_DEV_sprava-dejin-2 (tabulka akcí podle stavu) · dirigent:spec/171 K4 -->
 
 <a id="S4.8.5"></a>
@@ -2003,8 +2008,9 @@ všech 9 druhů“), a po otevření ho mění ([R4.7.3](R4-places.md#R4.7.3)).
   není naplánované; místa k regionům dál přiřazuje sám).
 - Po přepnutí na **Jen co naplánuji** aplikace řekne, kolik úkolů dějin zůstává ve frontě, s **Ukázat úkoly dějin ve
   frontě**; hlavička pak říká „Výzkum hledá jen dějiny, které se tu naplánují.“
-- **Dějiny míst samy** se **Zapnout** (AI): výzkum sám vybírá místa s nejvíc osobami (nejvýš 3 najednou) a hledá
-  jejich dějiny a okolí.
+- **Dějiny míst samy** se **Zapnout** (AI): „Výzkum sám vybírá místa s polohou na mapě, kde je nejvíc osob (nejvýš
+  3 rozpracovaná najednou), a hledá jejich dějiny a okolí. Místo se zrušeným úkolem sám znovu nevybere.“
+  ([R4.7.3](R4-places.md#R4.7.3), [R4.7.1](R4-places.md#R4.7.1)).
 - **Hranice:** nastavení hledání jde měnit jen na počítači s výzkumem; zapíše se hned do nastavení jen tohoto výzkumu
   (`--for-tree`, [R4.7.3](R4-places.md#R4.7.3)).
 - **Ovládání:** aplikace: okno **Dějiny míst** → **Hledání**
@@ -2060,7 +2066,7 @@ doplňuje a po skončení je vidět, co ve stromu změnil; jeho změny jde vrát
   - když výzkum neběží, je položka v Materiálech šedá („Úkol pro agenta jde zadat, když výzkum běží.“) a ve Frontě
     chybí;
   - aplikace nic nespouští: úkol vezme agent při nejbližší práci na frontě;
-  - se starším výzkumem se akce neukáže; úkol pro agenta umí výzkum od verze 1.42.
+  - se starším výzkumem se akce neukáže.
 - **Ovládání:** aplikace: okno **Materiály** → výběr → **Úkol pro agenta…** (v úzkém okně nebo když se nevejde,
   v ⋯ lišty výběru jako první); detail materiálu → **Úkol pro agenta…**; **Přehled výzkumu** → **Fronta** → nadpis
   → **Úkol pro agenta…** (když se nevejde, v ⋯ **Další akce fronty**), i u prázdné fronty. Samostatné okno Přehledu
@@ -2158,8 +2164,9 @@ přiložené materiály a větu, kam úkol ve frontě přijde.
 - **Navázané změny:** když na změny úkolu od té doby něco navázalo (jiné sezení, člověk, odeslání ze stromu změnilo
   tytéž záznamy nebo jmenuje, co úkol přidal), náhled místo počtů ukáže „Na změny úkolu navázaly další“, nejvýš
   5 takových změn (co a kdo: „v aplikaci“, „v terminálu“, „agent“, „odesláním ze stromu“) a „a další N“, pod nimi
-  „Proto se změny teď vrátit nedají. Půjde to, až se navázané změny vrátí nebo upraví ve výzkumu.“ **Vrátit změny**
-  je pak vypnuté; napůl se nevrací nic.
+  „Proto se změny teď vrátit nedají. Půjde to, až se navázané změny vrátí nebo ručně upraví (v aplikaci Strom nebo
+  v terminálu).“ **Vrátit změny** je pak vypnuté; napůl se nevrací nic. Osobu, kterou strom zná, jmenuje změna
+  jménem, jak ho strom ukazuje, ne číslem výzkumu; osoba, kterou strom nezná, zůstane číslem.
 - **Hranice:**
   - jen skončený úkol, který ještě vrácený nebyl, a jen na počítači s výzkumem (na zařízení: „Vrátit jde na počítači
     s výzkumem.“); když výzkum neběží, je tlačítko šedé („Vrátit změny úkolu jde, když výzkum běží.“);
@@ -2168,6 +2175,7 @@ přiložené materiály a větu, kam úkol ve frontě přijde.
 - **Ovládání:** aplikace: **Co úkol změnil** → **Vrátit změny úkolu…**. Terminál: `strom task undo T…`, `--yes`.
 - **Platí od:** aplikace 3.37.0, výzkum 1.42.0
 
+<!-- zdroj: app:0d0ed82a src/ui/agent-task-ui.ts agentTaskBlockedWhat ([P…]/P… → jméno osoby, neznámá zůstane), 4810b3b7 strings.ts agentTask.uDepNote · 556d5036 helpVersion odebráno -->
 <!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskUndoGate (task.undo), náhled GET /tasks/<T…>/undo, blocked[] po 5 (uDepMore), by.via app/terminal, byAgent, bySend · strings.ts agentTask.undo, undoOff, undoPhone, uTitle, uLead, uBackup, uGo, uDepTitle, byApp, byTerminal, byAgent, bySend, uDepMore, uDepNote, uRunErr, toastUndone · research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (task.undo.blocked, running, done, state, inbox, unsaved; blocked[].what, by.via) · dirigent:spec/173 K1.7, V5 -->
 
 <a id="S4.9.5"></a>

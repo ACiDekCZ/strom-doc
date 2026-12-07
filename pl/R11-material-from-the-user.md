@@ -596,8 +596,9 @@ co zostanie wycofane, które zadania zostaną odrzucone i co cofnięciu przeszka
     `strom history back <head>`;
   - gdy na zmianach zadania coś się oparło (inna sesja, człowiek, wysyłka z aplikacji Strom zmieniły te same rekordy
     albo wymieniają to, co zadanie dodało), badanie odrzuca cofnięcie w całości i wypisuje każdą taką zmianę, kto ją
-    zrobił i kiedy (u człowieka „ręcznie w aplikacji Strom” albo „ręcznie w terminalu”). Nic nie wraca połowicznie.
-    Zapisy zadań, które już zostały cofnięte, cofnięciu nie przeszkadzają;
+    zrobił i kiedy (u człowieka „ręcznie w aplikacji Strom” albo „ręcznie w terminalu”). Czas zmiany to czas lokalny
+    komputera (np. „2026-12-07 14:32”), tak jak pokazuje go aplikacja. Nic nie wraca połowicznie. Zapisy zadań, które
+    już zostały cofnięte, cofnięciu nie przeszkadzają;
   - badanie odrzuca też zadanie, nad którym trwa praca, zadanie, które jeszcze się nie zaczęło (wystarczy je
     odrzucić), zadanie już cofnięte („Zmiany zadania T… zostały już cofnięte.”) i cofnięcie, gdy w badaniu czeka
     niezapisana wysyłka z aplikacji (najpierw trzeba ją zapisać albo odrzucić);
@@ -607,4 +608,5 @@ co zostanie wycofane, które zadania zostaną odrzucone i co cofnięciu przeszka
   ([S4.9.4](S4-research-from-the-app.md#S4.9.4)).
 - **Obowiązuje od:** badanie 1.42.0
 
+<!-- zdroj: research:9c8ed4ae src/commands/tasks.ts localAt (čas navázané změny místním časem, dřív UTC bez označení) -->
 <!-- zdroj: research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (UndoCode task.none, running, done, state, unsaved, inbox, blocked; records back/out/drop; blocked[].what, by.via), src/commands/tasks.ts undo (--yes, user-only) · assets/lang/cs.json ui.task.undo.preview, done, by.person.app, by.person.terminal · strom help task undo · CHANGELOG.cs.md 1.42.0 „Úkol vlastními slovy“ · dirigent:spec/173 V5 -->

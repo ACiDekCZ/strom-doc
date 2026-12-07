@@ -347,7 +347,7 @@ person plans.
   `strom config set experiments.historyMode planned`, `strom config set experiments.historyPlaces on`
 - **Since:** research 1.42.0; `experiments.historyPlaces` research 1.22.0
 
-<!-- zdroj: research:65cf0c95, 84e429e7 src/core/config.ts:278, :434–436 experiments.historyMode (auto | planned; planned je kohokoli, auto zpět jen člověka; --for-tree, hodnota stromu vyhrává), historyMode() :1096 · src/core/placehistory.ts:736 raisePlaceTasks (AUTO_OPEN, coords, řazení podle počtu osob) · src/core/live.ts:7563–7580 POST /experiments {historyMode} · research:assets/lang/cs.json ui.history.menu.mode „Co se hledá“, ui.history.mode.auto/planned, ui.consent.history.mode · app:strings.ts history.modeAutoNote, modePlannedNote, placesSelfNote („nejvýš 3 najednou“), planOnlyQueued, pacePlanned · prace/1206-vyzkum-171-most „Jak vyzkoušet“ 3 (menu Dějiny [4] Co se hledá) -->
+<!-- zdroj: research:65cf0c95, 84e429e7 src/core/config.ts:278, :434–436 experiments.historyMode (auto | planned; planned je kohokoli, auto zpět jen člověka; --for-tree, hodnota stromu vyhrává), historyMode() :1096 · src/core/placehistory.ts:736 raisePlaceTasks (AUTO_OPEN, coords, řazení podle počtu osob) · src/core/live.ts:7563–7580 POST /experiments {historyMode} · research:assets/lang/cs.json ui.history.menu.mode „Co se hledá“, ui.history.mode.auto/planned, ui.consent.history.mode · app:strings.ts history.modeAutoNote, modePlannedNote, placesSelfNote (app:104ddd51: „s polohou na mapě … nejvýš 3 rozpracovaná najednou … Místo se zrušeným úkolem sám znovu nevybere.“), planOnlyQueued, pacePlanned · prace/1206-vyzkum-171-most „Jak vyzkoušet“ 3 (menu Dějiny [4] Co se hledá) -->
 
 <a id="R4.7.4"></a>
 ### R4.7.4 Deleting, restoring and hiding many events at once

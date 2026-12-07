@@ -1435,6 +1435,8 @@ przez most do badania, więc obowiązują tak samo jak w terminalu.
     ponownie i to mówi. Potem **Cofnąć poprawkę (N)** („Poprawka została cofnięta.”; zadanie, które zmieniło się od
     poprawki, zostaje bez zmian);
   - Escape albo **Anuluj** zamyka podgląd bez zapisu; podczas „Zapisywanie w badaniu…” przyciski są niedostępne;
+  - od badania 1.42.0 grupa po wyborze, poprawce i cofnięciu poprawki od razu pokazuje nowy stan (wybór, liczbę zadań
+    z odwrotnym sposobem pobierania, **Cofnąć poprawkę**), nigdy stanu sprzed zapisu;
   - tylko na komputerze z badaniem: urządzenie nie ma ani przełącznika, ani poprawki.
 - **Granice:** tylko z badaniem, które wysyła księgi; nie w Archiwum Strom ani w badaniu, które czeka na agenta. Gdy
   badanie w międzyczasie przełączy się na Archiwum Strom, grupa znika. **Cała księga do pobrania** tylko z badaniem,
@@ -1444,6 +1446,7 @@ przez most do badania, więc obowiązują tak samo jak w terminalu.
   [R6.8.5](R6-awaiting-action.md#R6.8.5).
 - **Obowiązuje od:** badanie 1.35.0, aplikacja 3.30.0; **Cała księga do pobrania** badanie 1.40.0, aplikacja 3.35.0
 
+<!-- zdroj: research:90583779 src/core/livestatus.ts forget(wait) (po /books/whole a /books/fix čeká /status na nový stav), src/core/live.ts archive s fix a undoable · dirigent:spec/105 U7 -->
 <!-- zdroj: app:d3347e3f, 9e638576 src/ui/research-tree-settings-ui.ts (Celá kniha ke stažení, náhled opravy, Escape/Zrušit, razítko, Vrátit opravu), src/ui/books-setting-view.ts (segment, šipky), src/research-link.ts POST books/whole, books/fix, src/history-bridge.ts (books/whole a books/fix jen počítač), src/ui/research-overview-ui.ts (Stažení: …, Celá kniha) · strings.ts researchTree.whole.* (title, desc, yes, no, byTerms, terms, own, fixHint, fix, undo, changes, toWhole, toImages, now, after, remains, note, confirm, fixed, undone, undoChanged, changed), live.books.get, detailWhole, wholeHave · CHANGELOG.cs.md 3.35.0 „Celá kniha archivu“ -->
 <!-- zdroj: app:224a1358 src/ui/books-setting-view.ts (pole, (výchozí), Vrátit výchozí, přepínač) · src/ui/research-tree-settings-ui.ts showResearchTreeSettings group books, booksBody, překreslení mimo fokus · src/research-link.ts booksSettings, POST books (400 books.body, 409 directions.archive → skupina zmizí, 503 research.busy) · strings.ts researchTree.booksGroup, booksSum, minTasks*, sameBook*, resetDefault, booksOk, booksBusyErr, booksRetry · research:b1749433 src/core/live.ts POST /books · ZADANI_DEV_knihy-ukolu.md §4 -->
 
@@ -2150,8 +2153,10 @@ Wiersz regionu i miejsca pokazuje zadanie historii w kolejce badania: numer (T�
 | regionu się nie szuka | **Szukaj ponownie** |
 
 - **Granice:**
-  - region planuje się od razu: komunikat z numerem zadania i „mniej więcej za k sesji” (pozycja w kolejce podzielona
-    przez częstotliwość historii) oraz **Cofnij**, które zadanie od razu anuluje;
+  - region planuje się od razu: komunikat z numerem zadania i „mniej więcej za k sesji” (pozycja w kolejce bez zadań,
+    nad którymi właśnie trwa praca) oraz **Cofnij**, które zadanie od razu anuluje. Przy zadaniu, na które kolej
+    przyjdzie jako następne (także **Zaplanuj jako pierwsze** za zadaniem, które właśnie biegnie), komunikat mówi „przy
+    najbliższej sesji”. To samo dotyczy miejsca;
   - miejsce planuje się z potwierdzeniem **Zaplanować historię miejsca … i okolic?**: okolice, szacunek (jedna sesja,
     mniej więcej minuty, korzysta z subskrypcji agenta AI badania) i pole wyboru **Jako pierwsze**;
   - **Anuluj zadanie…** pyta: badanie samo zadania ponownie nie założy, region można zaplanować w każdej chwili. Żeby
@@ -2164,6 +2169,7 @@ Wiersz regionu i miejsca pokazuje zadanie historii w kolejce badania: numer (T�
 - **Obsługa:** aplikacja: ⋯ w wierszu regionu, miejsca i zadania
 - **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
 
+<!-- zdroj: app:104ddd51 src/history-manage.ts planSessions(pos, atWork), tasksAtWork (status working) · strings.ts history.toastPlannedRegion, toastPlannedPlace (k 1: „při nejbližším sezení“), placesSelfNote -->
 <!-- zdroj: app:20c4be61, 2b93ed45, 2f7c4345 src/ui/history-manage-ui.ts (menu podle stavu, :1702 toastPlannedRegion s undo → setTaskState drop), src/ui/history-place-ui.ts:124–160 (planPlaceTitle, placeCost, planFirstCheck) · src/research-link.ts:4027 historyPlaceEstimate · strings.ts history.plan, planFirst, planHint, planFirstHint, taskNext, taskNextHint, taskDefault, taskPark, parkWeek, parkMonth, parkNoDate, parkReason, taskWake, taskCancel, cancelTaskBody, cancelTaskNot, taskRunning, toastPlannedRegion, undo, errUnlocated, errNobody, errTaskDone, taskChanged · ZADANI_DEV_sprava-dejin-2 (tabulka akcí podle stavu) · dirigent:spec/171 K4 -->
 
 <a id="S4.8.5"></a>
@@ -2176,8 +2182,9 @@ i miejsca · wszystkie 9 rodzajów”), a po otwarciu to zmienia ([R4.7.3](R4-pl
   niczego, czego tu nie zaplanowano; miejsca do regionów nadal przypisuje samo).
 - Po przełączeniu na **Tylko zaplanowane** aplikacja mówi, ile zadań historii zostaje w kolejce, z **Pokaż zadania
   historii w kolejce**; nagłówek mówi potem „Badanie szuka tylko historii zaplanowanej tutaj.”
-- **Historia miejsc sama**, **Włącz** (AI): badanie samo wybiera miejsca z największą liczbą osób (najwyżej 3 naraz)
-  i szuka ich historii i okolic.
+- **Historia miejsc sama**, **Włącz** (AI): „Badanie samo wybiera miejsca z położeniem na mapie i największą liczbą
+  osób (najwyżej 3 w toku naraz) i szuka ich historii i okolic. Miejsca z anulowanym zadaniem samo ponownie nie
+  wybiera.” ([R4.7.3](R4-places.md#R4.7.3), [R4.7.1](R4-places.md#R4.7.1)).
 - **Granice:** ustawienia wyszukiwania można zmieniać tylko na komputerze z badaniem; zapisują się od razu do ustawień
   tylko tego badania (`--for-tree`, [R4.7.3](R4-places.md#R4.7.3)).
 - **Obsługa:** aplikacja: okno **Historia miejsc** → **Wyszukiwanie**
@@ -2238,7 +2245,7 @@ w całości. Zasady badania: [R11.8](R11-material-from-the-user.md#R11.8).
   - gdy badanie nie działa, pozycja w Materiałach jest wyszarzona („Zadanie dla agenta można zlecić, gdy badanie
     działa.”), a w Kolejce jej nie ma;
   - aplikacja niczego nie uruchamia: zadanie weźmie agent przy najbliższej pracy nad kolejką;
-  - ze starszym badaniem działanie się nie pokazuje; zadania dla agenta badanie przyjmuje od wersji 1.42.
+  - ze starszym badaniem działanie się nie pokazuje.
 - **Obsługa:** aplikacja: okno **Materiały** → zaznaczenie → **Zadanie dla agenta…** (w wąskim oknie albo gdy się
   nie mieści, w ⋯ paska zaznaczenia jako pierwsze); szczegóły materiału → **Zadanie dla agenta…**; **Przegląd
   badania** → **Kolejka** → nagłówek → **Zadanie dla agenta…** (gdy się nie mieści, w ⋯ **Więcej działań kolejki**),
@@ -2342,7 +2349,9 @@ w grupach.
   z drzewa zmieniły te same rekordy albo wymieniają to, co zadanie dodało), podgląd zamiast liczb pokazuje „Na zmianach
   zadania oparły się kolejne”, najwyżej 5 takich zmian (co i kto: „w aplikacji”, „w terminalu”, „agent”, „wysłane
   z drzewa”) i „i N kolejnych”, a pod nimi „Dlatego zmian nie da się teraz cofnąć. Będzie to możliwe po cofnięciu lub
-  poprawieniu kolejnych zmian w badaniu.” **Cofnięcie zmian** jest wtedy wyłączone; połowicznie nie wraca nic.
+  ręcznym poprawieniu kolejnych zmian (w aplikacji Strom lub w terminalu).” **Cofnięcie zmian** jest wtedy wyłączone;
+  połowicznie nie wraca nic. Osobę, którą drzewo zna, zmiana wymienia z imienia i nazwiska tak, jak pokazuje je
+  drzewo, nie numerem badania; osoba, której drzewo nie zna, zostaje numerem.
 - **Granice:**
   - tylko zakończone zadanie, które jeszcze nie zostało cofnięte, i tylko na komputerze z badaniem (na urządzeniu:
     „Cofnięcie jest możliwe na komputerze z badaniem.”); gdy badanie nie działa, przycisk jest wyszarzony („Zmiany
@@ -2354,6 +2363,7 @@ w grupach.
   `--yes`.
 - **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
 
+<!-- zdroj: app:0d0ed82a src/ui/agent-task-ui.ts agentTaskBlockedWhat ([P…]/P… → jméno osoby, neznámá zůstane), 4810b3b7 strings.ts agentTask.uDepNote · 556d5036 helpVersion odebráno -->
 <!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskUndoGate (task.undo), náhled GET /tasks/<T…>/undo, blocked[] po 5 (uDepMore), by.via app/terminal, byAgent, bySend · strings.ts agentTask.undo, undoOff, undoPhone, uTitle, uLead, uBackup, uGo, uDepTitle, byApp, byTerminal, byAgent, bySend, uDepMore, uDepNote, uRunErr, toastUndone · research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (task.undo.blocked, running, done, state, inbox, unsaved; blocked[].what, by.via) · dirigent:spec/173 K1.7, V5 -->
 
 <a id="S4.9.5"></a>

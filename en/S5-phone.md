@@ -375,7 +375,8 @@ and the app hides the action ("Only on the computer with the research.").
   task changed**; giving a task or undoing its changes from a device is not possible
   ([S4.9.5](S4-research-from-the-app.md#S4.9.5)). The mark **Research off** says on a device that the research on the
   computer is not running or the computer does not answer, and offers nothing
-  ([S1.11.2](S1-connecting-app-and-research.md#S1.11.2)).
+  ([S1.11.2](S1-connecting-app-and-research.md#S1.11.2)). Lists of people, table views and portrait crops go from
+  a device to the computer too, and the **Not an error** marks are on a device as on the computer ([S5.18](#S5.18)).
 
 <!-- zdroj 1.42.0: app:9ae66a9a, 90781add src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, searchSetDevice · dirigent:spec/171 K7, O-B -->
 <!-- zdroj: research:fd3172b6 src/core/device-allow.ts (houses request/confirm/material/story, POST houses = houses.auto odmítnuto; queue; runs/stop {finish}) · src/core/live.ts device.houses, queue.state, run.finish · app:a85c48b3 src/research-link.ts DEVICE_ALLOWS (houses-read … house-story s device.houses, run-finish, queue-state; houses-auto, offline-tree, waiting-file, waiting-import, waiting-fix, book-aside, branch-mode, history-place, media-send, read-document false) · src/house-bridge.ts · CHANGELOG.cs.md 3.35.0 „Zařízení“ · dirigent:spec/157 K1.1–K1.4, K2.2, K2.3, K3.3 -->
@@ -510,3 +511,34 @@ encrypted.
 - **Since:** research 1.38.0, app 3.33.0
 
 <!-- zdroj: research:1.38.0 src/core/phone.ts privateIPv4, virtualInterface, remoteAllowed · src/core/devices.ts (HKDF-SHA256, HMAC, ChaCha20-Poly1305, devices.json 0600) · src/core/device-gateway.ts statusForDevice, GET /device/hello, 401 device.unpaired · app:3.33.0 src/device/device-crypto.ts · strings.ts device.connState · CHANGELOG 3.33.0, 1.38.0 -->
+
+<a id="S5.18"></a>
+## S5.18 Lists, views, portrait crops and Not an error marks on a device
+
+A device gets the tree from the research, and with it also what used to stay only in the app on the computer. Once
+the tree is open, the device has, as the computer does:
+
+- lists of people in **More → Lists of people** ([A11](A11-lists-of-people.md));
+- saved table views in the menu **View** ([A6.7.7](A6-views.md#A6.7.7));
+- a portrait cut from a photo: **Whole photo** shows the original and **Edit crop** changes the crop
+  ([A12.3](A12-portrait-and-couple-photo.md#A12.3));
+- the **Not an error** marks at people and at houses: the Tree check does not report the marked findings
+  ([A5.7](A5-tree-check.md#A5.7)).
+
+What changes on a device (a new list, an edited crop, a deleted view) goes with a send to the research, and the
+computer has it once it loads the next version from the research.
+
+- **Enforced by the code:**
+  - a device and the computer merge lists, views and crops one by one: the newer change wins, a deletion holds on
+    the other side too ([S2.2.4](S2-edits-from-the-app.md#S2.2.4));
+  - a version of the tree that does not carry these records (from an older research or for an older app) deletes
+    nothing on a device or on the computer; the device keeps what it had. A change not yet sent from a device
+    survives the loading of the next version too;
+  - the research gives back crops only after the first send of the tree from the app that carried crops;
+  - the **Not an error** marks do not go in the tree's file: a device takes them from the research separately, as
+    the computer does.
+- **Limits:** only with a research that stores these records and with an app it gives them back to. Otherwise a
+  device has only the lists, views and crops it made itself.
+- **Since:** app 3.37.0, research 1.42.0
+
+<!-- zdroj: app:0a1c0a22, c34a8e7a, 4017e647, e4562735 src/ged-lists.ts mergeAppItems (_UPD, _DEL, chybějící nic nesmaže, bez značky hlavičky dnešní keep*), src/research-link.ts carryOverMedia (_STROM_CROPS Y), APP_RECORDS_FEATURE · src/quality-dismiss.ts quality.house · e2e/app-records-real-bridge.spec.ts (zařízení 390×844: Whole photo, Crop, More → Lists of people, Table → pohled, Kontrola stromu bez nálezu, změna ze zařízení na počítač, starší tree.ged nic nesmaže) · strings.ts personPage.wholePhoto, labels.photoRecrop · research:9e415881 src/core/apprecords.ts, src/core/stromapp.ts appReadsAppRecords, 1d553cdc (_STROM_CROPS Y až po prvním odeslání) · CHANGELOG.cs.md 3.37.0 · dirigent:spec/168 K1.1, O1, O2 · prace/1207-app-168-u4 -->

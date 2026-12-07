@@ -272,7 +272,13 @@ programu**) albo **Do udostępnienia innym**. Według tego chroni osoby żyjące
   - **Z powrotem do {program}** jest wynikiem dla siebie: nie ma bloku ochrony, pełne dane zostają, a okno mówi to
     zdaniem „Zawiera wszystkie dane osób żyjących – do własnej kopii lub przeniesienia, nie do udostępniania. Plik
     zawiera dane N żyjących osób. Należy tylko do własnego programu.” ([S11.5](S11-protecting-living-people.md#S11.5)).
+- **Od aplikacji 3.37.0:** **Do udostępnienia innym** w trybie **Pełne dane** z całym drzewem niesie też zapisy, które
+  ma tylko aplikacja: listy osób, zapisane widoki tabeli, kadr portretu z całego zdjęcia i oznaczenia **To nie błąd**
+  ([S2.2.4](S2-edits-from-the-app.md#S2.2.4)). Taki plik wczytany z powrotem do Stromu je przywraca. Nie niosą ich
+  **Z powrotem do {program}**, plik z chronionymi osobami żyjącymi, eksport tylko części drzewa lub listy ani Prezent
+  ([A9.9.3](A9-using-the-app.md#A9.9.3)); obce programy tych znaczników Stromu nie czytają.
 
+<!-- zdroj: app:42743a55 src/ui/import-export.ts wholeFile (privacy full, bez privacyMark, scoped, backTo, traceOf) → appRecords, noErrMarks · src/ged-exporter.ts appRecords && !privacy && !backTo, _STROM_CROP jen s photoSource · src/ged-lists.ts · dirigent:spec/168 O1, O2 -->
 <!-- zdroj: app:7cf409bd src/ged-exporter.ts backSourceRecordCount (sourceGroups: jeden záznam za skupinu) · src/ui/export-gedcom-ui.ts backSources → exportGed.sumSources · e2e/export-gedcom-back.spec.ts · app:1c9b2392 src/ged-exporter.ts backToXrefs (původní xref, ID řádky úrovně 1, REFN + TYPE {prog} xref, _XXX téhož programu, jinak _STROM_IMPORT / _STROM_XID) · src/ui/import-export.ts:267 keepDeceasedSources: true (jen GEDCOM) · strings.ts exportGed.* · 3.33.0: app:11d35186 src/ui/export-gedcom-ui.ts:196 export-back-living (privacy.selfOnly + exportGed.livingNote), fe52bfb2 src/privacy.ts applyOutputPrivacy, src/ui/encryption-ui.ts exportPresetPrivacy -->
 
 <a id="S6.7"></a>

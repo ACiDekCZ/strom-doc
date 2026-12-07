@@ -761,7 +761,7 @@ nechat.
     člověk nechal. Zapíše se, kdo a kde to dal (terminál nebo aplikace). `--unkeep` (operace `task.audit-unkeep`) to
     vezme zpět.
 - **Historie úkolu:** `strom task show T…` ukáže řádek „audit  kept as it is …“ nebo „fixed by the audit … (T…
-  split off) — undone by strom task audit T… --unfix“.
+  split off) — undone by strom task audit T… --unfix“. Od výzkumu 1.42.0 je čas opravy místním časem počítače.
 - **Aplikace:** most dává u čekající položky nález (`audit`: druhy, oprava, razítko), náhled opravy
   (`GET <token>/waiting/<T…>/fix`) a zápis (`POST <token>/waiting/<T…>` s `do: fix|unfix|keep|unkeep`
   a `expect`), funkce `tasks.audit`. Platí i v Archivu Stromu
@@ -770,6 +770,7 @@ nechat.
   `--dry-run`. Aplikace: **Opravit**, **Vrátit** v oznámení, **Nechat, jak je**.
 - **Platí od:** výzkum 1.35.0
 
+<!-- zdroj: research:9c8ed4ae src/commands/tasks.ts task show localAt (fixed by the audit místním časem) -->
 <!-- zdroj: research:61c95c53, 15312d00, 6775c199 src/core/taskaudit.ts fixOf (wait-images / wait-book, split, left book-unknown, jen neznámé → nic), applyAuditFix (atomicky, expect → audit.changed, bez změn audit.none, before, rozdělení textu, splitFrom, op task.audit-fix), takeWaiting, sealAuditFix, undoAuditFix (audit.changed, dropped + retracted, original přesně, snímky zůstanou, op task.audit-unfix), keepAudit (auditKept at, by, givenIn, kinds, wait; podmnožina druhů; op task.audit-keep / task.audit-unkeep) · src/commands/tasks.ts task audit (--fix, --unfix, --keep, --unkeep, --expect jen s fix/keep, audit.person-only, STROM_FOR_APP → by app), task show řádky audit · strom help task audit · app:docs/ZADANI_VYZKUM_kontrola-ukolu.md „Odpověď výzkumu (U2)“ (most, kódy 409/404/503/423/507, i v archivu) · dirigent:spec/109 K1.5 -->
 
 <a id="R6.9.2"></a>

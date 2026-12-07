@@ -825,7 +825,7 @@ to leave as it is can be left.
     findings are among those the person left. Who gave it and where (terminal or app) is written. `--unkeep`
     (operation `task.audit-unkeep`) takes it back.
 - **Task history:** `strom task show T…` shows the line “audit  kept as it is …” or “fixed by the audit … (T… split
-  off) — undone by strom task audit T… --unfix”.
+  off) — undone by strom task audit T… --unfix”. From research 1.42.0 the time of the fix is the computer's local time.
 - **App:** the bridge gives at a waiting item the finding (`audit`: kinds, fix, stamp), the preview of the fix
   (`GET <token>/waiting/<T…>/fix`) and the write (`POST <token>/waiting/<T…>` with `do: fix|unfix|keep|unkeep` and
   `expect`), feature `tasks.audit`. This holds in a Strom archive too
@@ -834,6 +834,7 @@ to leave as it is can be left.
   `--dry-run`. App: **Fix**, **Undo** in the notice, **Leave as is**.
 - **Since:** research 1.35.0
 
+<!-- zdroj: research:9c8ed4ae src/commands/tasks.ts task show localAt (fixed by the audit místním časem) -->
 <!-- zdroj: research:61c95c53, 15312d00, 6775c199 src/core/taskaudit.ts fixOf (wait-images / wait-book, split, left book-unknown, jen neznámé → nic), applyAuditFix (atomicky, expect → audit.changed, bez změn audit.none, before, rozdělení textu, splitFrom, op task.audit-fix), takeWaiting, sealAuditFix, undoAuditFix (audit.changed, dropped + retracted, original přesně, snímky zůstanou, op task.audit-unfix), keepAudit (auditKept at, by, givenIn, kinds, wait; podmnožina druhů; op task.audit-keep / task.audit-unkeep) · src/commands/tasks.ts task audit (--fix, --unfix, --keep, --unkeep, --expect jen s fix/keep, audit.person-only, STROM_FOR_APP → by app), task show řádky audit · strom help task audit · app:docs/ZADANI_VYZKUM_kontrola-ukolu.md „Odpověď výzkumu (U2)“ (most, kódy 409/404/503/423/507, i v archivu) · dirigent:spec/109 K1.5 -->
 
 <a id="R6.9.2"></a>

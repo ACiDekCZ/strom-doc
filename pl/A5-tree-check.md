@@ -701,6 +701,12 @@ Oznaczenie to zmiana drzewa: ma krok wstecz i wpis w historii zmian. Przy możli
     położenia**, [A5.10](#A5.10)) zachowuje identyfikator domu, nie osoby, a lista pokazuje dom tak, jak jest teraz
     zapisany. Do badania się go nie wysyła. Oznaczenie przy **Ręczna kolejność małżeństw nie zgadza się z datami**
     dotyczy tej kolejności małżeństw; inna ręczna kolejność pokaże wynik ponownie.
+  - **Od aplikacji 3.37.0 (badanie 1.42.0):** oznaczenie przy domu trafia do badania według identyfikatora domu, bez
+    osób. Oznaczenia domu, które wcześniej zostały **Tylko w aplikacji**, wysyłają się ponownie. Urządzenie, które
+    otwiera drzewo z badania, ma oznaczenia osób i domów tak jak komputer ([S5.18](S5-phone.md#S5.18)). Eksport
+    **Do udostępnienia innym** w trybie **Pełne dane** z całym drzewem niesie oznaczenia, a plik wczytany
+    z powrotem do Stromu je przywraca ([S6.6](S6-tree-from-another-program.md#S6.6)); plik z badania nadal ich nie
+    niesie.
 - **Obsługa:** w wierszu wyniku **To nie błąd** / **To dwie różne osoby**, przez 6 s propozycja **Cofnij**. Lista
   **Oznaczono jako „to nie błąd”: n** pod wynikami (od aplikacji 3.33.0 na końcu **Błędy w danych** w raporcie
   [A5.1](#A5.1)), przy każdym oznaczeniu data lub **Oznaczono w badaniu**, przycisk
@@ -710,6 +716,7 @@ Oznaczenie to zmiana drzewa: ma krok wstecz i wpis w historii zmian. Przy możli
   człowiek, nigdy agent.
 - **Obowiązuje od:** aplikacja 3.17.0 (badanie 1.22.0)
 
+<!-- zdroj: app:c34a8e7a src/quality-dismiss.ts QUALITY_HOUSE_FEATURE quality.house (persons [], subject = id domu), qualityReleaseHouseMarks · src/ged-lists.ts _STROM_NOTERR (noErrMarks, jen soubor) · src/ui/import-export.ts wholeFile · research:9e415881, 1d553cdc src/core/live.ts quality.house, src/core/apprecords.ts (_STROM_NOTERR projde, značky jen /quality) · dirigent:prace/1207-app-168-u4 (e2e e4562735: značka domu houseNoLocation až do dat zařízení) · spec/168 O1 -->
 <!-- zdroj: app:src/validation.ts:1415 qualityFinding (3.27.0: marriageUnder16 rok, recordedAgeMismatch field + rok) · src/ui/table-view/table-bubble.ts · src/quality-dismiss.ts:47 sanitizeQualityDismissed, :152 dismissalFor, :186 dismissBody, mergeResearchMarks, carryOverTreeDecisions, dismissalsWithin · src/quality-bridge.ts:74 dismissReply · src/ui/quality-ui.ts:155 flushQuality, :257 readQualityMarks · src/data.ts:1674 dismissQualityFinding · src/ui/tree-stats.ts:104 DISMISS_TOAST_MS (3.33.0: app:988b0f86 src/ui/tree-health-errors-ui.ts DISMISS_TOAST_MS, qualityDismissedHtml) · 3.33.0: app:63230199 src/ui/tree-health-errors-ui.ts qualityMarkWhat (houseNumbersOverlap, houseNoLocation: id domu · čísla, houseTitle), app:35ac39dd qualityMarkWhat (marriageOrderClash: pořadí jako klíč) · strings.ts treeManager.notAnError, twoPeople, dismissedRow, sentToResearch, waitingForResearch, appOnly, markedInResearch · research:src/commands/quality.ts PERSON · src/core/afterdeath.ts -->
 
 <a id="A5.8"></a>

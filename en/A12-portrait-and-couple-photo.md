@@ -299,6 +299,11 @@ them.
   tag of Strom's own. The crop and the link of the portrait to the original are not written; the original goes as an
   ordinary attachment of the person. The export **Back to {program}** has no photos
   ([S6.6](S6-tree-from-another-program.md#S6.6)).
+  - **From app 3.37.0:** the export **To share with others** with the mode **Full data** and the whole tree also
+    writes the portrait's crop and the link to the original when the file carries the original too (an attachment of
+    the person or the couple's photo). The file loaded back into Strom brings the link back. The research stores and
+    gives back crops, so a device can show **Whole photo** and change the crop
+    ([S2.2.4](S2-edits-from-the-app.md#S2.2.4), [S5.18](S5-phone.md#S5.18)).
 - **GEDCOM import:** the first picture of the family (a picture marked `_PRIM`, `_PRIMARY` or `_PERSONALPHOTO` `Y`
   comes first; written directly at the family or by a reference to a media record `@O1@`) becomes the couple's photo
   when it is contained directly in the file. The other pictures of the family are kept for **Back to {program}** as
@@ -310,6 +315,7 @@ them.
 - **Controls:** **Export** → **Content**, **Privacy of living people**; **Import → Import GEDCOM**, the import summary.
 - **Since:** app 3.30.0
 
+<!-- zdroj: app:0a1c0a22 src/ged-lists.ts gedcomCropLines (_STROM_CROP x,y,w,h; _STROM_SHA, _STROM_DATA, _FAM; _TURN, _ANGLE, _MIRROR; bez zdroje v souboru nic), portraitSourceOf · src/ged-exporter.ts _STROM_CROP jen s photoSource a appRecords · src/ui/import-export.ts wholeFile · spec/168 O2, O4 -->
 <!-- zdroj: app:50e49518 src/photo.ts stripPhotos (portrét, photoSource, zdrojová příloha i při exportu příloh, Partnership.photo*, výřez zápisu bez fromAttachmentId), src/attachments.ts stripAttachments + dropDanglingPortraitSources, src/privacy.ts (žijící: photoSource, přílohy; svazek se žijícím partnerem bez fotky), CONTENT_PRESETS (small, skeleton bez fotek; back bez médií) · app:68c232ad src/ged-exporter.ts:2089 Partnership.photo → 1 OBJE u FAM bez _STROM_KIND, photoSource se nezapisuje · src/ged-parser.ts první obrázek rodiny (_PRIM/_PRIMARY/_PERSONALPHOTO Y první, na místě i @O1@) → Partnership.photo jen jako bezpečná data URL, ostatní v extras pro Zpět do, vložený se nezapíše dvakrát · src/ged-media-attach.ts attachGedcomMediaFile (partnershipId: jen obrázek, jen svazek bez fotky, dropMediaLink) · strings.ts privacy.contentPhotos, contentAttachments, presetSmall, presetSkeleton · ZADANI_DEV „Data a rozhraní“, §6 -->
 
 <a id="A12.8"></a>

@@ -1459,6 +1459,8 @@ through the bridge into the research, so they hold just as in the terminal.
     and says so. Then **Undo the fix (N)** ("The fix was undone."; a task that changed since the fix stays as it is);
   - Escape or **Cancel** closes the preview without writing; during "Saving to the research…" the buttons are
     unavailable;
+  - from research 1.42.0 the group shows the new state right after a choice, a fix and an undone fix (the choice, the
+    number of tasks with the opposite way of downloading, **Undo the fix**), never the state from before the write;
   - only on the computer with the research: a device has neither the switch nor the fix.
 - **Limits:** only with a research that sends books; not in a Strom archive or a research waiting for an agent. When
   the research meanwhile switches to a Strom archive, the group disappears. **Whole book to download** only with
@@ -1468,6 +1470,7 @@ through the bridge into the research, so they hold just as in the terminal.
   [R6.8.5](R6-awaiting-action.md#R6.8.5).
 - **Since:** research 1.35.0, app 3.30.0; **Whole book to download** research 1.40.0, app 3.35.0
 
+<!-- zdroj: research:90583779 src/core/livestatus.ts forget(wait) (po /books/whole a /books/fix čeká /status na nový stav), src/core/live.ts archive s fix a undoable · dirigent:spec/105 U7 -->
 <!-- zdroj: app:d3347e3f, 9e638576 src/ui/research-tree-settings-ui.ts (Celá kniha ke stažení, náhled opravy, Escape/Zrušit, razítko, Vrátit opravu), src/ui/books-setting-view.ts (segment, šipky), src/research-link.ts POST books/whole, books/fix, src/history-bridge.ts (books/whole a books/fix jen počítač), src/ui/research-overview-ui.ts (Stažení: …, Celá kniha) · strings.ts researchTree.whole.* (title, desc, yes, no, byTerms, terms, own, fixHint, fix, undo, changes, toWhole, toImages, now, after, remains, note, confirm, fixed, undone, undoChanged, changed), live.books.get, detailWhole, wholeHave · CHANGELOG.cs.md 3.35.0 „Celá kniha archivu“ -->
 <!-- zdroj: app:224a1358 src/ui/books-setting-view.ts (pole, (výchozí), Vrátit výchozí, přepínač) · src/ui/research-tree-settings-ui.ts showResearchTreeSettings group books, booksBody, překreslení mimo fokus · src/research-link.ts booksSettings, POST books (400 books.body, 409 directions.archive → skupina zmizí, 503 research.busy) · strings.ts researchTree.booksGroup, booksSum, minTasks*, sameBook*, resetDefault, booksOk, booksBusyErr, booksRetry · research:b1749433 src/core/live.ts POST /books · ZADANI_DEV_knihy-ukolu.md §4 -->
 
@@ -2186,7 +2189,9 @@ The ⋯ of a region or a place offers actions by the state of its task ([R4.7.2]
 
 - **Limits:**
   - a region is planned at once: a notice with the task number and "in about k sessions" (the place in the queue
-    divided by the frequency of the history) and **Undo**, which cancels the task at once;
+    without the tasks being worked on right now) and **Undo**, which cancels the task at once. For a task that comes
+    next (also **Plan first** behind a task running right now) the notice says "at the next session". The same holds
+    for a place;
   - a place is planned with the confirmation **Plan the local history of …?**: the surroundings, the estimate (one
     session, about minutes, uses the subscription of the research's AI agent) and the box **First**;
   - **Cancel task…** asks: the research does not raise the task again by itself, the region can be planned any time. So
@@ -2198,6 +2203,7 @@ The ⋯ of a region or a place offers actions by the state of its task ([R4.7.2]
 - **Controls:** app: ⋯ in the row of a region, a place and a task
 - **Since:** app 3.37.0, research 1.42.0
 
+<!-- zdroj: app:104ddd51 src/history-manage.ts planSessions(pos, atWork), tasksAtWork (status working) · strings.ts history.toastPlannedRegion, toastPlannedPlace (k 1: „při nejbližším sezení“), placesSelfNote -->
 <!-- zdroj: app:20c4be61, 2b93ed45, 2f7c4345 src/ui/history-manage-ui.ts (menu podle stavu, :1702 toastPlannedRegion s undo → setTaskState drop), src/ui/history-place-ui.ts:124–160 (planPlaceTitle, placeCost, planFirstCheck) · src/research-link.ts:4027 historyPlaceEstimate · strings.ts history.plan, planFirst, planHint, planFirstHint, taskNext, taskNextHint, taskDefault, taskPark, parkWeek, parkMonth, parkNoDate, parkReason, taskWake, taskCancel, cancelTaskBody, cancelTaskNot, taskRunning, toastPlannedRegion, undo, errUnlocated, errNobody, errTaskDone, taskChanged · ZADANI_DEV_sprava-dejin-2 (tabulka akcí podle stavu) · dirigent:spec/171 K4 -->
 
 <a id="S4.8.5"></a>
@@ -2210,8 +2216,10 @@ sometimes · regions and places · all 9 kinds") and, opened, changes it ([R4.7.
   research looks for nothing not planned here; it still maps places to regions by itself).
 - After switching to **Only what is planned** the app says how many history tasks stay in the queue, with **Show
   history tasks in the queue**; the header then says "The research looks only for the history planned here."
-- **Local history by itself** with **Turn on** (AI): the research itself picks the places with the most people (3 at
-  most at a time) and looks for their history and surroundings.
+- **Local history by itself** with **Turn on** (AI): "The research picks by itself the places with a location on the
+  map and the most people (3 in progress at a time at most) and looks for their history and surroundings. A place
+  whose task was cancelled is not picked again by itself." ([R4.7.3](R4-places.md#R4.7.3),
+  [R4.7.1](R4-places.md#R4.7.1)).
 - **Limits:** the search settings change only on the computer with the research; they are written at once into the
   settings of this research only (`--for-tree`, [R4.7.3](R4-places.md#R4.7.3)).
 - **Controls:** app: the window **History of places** → **Searching**
@@ -2270,7 +2278,7 @@ can be undone as a whole. The research's rules: [R11.8](R11-material-from-the-us
   - when the research is not running, the item in Materials is greyed ("A task for the agent can be given while the
     research is running.") and missing in the Queue;
   - the app starts nothing: the agent takes the task at the next work on the queue;
-  - with an older research the action does not show; the research can take a task for the agent from version 1.42.
+  - with an older research the action does not show.
 - **Controls:** app: the window **Materials** → selection → **Task for the agent…** (in a narrow window or when it
   does not fit, in the ⋯ of the selection bar as the first); a material's detail → **Task for the agent…**; **Research
   overview** → **Queue** → heading → **Task for the agent…** (when it does not fit, in ⋯ **More queue actions**), also
@@ -2377,8 +2385,9 @@ first.
   tree changed the same records or names what the task added), the preview shows instead of counts "Later changes
   build on the task's changes", at most 5 such changes (what and by whom: "in the app", "in the terminal", "the agent",
   "sent from the tree") and "and N more", under them "So the changes cannot be undone now. It becomes possible once
-  the later changes are undone or adjusted in the research." **Undo changes** is then disabled; nothing is undone by
-  half.
+  the later changes are undone or adjusted by hand (in the Strom app or at the terminal)." **Undo changes** is then
+  disabled; nothing is undone by half. A person the tree knows is named in a change by the name the tree shows, not by
+  the research number; a person the tree does not know stays a number.
 - **Limits:**
   - only an ended task not undone yet, and only on the computer with the research (on a device: "Undoing is possible
     on the computer with the research."); when the research is not running the button is greyed ("The task's changes
@@ -2389,6 +2398,7 @@ first.
 - **Controls:** app: **What the task changed** → **Undo the task's changes…**. Terminal: `strom task undo T…`, `--yes`.
 - **Since:** app 3.37.0, research 1.42.0
 
+<!-- zdroj: app:0d0ed82a src/ui/agent-task-ui.ts agentTaskBlockedWhat ([P…]/P… → jméno osoby, neznámá zůstane), 4810b3b7 strings.ts agentTask.uDepNote · 556d5036 helpVersion odebráno -->
 <!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskUndoGate (task.undo), náhled GET /tasks/<T…>/undo, blocked[] po 5 (uDepMore), by.via app/terminal, byAgent, bySend · strings.ts agentTask.undo, undoOff, undoPhone, uTitle, uLead, uBackup, uGo, uDepTitle, byApp, byTerminal, byAgent, bySend, uDepMore, uDepNote, uRunErr, toastUndone · research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (task.undo.blocked, running, done, state, inbox, unsaved; blocked[].what, by.via) · dirigent:spec/173 K1.7, V5 -->
 
 <a id="S4.9.5"></a>

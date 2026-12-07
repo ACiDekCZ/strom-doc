@@ -556,6 +556,10 @@ wird nach den Einstellungen der Forschung gelesen. Das Ergebnis sagt bei jeder L
     diesem Computer anbietet. Standard ist **laut Einstellungen des Agenten**; eine Änderung wird fürs nächste Lesen
     gemerkt (**Standard** stellt die Einstellungen der Forschung wieder her);
   - ohne Wahl liest das Modell der Forschung für Scans (`model.vision`), nie ein günstigeres Modell;
+  - Gründlichkeit des Lesers ohne Wahl: der Agent der Forschung liest mit dem Denkaufwand aus den Einstellungen der
+    Forschung (`model.effort`, [R12.11](R12-where-the-agent-works.md#R12.11)), sonst laut Einstellungen des Agenten.
+    Ein anderer Agent, dem der Mensch keinen Denkaufwand eingestellt hat, liest mit dem empfohlenen: ab Forschung
+    1.42.0 **normal** (`medium`), früher **höher** (`high`).
   - der zweite Leser liest blind und sieht die erste Lesung nicht ([R3.5](R3-verification-and-citation.md#R3.5));
   - ein Agent, der gerade nicht lesen kann (Anmeldung abgelaufen, Limit erreicht), wird mit dem Grund angeboten, und
     ein Leser mit ihm startet nicht. Ein Modell, das das installierte Codex nicht kennt, beendet das Lesen als Fehler
@@ -571,6 +575,7 @@ wird nach den Einstellungen der Forschung gelesen. Das Ergebnis sagt bei jeder L
   (der blinde Leser), `--readers 2`.
 - **Gilt seit:** Forschung 1.29.0, App 3.25.0
 
+<!-- zdroj: research:ab2c7b2c src/core/readchoice.ts readerDefault (said ?? RECOMMENDED_EFFORT jen u jiného agenta než výzkumu), src/agents/effort.ts RECOMMENDED_EFFORT medium (dřív high) · app:strings.ts read.thorough (low rychlá, medium běžná, high vyšší, xhigh nejvyšší) -->
 <!-- zdroj: app:6bd8609e src/strings.ts read.c1/c1Sub/c2/c2Sub/readersWhy, refine, readerN, colProgram, colModel, colThorough, thorough.*, bySettings, changed, reset, agentWhyAuth/agentWhyLimit, downRow, readBy, readerView, whoLine, whoSame · research:c2a690ea strom help document read (--agent/--model/--effort, --blind-agent/--blind-model/--blind-effort: „default model.vision — never weaker for handwriting“) · assets/lang/cs.json read.source.same · CHANGELOG.cs.md 1.29.0 · spec 059 K1.2, K2.1, K2.2, K6.6 -->
 
 <a id="R8.8.2"></a>

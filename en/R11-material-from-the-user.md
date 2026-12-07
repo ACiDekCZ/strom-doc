@@ -604,8 +604,9 @@ research shows a preview: what goes back, what is retracted, which tasks are dro
     history and the state before it stays in the history as a backup; the way back is `strom history back <head>`;
   - when something has built on the task's changes (another session, a person, a send of the Strom app changed the
     same records or names what the task added), the research refuses the undo as a whole and lists each such change,
-    who made it and when (for a person "by hand in the Strom app" or "by hand at the terminal"). Nothing is undone by
-    half. Writes of tasks that were undone already do not prevent the undo;
+    who made it and when (for a person "by hand in the Strom app" or "by hand at the terminal"). The time of a change
+    is the computer's local time (e.g. "2026-12-07 14:32"), as the app shows it. Nothing is undone by half. Writes of
+    tasks that were undone already do not prevent the undo;
   - the research also refuses a task being worked on, a task that has not started (dropping it is enough), a task
     already undone ("The changes of T… were undone already."), and the undo while an unwritten send of the app waits in
     the research (first written or thrown away);
@@ -615,4 +616,5 @@ research shows a preview: what goes back, what is retracted, which tasks are dro
   ([S4.9.4](S4-research-from-the-app.md#S4.9.4)).
 - **Since:** research 1.42.0
 
+<!-- zdroj: research:9c8ed4ae src/commands/tasks.ts localAt (čas navázané změny místním časem, dřív UTC bez označení) -->
 <!-- zdroj: research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (UndoCode task.none, running, done, state, unsaved, inbox, blocked; records back/out/drop; blocked[].what, by.via), src/commands/tasks.ts undo (--yes, user-only) · assets/lang/cs.json ui.task.undo.preview, done, by.person.app, by.person.terminal · strom help task undo · CHANGELOG.cs.md 1.42.0 „Úkol vlastními slovy“ · dirigent:spec/173 V5 -->

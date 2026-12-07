@@ -368,7 +368,8 @@ ukrywa działanie („Tylko na komputerze z badaniem.”).
   zmieniło zadanie**; zlecić zadania ani cofnąć jego zmian z urządzenia nie można
   ([S4.9.5](S4-research-from-the-app.md#S4.9.5)). Znacznik **Badanie wyłączone** mówi na urządzeniu, że badanie na
   komputerze nie działa albo komputer nie odpowiada, i niczego nie oferuje
-  ([S1.11.2](S1-connecting-app-and-research.md#S1.11.2)).
+  ([S1.11.2](S1-connecting-app-and-research.md#S1.11.2)). Listy osób, widoki tabeli i kadry portretów idą z urządzenia
+  także na komputer, a oznaczenia **To nie błąd** są na urządzeniu tak jak na komputerze ([S5.18](#S5.18)).
 
 <!-- zdroj 1.42.0: app:9ae66a9a, 90781add src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, searchSetDevice · dirigent:spec/171 K7, O-B -->
 <!-- zdroj: research:fd3172b6 src/core/device-allow.ts (houses request/confirm/material/story, POST houses = houses.auto odmítnuto; queue; runs/stop {finish}) · src/core/live.ts device.houses, queue.state, run.finish · app:a85c48b3 src/research-link.ts DEVICE_ALLOWS (houses-read … house-story s device.houses, run-finish, queue-state; houses-auto, offline-tree, waiting-file, waiting-import, waiting-fix, book-aside, branch-mode, history-place, media-send, read-document false) · src/house-bridge.ts · CHANGELOG.cs.md 3.35.0 „Zařízení“ · dirigent:spec/157 K1.1–K1.4, K2.2, K2.3, K3.3 -->
@@ -501,3 +502,33 @@ nie idzie przez internet. Każde urządzenie ma własny klucz i wszystko między
 - **Obowiązuje od:** badanie 1.38.0, aplikacja 3.33.0
 
 <!-- zdroj: research:1.38.0 src/core/phone.ts privateIPv4, virtualInterface, remoteAllowed · src/core/devices.ts (HKDF-SHA256, HMAC, ChaCha20-Poly1305, devices.json 0600) · src/core/device-gateway.ts statusForDevice, GET /device/hello, 401 device.unpaired · app:3.33.0 src/device/device-crypto.ts · strings.ts device.connState · CHANGELOG 3.33.0, 1.38.0 -->
+
+<a id="S5.18"></a>
+## S5.18 Listy, widoki, kadry portretów i znaczniki To nie błąd na urządzeniu
+
+Urządzenie dostaje drzewo od badania, a z nim także to, co wcześniej zostawało tylko w aplikacji na komputerze. Po
+otwarciu drzewa jest na urządzeniu tak jak na komputerze:
+
+- listy osób w **Więcej → Listy osób** ([A11](A11-lists-of-people.md));
+- zapisane widoki tabeli w menu **Widok** ([A6.7.7](A6-views.md#A6.7.7));
+- portret wykadrowany ze zdjęcia: **Całe zdjęcie** pokazuje oryginał, a **Edytuj kadr** zmienia kadr
+  ([A12.3](A12-portrait-and-couple-photo.md#A12.3));
+- oznaczenia **To nie błąd** przy osobach i przy domach: oznaczonych wyników Kontrola drzewa nie zgłasza
+  ([A5.7](A5-tree-check.md#A5.7)).
+
+Co zmieni się na urządzeniu (nowa lista, poprawiony kadr, usunięty widok), idzie z wysłaniem do badania, a komputer ma
+to po wczytaniu kolejnej wersji z badania.
+
+- **Pilnuje kod:**
+  - urządzenie i komputer scalają listy, widoki i kadry pojedynczo: wygrywa nowsza zmiana, usunięcie obowiązuje także
+    po drugiej stronie ([S2.2.4](S2-edits-from-the-app.md#S2.2.4));
+  - wersja drzewa, która tych zapisów nie niesie (ze starszego badania albo dla starszej aplikacji), niczego nie usuwa
+    ani na urządzeniu, ani na komputerze; urządzenie zachowuje to, co miało. Niewysłana zmiana na urządzeniu
+    przetrwa także wczytanie kolejnej wersji;
+  - kadry badanie zwraca dopiero po pierwszym wysłaniu drzewa z aplikacji, które niosło kadry;
+  - oznaczenia **To nie błąd** nie idą w pliku drzewa: urządzenie bierze je od badania oddzielnie, tak jak komputer.
+- **Granice:** tylko z badaniem, które te zapisy przechowuje, i z aplikacją, której badanie je zwraca. W przeciwnym
+  razie urządzenie ma tylko te listy, widoki i kadry, które samo utworzyło.
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+
+<!-- zdroj: app:0a1c0a22, c34a8e7a, 4017e647, e4562735 src/ged-lists.ts mergeAppItems (_UPD, _DEL, chybějící nic nesmaže, bez značky hlavičky dnešní keep*), src/research-link.ts carryOverMedia (_STROM_CROPS Y), APP_RECORDS_FEATURE · src/quality-dismiss.ts quality.house · e2e/app-records-real-bridge.spec.ts (zařízení 390×844: Whole photo, Crop, More → Lists of people, Table → pohled, Kontrola stromu bez nálezu, změna ze zařízení na počítač, starší tree.ged nic nesmaže) · strings.ts personPage.wholePhoto, labels.photoRecrop · research:9e415881 src/core/apprecords.ts, src/core/stromapp.ts appReadsAppRecords, 1d553cdc (_STROM_CROPS Y až po prvním odeslání) · CHANGELOG.cs.md 3.37.0 · dirigent:spec/168 K1.1, O1, O2 · prace/1207-app-168-u4 -->

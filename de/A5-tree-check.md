@@ -739,15 +739,21 @@ Bei einer möglichen doppelten Person heißt die Schaltfläche **Zwei verschiede
     so, wie es jetzt geschrieben ist. An die Forschung geht sie nicht. Eine Markierung an **Von Hand gesetzte
     Reihenfolge der Ehen passt nicht zu den Daten** gilt für diese Reihenfolge der Ehen; eine andere von Hand gesetzte
     Reihenfolge zeigt den Befund wieder.
+  - **Ab App 3.37.0 (Forschung 1.42.0):** eine Markierung an einem Haus geht an die Forschung nach der Kennung des
+    Hauses, ohne Personen. Markierungen an Häusern, die früher **Nur in der App** blieben, werden erneut gesendet. Ein
+    Gerät, das den Stammbaum aus der Forschung öffnet, hat die Markierungen an Personen und Häusern wie der Computer
+    ([S5.18](S5-phone.md#S5.18)). Der Export **Zum Teilen mit anderen** mit der Stufe **Alle Angaben** und dem ganzen
+    Stammbaum trägt die Markierungen, und eine zurück in Strom geladene Datei bringt sie zurück
+    ([S6.6](S6-tree-from-another-program.md#S6.6)); eine Datei aus der Forschung trägt sie weiterhin nicht.
 - **Bedienung:** in der Zeile des Befunds **Kein Fehler** / **Zwei verschiedene Personen**, 6 s lang das Angebot
   **Rückgängig**. Die Liste **Als kein Fehler markiert: n** unter den Befunden (ab App 3.33.0 am Ende von **Fehler in
   den Daten** im Bericht [A5.1](#A5.1)), bei jeder Markierung das Datum oder
-
   **In der Forschung markiert**, Schaltfläche **Wiederherstellen** · Terminal: `strom quality list`,
   `strom quality dismiss possibleDuplicate P… P…`, `strom quality dismiss eventAfterDeath P… --subject 1861`,
   `strom quality undo …`. Die Markierung setzt nur der Mensch, nie der Agent.
 - **Gilt seit:** App 3.17.0 (Forschung 1.22.0)
 
+<!-- zdroj: app:c34a8e7a src/quality-dismiss.ts QUALITY_HOUSE_FEATURE quality.house (persons [], subject = id domu), qualityReleaseHouseMarks · src/ged-lists.ts _STROM_NOTERR (noErrMarks, jen soubor) · src/ui/import-export.ts wholeFile · research:9e415881, 1d553cdc src/core/live.ts quality.house, src/core/apprecords.ts (_STROM_NOTERR projde, značky jen /quality) · dirigent:prace/1207-app-168-u4 (e2e e4562735: značka domu houseNoLocation až do dat zařízení) · spec/168 O1 -->
 <!-- zdroj: app:src/validation.ts:1415 qualityFinding (3.27.0: marriageUnder16 rok, recordedAgeMismatch field + rok) · src/ui/table-view/table-bubble.ts · src/quality-dismiss.ts:47 sanitizeQualityDismissed, :152 dismissalFor, :186 dismissBody, mergeResearchMarks, carryOverTreeDecisions, dismissalsWithin · src/quality-bridge.ts:74 dismissReply · src/ui/quality-ui.ts:155 flushQuality, :257 readQualityMarks · src/data.ts:1674 dismissQualityFinding · src/ui/tree-stats.ts:104 DISMISS_TOAST_MS (3.33.0: app:988b0f86 src/ui/tree-health-errors-ui.ts DISMISS_TOAST_MS, qualityDismissedHtml) · 3.33.0: app:63230199 src/ui/tree-health-errors-ui.ts qualityMarkWhat (houseNumbersOverlap, houseNoLocation: id domu · čísla, houseTitle), app:35ac39dd qualityMarkWhat (marriageOrderClash: pořadí jako klíč) · strings.ts treeManager.notAnError, twoPeople, dismissedRow, sentToResearch, waitingForResearch, appOnly, markedInResearch · research:src/commands/quality.ts PERSON · src/core/afterdeath.ts -->
 
 <a id="A5.8"></a>

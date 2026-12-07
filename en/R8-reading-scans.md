@@ -534,6 +534,10 @@ the research's settings. The result says for each reading who read.
     offers. The default is **as the agent is set**; a change is kept for the next readings (**Default** returns the
     research's settings);
   - without a choice the research's model for scans reads (`model.vision`), never a cheaper model;
+  - a reader's thoroughness without a choice: the research's agent reads with the reasoning effort from the research's
+    settings (`model.effort`, [R12.11](R12-where-the-agent-works.md#R12.11)), otherwise by the agent's settings.
+    Another agent a person set no effort for reads with the recommended one: from research 1.42.0 **standard**
+    (`medium`), before **higher** (`high`).
   - the second reader reads blind and does not see the first reading ([R3.5](R3-verification-and-citation.md#R3.5));
   - an agent that cannot read now (sign-in expired, limit reached) is offered with the reason, and a reader with it
     cannot start. A model the installed Codex does not know ends the reading as a failure of the reader, with that
@@ -549,6 +553,7 @@ the research's settings. The result says for each reading who read.
   (the blind reader), `--readers 2`.
 - **Since:** research 1.29.0, app 3.25.0
 
+<!-- zdroj: research:ab2c7b2c src/core/readchoice.ts readerDefault (said ?? RECOMMENDED_EFFORT jen u jiného agenta než výzkumu), src/agents/effort.ts RECOMMENDED_EFFORT medium (dřív high) · app:strings.ts read.thorough (low rychlá, medium běžná, high vyšší, xhigh nejvyšší) -->
 <!-- zdroj: app:6bd8609e src/strings.ts read.c1/c1Sub/c2/c2Sub/readersWhy, refine, readerN, colProgram, colModel, colThorough, thorough.*, bySettings, changed, reset, agentWhyAuth/agentWhyLimit, downRow, readBy, readerView, whoLine, whoSame · research:c2a690ea strom help document read (--agent/--model/--effort, --blind-agent/--blind-model/--blind-effort: „default model.vision — never weaker for handwriting“) · assets/lang/cs.json read.source.same · CHANGELOG.cs.md 1.29.0 · spec 059 K1.2, K2.1, K2.2, K6.6 -->
 
 <a id="R8.8.2"></a>

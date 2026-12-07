@@ -874,7 +874,8 @@ hat. Was der Mensch so lassen will, wie es ist, kann er so lassen.
     Befunde unter denen sind, die der Mensch gelassen hat. Geschrieben wird, wer es gegeben hat und wo (Terminal oder
     App). `--unkeep` (Vorgang `task.audit-unkeep`) nimmt es zurück.
 - **Verlauf der Aufgabe:** `strom task show T…` zeigt die Zeile „audit  kept as it is …“ oder „fixed by the audit …
-  (T… split off) — undone by strom task audit T… --unfix“.
+  (T… split off) — undone by strom task audit T… --unfix“. Ab Forschung 1.42.0 ist die Zeit der Korrektur in
+  Ortszeit des Computers.
 - **App:** die Brücke gibt bei einem wartenden Eintrag den Befund (`audit`: Arten, Korrektur, Stempel), die Vorschau
   der Korrektur (`GET <token>/waiting/<T…>/fix`) und das Schreiben (`POST <token>/waiting/<T…>` mit
   `do: fix|unfix|keep|unkeep` und `expect`), Funktion `tasks.audit`. Das gilt auch im Strom-Archiv
@@ -883,6 +884,7 @@ hat. Was der Mensch so lassen will, wie es ist, kann er so lassen.
   `--dry-run`. App: **Korrigieren**, **Rückgängig** in der Meldung, **So lassen**.
 - **Gilt seit:** Forschung 1.35.0
 
+<!-- zdroj: research:9c8ed4ae src/commands/tasks.ts task show localAt (fixed by the audit místním časem) -->
 <!-- zdroj: research:61c95c53, 15312d00, 6775c199 src/core/taskaudit.ts fixOf (wait-images / wait-book, split, left book-unknown, jen neznámé → nic), applyAuditFix (atomicky, expect → audit.changed, bez změn audit.none, before, rozdělení textu, splitFrom, op task.audit-fix), takeWaiting, sealAuditFix, undoAuditFix (audit.changed, dropped + retracted, original přesně, snímky zůstanou, op task.audit-unfix), keepAudit (auditKept at, by, givenIn, kinds, wait; podmnožina druhů; op task.audit-keep / task.audit-unkeep) · src/commands/tasks.ts task audit (--fix, --unfix, --keep, --unkeep, --expect jen s fix/keep, audit.person-only, STROM_FOR_APP → by app), task show řádky audit · strom help task audit · app:docs/ZADANI_VYZKUM_kontrola-ukolu.md „Odpověď výzkumu (U2)“ (most, kódy 409/404/503/423/507, i v archivu) · dirigent:spec/109 K1.5 -->
 
 <a id="R6.9.2"></a>

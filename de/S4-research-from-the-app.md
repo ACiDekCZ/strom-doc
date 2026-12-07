@@ -1576,6 +1576,9 @@ Die Einstellungen der Bücher der Forschung ([R6.8.3](R6-awaiting-action.md#R6.8
     eine Aufgabe, die sich seit der Korrektur geändert hat, bleibt, wie sie ist);
   - Escape oder **Abbrechen** schließt die Vorschau ohne Schreiben; während „Wird in der Forschung gespeichert…“ sind
     die Schaltflächen nicht verfügbar;
+  - ab Forschung 1.42.0 zeigt die Gruppe nach der Wahl, der Korrektur und dem Zurücknehmen der Korrektur sofort den
+    neuen Stand (die Wahl, die Zahl der Aufgaben mit der anderen Art des Herunterladens, **Korrektur zurücknehmen**),
+    nie den Stand von vor dem Schreiben;
   - nur am Computer mit der Forschung: das Gerät hat weder den Schalter noch die Korrektur.
 - **Grenzen:** nur mit einer Forschung, die Bücher schickt; nicht im Strom-Archiv oder in einer Forschung, die auf
   einen Agenten wartet. Wird die Forschung inzwischen auf das Strom-Archiv umgestellt, verschwindet die Gruppe.
@@ -1585,6 +1588,7 @@ Die Einstellungen der Bücher der Forschung ([R6.8.3](R6-awaiting-action.md#R6.8
   [R6.8.3](R6-awaiting-action.md#R6.8.3), [R6.8.5](R6-awaiting-action.md#R6.8.5).
 - **Gilt seit:** Forschung 1.35.0, App 3.30.0; **Ganzes Buch zum Herunterladen** Forschung 1.40.0, App 3.35.0
 
+<!-- zdroj: research:90583779 src/core/livestatus.ts forget(wait) (po /books/whole a /books/fix čeká /status na nový stav), src/core/live.ts archive s fix a undoable · dirigent:spec/105 U7 -->
 <!-- zdroj: app:d3347e3f, 9e638576 src/ui/research-tree-settings-ui.ts (Celá kniha ke stažení, náhled opravy, Escape/Zrušit, razítko, Vrátit opravu), src/ui/books-setting-view.ts (segment, šipky), src/research-link.ts POST books/whole, books/fix, src/history-bridge.ts (books/whole a books/fix jen počítač), src/ui/research-overview-ui.ts (Stažení: …, Celá kniha) · strings.ts researchTree.whole.* (title, desc, yes, no, byTerms, terms, own, fixHint, fix, undo, changes, toWhole, toImages, now, after, remains, note, confirm, fixed, undone, undoChanged, changed), live.books.get, detailWhole, wholeHave · CHANGELOG.cs.md 3.35.0 „Celá kniha archivu“ -->
 <!-- zdroj: app:224a1358 src/ui/books-setting-view.ts (pole, (výchozí), Vrátit výchozí, přepínač) · src/ui/research-tree-settings-ui.ts showResearchTreeSettings group books, booksBody, překreslení mimo fokus · src/research-link.ts booksSettings, POST books (400 books.body, 409 directions.archive → skupina zmizí, 503 research.busy) · strings.ts researchTree.booksGroup, booksSum, minTasks*, sameBook*, resetDefault, booksOk, booksBusyErr, booksRetry · research:b1749433 src/core/live.ts POST /books · ZADANI_DEV_knihy-ukolu.md §4 -->
 
@@ -2340,7 +2344,9 @@ Das ⋯ einer Region oder eines Ortes bietet Aktionen nach dem Zustand ihrer Auf
 
 - **Grenzen:**
   - eine Region wird sofort geplant: eine Meldung mit der Nummer der Aufgabe und „in etwa k Sitzungen“ (Platz in der
-    Warteschlange geteilt durch die Häufigkeit der Geschichte) und **Rückgängig**, das die Aufgabe sofort abbricht;
+    Warteschlange ohne Aufgaben, an denen gerade gearbeitet wird) und **Rückgängig**, das die Aufgabe sofort abbricht.
+    Bei einer Aufgabe, die als nächste an die Reihe kommt (auch **Als Erstes planen** hinter einer gerade laufenden
+    Aufgabe), sagt die Meldung „in der nächsten Sitzung“. Dasselbe gilt für einen Ort;
   - ein Ort wird mit der Bestätigung **Ortsgeschichte von … und Umgebung planen?** geplant: Umgebung, Schätzung (eine
     Sitzung, etwa Minuten, verbraucht das Abo des KI-Agenten der Forschung) und das Häkchen **Als Erstes**;
   - **Aufgabe abbrechen…** fragt nach: die Forschung legt die Aufgabe nicht von selbst wieder an, die Region lässt sich
@@ -2353,6 +2359,7 @@ Das ⋯ einer Region oder eines Ortes bietet Aktionen nach dem Zustand ihrer Auf
 - **Bedienung:** App: ⋯ in der Zeile der Region, des Ortes und der Aufgabe
 - **Gilt seit:** App 3.37.0, Forschung 1.42.0
 
+<!-- zdroj: app:104ddd51 src/history-manage.ts planSessions(pos, atWork), tasksAtWork (status working) · strings.ts history.toastPlannedRegion, toastPlannedPlace (k 1: „při nejbližším sezení“), placesSelfNote -->
 <!-- zdroj: app:20c4be61, 2b93ed45, 2f7c4345 src/ui/history-manage-ui.ts (menu podle stavu, :1702 toastPlannedRegion s undo → setTaskState drop), src/ui/history-place-ui.ts:124–160 (planPlaceTitle, placeCost, planFirstCheck) · src/research-link.ts:4027 historyPlaceEstimate · strings.ts history.plan, planFirst, planHint, planFirstHint, taskNext, taskNextHint, taskDefault, taskPark, parkWeek, parkMonth, parkNoDate, parkReason, taskWake, taskCancel, cancelTaskBody, cancelTaskNot, taskRunning, toastPlannedRegion, undo, errUnlocated, errNobody, errTaskDone, taskChanged · ZADANI_DEV_sprava-dejin-2 (tabulka akcí podle stavu) · dirigent:spec/171 K4 -->
 
 <a id="S4.8.5"></a>
@@ -2366,8 +2373,10 @@ gelegentlich · Regionen und Orte · alle 9 Arten“), und ändert es nach dem �
 - Nach dem Umschalten auf **Nur Geplantes** sagt die App, wie viele Aufgaben zur Geschichte in der Warteschlange
   bleiben, mit **Aufgaben zur Geschichte in der Warteschlange zeigen**; der Kopf sagt dann „Die Forschung sucht nur die
   hier geplante Geschichte.“
-- **Ortsgeschichte von selbst** wird mit **Einschalten** (KI) eingeschaltet: die Forschung wählt selbst die Orte mit den
-  meisten Personen (höchstens 3 zugleich) und sucht ihre Geschichte und Umgebung.
+- **Ortsgeschichte von selbst** wird mit **Einschalten** (KI) eingeschaltet: „Die Forschung wählt selbst die Orte mit
+  Position auf der Karte und den meisten Personen (höchstens 3 zugleich in Arbeit) und sucht ihre Geschichte und
+  Umgebung. Einen Ort mit abgebrochener Aufgabe wählt sie nicht von selbst erneut.“
+  ([R4.7.3](R4-places.md#R4.7.3), [R4.7.1](R4-places.md#R4.7.1)).
 - **Grenzen:** die Sucheinstellungen lassen sich nur auf dem Computer mit der Forschung ändern; sie werden sofort in die
   Einstellungen nur dieser Forschung geschrieben (`--for-tree`, [R4.7.3](R4-places.md#R4.7.3)).
 - **Bedienung:** App: Fenster **Geschichte der Orte** → **Suche**
@@ -2421,7 +2430,7 @@ Zuordnung zu einer Region**.
 Dem Agenten der Forschung lässt sich aus der App eine Aufgabe in eigenen Worten geben, mit den Materialien, die sie
 betrifft, oder ohne sie: zum Beispiel „Die Zeichnung des Stammbaums der Horáks verarbeiten, die Personen im Stammbaum
 ergänzen“. Die Aufgabe kommt in der Warteschlange nach vorn, der Agent ergänzt an ihr nur, und nach dem Ende ist zu
-sehen, was sie im Stammbaum geändert hat; ihre Änderungen lassen sich als Ganzes rückgängig machen. Regeln der
+sehen, was sie im Stammbaum geändert hat; ihre Änderungen lassen sich als Ganzes zurücknehmen. Regeln der
 Forschung: [R11.8](R11-material-from-the-user.md#R11.8).
 
 - **Grenzen:**
@@ -2432,8 +2441,7 @@ Forschung: [R11.8](R11-material-from-the-user.md#R11.8).
   - läuft die Forschung nicht, ist der Eintrag in Materialien grau („Eine Aufgabe für den Agenten lässt sich stellen,
     wenn die Forschung läuft.“) und fehlt in der Warteschlange;
   - die App startet nichts: die Aufgabe nimmt der Agent bei der nächsten Arbeit an der Warteschlange;
-  - mit einer älteren Forschung erscheint die Aktion nicht; Aufgaben für den Agenten kann die Forschung ab Version
-    1.42.
+  - mit einer älteren Forschung erscheint die Aktion nicht.
 - **Bedienung:** App: Fenster **Materialien** → Auswahl → **Aufgabe für den Agenten…** (in einem schmalen Fenster
   oder wenn es nicht passt, im ⋯ der Leiste der Auswahl als Erstes); Details eines Materials → **Aufgabe für den
   Agenten…**; **Forschungsübersicht** → **Warteschlange** → Überschrift → **Aufgabe für den Agenten…** (wenn es nicht
@@ -2500,13 +2508,13 @@ der Warteschlange kommt.
   ([S4.2.2](#S4.2.2)). Das Etikett **Anweisung** hat die Aufgabe auch in **Jetzt**.
 - **Erledigte Aufgaben für den Agenten (N):** unter der Warteschlange die Aufgaben mit Anweisung, die in den letzten
   14 Tagen endeten, mit Zustand und **Änderungen anzeigen**. Zustände: wartet, läuft, erledigt, wartet auf Klärung,
-  zurückgestellt, abgebrochen, fehlgeschlagen, Änderungen rückgängig.
+  zurückgestellt, abgebrochen, fehlgeschlagen, Änderungen zurückgenommen.
 - **Tagebuch:** eine Sitzung einer Aufgabe mit Anweisung hat das Etikett **Anweisung** und **Änderungen anzeigen**.
 - **Materialien:** ein an eine Aufgabe angehängtes Material hat auf der Vorschau und in der Liste (als erstes) das
   Etikett „Agentenaufgabe: wartet“ (läuft, erledigt, zurückgenommen, zurückgestellt, abgebrochen); bei mehreren
   Aufgaben ihre Zahl. Die Details des Materials haben die Zeile **Aufgaben für den Agenten**: Zustand und Zeit, die
   Anweisung mit **Ganze Anweisung**, bei einer wartenden Aufgabe **Aus der Warteschlange nehmen**, bei einer beendeten
-  **Änderungen anzeigen**, bei einer rückgängig gemachten „Änderungen am … rückgängig gemacht“.
+  **Änderungen anzeigen**, bei einer zurückgenommenen „Änderungen am … zurückgenommen“.
 - **Grenzen:** die Aufgaben einer Datei und die erledigten Aufgaben zeigt die App für 14 Tage; offene Aufgaben immer.
 - **Bedienung:** App: **Forschungsübersicht** → **Warteschlange**, **Tagebuch**; Fenster **Materialien**. Terminal:
   `strom task list --kind instruction`, `strom task show T…`.
@@ -2526,7 +2534,7 @@ N Änderungen“ und die Änderungen in Gruppen.
   Alternative zeigt beide Angaben: „bisher: … · aus dem Material: …“. Nach 10 Zeilen einer Gruppe **Weitere (n) ▸**.
 - Unter der Übersicht: „Die Änderungen sind in der Forschung, der Stammbaum übernimmt sie bei der nächsten
   Aktualisierung.“ Eine Aufgabe ohne Änderungen: „Die Aufgabe endete ohne Änderungen im Stammbaum.“
-- Nach dem Rückgängigmachen: „Änderungen … rückgängig gemacht. Die Übersicht bleibt lesbar.“
+- Nach dem Zurücknehmen: „Änderungen … zurückgenommen. Die Übersicht bleibt lesbar.“
 - **Bedienung:** App: **Änderungen anzeigen** in der **Warteschlange**, in **Erledigte Aufgaben für den Agenten**, im
   **Tagebuch**, in den Details des Materials und in der Meldung über das Ende der Aufgabe. Terminal:
   `strom task show T…`.
@@ -2535,32 +2543,35 @@ N Änderungen“ und die Änderungen in Gruppen.
 <!-- zdroj: app:src/ui/agent-task-ui.ts (přehled změn, more po 10), src/agent-task-bridge.ts GET /tasks/<T…>/changes · strings.ts agentTask.chTitle, chSub, groups, living, lead, alt, pending, none, undoneTop, more · research:7520279b, 4614407f src/core/taskchanges.ts (groups persons, families, facts, sources, hypotheses, conflicts, places, tasks; prázdné vynechány) · dirigent:spec/173 K1.6 -->
 
 <a id="S4.9.4"></a>
-### S4.9.4 Änderungen der Aufgabe rückgängig machen
+### S4.9.4 Änderungen der Aufgabe zurücknehmen
 
-**Änderungen der Aufgabe rückgängig machen…** in der Übersicht der Änderungen macht alles, was die Aufgabe getan hat,
-auf einmal rückgängig. Zuerst zeigt es eine Vorschau.
+**Änderungen der Aufgabe zurücknehmen…** in der Übersicht der Änderungen nimmt alles, was die Aufgabe getan hat,
+auf einmal zurück. Zuerst zeigt es eine Vorschau.
 
-- **Vorschau:** „Änderungen der Aufgabe rückgängig machen?“, „Rückgängig gemacht werden alle Änderungen der Aufgabe:“
-  mit Zahlen und „Vorher legt die Forschung eine Sicherung an.“; **Rückgängig machen**. Danach die Meldung
-  „Änderungen der Aufgabe rückgängig gemacht.“
+- **Vorschau:** „Änderungen der Aufgabe zurücknehmen?“, „Zurückgenommen werden alle Änderungen der Aufgabe:“
+  mit Zahlen und „Vorher legt die Forschung eine Sicherung an.“; **Zurücknehmen**. Danach die Meldung
+  „Änderungen der Aufgabe zurückgenommen.“
 - **Aufbauende Änderungen:** hat seitdem etwas auf den Änderungen der Aufgabe aufgebaut (eine andere Sitzung, der
   Mensch, ein Senden aus dem Stammbaum hat dieselben Einträge geändert oder nennt, was die Aufgabe hinzugefügt hat),
   zeigt die Vorschau statt der Zahlen „Auf den Änderungen bauen weitere auf“, höchstens 5 solche Änderungen (was und
   wer: „in der App“, „im Terminal“, „Agent“, „aus dem Stammbaum gesendet“) und „und N weitere“, darunter „Deshalb
-  lassen sich die Änderungen jetzt nicht rückgängig machen. Das geht, sobald die aufbauenden Änderungen in der
-  Forschung rückgängig gemacht oder angepasst sind.“ **Rückgängig machen** ist dann ausgeschaltet; halb wird nichts
-  rückgängig gemacht.
+  lassen sich die Änderungen jetzt nicht zurücknehmen. Das geht, sobald die aufbauenden Änderungen zurückgenommen
+  oder von Hand angepasst sind (in der Strom-App oder im Terminal).“ **Zurücknehmen** ist dann ausgeschaltet;
+  halb wird nichts zurückgenommen. Eine Person, die der Stammbaum kennt, nennt die Änderung mit ihrem Namen, wie
+  ihn der Stammbaum zeigt, nicht mit der Nummer der Forschung; eine Person, die der Stammbaum nicht kennt, bleibt
+  eine Nummer.
 - **Grenzen:**
-  - nur eine beendete Aufgabe, die noch nicht rückgängig gemacht wurde, und nur am Computer mit der Forschung (auf
-    einem Gerät: „Rückgängig machen geht am Computer mit der Forschung.“); läuft die Forschung nicht, ist die
-    Schaltfläche grau („Änderungen der Aufgabe lassen sich rückgängig machen, wenn die Forschung läuft.“);
-  - das Rückgängigmachen des Rückgängigmachens bietet die App nicht an; es geht im Terminal mit
+  - nur eine beendete Aufgabe, die noch nicht zurückgenommen wurde, und nur am Computer mit der Forschung (auf
+    einem Gerät: „Zurücknehmen geht am Computer mit der Forschung.“); läuft die Forschung nicht, ist die
+    Schaltfläche grau („Änderungen der Aufgabe lassen sich zurücknehmen, wenn die Forschung läuft.“);
+  - das Zurücknehmen des Zurücknehmens bietet die App nicht an; es geht im Terminal mit
     `strom history back <head>` ([R11.8.2](R11-material-from-the-user.md#R11.8.2));
   - eine Aufgabe, die noch nicht begonnen hat, hat nichts geschrieben: es genügt, sie aus der Warteschlange zu nehmen.
-- **Bedienung:** App: **Was die Aufgabe geändert hat** → **Änderungen der Aufgabe rückgängig machen…**. Terminal:
+- **Bedienung:** App: **Was die Aufgabe geändert hat** → **Änderungen der Aufgabe zurücknehmen…**. Terminal:
   `strom task undo T…`, `--yes`.
 - **Gilt seit:** App 3.37.0, Forschung 1.42.0
 
+<!-- zdroj: app:0d0ed82a src/ui/agent-task-ui.ts agentTaskBlockedWhat ([P…]/P… → jméno osoby, neznámá zůstane), 4810b3b7 strings.ts agentTask.uDepNote · 556d5036 helpVersion odebráno -->
 <!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskUndoGate (task.undo), náhled GET /tasks/<T…>/undo, blocked[] po 5 (uDepMore), by.via app/terminal, byAgent, bySend · strings.ts agentTask.undo, undoOff, undoPhone, uTitle, uLead, uBackup, uGo, uDepTitle, byApp, byTerminal, byAgent, bySend, uDepMore, uDepNote, uRunErr, toastUndone · research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (task.undo.blocked, running, done, state, inbox, unsaved; blocked[].what, by.via) · dirigent:spec/173 K1.7, V5 -->
 
 <a id="S4.9.5"></a>
@@ -2568,7 +2579,7 @@ auf einmal rückgängig. Zuerst zeigt es eine Vorschau.
 
 Auf dem Telefon und einem weiteren gekoppelten Gerät werden Aufgaben für den Agenten nur gelesen: die Etiketten an
 Materialien, die Zeilen in der **Warteschlange**, **Erledigte Aufgaben für den Agenten** und die Übersicht **Was die
-Aufgabe geändert hat**. Eine Aufgabe stellen oder ihre Änderungen rückgängig machen geht dort nicht; die Brücke lehnt
+Aufgabe geändert hat**. Eine Aufgabe stellen oder ihre Änderungen zurücknehmen geht dort nicht; die Brücke lehnt
 es vom Gerät ab.
 
 - **Bedienung:** Gerät: **Warteschlange**, **Materialien**, **Änderungen anzeigen**

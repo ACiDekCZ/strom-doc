@@ -203,6 +203,18 @@ konci. Všechny mají definice ve všech čtyřech jazycích.
 
 - **Čísla:** [R2.2](cs/R2-lines-and-queue.md#R2.2), R2.2.1, R2.2.2, R2.2.3, R2.4
 
+<a id="reasoning-effort"></a>
+### Hloubka uvažování
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | hloubka uvažování, `model.effort` (terminál) · Důkladnost čtenáře (aplikace) | Jak dlouho model agenta přemýšlí, než odpoví, v sezeních, která spouští strom. Doporučená je medium; vyšší rychleji spotřebuje limity předplatného a zvýšit ji smí jen člověk. |
+| en | reasoning effort, `model.effort` (terminal) · Thoroughness of a reader (app) | How long the agent's model thinks before it answers, in the sessions strom starts. Medium is recommended; a higher one uses up a plan's limits sooner, and only a person may raise it. |
+| de | Denkaufwand, `model.effort` (terminal) · Gründlichkeit des Lesers (app) | Wie lange das Modell des Agenten nachdenkt, bevor es antwortet, in den Sitzungen, die strom startet. Empfohlen ist medium; ein höherer verbraucht die Limits des Abonnements schneller, und erhöhen darf ihn nur ein Mensch. |
+| pl | głębokość rozumowania, `model.effort` (terminal) · Staranność czytelnika (aplikacja) | Jak długo model agenta się zastanawia, zanim odpowie, w sesjach, które uruchamia strom. Zalecana jest medium; większa szybciej zużywa limity subskrypcji i zwiększyć ją może tylko człowiek. |
+
+- **Čísla:** [R12.11](cs/R12-where-the-agent-works.md#R12.11), R8.8.1
+
 <a id="browser-only-archive"></a>
 ### Jen přes prohlížeč člověka
 
@@ -1284,7 +1296,7 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 | de | Kein Fehler · Zwei verschiedene Personen (bei einer möglichen doppelten Person) (app) · `strom quality dismiss` (terminal) | Die Marke eines Menschen bei einem Befund der Prüfung. Der Befund wird dann nicht gemeldet, bis sich seine Personen oder sein Gegenstand ändern. Der Agent schreibt sie nie. |
 | pl | To nie błąd · To dwie różne osoby (przy możliwym duplikacie) (app) · `strom quality dismiss` (terminal) | Oznaczenie człowieka przy wyniku kontroli. Wynik nie jest potem zgłaszany, dopóki nie zmienią się jego osoby lub przedmiot. Agent nigdy go nie zapisuje. |
 
-- **Čísla:** [A5.7](cs/A5-tree-check.md#A5.7), A5.6
+- **Čísla:** [A5.7](cs/A5-tree-check.md#A5.7), A5.6, S5.18, S2.2.4
 
 <a id="unsupported-tags"></a>
 ### Nepodporováno
@@ -1416,7 +1428,7 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 | de | Porträt · Porträtausschnitt | Das Foto einer Person auf der Karte und der Personenseite: ein Quadrat von 256 px, im Editor aus dem ganzen Foto ausgeschnitten. Das ganze Foto bleibt als Anhang mit der Markierung **Porträt** bei der Person, sodass sich der Ausschnitt später ändern lässt; ein Porträt ohne es lässt sich nur innerhalb seines Quadrats ändern. |
 | pl | Portret · Kadrowanie portretu | Zdjęcie osoby na karcie i stronie osoby: kwadrat 256 px wykadrowany w edytorze z całego zdjęcia. Całe zdjęcie zostaje przy osobie jako załącznik z etykietą **Portret**, więc kadr można później zmienić; portret bez niego można zmieniać tylko w obrębie jego kwadratu. |
 
-- **Čísla:** [A12](cs/A12-portrait-and-couple-photo.md), A12.1, A12.1.1, A12.2, A12.3, A12.8
+- **Čísla:** [A12](cs/A12-portrait-and-couple-photo.md), A12.1, A12.1.1, A12.2, A12.3, A12.8, A12.7, S5.18, S2.2.4
 
 <a id="link-handoff"></a>
 ### Potvrzení odkazu
@@ -1680,7 +1692,7 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 | de | Gerät · `devices.mode` (Terminal) | Ein Telefon, ein Tablet oder ein weiterer Computer im selben Heimnetz; das Gerät öffnet die Forschung des Computers in der Strom-App, die ihm dieser Computer schickt. Es wird per QR-Code gekoppelt und hat einen eigenen Schlüssel; Zustimmungen und Einstellungen der Forschung bleiben auf dem Computer. |
 | pl | urządzenie · `devices.mode` (terminal) | Telefon, tablet lub kolejny komputer w tej samej sieci domowej, który otwiera badanie komputera w aplikacji Strom, przesłanej mu przez ten komputer. Paruje się kodem QR i ma własny klucz; zgody i ustawienia badania zostają na komputerze. |
 
-- **Čísla:** [S5.8](cs/S5-phone.md#S5.8), S5.9, S5.11, S5.12, S5.13, S5.14, S5.15, S5.16, S5.17
+- **Čísla:** [S5.8](cs/S5-phone.md#S5.8), S5.9, S5.11, S5.12, S5.13, S5.14, S5.15, S5.16, S5.17, S5.18
 
 <a id="view-mode"></a>
 ### Prohlížení · Režim prohlížení
@@ -1777,7 +1789,7 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 | de | Personenliste · fest · automatisch · Arbeitsliste | Ausgewählte Personen des Stammbaums unter einem Namen. Eine feste Liste hält ihre Personen und ändert sich von Hand; eine automatische Liste ist eine gespeicherte Regel (Stamm, Vorfahren, Nachkommen, Forschungslinie, Tabellenfilter, im Zeitraum hinzugefügt), deren Personen jedes Mal neu berechnet werden; eine Arbeitsliste ist eine feste Liste mit Abhaken des Erledigten. Sie dient als Umfang der Tabelle und im Export. |
 | pl | Lista osób · stała · automatyczna · robocza | Wybrane osoby drzewa pod jedną nazwą. Lista stała trzyma swoje osoby i zmienia się ręcznie; automatyczna to zapisana reguła (ród, przodkowie, potomkowie, linia badania, filtr tabeli, dodane w okresie), której osoby są za każdym razem wyliczane na nowo; robocza to lista stała z odhaczaniem gotowych. Służy jako zakres tabeli i w eksporcie. |
 
-- **Čísla:** [A11](cs/A11-lists-of-people.md), A11.1, A11.2, A11.3, A11.4, A11.5, A11.6, A11.7, A11.8, A11.9, A11.10, A6.7.19
+- **Čísla:** [A11](cs/A11-lists-of-people.md), A11.1, A11.2, A11.3, A11.4, A11.5, A11.6, A11.7, A11.8, A11.9, A11.10, A6.7.19, S2.2.4, S5.18
 
 <a id="archive-scans-family-photos"></a>
 ### Skeny z archivů, rodinné fotky a originály

@@ -662,7 +662,8 @@ Rücknahme im Weg steht.
   - hat etwas auf den Änderungen der Aufgabe aufgebaut (eine andere Sitzung, der Mensch, ein Senden aus der
     Strom-App hat dieselben Einträge geändert oder nennt, was die Aufgabe hinzugefügt hat), lehnt die Forschung die
     Rücknahme ganz ab und gibt jede solche Änderung aus, wer sie gemacht hat und wann (beim Menschen „von Hand in der
-    Strom-App“ oder „von Hand im Terminal“). Nichts wird halb zurückgenommen. Schreibvorgänge von Aufgaben, die
+    Strom-App“ oder „von Hand im Terminal“). Die Zeit der Änderung ist die Ortszeit des Computers (z. B.
+    „2026-12-07 14:32“), wie sie die App zeigt. Nichts wird halb zurückgenommen. Schreibvorgänge von Aufgaben, die
     schon zurückgenommen wurden, stehen der Rücknahme nicht im Weg;
   - die Forschung lehnt auch eine Aufgabe ab, an der gearbeitet wird, eine Aufgabe, die noch nicht begonnen hat (es
     genügt, sie zu verwerfen), eine schon zurückgenommene Aufgabe („Die Änderungen von T… wurden schon
@@ -670,8 +671,9 @@ Rücknahme im Weg steht.
     (zuerst schreiben oder verwerfen);
   - der Agent nimmt die Änderungen einer Aufgabe nicht zurück; eine zurückgenommene Aufgabe lässt sich neu stellen.
 - **Bedienung:** Terminal: `strom task undo T…` (Vorschau), `strom task undo T… --yes`. Ergebnis: „Änderungen von T…
-  zurückgenommen: … Der Weg zurück: strom history back …“. App: **Änderungen der Aufgabe rückgängig machen…**
+  zurückgenommen: … Der Weg zurück: strom history back …“. App: **Änderungen der Aufgabe zurücknehmen…**
   ([S4.9.4](S4-research-from-the-app.md#S4.9.4)).
 - **Gilt seit:** Forschung 1.42.0
 
+<!-- zdroj: research:9c8ed4ae src/commands/tasks.ts localAt (čas navázané změny místním časem, dřív UTC bez označení) -->
 <!-- zdroj: research:4614407f, 4c379ef6, 72ea02ae src/core/taskundo.ts (UndoCode task.none, running, done, state, unsaved, inbox, blocked; records back/out/drop; blocked[].what, by.via), src/commands/tasks.ts undo (--yes, user-only) · assets/lang/cs.json ui.task.undo.preview, done, by.person.app, by.person.terminal · strom help task undo · CHANGELOG.cs.md 1.42.0 „Úkol vlastními slovy“ · dirigent:spec/173 V5 -->

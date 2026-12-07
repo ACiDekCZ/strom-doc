@@ -486,6 +486,9 @@ Výsledek u každého čtení říká, kdo četl.
     (**rychlá**, **běžná**, **vyšší**, **nejvyšší**), jen z toho, co výzkum na tomto počítači nabízí. Výchozí je
     **podle nastavení agenta**; změna se zapamatuje pro další čtení (**Výchozí** vrátí nastavení výzkumu);
   - bez volby čte model výzkumu pro skeny (`model.vision`), nikdy levnějším modelem;
+  - důkladnost čtenáře bez volby: agent výzkumu čte s hloubkou uvažování z nastavení výzkumu (`model.effort`,
+    [R12.11](R12-where-the-agent-works.md#R12.11)), jinak podle nastavení agenta. Jiný agent, kterému člověk hloubku
+    nenastavil, čte s doporučenou hloubkou: od výzkumu 1.42.0 **běžná** (`medium`), dřív **vyšší** (`high`).
   - druhý čtenář čte naslepo, prvního čtení nevidí ([R3.5](R3-verification-and-citation.md#R3.5));
   - agent, který teď číst nemůže (přihlášení vypršelo, vyčerpaný limit), se nabídne s důvodem a čtenáře s ním nejde
     spustit. Model, který nainstalovaný Codex nezná, ukončí čtení jako selhání čtenáře s tímto důvodem.
@@ -499,6 +502,7 @@ Výsledek u každého čtení říká, kdo četl.
   (slepý čtenář), `--readers 2`.
 - **Platí od:** výzkum 1.29.0, aplikace 3.25.0
 
+<!-- zdroj: research:ab2c7b2c src/core/readchoice.ts readerDefault (said ?? RECOMMENDED_EFFORT jen u jiného agenta než výzkumu), src/agents/effort.ts RECOMMENDED_EFFORT medium (dřív high) · app:strings.ts read.thorough (low rychlá, medium běžná, high vyšší, xhigh nejvyšší) -->
 <!-- zdroj: app:6bd8609e src/strings.ts read.c1/c1Sub/c2/c2Sub/readersWhy, refine, readerN, colProgram, colModel, colThorough, thorough.*, bySettings, changed, reset, agentWhyAuth/agentWhyLimit, downRow, readBy, readerView, whoLine, whoSame · research:c2a690ea strom help document read (--agent/--model/--effort, --blind-agent/--blind-model/--blind-effort: „default model.vision — never weaker for handwriting“) · assets/lang/cs.json read.source.same · CHANGELOG.cs.md 1.29.0 · spec 059 K1.2, K2.1, K2.2, K6.6 -->
 
 <a id="R8.8.2"></a>
