@@ -409,7 +409,12 @@ nicht darf, lehnt die Forschung ab, und die App blendet die Aktion aus („Nur a
   [R5.6.4](R5-conflicts.md#R5.6.4)). Ohne Begründung wird „auf dem Gerät … entschieden“ erfasst. Eine Hypothese
   wieder öffnen geht nur auf dem Computer mit der Forschung. Der Bildschirm **Forschung** auf dem Telefon hat die Wahl
   des Werts eines Widerspruchs weiterhin nicht ([S5.11](#S5.11)).
+- **Ab App 3.37.0 (Forschung 1.42.0):** eine Prüfung einer Website lässt sich auch von einem Gerät aus beantworten,
+  wenn das Gateway der Forschung es erlaubt; die Antwort trägt den Namen des Geräts
+  ([R6.2.2](R6-awaiting-action.md#R6.2.2)). Die Zeile der Kopplung im Forschungspanel
+  ([R5.6.2](R5-conflicts.md#R5.6.2)) hat ein Gerät nicht: ein Gerät koppelt die Verbindung mit Geräten.
 
+<!-- zdroj 3.37.0 (ověření webu): research:5d187c35 src/core/device-gateway.ts (akce check, device.actions waiting.check), src/core/checkapp.ts (device jmenované) · app:5d40004f src/research-link.ts DEVICE_ALLOWS waiting-check: waiting.check · src/ui/here-pair-ui.ts herePairRowShown (inDeviceMode → ne) · dirigent:spec/175 K1.1 -->
 <!-- zdroj 3.37.0: app:research-decide.ts decideMode device (brána dovolí), decide.bulk v device.actions (jinak po jedné) · src/ui/device-decide-ui.ts · src/ui/phone-research-ui.ts phoneComputerOnlyNote conflict (beze změny) · research:src/core/device-gateway.ts device/conflict, device/hypothesis, device/decide · src/core/phrases.ts device.decided · reopen 403 device.computer-only -->
 <!-- zdroj 1.42.0: app:9ae66a9a, 90781add src/research-link.ts:324, :381 (history-plan, history-mode, history-places-self na zařízení false), :590 hide · strings.ts history.planOnComputer, searchSetDevice · dirigent:spec/171 K7, O-B -->
 <!-- zdroj: research:fd3172b6 src/core/device-allow.ts (houses request/confirm/material/story, POST houses = houses.auto odmítnuto; queue; runs/stop {finish}) · src/core/live.ts device.houses, queue.state, run.finish · app:a85c48b3 src/research-link.ts DEVICE_ALLOWS (houses-read … house-story s device.houses, run-finish, queue-state; houses-auto, offline-tree, waiting-file, waiting-import, waiting-fix, book-aside, branch-mode, history-place, media-send, read-document false) · src/house-bridge.ts · CHANGELOG.cs.md 3.35.0 „Zařízení“ · dirigent:spec/157 K1.1–K1.4, K2.2, K2.3, K3.3 -->

@@ -180,9 +180,23 @@ defaults **Small** and **Circle** leave the card as before.
   preview in the settings shows the card's size ("card 236 × 96 px").
 - **Controls:** **Settings** → **Person card** → **Photo on the card** (between **Card detail** and the preview):
   **Size** **Small** · **Medium** · **Large**; **Shape** **Circle** · **Rounded square**.
-- **Since:** app 3.29.0; 3.30.0: initials in the photo's size
+- **Since:** app 3.29.0; 3.30.0: initials in the photo's size; 3.37.0: **Photo** and **Place**
+- **From app 3.37.0:** two more options; the defaults **With photo** and **Beside the name** leave the card as before:
+  - **Photo**: **With photo** · **No photo**. **No photo** takes the photo and the initials off the cards **Normal**,
+    **Detailed**, **Register** and **Custom**; the card is as without an avatar and the marks stand as a dot in the
+    card's corner, as on the card **Compact**. Size, shape and place are off, but they are kept. The sentence under the
+    option: "Cards without a photo or initials. Applies to the tree, its print, image export and poster on this
+    device." The portrait crop editor then says "The tree's cards show no photo (Settings → Person card).";
+  - **Place**: **Beside the name** · **Above the name**. **Above the name** puts the photo in the middle above the
+    name: the card **Normal** is narrower, 150 px, and 106, 120 or 152 px tall by the photo's size (a name on more
+    than two lines makes the card longer); **Detailed**, **Register** and **Custom** have the photo in the header, the
+    name below it;
+  - both options also apply in the tree's print, the image export, the poster and the saved HTML tree
+    ([A7.7](A7-book-pages-and-export.md#A7.7)); the saved tree takes them only until the reader chooses their own. A
+    stored option from an older version is read as **With photo** and **Beside the name**.
 
 <!-- zdroj: app:28480ea1 src/types.ts NORMAL_PHOTO_BOX (188×64/34, 200×64/48, 236×96/80), src/settings.ts (zařízení, výchozí small + circle), src/ui/card-fields-ui.ts, src/renderer.ts · b71d561a src/card-width.ts cardAvatarSize (30/44/72), výška Vlastní 70/98 + 17 na řádek · strings.ts cardDensity.photoTitle, photoSize, photoSmall, photoMedium, photoLarge, photoShape, photoCircle, photoRounded, photoCompact, size · CHANGELOG.cs.md 3.29.0 „Fotka na kartě“ · dirigent:test/vysledek-1115-app-096-fotka.md · spec 096 P1 · export: app:64ae50ca src/export-image.ts, src/renderer.ts (poster, PDF po listech; výchozí small + circle bajt po bajtu jako dřív), strings.ts cardDensity.photoScope · spec 096 P2 · 3.30.0: app:0bed2a88 src/types.ts NORMAL_PHOTO_BOX (avatar = fotka i iniciály), src/renderer.ts viewHasAvatar (dřív viewHasPhoto), src/card-width.ts normalCardTextWidth (126 px u každého avataru), avatarInitialsSize (avatar × 0,36: 17/29, 16/26), src/export-image.ts getPosterCardPhoto (každá karta s avatarem), strings.ts cardDensity.photoScope · e2e/card-photo.spec.ts, poster-card-photo.spec.ts · CHANGELOG.cs.md 3.30.0 „Fotka na kartě“ · spec 103 K2.1–K2.3 · dirigent:test/vysledek-1116-app-103-tabulka.md -->
+<!-- zdroj 3.37.0: app:9e6b9e74 src/layout-config.ts NORMAL_PHOTO_ABOVE_BOX (150 × 106/120/152), NORMAL_PHOTO_ABOVE_PAD · src/settings.ts (show, place; starší volba = s fotkou, vedle jména) · src/ui/card-fields-ui.ts · src/export-image.ts · src/ui/portrait-editor.ts:174 notOnCard · strings.ts cardDensity.photoShow, photoOn, photoOff, photoPlace, photoBeside, photoAbove, photoNone, portrait notOnCard · CHANGELOG.cs.md 3.37.0 „Rodiče na místě a fotka na kartě“ · dirigent:spec/176 K2.1–K2.3 -->
 
 <a id="A6.1.5"></a>
 ### A6.1.5 Lineage markers
@@ -344,6 +358,28 @@ in another place of their own order. Without an order set by hand the order by t
 
 <!-- zdroj 3.36.0: app:6e910fd8 src/card-fields.ts cardMarriage (isPrimary, jinak unionsInOrder[0]) · app:f08db634 src/lineage.ts (unionsInOrder, sortByBirth přes inBirthOrder), src/book-blocks.ts, src/family-pages-html.ts, src/person-page.ts (partnersInMarriageOrder) · app:57e4ae9d src/csv-export.ts, src/gift-guide.ts (marriagesLatestFirst), src/gift-preview-model.ts, src/picker-distinguish.ts (marriagesLatestFirst), src/ui/person-read-ui.ts, src/ui/relationships-panel.ts · app:1de1446d src/csv-export.ts (pořadí nechráněného stromu) · dirigent:spec/166 C12–C17, N2–N6 -->
 <!-- zdroj: app:35ac39dd src/marriage-order.ts marriageOrder (manual: pořadí partnerships, jinak compareMarriages; standIns omit|last), marriagesInOrder, marriageOrderIndex, inMarriageOrder, marriagesLatestFirst, marriageOrderClash (jen ruční, klíč A > klíč B, bez data nikdy), marriageClashDetail, tidyMarriageOrderMark · src/data.ts setMarriageOrder, clearMarriageOrder (Zpět undo.marriageOrder, auditLog.updatedPerson 'Pořadí sňatků'; false jen ke čtení / zamčená osoba; Podle dat ponechá partnerships) · merge: ponechaná osoba drží pořadí, odebrané za ní, manual nepřebírá · extractSubtree (dárek, export části) · src/ui/relationships-panel.ts, src/ui/marriage-order-ui.ts (unionOrdinal, ↑ ↓ jen bez zámku a jen ke čtení, stateAuto/stateManual, byDates, clash s neuloženými daty, added, position) · src/person-page.ts personPage.marriageOrderLink (links==='app', editovatelná osoba, 2+ svazky), dialog dialogTitle (telefon list 44 px, 560 px), clashPage jen v okně · src/book-blocks.ts, src/family-pages-html.ts marriageOrder (do 3.32.0 podle roku), src/fan-chart.ts familiesOf · src/types.ts Person.marriageOrderManual, migrateData v28 · strings.ts marriageOrder.*, undo.marriageOrder · CHANGELOG.cs.md 3.33.0 „Pořadí sňatků“ · dirigent:spec/152 -->
+
+<a id="A6.1.8"></a>
+### A6.1.8 Parents in place where ancestors are related through more than one line
+
+When a son and a daughter of the same ancestors both lead to the central person (the ancestors are related through
+more than one line), the Family view draws the second line as descendants. A person married into this line then stood
+without parents, although the parents belong in the view; only a focus on that person showed them. From app 3.37.0 the tab
+"▸ parents" shows them right in place.
+
+- The card of such a person has the tab "▸ parents" like an ancestor at the edge of the depth **Ancestors**
+  ([A6.1.3](#A6.1.3)). A click shows the person's parents above the card with their family and ancestors; a second
+  click hides them again.
+- The tab's bubble names the parents, says why they are missing ("Not drawn here: the families are related through
+  more than one line.") and offers **Focus on …** as the other way ("A new centre of the tree with all its
+  branches.").
+- **Limits:** the central person, the depth and the other cards stay; neither the data nor the saved views change. The
+  parents shown count like other families shown in place: a new central person, another view or tree cancels them.
+- **Controls:** app, Family view: the tab "▸ parents" on the person's card; in the bubble **Focus on …**.
+- **Since:** app 3.37.0
+
+<!-- zdroj: app:4d52c0eb src/layout/pipeline/4-measure.ts parentsWithoutBlock, src/layout/pipeline/index.ts extraDepthFor, types.ts LayoutResult.parentsNotBuilt · src/renderer.ts depthEdge (ancestorDepthEdge + parentsNotBuilt), parentsTab bublina (parentsOtherLine, nestedFocusHtml) · strings.ts focus.parentsOtherLine, nestedFocusRow, nestedFocusHint · e2e/parents-tab.spec.ts · test/implex-inlaws.json · CHANGELOG.cs.md 3.37.0 „Rodiče na místě a fotka na kartě“ · dirigent:spec/176 K1.1–K1.3, tiket K068 (a) -->
+
 <a id="A6.2"></a>
 ## A6.2 The Descendants view
 

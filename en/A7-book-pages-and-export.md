@@ -220,6 +220,8 @@ person page ([A7.6](#A7.6)). A family on the pages is like the family's chapter 
   ~1798", the charts' bars, the rows of a family line's timeline, **Other families**, the index and the map of places,
   the gift's cover). A whole date is in words in the output's language ("12 March 1860", "about 1880"). The age at a
   death with an uncertain date is "about 62", or none.
+- **From app 3.37.0:** a person's occupations and residences in the book go by date, not by the order of entry:
+  "farmhand (1778), weaver (1790), cottager (1797)"; those without a date at the end.
 - **Names** by **Surname display** and **Show titles** ([A4.6](A4-surnames-and-families.md#A4.6)).
 - **Limits:** a protected living person has none of this (forms of the name, the child's relation, notes, the couple's
   photo, materials, history) ([S11.2](S11-protecting-living-people.md#S11.2)).
@@ -228,6 +230,7 @@ person page ([A7.6](#A7.6)). A family on the pages is like the family's chapter 
 - **Since:** app 3.36.0
 
 <!-- zdroj: app:cc5dbd22 src/book-blocks.ts:608–611 (book-aka), src/family-pages-html.ts:1100, src/person-page.ts:1500 · strings.ts personPage.alsoKnown · app:3b9f2791, d45046d1 (dějiny, historyNoPlace) · app:4bc0a758 src/book-blocks.ts (kmotr, svědek v ose osoby) · app:592ef990 (Běžně: sčítání, vojsko, naturalizace, sdílené) · app:fe968c07 (vztah dítěte, poznámka sňatku, příčina úmrtí, fotka svazku, Rodina spolu s poznámkou) · app:ceab1338 (sčítání pod Rodina spolu v rodině většiny) · app:f08db634 · app:ca7b442f (⚯ ve sňatcích a Další rodiny) · 3.37.0: app:8ce89328 strings.ts unionStart „začátek vztahu“ · app:57f056f5, 9d1067f8 (★ hlavní citace) · app:94e9ca05, b69a0ca9, c638b6a2 src/dates.ts shownYear, lifeYears, formatFlexDate · strings.ts familyPages.familyTogether, card.ageAbout · dirigent:spec/166 C19, C21, C25, C26, B-N1–B-N5, N1, O3, X2 -->
+<!-- zdroj 3.37.0 (pořadí): app:e1f7574b src/book-blocks.ts (povolání a bydliště podle data, bez data na konci), src/person-page.ts (povolání) · src/__tests__/book-occupations-order.test.ts, person-page.test.ts · dirigent:tiket K068 (b), spec/176 -->
 
 <a id="A7.4.3"></a>
 ### A7.4.3 The ancestor fan in the book and on the family pages
@@ -401,7 +404,9 @@ the places of the life on a map, a life axis with history, clippings from regist
     as the other outputs do ("~1775–1840", "1802–1804 – <1850", "⚭ ~1888"), not in words ("about 1775 – 1840"); the
     fan in the app keeps the words;
   - widowhood is only after a marriage: after the death of a partner the person was not married to, the life chart
-    has "after the partner’s death", without hatching.
+    has "after the partner’s death", without hatching;
+  - occupations go by date, not by the order of entry; those without a date at the end. The book does the same, also
+    for residences ([A7.4.2](#A7.4.2)).
 - **From app 3.37.0:** a reliability mark stands at the name, birth, death, marriage and the events of the timeline,
   with the person's origin row and the legend **What the marks mean**; the window follows **Settings → Person card →
   Reliability at facts in the person card**. **Save as HTML** has the row **Fact reliability** (remembered for the

@@ -238,9 +238,12 @@ Volbu strany nabídne aplikace jen u otevřeného rozporu z úpravy, který má 
   - obojí nabízí aplikace jen s výzkumem, který jí tyto rozpory posílá se stranami (funkce `decide.parents`
     a `decide.person` v `/status` mostu); jinak zůstává **Rozhodnout ve výzkumu**;
   - rozpor o partnera výzkum nezakládá: partner přidaný nebo odebraný v aplikaci se do výzkumu zapíše přímo a vrátit
-    ho jde jako jiné poslání.
+    ho jde jako jiné poslání;
+  - v **Čeká na vyřízení** má rozpor strany slovy výzkumu („Z aplikace: … · Ve výzkumu: …“); osoba, která už ve stromu
+    aplikace není, má jméno a rok narození podle výzkumu („Jan Horák (nar. 1820)“).
 
 <!-- zdroj 3.37.0: app:f90cc1b7, 8b98cb8d src/research-decide.ts DECIDE_FACTS (FAMC s decide.parents, PERSON s decide.person; nikdy FAMS, HUSB, WIFE), canDecideInApp · src/ui/conflict-decide-ui.ts · strings.ts conflict.parentsHead, keepParents, takeParents, parentUnknownMother, parentUnknownFather, newPair, moveInResearch, moveInApp, personHead, sideEdited, sideDeleted, keepPerson, deletePerson, deletePersonAsk · research:92d093d0, 7576afcb src/core/decide.ts (FAMC take user: rodina páru nebo nová, stará vyřazena vratně jen bez druhého rodiče, události, poznámky a dítěte; take research nic nezapíše; PERSON _STROM_EFFECT keep/remove, vratně) · ZADANI_VYZKUM_rozhodnuti-v-aplikaci odpověď V2, V4, V5 -->
+<!-- zdroj 3.37.0 (strany a osoba): research:5d187c35 src/core/conflicts.ts conflictForApp (values, u PERSON name, born, sent) · app:5d40004f src/research-link.ts waitingConflictPerson, values · strings.ts conflict.waitingSides, personBorn -->
 <!-- zdroj: 3.32.0: app:src/conflict-devices.ts conflictDeviceWords, deviceWords, conflictKeepWords · src/ui/conflict-decide-ui.ts:137-147, 224-303 researchConflictDevices · src/ui/conflict-panel-ui.ts:265 · strings.ts conflict.device, conflict.sideFrom, conflict.keepFrom, conflict.keepNoteFrom, conflict.takeNoteFrom · CHANGELOG.cs.md 3.32.0 Práce s výzkumem -->
 <!-- zdroj: research:src/core/conflicts.ts:48-62 BY_SIDE, sidesOf · app:v3.21.2 research-decide.ts:28-66 DECIDE_FACTS, canDecideInApp · ui/research-removed-ui.ts:97-125 · strings.ts conflict.person.* -->
 
@@ -261,25 +264,34 @@ kódem z okna systému. Program, který zná jen adresu mostu, bez spárování 
 - **Aplikace:**
   - po připojení výzkumu jednou nabídne „Rozpory a hypotézy jde rozhodovat přímo v aplikaci, když se jednou spáruje
     s výzkumem.“ s **Spárovat** (ne na zařízení a ne v ukázce). Jinak spáruje karta rozporu nebo hypotézy tlačítkem
-    **Spárovat a odeslat**: „Jednou na tomto počítači: výzkum ukáže v okně Strom Research kód, ten se opíše sem.
+    **Spárovat a odeslat**: „Jednou na tomto počítači: výzkum ukáže v okně s titulkem „Strom“ kód, ten se opíše sem.
     Volba a důvod se pak odešlou.“;
-  - „Čeká se na výzkum…“, pak pole **Kód z okna Strom Research** („Výzkum ukázal v okně Strom Research kód; ten patří
+  - „Čeká se na výzkum…“, pak pole **Kód z okna „Strom“** („Výzkum ukázal v okně s titulkem „Strom“ kód; ten patří
     sem:“) a **Zrušit**;
   - špatný kód: „Kód nesedí. Zbývají 2 pokusy.“; po 10 minutách nebo posledním pokusu „Kód vypršel.“; čeká-li jiné
     párování: „Výzkum už čeká na kód jiného spárování. Za chvíli to půjde.“; když výzkum okno ukázat nemůže:
     „Výzkum na tomto počítači nemůže ukázat okno s kódem; rozhoduje se v terminálu.“ s **Rozhodnout ve výzkumu**;
   - po spárování „Aplikace je spárovaná s výzkumem.“ a volba s důvodem se rovnou odešle.
+- **Stav v panelu výzkumu:** s výzkumem, který stav spárování říká, má panel výzkumu pod stavem řádek
+  **Spárováno s výzkumem** s **Zrušit spárování**, nebo **Nespárováno s výzkumem** se **Spárovat** (bublina: „Po
+  spárování jde rozpory, hypotézy a kontroly webů rozhodovat přímo v aplikaci.“):
+  - **Spárovat** spáruje stejně jako **Spárovat a odeslat**, kódem z okna **Strom**, jen se nic neodešle;
+  - **Zrušit spárování** spárování zruší ve výzkumu i v aplikaci („Aplikace už není spárovaná s výzkumem.“);
+  - aplikace se výzkumu ptá, zda spárování platí, nejvýš jednou za 5 minut. Spárování zrušené v terminálu ukáže jako
+    **Nespárováno s výzkumem**; když výzkum neodpoví, spárování drží;
+  - řádek je jen na počítači: ne na zařízení domácí sítě, v ukázce ani na pásu telefonu.
 - **Odvolání:** v terminálu `strom phone list` spárování ukáže a `strom phone remove dv_…` ho zruší. Aplikace pak při
   dalším rozhodnutí řekne „Spárování s výzkumem už neplatí, rozhodnutí se neodeslalo.“ a nabídne spárovat znovu.
-  Seznam spárování ani jeho zrušení aplikace nemá. Zvláštní volba výzkumu, která by rozhodování z aplikace
-  zapínala, není: souhlasem je kód opsaný z okna výzkumu.
+  Zvláštní volba výzkumu, která by rozhodování z aplikace zapínala, není: souhlasem je kód opsaný z okna výzkumu.
+  Se spárovanou aplikací jde odpovídat i na ověření webu ([R6.2.2](R6-awaiting-action.md#R6.2.2)).
 - **Hranice:** jen aplikace na počítači, kde výzkum běží. Telefon, tablet a další počítač rozhodují přes propojení
   se zařízeními ([R5.6.3](#R5.6.3), [S5.12](S5-phone.md#S5.12)).
-- **Ovládání:** aplikace: **Spárovat** v oznámení, **Spárovat a odeslat** na kartě; okno systému **Strom** s kódem (aplikace mu říká okno Strom Research).
-  Terminál: `strom phone list`, `strom phone remove dv_…`.
+- **Ovládání:** aplikace: **Spárovat** v oznámení a v panelu výzkumu, **Spárovat a odeslat** na kartě, **Zrušit
+  spárování** v panelu výzkumu; okno systému **Strom** s kódem. Terminál: `strom phone list`, `strom phone remove dv_…`.
 - **Platí od:** aplikace 3.37.0 s výzkumem 1.42.0
 
 <!-- zdroj: research:c8e74f30, 5bff8324 src/core/live-here.ts (POST device/here jen ze stránek aplikace, jinak 403 app.only; kód jen v paměti; device/here/pair; 10 min, 5 pokusů → 410 pair.expired; 409 pair.asking; 409 pair.no-window) · src/core/device-gateway.ts (kind computer, here: true, jen most na 127.0.0.1, nezávisle na devices.mode) · src/core/live.ts POST /conflict/X → 403 decide.link · assets/lang/cs.json ui.here.window.message, ui.phone.kind.here · help phone remove (dv_…) · app:982ba692, e45c6855 src/research-here.ts · src/ui/conflict-decide-ui.ts researchConflictFootHtml (pairSend, toTerminal při noWindow) · strings.ts conflict.pairOffer, pairOfferAction, pairSend, pairNote, pairAsking, pairCode, pairCodeLabel, pairWrong, pairExpired, pairNoWindow, pairBusy, pairLost, pairCancel, pairedToast · research-here.ts listHereDevices, removeHereDevice (bez UI) · dirigent:spec/174 rozhodnutí 1 -->
+<!-- zdroj panel: research:5d187c35 src/core/live-here.ts device/me (401 device.unpaired), features here.state · app:5d40004f src/ui/here-pair-ui.ts herePairRowShown (ne skončené sezení, telefon, zařízení, ukázka; jen here.state), HERE_STATE_RECHECK_MS 5 min, pairHereFromPanel, unpairHereFromPanel · src/research-here.ts hereState (401 → unpaired, jinak unknown a klíč drží), unpairHere · strings.ts conflict.herePaired, hereUnpaired, hereUnpair, hereUnpairedToast, hereHint, pairOfferAction · app:57de9ad9 pairNote, pairCode, pairCodeLabel „Strom“ · dirigent:spec/175 K4.1, K4.2 -->
 
 <a id="R5.6.3"></a>
 ### R5.6.3 Rozhodnutí v aplikaci: volba, Důvod, Odeslat

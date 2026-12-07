@@ -260,9 +260,12 @@ the research.
   - the app offers both only with a research that sends it these conflicts with their sides (the features
     `decide.parents` and `decide.person` in the bridge's `/status`); otherwise **Decide in the research** stays;
   - the research does not create a conflict about a partner: a partner added or removed in the app is written to the
-    research directly and can be undone like another send.
+    research directly and can be undone like another send;
+  - in **Awaiting action** a conflict has the sides in the research's words ("From the app: … · In the research: …");
+    a person no longer in the app's tree has the name and the year of birth from the research ("Jan Horák (b. 1820)").
 
 <!-- zdroj 3.37.0: app:f90cc1b7, 8b98cb8d src/research-decide.ts DECIDE_FACTS (FAMC s decide.parents, PERSON s decide.person; nikdy FAMS, HUSB, WIFE), canDecideInApp · src/ui/conflict-decide-ui.ts · strings.ts conflict.parentsHead, keepParents, takeParents, parentUnknownMother, parentUnknownFather, newPair, moveInResearch, moveInApp, personHead, sideEdited, sideDeleted, keepPerson, deletePerson, deletePersonAsk · research:92d093d0, 7576afcb src/core/decide.ts (FAMC take user: rodina páru nebo nová, stará vyřazena vratně jen bez druhého rodiče, události, poznámky a dítěte; take research nic nezapíše; PERSON _STROM_EFFECT keep/remove, vratně) · ZADANI_VYZKUM_rozhodnuti-v-aplikaci odpověď V2, V4, V5 -->
+<!-- zdroj 3.37.0 (strany a osoba): research:5d187c35 src/core/conflicts.ts conflictForApp (values, u PERSON name, born, sent) · app:5d40004f src/research-link.ts waitingConflictPerson, values · strings.ts conflict.waitingSides, personBorn -->
 <!-- zdroj: 3.32.0: app:src/conflict-devices.ts conflictDeviceWords, deviceWords, conflictKeepWords · src/ui/conflict-decide-ui.ts:137-147, 224-303 researchConflictDevices · src/ui/conflict-panel-ui.ts:265 · strings.ts conflict.device, conflict.sideFrom, conflict.keepFrom, conflict.keepNoteFrom, conflict.takeNoteFrom · CHANGELOG.cs.md 3.32.0 Práce s výzkumem -->
 <!-- zdroj: research:src/core/conflicts.ts:48-62 BY_SIDE, sidesOf · app:v3.21.2 research-decide.ts:28-66 DECIDE_FACTS, canDecideInApp · ui/research-removed-ui.ts:97-125 · strings.ts conflict.person.* -->
 
@@ -288,26 +291,37 @@ nothing without the pairing; neither does the agent.
   - after the research connects, it offers once “Conflicts and hypotheses can be decided right in the app once it is
     paired with the research.” with **Pair** (not on a device and not in the sample tree). Otherwise the card of
     a conflict or a hypothesis pairs with the button **Pair and send**: “Once on this computer: the research shows
-    a code in a Strom Research window, typed here. The choice and the reason are sent then.”;
-  - “Waiting for the research…”, then the field **Code from the Strom Research window** (“The research shows a code
-    in a Strom Research window; it goes here:”) and **Cancel**;
+    a code in a window titled “Strom”, typed here. The choice and the reason are sent then.”;
+  - “Waiting for the research…”, then the field **Code from the “Strom” window** (“The research shows a code in
+    a window titled “Strom”; it goes here:”) and **Cancel**;
   - a wrong code: “The code does not match. 2 tries left.”; after 10 minutes or the last try “The code expired.”;
     when another pairing waits: “The research is already waiting for the code of another pairing. It works in
     a moment.”; when the research cannot show the window: “The research cannot show a window with the code on this
     computer; this is decided in the terminal.” with **Decide in the research**;
   - after pairing “The app is paired with the research.” and the choice with the reason is sent straight away.
+- **State in the research panel:** with a research that tells the pairing's state, the research panel has a row under
+  the status: **Paired with the research** with **Unpair**, or **Not paired with the research** with **Pair** (bubble:
+  “Paired, conflicts, hypotheses and checks of sites are decided right in the app.”):
+  - **Pair** pairs the same way as **Pair and send**, with the code from the window **Strom**, only nothing is sent;
+  - **Unpair** cancels the pairing in the research and in the app (“The app is no longer paired with the
+    research.”);
+  - the app asks the research whether the pairing holds at most once in 5 minutes. A pairing cancelled in the terminal
+    shows as **Not paired with the research**; when the research does not answer, the pairing holds;
+  - the row is only on the computer: not on a device on the home network, in the sample tree or in the phone's strip.
 - **Revoking:** in the terminal `strom phone list` shows the pairing and `strom phone remove dv_…` cancels it. At the
   next decision the app then says “The pairing with the research no longer holds; the decision was not sent.” and
-  offers to pair again. The app has neither a list of pairings nor a way to cancel one. There is no separate choice
-  of the research that would switch deciding from the app on: the consent is the code copied from the research's
-  window.
+  offers to pair again. There is no separate choice of the research that would switch deciding from the app on: the
+  consent is the code copied from the research's window. With the paired app checks of sites can be answered too
+  ([R6.2.2](R6-awaiting-action.md#R6.2.2)).
 - **Limits:** only the app on the computer where the research runs. A phone, a tablet and another computer decide
   through the connection of devices ([R5.6.3](#R5.6.3), [S5.12](S5-phone.md#S5.12)).
-- **Controls:** app: **Pair** in the notice, **Pair and send** on the card; the system window **Strom** with the
-  code (the app calls it the Strom Research window). Terminal: `strom phone list`, `strom phone remove dv_…`.
+- **Controls:** app: **Pair** in the notice and in the research panel, **Pair and send** on the card, **Unpair** in
+  the research panel; the system window **Strom** with the code. Terminal: `strom phone list`,
+  `strom phone remove dv_…`.
 - **Since:** app 3.37.0 with research 1.42.0
 
 <!-- zdroj: research:c8e74f30, 5bff8324 src/core/live-here.ts (POST device/here jen ze stránek aplikace, jinak 403 app.only; kód jen v paměti; device/here/pair; 10 min, 5 pokusů → 410 pair.expired; 409 pair.asking; 409 pair.no-window) · src/core/device-gateway.ts (kind computer, here: true, jen most na 127.0.0.1, nezávisle na devices.mode) · src/core/live.ts POST /conflict/X → 403 decide.link · assets/lang/cs.json ui.here.window.message, ui.phone.kind.here · help phone remove (dv_…) · app:982ba692, e45c6855 src/research-here.ts · src/ui/conflict-decide-ui.ts researchConflictFootHtml (pairSend, toTerminal při noWindow) · strings.ts conflict.pairOffer, pairOfferAction, pairSend, pairNote, pairAsking, pairCode, pairCodeLabel, pairWrong, pairExpired, pairNoWindow, pairBusy, pairLost, pairCancel, pairedToast · research-here.ts listHereDevices, removeHereDevice (bez UI) · dirigent:spec/174 rozhodnutí 1 -->
+<!-- zdroj panel: research:5d187c35 src/core/live-here.ts device/me (401 device.unpaired), features here.state · app:5d40004f src/ui/here-pair-ui.ts herePairRowShown (ne skončené sezení, telefon, zařízení, ukázka; jen here.state), HERE_STATE_RECHECK_MS 5 min, pairHereFromPanel, unpairHereFromPanel · src/research-here.ts hereState (401 → unpaired, jinak unknown a klíč drží), unpairHere · strings.ts conflict.herePaired, hereUnpaired, hereUnpair, hereUnpairedToast, hereHint, pairOfferAction · app:57de9ad9 pairNote, pairCode, pairCodeLabel „Strom“ · dirigent:spec/175 K4.1, K4.2 -->
 
 <a id="R5.6.3"></a>
 ### R5.6.3 Deciding in the app: choice, Reason, Send

@@ -212,6 +212,8 @@ Księga rodu, strony rodu oraz strony i księga prezentu mówią o osobie i rodz
   „1850–1855” (lata życia, śluby, zawody, miejsca zamieszkania, nagłówek drzewa, pokolenia rodu „ur. ~1798”, paski
   wykresów, wiersze osi czasu rodu, **Inne rodziny**, indeks i mapa miejscowości, okładka prezentu). Cała data jest
   słowami w języku wyniku („12 marca 1860”, „ok. 1880”). Wiek przy zgonie z niepewną datą to „ok. 62” albo żaden.
+- **Od aplikacji 3.37.0:** zawody i miejsca zamieszkania osoby w księdze idą według daty, nie według kolejności
+  zapisu: „parobek (1778), tkacz (1790), chałupnik (1797)”; bez daty na końcu.
 - **Imiona i nazwiska** według **Wyświetlanie nazwiska** i **Tytuły** ([A4.6](A4-surnames-and-families.md#A4.6)).
 - **Granice:** chroniona osoba żyjąca nie ma nic z tego (formy imienia, relacja dziecka, notatki, zdjęcie pary,
   materiały, historia) ([S11.2](S11-protecting-living-people.md#S11.2)).
@@ -220,6 +222,7 @@ Księga rodu, strony rodu oraz strony i księga prezentu mówią o osobie i rodz
 - **Obowiązuje od:** aplikacja 3.36.0
 
 <!-- zdroj: app:cc5dbd22 src/book-blocks.ts:608–611 (book-aka), src/family-pages-html.ts:1100, src/person-page.ts:1500 · strings.ts personPage.alsoKnown · app:3b9f2791, d45046d1 (dějiny, historyNoPlace) · app:4bc0a758 src/book-blocks.ts (kmotr, svědek v ose osoby) · app:592ef990 (Běžně: sčítání, vojsko, naturalizace, sdílené) · app:fe968c07 (vztah dítěte, poznámka sňatku, příčina úmrtí, fotka svazku, Rodina spolu s poznámkou) · app:ceab1338 (sčítání pod Rodina spolu v rodině většiny) · app:f08db634 · app:ca7b442f (⚯ ve sňatcích a Další rodiny) · 3.37.0: app:8ce89328 strings.ts unionStart „začátek vztahu“ · app:57f056f5, 9d1067f8 (★ hlavní citace) · app:94e9ca05, b69a0ca9, c638b6a2 src/dates.ts shownYear, lifeYears, formatFlexDate · strings.ts familyPages.familyTogether, card.ageAbout · dirigent:spec/166 C19, C21, C25, C26, B-N1–B-N5, N1, O3, X2 -->
+<!-- zdroj 3.37.0 (pořadí): app:e1f7574b src/book-blocks.ts (povolání a bydliště podle data, bez data na konci), src/person-page.ts (povolání) · src/__tests__/book-occupations-order.test.ts, person-page.test.ts · dirigent:tiket K068 (b), spec/176 -->
 
 <a id="A7.4.3"></a>
 ### A7.4.3 Wachlarz przodków w księdze i na stronach rodziny
@@ -386,7 +389,9 @@ miejsca życia na mapie, oś życia z historią, wycinki z ksiąg metrykalnych i
     („~1775–1840”, „1802–1804 – <1850”, „⚭ ~1888”), nie słowami („ok. 1775 – 1840”); wachlarz w aplikacji słowa
     zostawia;
   - wdowieństwo jest tylko po ślubie: po śmierci partnera, z którym osoba nie była w małżeństwie, wykres życia ma „po
-    śmierci partnera” („po śmierci partnerki”), bez kreskowania.
+    śmierci partnera” („po śmierci partnerki”), bez kreskowania;
+  - zawody idą według daty, nie według kolejności zapisu; bez daty na końcu. Tak samo księga, także przy miejscach
+    zamieszkania ([A7.4.2](#A7.4.2)).
 - **Od aplikacji 3.37.0:** przy imieniu i nazwisku, urodzeniu, zgonie, ślubie i wydarzeniach osi czasu stoi znacznik
   wiarygodności, z wierszem o pochodzeniu osoby i legendą **Co oznaczają znaczniki**; okno idzie za **Ustawienia →
   Karta osoby → Wiarygodność przy danych w karcie osoby**. **Zapisz jako HTML** ma wiersz **Wiarygodność danych**

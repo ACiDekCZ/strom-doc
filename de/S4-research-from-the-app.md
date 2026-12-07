@@ -1236,6 +1236,17 @@ erledigen lässt und was nur in der Forschung, sagt [R6.5](R6-awaiting-action.md
   direkt in der Zeile oder mehrere auf einmal: Kontrollkästchen, **Alle Widersprüche auswählen** / **Alle
   Hypothesen auswählen**, die Wahl für die Auswahl, eine freiwillige **Begründung** und **Entscheiden**
   ([R5.6.4](R5-conflicts.md#R5.6.4)).
+- **Ab App 3.37.0 (Forschung 1.42.0):** ohne Terminal geht auch:
+  - die Prüfung einer Website: im geöffneten Eintrag **Was ist dort?** mit drei Wahlmöglichkeiten, **Notiz für die
+    Forschung (optional)** und **Antwort senden** (eine nicht gekoppelte App **Koppeln und senden**), im Panel, in der
+    **Forschungsübersicht**, in ihrem eigenen Fenster und auf einem Gerät; nach dem Senden verschwindet der Eintrag
+    ([R6.2.2](R6-awaiting-action.md#R6.2.2));
+  - die vorgeschlagene Fassung einer Abschrift: **An der Quelle entscheiden** öffnet den Quellenbetrachter mit dem
+    Vorschlag ([R3.4.1](R3-verification-and-citation.md#R3.4.1));
+  - bei einem Widerspruch stehen die Seiten („Aus der App: … · In der Forschung: …“), bei einer Person, die nicht mehr
+    im Stammbaum ist, ihr Name und Geburtsjahr ([R5.6.1](R5-conflicts.md#R5.6.1)).
+
+  Nur mit einer Forschung, die das kann; mit einer älteren bleibt der Link ins Terminal.
 - **Ab App 3.30.0:** in der **Forschungsübersicht** lässt sich der Abschnitt von den neuesten oder den ältesten
   Einträgen an ordnen ([S4.4.3](#S4.4.3)).
 - **Ab App 3.30.0 mit Forschung 1.35.0:** die Einträge lassen sich nach Buch gruppieren, mit der Reihenfolge
@@ -2179,7 +2190,12 @@ immer im Terminal der Forschung bestätigt, auch wenn es mit einem Klick in der 
   Forschung ([R5.6.2](R5-conflicts.md#R5.6.2)). Eine Hypothese wieder öffnen und ein Widerspruch zwischen Quellen
   bleiben im Terminal.
 
-<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 -->
+- **Ab App 3.37.0 (Forschung 1.42.0):** ohne Terminal auch die Prüfung einer Website
+  ([R6.2.2](R6-awaiting-action.md#R6.2.2)) und die vorgeschlagene Fassung einer Abschrift bei der Quelle
+  ([R3.4.1](R3-verification-and-citation.md#R3.4.1)). Die Kopplung lässt sich auch im Forschungspanel einschalten und
+  aufheben ([R5.6.2](R5-conflicts.md#R5.6.2)).
+
+<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 · spec 175: app:5d40004f, research:5d187c35 -->
 <!-- zdroj: research:v1.25.2 src/core/links.ts (hlavička: nic se nezapíše bez slova člověka v terminálu) · src/core/live.ts (hlavička mostu) · app:v3.21.2 src/research-link.ts:66 · HEAD src/research-directions-write.ts · 3.28.0: app 9cf43b22 src/ui/queue-work-dialog.ts (aplikace nic nespouští, odkaz work) · spec 052 K6.2 (cesta terminál) -->
 
 <a id="S4.7"></a>

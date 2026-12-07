@@ -207,6 +207,8 @@ Kniha rodu, rodinné stránky a stránky a kniha dárku říkají o osobě a rod
   (roky života, sňatky, povolání, bydliště, záhlaví stromu, generace rodu „narozeni ~1798“, pruhy grafů, řádky
   časové osy rodu, **Další rodiny**, rejstřík a mapa obcí, obálka dárku). Celé datum je slovy v jazyce výstupu
   („12. 3. 1860“, „kolem 1880“). Věk u úmrtí s nejistým datem je „asi 62“, nebo žádný.
+- **Od aplikace 3.37.0:** povolání a bydliště osoby v knize jdou podle data, ne podle pořadí zápisu: „čeledín (1778),
+  tkadlec (1790), domkář (1797)“; bez data na konci.
 - **Jména** podle **Zobrazení příjmení** a **Zobrazovat tituly** ([A4.6](A4-surnames-and-families.md#A4.6)).
 - **Hranice:** chráněná žijící osoba nic z toho nemá (tvary jména, vztah dítěte, poznámky, fotku svazku, materiály,
   dějiny) ([S11.2](S11-protecting-living-people.md#S11.2)).
@@ -215,6 +217,7 @@ Kniha rodu, rodinné stránky a stránky a kniha dárku říkají o osobě a rod
 - **Platí od:** aplikace 3.36.0
 
 <!-- zdroj: app:cc5dbd22 src/book-blocks.ts:608–611 (book-aka), src/family-pages-html.ts:1100, src/person-page.ts:1500 · strings.ts personPage.alsoKnown · app:3b9f2791, d45046d1 (dějiny, historyNoPlace) · app:4bc0a758 src/book-blocks.ts (kmotr, svědek v ose osoby) · app:592ef990 (Běžně: sčítání, vojsko, naturalizace, sdílené) · app:fe968c07 (vztah dítěte, poznámka sňatku, příčina úmrtí, fotka svazku, Rodina spolu s poznámkou) · app:ceab1338 (sčítání pod Rodina spolu v rodině většiny) · app:f08db634 · app:ca7b442f (⚯ ve sňatcích a Další rodiny) · 3.37.0: app:8ce89328 strings.ts unionStart „začátek vztahu“ · app:57f056f5, 9d1067f8 (★ hlavní citace) · app:94e9ca05, b69a0ca9, c638b6a2 src/dates.ts shownYear, lifeYears, formatFlexDate · strings.ts familyPages.familyTogether, card.ageAbout · dirigent:spec/166 C19, C21, C25, C26, B-N1–B-N5, N1, O3, X2 -->
+<!-- zdroj 3.37.0 (pořadí): app:e1f7574b src/book-blocks.ts (povolání a bydliště podle data, bez data na konci), src/person-page.ts (povolání) · src/__tests__/book-occupations-order.test.ts, person-page.test.ts · dirigent:tiket K068 (b), spec/176 -->
 
 <a id="A7.4.3"></a>
 ### A7.4.3 Vějíř předků v knize a na rodinných stránkách
@@ -369,7 +372,9 @@ na mapě, osu života s dějinami, výřezy z matrik a prameny a oddíl **Pro ba
     („~1775–1840“, „1802–1804 – <1850“, „⚭ ~1888“), ne slovy („kolem 1775 – 1840“); vějíř v aplikaci slova
     ponechává;
   - vdovství je jen po sňatku: po smrti partnera, se kterým osoba sezdaná nebyla, má graf života „po smrti partnera“
-    („po smrti partnerky“), bez šrafy.
+    („po smrti partnerky“), bez šrafy;
+  - povolání jdou podle data, ne podle pořadí zápisu; bez data na konci. Totéž kniha, i u bydliště
+    ([A7.4.2](#A7.4.2)).
 - **Od aplikace 3.37.0:** u jména, narození, úmrtí, sňatku a událostí časové osy stojí značka spolehlivosti,
   s řádkem původu osoby a legendou **Co značky znamenají**; okno se řídí **Nastavení → Karta osoby → Spolehlivost
   u údajů v kartě osoby**. **Uložit jako HTML** má řádek **Spolehlivost údajů** (pamatuje se pro strom, jinak

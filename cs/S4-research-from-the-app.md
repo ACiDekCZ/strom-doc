@@ -1032,6 +1032,16 @@ a co jen ve výzkumu, říká [R6.5](R6-awaiting-action.md#R6.5).
   rozpory z úprav. Spárovaná aplikace rozhodne rozpory i hypotézy přímo v řádku nebo víc najednou: zaškrtávátka,
   **Vybrat vše v Rozporech** / **Vybrat vše v Hypotézách**, volba pro vybrané, nepovinný **Důvod** a **Rozhodnout**
   ([R5.6.4](R5-conflicts.md#R5.6.4)).
+- **Od aplikace 3.37.0 (výzkum 1.42.0):** bez terminálu jde také:
+  - ověření webu: v otevřené položce **Co tam je?** se třemi volbami, **Poznámka pro výzkum (nepovinná)** a **Odeslat
+    odpověď** (nespárovaná aplikace **Spárovat a odeslat**), v panelu, v **Přehledu výzkumu**, v jeho samostatném
+    okně i na zařízení; po odeslání položka zmizí ([R6.2.2](R6-awaiting-action.md#R6.2.2));
+  - návrh znění přepisu: **Rozhodnout u zdroje** otevře prohlížeč pramene s návrhem
+    ([R3.4.1](R3-verification-and-citation.md#R3.4.1));
+  - u rozporu stojí strany („Z aplikace: … · Ve výzkumu: …“), u osoby, která už ve stromu není, její jméno a rok
+    narození ([R5.6.1](R5-conflicts.md#R5.6.1)).
+
+  Jen s výzkumem, který to umí; se starším zůstává odkaz do terminálu.
 - **Od aplikace 3.30.0:** v **Přehledu výzkumu** jde oddíl seřadit od nejnovějších nebo nejstarších položek
   ([S4.4.3](#S4.4.3)).
 - **Od aplikace 3.30.0 s výzkumem 1.35.0:** položky jdou seskupit podle knihy, s pořadím **Nejvíc úkolů**
@@ -1838,7 +1848,11 @@ v terminálu výzkumu, i když to začne kliknutím v aplikaci.
   terminálu; spárování potvrdí člověk kódem z okna výzkumu ([R5.6.2](R5-conflicts.md#R5.6.2)). Vrátit hypotézu na
   otevřenou a rozpor mezi prameny zůstávají v terminálu.
 
-<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 -->
+- **Od aplikace 3.37.0 (výzkum 1.42.0):** bez terminálu také ověření webu ([R6.2.2](R6-awaiting-action.md#R6.2.2))
+  a návrh znění přepisu u pramene ([R3.4.1](R3-verification-and-citation.md#R3.4.1)). Spárování jde zapnout
+  i zrušit v panelu výzkumu ([R5.6.2](R5-conflicts.md#R5.6.2)).
+
+<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 · spec 175: app:5d40004f, research:5d187c35 -->
 <!-- zdroj: research:v1.25.2 src/core/links.ts (hlavička: nic se nezapíše bez slova člověka v terminálu) · src/core/live.ts (hlavička mostu) · app:v3.21.2 src/research-link.ts:66 · HEAD src/research-directions-write.ts · 3.28.0: app 9cf43b22 src/ui/queue-work-dialog.ts (aplikace nic nespouští, odkaz work) · spec 052 K6.2 (cesta terminál) -->
 
 <a id="S4.7"></a>

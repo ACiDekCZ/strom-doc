@@ -1119,6 +1119,16 @@ w aplikacji, a co tylko w badaniu, mówi [R6.5](R6-awaiting-action.md#R6.5).
   sprzeczności ze zmian. Sparowana aplikacja rozstrzyga sprzeczności i hipotezy bezpośrednio w wierszu albo kilka
   naraz: pola wyboru, **Zaznacz wszystkie sprzeczności** / **Zaznacz wszystkie hipotezy**, wybór dla zaznaczonych,
   nieobowiązkowy **Powód** i **Rozstrzygnij** ([R5.6.4](R5-conflicts.md#R5.6.4)).
+- **Od aplikacji 3.37.0 (badanie 1.42.0):** bez terminala można także:
+  - sprawdzenie witryny: w otwartej pozycji **Co tam jest?** z trzema opcjami, **Notatka dla badania (opcjonalna)**
+    i **Wyślij odpowiedź** (niesparowana aplikacja **Sparuj i wyślij**), w panelu, w **Przeglądzie badania**, w jego
+    osobnym oknie i na urządzeniu; po wysłaniu pozycja znika ([R6.2.2](R6-awaiting-action.md#R6.2.2));
+  - propozycję brzmienia transkrypcji: **Zdecydować przy źródle** otwiera podgląd źródła z propozycją
+    ([R3.4.1](R3-verification-and-citation.md#R3.4.1));
+  - przy sprzeczności stoją strony („Z aplikacji: … · W badaniu: …”), przy osobie, której już nie ma w drzewie, jej
+    imię i nazwisko oraz rok urodzenia ([R5.6.1](R5-conflicts.md#R5.6.1)).
+
+  Tylko z badaniem, które to umie; przy starszym zostaje odnośnik do terminala.
 - **Od aplikacji 3.30.0:** w **Przeglądzie badania** sekcję można posortować od najnowszych albo najstarszych pozycji
   ([S4.4.3](#S4.4.3)).
 - **Od aplikacji 3.30.0 z badaniem 1.35.0:** pozycje można pogrupować według księgi, z kolejnością **Najwięcej zadań**
@@ -2002,7 +2012,12 @@ zawsze w terminalu badania, nawet gdy zaczyna się kliknięciem w aplikacji.
   z badaniem bez terminala; sparowanie potwierdza człowiek kodem z okna badania ([R5.6.2](R5-conflicts.md#R5.6.2)).
   Przywrócenie hipotezy jako otwartej i sprzeczność między źródłami zostają w terminalu.
 
-<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 -->
+- **Od aplikacji 3.37.0 (badanie 1.42.0):** bez terminala także sprawdzenie witryny
+  ([R6.2.2](R6-awaiting-action.md#R6.2.2)) i propozycja brzmienia transkrypcji przy źródle
+  ([R3.4.1](R3-verification-and-citation.md#R3.4.1)). Sparowanie można włączyć i usunąć w panelu badania
+  ([R5.6.2](R5-conflicts.md#R5.6.2)).
+
+<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 · spec 175: app:5d40004f, research:5d187c35 -->
 <!-- zdroj: research:v1.25.2 src/core/links.ts (hlavička: nic se nezapíše bez slova člověka v terminálu) · src/core/live.ts (hlavička mostu) · app:v3.21.2 src/research-link.ts:66 · HEAD src/research-directions-write.ts · 3.28.0: app 9cf43b22 src/ui/queue-work-dialog.ts (aplikace nic nespouští, odkaz work) · spec 052 K6.2 (cesta terminál) -->
 
 <a id="S4.7"></a>

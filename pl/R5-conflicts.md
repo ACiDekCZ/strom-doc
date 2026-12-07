@@ -259,9 +259,12 @@ badania.
   - oba przypadki aplikacja proponuje tylko z badaniem, które wysyła jej te sprzeczności ze stronami (funkcje
     `decide.parents` i `decide.person` w `/status` mostu); w przeciwnym razie zostaje **Rozstrzygnij w badaniu**;
   - sprzeczności dotyczącej partnera badanie nie zakłada: partner dodany lub usunięty w aplikacji zapisuje się do
-    badania bezpośrednio, a cofnąć go można jak inne wysłanie.
+    badania bezpośrednio, a cofnąć go można jak inne wysłanie;
+  - w **Czeka na załatwienie** sprzeczność ma strony słowami badania („Z aplikacji: … · W badaniu: …”); osoba, której
+    już nie ma w drzewie aplikacji, ma imię i nazwisko oraz rok urodzenia według badania („Jan Horák (ur. 1820)”).
 
 <!-- zdroj 3.37.0: app:f90cc1b7, 8b98cb8d src/research-decide.ts DECIDE_FACTS (FAMC s decide.parents, PERSON s decide.person; nikdy FAMS, HUSB, WIFE), canDecideInApp · src/ui/conflict-decide-ui.ts · strings.ts conflict.parentsHead, keepParents, takeParents, parentUnknownMother, parentUnknownFather, newPair, moveInResearch, moveInApp, personHead, sideEdited, sideDeleted, keepPerson, deletePerson, deletePersonAsk · research:92d093d0, 7576afcb src/core/decide.ts (FAMC take user: rodina páru nebo nová, stará vyřazena vratně jen bez druhého rodiče, události, poznámky a dítěte; take research nic nezapíše; PERSON _STROM_EFFECT keep/remove, vratně) · ZADANI_VYZKUM_rozhodnuti-v-aplikaci odpověď V2, V4, V5 -->
+<!-- zdroj 3.37.0 (strany a osoba): research:5d187c35 src/core/conflicts.ts conflictForApp (values, u PERSON name, born, sent) · app:5d40004f src/research-link.ts waitingConflictPerson, values · strings.ts conflict.waitingSides, personBorn -->
 <!-- zdroj: 3.32.0: app:src/conflict-devices.ts conflictDeviceWords, deviceWords, conflictKeepWords · src/ui/conflict-decide-ui.ts:137-147, 224-303 researchConflictDevices · src/ui/conflict-panel-ui.ts:265 · strings.ts conflict.device, conflict.sideFrom, conflict.keepFrom, conflict.keepNoteFrom, conflict.takeNoteFrom · CHANGELOG.cs.md 3.32.0 Práce s výzkumem -->
 <!-- zdroj: research:src/core/conflicts.ts:48-62 BY_SIDE, sidesOf · app:v3.21.2 research-decide.ts:28-66 DECIDE_FACTS, canDecideInApp · ui/research-removed-ui.ts:97-125 · strings.ts conflict.person.* -->
 
@@ -286,25 +289,36 @@ również.
   - po połączeniu badania raz proponuje „Sprzeczności i hipotezy można rozstrzygać bezpośrednio w aplikacji, gdy raz
     zostanie sparowana z badaniem.” z **Sparuj** (nie na urządzeniu i nie w przykładzie). W przeciwnym razie paruje
     karta sprzeczności lub hipotezy przyciskiem **Sparuj i wyślij**: „Jednorazowo na tym komputerze: badanie pokaże
-    w oknie Strom Research kod, który przepisuje się tutaj. Wybór i powód zostaną wtedy wysłane.”;
-  - „Oczekiwanie na badanie…”, potem pole **Kod z okna Strom Research** („Badanie pokazało w oknie Strom Research
-    kod; należy go tu wpisać:”) i **Anuluj**;
+    w oknie o tytule „Strom” kod, który przepisuje się tutaj. Wybór i powód zostaną wtedy wysłane.”;
+  - „Oczekiwanie na badanie…”, potem pole **Kod z okna „Strom”** („Badanie pokazało w oknie o tytule „Strom” kod;
+    należy go tu wpisać:”) i **Anuluj**;
   - błędny kod: „Kod się nie zgadza. Pozostałe próby: 2.”; po 10 minutach lub po ostatniej próbie „Kod wygasł.”;
     gdy czeka inne parowanie: „Badanie czeka już na kod innego parowania. Za chwilę będzie można.”; gdy badanie nie
     może pokazać okna: „Badanie nie może pokazać na tym komputerze okna z kodem; rozstrzyga się w terminalu.”
     z **Rozstrzygnij w badaniu**;
   - po sparowaniu „Aplikacja jest sparowana z badaniem.”, a wybór z powodem zostaje od razu wysłany.
+- **Stan w panelu badania:** przy badaniu, które podaje stan sparowania, panel badania ma pod stanem wiersz
+  **Sparowano z badaniem** z **Usuń parowanie** albo **Nie sparowano z badaniem** ze **Sparuj** (dymek: „Po
+  sparowaniu sprzeczności, hipotezy i kontrole stron rozstrzyga się bezpośrednio w aplikacji.”):
+  - **Sparuj** paruje tak samo jak **Sparuj i wyślij**, kodem z okna **Strom**, tylko nic się nie wysyła;
+  - **Usuń parowanie** usuwa sparowanie w badaniu i w aplikacji („Aplikacja nie jest już sparowana z badaniem.”);
+  - aplikacja pyta badanie, czy sparowanie obowiązuje, najwyżej raz na 5 minut. Sparowanie usunięte w terminalu
+    pokaże jako **Nie sparowano z badaniem**; gdy badanie nie odpowie, sparowanie trzyma;
+  - wiersz jest tylko na komputerze: nie na urządzeniu w sieci domowej, w przykładzie ani w pasku na telefonie.
 - **Odwołanie:** w terminalu `strom phone list` pokazuje sparowanie, a `strom phone remove dv_…` je usuwa. Aplikacja
   przy następnym rozstrzygnięciu powie wtedy „Parowanie z badaniem już nie obowiązuje; rozstrzygnięcie nie zostało
-  wysłane.” i zaproponuje ponowne sparowanie. Listy sparowań ani ich usuwania aplikacja nie ma. Osobnej opcji
-  badania, która włączałaby rozstrzyganie z aplikacji, nie ma: zgodą jest kod przepisany z okna badania.
+  wysłane.” i zaproponuje ponowne sparowanie. Osobnej opcji badania, która włączałaby rozstrzyganie z aplikacji, nie
+  ma: zgodą jest kod przepisany z okna badania. Ze sparowaną aplikacją można odpowiadać także na sprawdzenie witryny
+  ([R6.2.2](R6-awaiting-action.md#R6.2.2)).
 - **Granice:** tylko aplikacja na komputerze, na którym działa badanie. Telefon, tablet i inny komputer rozstrzygają
   przez połączenie z urządzeniami ([R5.6.3](#R5.6.3), [S5.12](S5-phone.md#S5.12)).
-- **Obsługa:** aplikacja: **Sparuj** w powiadomieniu, **Sparuj i wyślij** na karcie; okno systemu **Strom** z kodem (aplikacja nazywa je oknem Strom Research).
-  Terminal: `strom phone list`, `strom phone remove dv_…`.
+- **Obsługa:** aplikacja: **Sparuj** w powiadomieniu i w panelu badania, **Sparuj i wyślij** na karcie, **Usuń
+  parowanie** w panelu badania; okno systemu **Strom** z kodem. Terminal: `strom phone list`, `strom phone remove
+  dv_…`.
 - **Obowiązuje od:** aplikacja 3.37.0 z badaniem 1.42.0
 
 <!-- zdroj: research:c8e74f30, 5bff8324 src/core/live-here.ts (POST device/here jen ze stránek aplikace, jinak 403 app.only; kód jen v paměti; device/here/pair; 10 min, 5 pokusů → 410 pair.expired; 409 pair.asking; 409 pair.no-window) · src/core/device-gateway.ts (kind computer, here: true, jen most na 127.0.0.1, nezávisle na devices.mode) · src/core/live.ts POST /conflict/X → 403 decide.link · assets/lang/cs.json ui.here.window.message, ui.phone.kind.here · help phone remove (dv_…) · app:982ba692, e45c6855 src/research-here.ts · src/ui/conflict-decide-ui.ts researchConflictFootHtml (pairSend, toTerminal při noWindow) · strings.ts conflict.pairOffer, pairOfferAction, pairSend, pairNote, pairAsking, pairCode, pairCodeLabel, pairWrong, pairExpired, pairNoWindow, pairBusy, pairLost, pairCancel, pairedToast · research-here.ts listHereDevices, removeHereDevice (bez UI) · dirigent:spec/174 rozhodnutí 1 -->
+<!-- zdroj panel: research:5d187c35 src/core/live-here.ts device/me (401 device.unpaired), features here.state · app:5d40004f src/ui/here-pair-ui.ts herePairRowShown (ne skončené sezení, telefon, zařízení, ukázka; jen here.state), HERE_STATE_RECHECK_MS 5 min, pairHereFromPanel, unpairHereFromPanel · src/research-here.ts hereState (401 → unpaired, jinak unknown a klíč drží), unpairHere · strings.ts conflict.herePaired, hereUnpaired, hereUnpair, hereUnpairedToast, hereHint, pairOfferAction · app:57de9ad9 pairNote, pairCode, pairCodeLabel „Strom“ · dirigent:spec/175 K4.1, K4.2 -->
 
 <a id="R5.6.3"></a>
 ### R5.6.3 Rozstrzygnięcie w aplikacji: wybór, Powód, Wyślij

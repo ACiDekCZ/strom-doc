@@ -224,6 +224,8 @@ dasselbe wie die Personenseite ([A7.6](#A7.6)). Eine Familie auf den Seiten ist 
   „geboren ~1798“, Balken der Grafiken, Zeilen der Zeitleiste einer Stammlinie, **Weitere Familien**, Register und
   Karte der Orte, Umschlag des Geschenks). Ein ganzes Datum steht in Worten in der Sprache der Ausgabe („12. März
   1860“, „um 1880“). Das Alter bei einem Tod mit unsicherem Datum ist „etwa 62“ oder keines.
+- **Ab App 3.37.0:** Berufe und Wohnorte einer Person stehen im Buch nach dem Datum, nicht in der Reihenfolge der
+  Eingabe: „Knecht (1778), Weber (1790), Häusler (1797)“; ohne Datum am Ende.
 - **Namen** nach **Nachname anzeigen** und **Titel anzeigen** ([A4.6](A4-surnames-and-families.md#A4.6)).
 - **Grenzen:** eine geschützte lebende Person hat nichts davon (Formen des Namens, Beziehung des Kindes, Notizen,
   Paarfoto, Materialien, Geschichte) ([S11.2](S11-protecting-living-people.md#S11.2)).
@@ -232,6 +234,7 @@ dasselbe wie die Personenseite ([A7.6](#A7.6)). Eine Familie auf den Seiten ist 
 - **Gilt seit:** App 3.36.0
 
 <!-- zdroj: app:cc5dbd22 src/book-blocks.ts:608–611 (book-aka), src/family-pages-html.ts:1100, src/person-page.ts:1500 · strings.ts personPage.alsoKnown · app:3b9f2791, d45046d1 (dějiny, historyNoPlace) · app:4bc0a758 src/book-blocks.ts (kmotr, svědek v ose osoby) · app:592ef990 (Běžně: sčítání, vojsko, naturalizace, sdílené) · app:fe968c07 (vztah dítěte, poznámka sňatku, příčina úmrtí, fotka svazku, Rodina spolu s poznámkou) · app:ceab1338 (sčítání pod Rodina spolu v rodině většiny) · app:f08db634 · app:ca7b442f (⚯ ve sňatcích a Další rodiny) · 3.37.0: app:8ce89328 strings.ts unionStart „začátek vztahu“ · app:57f056f5, 9d1067f8 (★ hlavní citace) · app:94e9ca05, b69a0ca9, c638b6a2 src/dates.ts shownYear, lifeYears, formatFlexDate · strings.ts familyPages.familyTogether, card.ageAbout · dirigent:spec/166 C19, C21, C25, C26, B-N1–B-N5, N1, O3, X2 -->
+<!-- zdroj 3.37.0 (pořadí): app:e1f7574b src/book-blocks.ts (povolání a bydliště podle data, bez data na konci), src/person-page.ts (povolání) · src/__tests__/book-occupations-order.test.ts, person-page.test.ts · dirigent:tiket K068 (b), spec/176 -->
 
 <a id="A7.4.3"></a>
 ### A7.4.3 Der Ahnenfächer im Buch und auf den Familienseiten
@@ -417,7 +420,9 @@ den Abschnitt **Für Forschende**.
     schreiben das Jahr wie die übrigen Ausgaben („~1775–1840“, „1802–1804 – <1850“, „⚭ ~1888“), nicht in Worten
     („um 1775 – 1840“); der Fächer in der App behält die Worte;
   - Witwenschaft gibt es nur nach einer Ehe: nach dem Tod eines Partners, mit dem die Person nicht verheiratet war,
-    hat die Lebensgrafik „nach dem Tod des Partners“ („nach dem Tod der Partnerin“), ohne Schraffur.
+    hat die Lebensgrafik „nach dem Tod des Partners“ („nach dem Tod der Partnerin“), ohne Schraffur;
+  - Berufe stehen nach dem Datum, nicht in der Reihenfolge der Eingabe; ohne Datum am Ende. Ebenso das Buch, auch bei
+    Wohnorten ([A7.4.2](#A7.4.2)).
 - **Ab App 3.37.0:** bei Name, Geburt, Tod, Heirat und den Ereignissen des Lebenslaufs steht die Marke der
   Verlässlichkeit, mit der Zeile zur Herkunft der Person und der Legende **Was die Marken bedeuten**; das Fenster folgt
   **Einstellungen → Personenkarte → Verlässlichkeit bei Angaben in der Personenkarte**. **Als HTML speichern** hat die

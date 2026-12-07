@@ -1147,6 +1147,16 @@ with in the app and what only in the research is said in [R6.5](R6-awaiting-acti
   under the chip **Decisions**. A paired app decides conflicts and hypotheses right in the row or several at once:
   checkboxes, **Select all conflicts** / **Select all hypotheses**, the choice for the selected, an optional
   **Reason** and **Decide** ([R5.6.4](R5-conflicts.md#R5.6.4)).
+- **From app 3.37.0 (research 1.42.0):** without the terminal also:
+  - a check of a site: in the open item **What is there?** with three choices, **Note for the research (optional)** and
+    **Send answer** (an app that is not paired **Pair and send**), in the panel, in the **Research overview**, in its
+    separate window and on a device; after sending the item disappears ([R6.2.2](R6-awaiting-action.md#R6.2.2));
+  - a proposed wording of a transcript: **Decide at the source** opens the source viewer with the proposal
+    ([R3.4.1](R3-verification-and-citation.md#R3.4.1));
+  - a conflict has its sides ("From the app: … · In the research: …"), a person no longer in the tree has the name
+    and the year of birth ([R5.6.1](R5-conflicts.md#R5.6.1)).
+
+  Only with a research that can do it; with an older one the link to the terminal stays.
 - **From app 3.30.0:** in the **Research overview** the section can be sorted from the newest or the oldest items
   ([S4.4.3](#S4.4.3)).
 - **From app 3.30.0 with research 1.35.0:** the items can be grouped by book, with the order **Most tasks** and the
@@ -2035,7 +2045,12 @@ research's terminal, even when it starts with a click in the app.
   research without the terminal; a person confirms the pairing with a code from the research's window
   ([R5.6.2](R5-conflicts.md#R5.6.2)). Reopening a hypothesis and a conflict between sources stay in the terminal.
 
-<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 -->
+- **From app 3.37.0 (research 1.42.0):** without the terminal also a check of a site
+  ([R6.2.2](R6-awaiting-action.md#R6.2.2)) and a proposed wording of a transcript at the source
+  ([R3.4.1](R3-verification-and-citation.md#R3.4.1)). Pairing can be switched on and cancelled in the research panel
+  too ([R5.6.2](R5-conflicts.md#R5.6.2)).
+
+<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 · spec 175: app:5d40004f, research:5d187c35 -->
 <!-- zdroj: research:v1.25.2 src/core/links.ts (hlavička: nic se nezapíše bez slova člověka v terminálu) · src/core/live.ts (hlavička mostu) · app:v3.21.2 src/research-link.ts:66 · HEAD src/research-directions-write.ts · 3.28.0: app 9cf43b22 src/ui/queue-work-dialog.ts (aplikace nic nespouští, odkaz work) · spec 052 K6.2 (cesta terminál) -->
 
 <a id="S4.7"></a>

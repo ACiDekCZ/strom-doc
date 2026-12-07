@@ -276,9 +276,13 @@ eine Person der Forschung betrifft.
   - beides bietet die App nur mit einer Forschung an, die ihr diese Widersprüche mit den Seiten sendet (die Funktionen
     `decide.parents` und `decide.person` in `/status` der Brücke); sonst bleibt **In der Forschung entscheiden**;
   - einen Widerspruch zum Partner legt die Forschung nicht an: ein in der App hinzugefügter oder entfernter Partner
-    wird direkt in die Forschung geschrieben und lässt sich wie eine andere Sendung zurücknehmen.
+    wird direkt in die Forschung geschrieben und lässt sich wie eine andere Sendung zurücknehmen;
+  - in **Wartet auf Bearbeitung** hat ein Widerspruch die Seiten in den Worten der Forschung („Aus der App: … · In der
+    Forschung: …“); eine Person, die nicht mehr im Stammbaum der App ist, hat Namen und Geburtsjahr aus der Forschung
+    („Jan Horák (geb. 1820)“).
 
 <!-- zdroj 3.37.0: app:f90cc1b7, 8b98cb8d src/research-decide.ts DECIDE_FACTS (FAMC s decide.parents, PERSON s decide.person; nikdy FAMS, HUSB, WIFE), canDecideInApp · src/ui/conflict-decide-ui.ts · strings.ts conflict.parentsHead, keepParents, takeParents, parentUnknownMother, parentUnknownFather, newPair, moveInResearch, moveInApp, personHead, sideEdited, sideDeleted, keepPerson, deletePerson, deletePersonAsk · research:92d093d0, 7576afcb src/core/decide.ts (FAMC take user: rodina páru nebo nová, stará vyřazena vratně jen bez druhého rodiče, události, poznámky a dítěte; take research nic nezapíše; PERSON _STROM_EFFECT keep/remove, vratně) · ZADANI_VYZKUM_rozhodnuti-v-aplikaci odpověď V2, V4, V5 -->
+<!-- zdroj 3.37.0 (strany a osoba): research:5d187c35 src/core/conflicts.ts conflictForApp (values, u PERSON name, born, sent) · app:5d40004f src/research-link.ts waitingConflictPerson, values · strings.ts conflict.waitingSides, personBorn -->
 <!-- zdroj: 3.32.0: app:src/conflict-devices.ts conflictDeviceWords, deviceWords, conflictKeepWords · src/ui/conflict-decide-ui.ts:137-147, 224-303 researchConflictDevices · src/ui/conflict-panel-ui.ts:265 · strings.ts conflict.device, conflict.sideFrom, conflict.keepFrom, conflict.keepNoteFrom, conflict.takeNoteFrom · CHANGELOG.cs.md 3.32.0 Práce s výzkumem -->
 <!-- zdroj: research:src/core/conflicts.ts:48-62 BY_SIDE, sidesOf · app:v3.21.2 research-decide.ts:28-66 DECIDE_FACTS, canDecideInApp · ui/research-removed-ui.ts:97-125 · strings.ts conflict.person.* -->
 
@@ -304,28 +308,41 @@ Brücke kennt, entscheidet ohne Kopplung nichts; auch der Agent nicht.
   - nach dem Verbinden der Forschung bietet sie einmal „Widersprüche und Hypothesen lassen sich direkt in der App
     entscheiden, sobald sie einmal mit der Forschung gekoppelt ist.“ mit **Koppeln** an (nicht auf einem Gerät und
     nicht im Beispiel-Stammbaum). Sonst koppelt die Karte eines Widerspruchs oder einer Hypothese mit der Schaltfläche
-    **Koppeln und senden**: „Einmal auf diesem Computer: Die Forschung zeigt in einem Fenster von Strom Research einen
-    Code, der hier eingegeben wird. Auswahl und Begründung werden dann gesendet.“;
-  - „Warten auf die Forschung…“, dann das Feld **Code aus dem Fenster von Strom Research** („Die Forschung zeigt in
-    einem Fenster von Strom Research einen Code; er gehört hierher:“) und **Abbrechen**;
+    **Koppeln und senden**: „Einmal auf diesem Computer: Die Forschung zeigt in einem Fenster mit dem Titel „Strom“
+    einen Code, der hier eingegeben wird. Auswahl und Begründung werden dann gesendet.“;
+  - „Warten auf die Forschung…“, dann das Feld **Code aus dem Fenster „Strom“** („Die Forschung zeigt in einem Fenster
+    mit dem Titel „Strom“ einen Code; er gehört hierher:“) und **Abbrechen**;
   - ein falscher Code: „Der Code stimmt nicht. Noch 2 Versuche.“; nach 10 Minuten oder dem letzten Versuch „Der Code
     ist abgelaufen.“; wartet eine andere Kopplung: „Die Forschung wartet schon auf den Code einer anderen Kopplung.
     Gleich geht es wieder.“; kann die Forschung das Fenster nicht zeigen: „Die Forschung kann auf diesem Computer
     kein Fenster mit dem Code zeigen; entschieden wird im Terminal.“ mit **In der Forschung entscheiden**;
   - nach der Kopplung „Die App ist mit der Forschung gekoppelt.“, und die Wahl mit der Begründung wird gleich
     gesendet.
+- **Stand im Forschungspanel:** mit einer Forschung, die den Stand der Kopplung mitteilt, hat das Forschungspanel
+  unter dem Status die Zeile **Mit der Forschung gekoppelt** mit **Kopplung aufheben** oder **Nicht mit der Forschung
+  gekoppelt** mit **Koppeln** (Blase: „Gekoppelt lassen sich Widersprüche, Hypothesen und Prüfungen von Websites
+  direkt in der App entscheiden.“):
+  - **Koppeln** koppelt wie **Koppeln und senden**, mit dem Code aus dem Fenster **Strom**, nur wird nichts gesendet;
+  - **Kopplung aufheben** hebt die Kopplung in der Forschung und in der App auf („Die App ist nicht mehr mit der
+    Forschung gekoppelt.“);
+  - die App fragt die Forschung höchstens alle 5 Minuten, ob die Kopplung gilt. Eine im Terminal aufgehobene Kopplung
+    zeigt sie als **Nicht mit der Forschung gekoppelt**; antwortet die Forschung nicht, bleibt die Kopplung bestehen;
+  - die Zeile gibt es nur auf dem Computer: nicht auf einem Gerät im Heimnetz, nicht im Beispiel-Stammbaum und nicht
+    im Streifen auf dem Telefon.
 - **Widerruf:** im Terminal zeigt `strom phone list` die Kopplung, und `strom phone remove dv_…` hebt sie auf. Die App
   sagt dann bei der nächsten Entscheidung „Die Kopplung mit der Forschung gilt nicht mehr; die Entscheidung wurde
-  nicht gesendet.“ und bietet an, erneut zu koppeln. Eine Liste der Kopplungen und ihr Aufheben hat die App nicht.
-  Eine eigene Einstellung der Forschung, die das Entscheiden aus der App einschalten würde, gibt es nicht: die
-  Zustimmung ist der aus dem Fenster der Forschung abgeschriebene Code.
+  nicht gesendet.“ und bietet an, erneut zu koppeln. Eine eigene Einstellung der Forschung, die das Entscheiden aus
+  der App einschalten würde, gibt es nicht: die Zustimmung ist der aus dem Fenster der Forschung abgeschriebene Code.
+  Mit der gekoppelten App lassen sich auch Prüfungen von Websites beantworten ([R6.2.2](R6-awaiting-action.md#R6.2.2)).
 - **Grenzen:** nur die App auf dem Computer, auf dem die Forschung läuft. Telefon, Tablet und ein weiterer Computer
   entscheiden über die Verbindung mit Geräten ([R5.6.3](#R5.6.3), [S5.12](S5-phone.md#S5.12)).
-- **Bedienung:** App: **Koppeln** in der Meldung, **Koppeln und senden** auf der Karte; das Systemfenster **Strom**
-  mit dem Code (die App nennt es Fenster von Strom Research). Terminal: `strom phone list`, `strom phone remove dv_…`.
+- **Bedienung:** App: **Koppeln** in der Meldung und im Forschungspanel, **Koppeln und senden** auf der Karte,
+  **Kopplung aufheben** im Forschungspanel; das Systemfenster **Strom** mit dem Code. Terminal: `strom phone list`,
+  `strom phone remove dv_…`.
 - **Gilt seit:** App 3.37.0 mit Forschung 1.42.0
 
 <!-- zdroj: research:c8e74f30, 5bff8324 src/core/live-here.ts (POST device/here jen ze stránek aplikace, jinak 403 app.only; kód jen v paměti; device/here/pair; 10 min, 5 pokusů → 410 pair.expired; 409 pair.asking; 409 pair.no-window) · src/core/device-gateway.ts (kind computer, here: true, jen most na 127.0.0.1, nezávisle na devices.mode) · src/core/live.ts POST /conflict/X → 403 decide.link · assets/lang/cs.json ui.here.window.message, ui.phone.kind.here · help phone remove (dv_…) · app:982ba692, e45c6855 src/research-here.ts · src/ui/conflict-decide-ui.ts researchConflictFootHtml (pairSend, toTerminal při noWindow) · strings.ts conflict.pairOffer, pairOfferAction, pairSend, pairNote, pairAsking, pairCode, pairCodeLabel, pairWrong, pairExpired, pairNoWindow, pairBusy, pairLost, pairCancel, pairedToast · research-here.ts listHereDevices, removeHereDevice (bez UI) · dirigent:spec/174 rozhodnutí 1 -->
+<!-- zdroj panel: research:5d187c35 src/core/live-here.ts device/me (401 device.unpaired), features here.state · app:5d40004f src/ui/here-pair-ui.ts herePairRowShown (ne skončené sezení, telefon, zařízení, ukázka; jen here.state), HERE_STATE_RECHECK_MS 5 min, pairHereFromPanel, unpairHereFromPanel · src/research-here.ts hereState (401 → unpaired, jinak unknown a klíč drží), unpairHere · strings.ts conflict.herePaired, hereUnpaired, hereUnpair, hereUnpairedToast, hereHint, pairOfferAction · app:57de9ad9 pairNote, pairCode, pairCodeLabel „Strom“ · dirigent:spec/175 K4.1, K4.2 -->
 
 <a id="R5.6.3"></a>
 ### R5.6.3 Entscheiden in der App: Wahl, Begründung, Senden
