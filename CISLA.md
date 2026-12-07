@@ -99,6 +99,10 @@ nenapsáno) · `neplatí od <verze>`.
 | R5.5 | R5-conflicts.md | výzkum 1.10.0 | platí | Co agent nepřepíše | What the agent does not overwrite | Was der Agent nicht überschreibt | Czego agent nie nadpisze |
 | R5.6 | R5-conflicts.md | aplikace 3.4.0 | platí | Kde jsou rozpory vidět a kde se rozhodují | Where conflicts are seen and where they are decided | Wo Widersprüche zu sehen sind und wo sie entschieden werden | Gdzie widać sprzeczności i gdzie się je rozstrzyga |
 | R5.6.1 | R5-conflicts.md | aplikace 3.11.0 s výzkumem 1.14.0 | platí | Co jde rozhodnout stranou z aplikace | What can be decided by a side from the app | Was sich aus der App durch eine Seite entscheiden lässt | Co można rozstrzygnąć stroną z aplikacji |
+| R5.6.2 | R5-conflicts.md | aplikace 3.37.0 s výzkumem 1.42.0 | platí | Spárování aplikace s výzkumem | Pairing the app with the research | Die App mit der Forschung koppeln | Parowanie aplikacji z badaniem |
+| R5.6.3 | R5-conflicts.md | aplikace 3.37.0 s výzkumem 1.42.0 | platí | Rozhodnutí v aplikaci: volba, Důvod, Odeslat | Deciding in the app: choice, Reason, Send | Entscheiden in der App: Wahl, Begründung, Senden | Rozstrzygnięcie w aplikacji: wybór, Powód, Wyślij |
+| R5.6.4 | R5-conflicts.md | aplikace 3.37.0 s výzkumem 1.42.0 | platí | Víc rozporů nebo hypotéz najednou | Several conflicts or hypotheses at once | Mehrere Widersprüche oder Hypothesen auf einmal | Kilka sprzeczności lub hipotez naraz |
+| R5.6.5 | R5-conflicts.md | aplikace 3.37.0 s výzkumem 1.42.0 | platí | Když rozhodnutí v aplikaci nejde | When deciding in the app is not possible | Wenn die Entscheidung in der App nicht geht | Gdy rozstrzygnięcie w aplikacji nie jest możliwe |
 | R6 | R6-awaiting-action.md | výzkum 1.3.0 | platí | Čeká na vyřízení | Awaiting action | Wartet auf Bearbeitung | Czeka na załatwienie |
 | R6.1 | R6-awaiting-action.md | výzkum 1.3.0 | platí | Co čeká je jeden seznam | What waits is one list | Was wartet, ist eine einzige Liste | Co czeka to jedna lista |
 | R6.1.1 | R6-awaiting-action.md | výzkum 1.21.0 | platí | Počet a co je jen v terminálu | The count and what is only in the terminal | Die Zahl und was nur im Terminal ist | Liczba i co jest tylko w terminalu |
@@ -206,6 +210,8 @@ nenapsáno) · `neplatí od <verze>`.
 | R9.10.5 | R9-archives.md | výzkum 1.27.0 | koncept | Szukaj w Archiwach | Szukaj w Archiwach | Szukaj w Archiwach | Szukaj w Archiwach |
 | R9.10.6 | R9-archives.md | výzkum 1.28.0 | koncept | DigiArchiv SOA Třeboň | DigiArchiv SOA Třeboň | DigiArchiv SOA Třeboň | DigiArchiv SOA Třeboň |
 | R9.10.7 | R9-archives.md | výzkum 1.35.0 | platí | Brandenburgisches Landeshauptarchiv (BLHA) | Brandenburgisches Landeshauptarchiv (BLHA) | Brandenburgisches Landeshauptarchiv (BLHA) | Brandenburgisches Landeshauptarchiv (BLHA) |
+| R9.10.8 | R9-archives.md | výzkum 1.42.0 | platí | APERTUS (Landesarchivverwaltung Rheinland-Pfalz) | APERTUS (Landesarchivverwaltung Rheinland-Pfalz) | APERTUS (Landesarchivverwaltung Rheinland-Pfalz) | APERTUS (Landesarchivverwaltung Rheinland-Pfalz) |
+| R9.10.9 | R9-archives.md | výzkum 1.42.0 | platí | Arcinsys Niedersachsen und Bremen | Arcinsys Niedersachsen und Bremen | Arcinsys Niedersachsen und Bremen | Arcinsys Niedersachsen und Bremen |
 | R9.12 | R9-archives.md | výzkum 1.36.0, aplikace 3.31.0 | platí | Sčítání lidu jako pramen | Census records as a source | Volkszählungen als Quelle | Spisy ludności jako źródło |
 | R9.12.1 | R9-archives.md | výzkum 1.36.0 | platí | Návrh zapnout sčítání | Proposal to switch census records on | Vorschlag, Volkszählungen einzuschalten | Propozycja włączenia spisów ludności |
 | R9.12.2 | R9-archives.md | výzkum 1.36.0 | platí | Kdy a kde agent sčítání hledá | When and where the agent looks for census records | Wann und wo der Agent Volkszählungen sucht | Kiedy i gdzie agent szuka spisów ludności |

@@ -230,7 +230,14 @@ fragt nach Bestätigung und Grund.
     übernehmen** (im Archiv **Wert des Strom-Archivs übernehmen**), **Offen lassen**.
 - **Ab Forschung 1.36.0:** Bei **Agent aus der Strom-App starten: ohne Rückfrage** beginnt **Dem Agenten überlassen**
   ohne Frage ([S4.5.5](S4-research-from-the-app.md#S4.5.5)).
+- **Ab App 3.37.0 (Forschung 1.42.0):** ein Widerspruch aus einer Änderung wird direkt in der App entschieden, ohne
+  Terminal, wenn die App mit der Forschung gekoppelt ist ([R5.6.2](#R5.6.2)): die Wahl der Seite, eine freiwillige
+  **Begründung** und **Senden** ([R5.6.3](#R5.6.3)), mehrere Widersprüche auf einmal in **Wartet auf Bearbeitung**
+  ([R5.6.4](#R5.6.4)). Ein Widerspruch zwischen Quellen wird weiterhin in der Forschung entschieden. Das Terminal
+  bleibt, wenn die Forschung nicht läuft, das Fenster mit dem Code nicht zeigen kann oder es eine ältere Forschung ist
+  ([R5.6.5](#R5.6.5)).
 
+<!-- zdroj 3.37.0: app:982ba692, e45c6855, 937e2914 src/research-decide.ts decideMode (here | pair | link | device | none) · CHANGELOG.cs.md 3.37.0 · research:c8e74f30, 5bff8324 CHANGELOG.cs.md 1.42.0 „Rozhodování v aplikaci Strom na tomto počítači“ · dirigent:spec/174 -->
 <!-- zdroj: research:src/core/waiting.ts:127 TERMINAL_ONLY, :443-449 · src/cli/menu-waiting.ts:486-513 decideConflictHere · src/cli/menu-links.ts:510-561 decideConflict, pickClaim · src/commands/links.ts:235-246 · src/core/live.ts:2063 decide.link · src/core/stromapp.ts APP_DECIDES_CONFLICTS="3.11.0" · app:v3.21.2 strings.ts research.knows, research.conflicts, research.conflictTag, research.decide, research.leaveToAgent, conflict.*, cardDensity.cardConflict · ui/person-research-ui.ts:139-150, :178-210 · ui/conflict-decide-ui.ts · research-decide.ts:55 canDecideInApp · 1.26.0: research:cs.json ui.wait.conflict.take.*, ui.link.conflict.whyMaybe, ui.link.conflict.inApp (commit 1189532f) · app:src/research-conflict-card.ts conflictCardView (agent u rozporu z úpravy) -->
 
 <a id="R5.6.1"></a>
@@ -254,6 +261,156 @@ eine Person der Forschung betrifft.
   [S2.2.1](S2-edits-from-the-app.md#S2.2.1)) mit der Wahl **Änderung von … behalten** bei jeder; das Menü Forschung
   und die Sätze unter den Wahlen sprechen von beiden Änderungen. Eine Sendung, die keinen Browser nannte, ist „einer
   früheren Sendung“ / „der späteren Sendung“.
+- **Ab App 3.37.0 (Forschung 1.42.0):**
+  - **die Eltern eines Kindes** lassen sich durch eine Seite entscheiden. Die Karte zeigt die **Eltern** beider Seiten
+    (**In der App**, **In der Forschung**; ein fehlender Elternteil „unbekannte Mutter“ / „unbekannter Vater“, ein
+    Paar, das die Forschung nicht hat, „neues Paar, der Forschung noch unbekannt“). **Eltern aus der App behalten**
+    verschiebt das Kind in der Forschung zu den Eltern aus der App: in ihre Familie, und wenn die Forschung sie nicht
+    hat, in eine neue Familie des Paares. Die ursprüngliche Familie wird nur dann umkehrbar entfernt, wenn sie nach dem
+    Verschieben keinen zweiten Elternteil, kein Ereignis, keine Notiz und kein anderes Kind hat; die Zitation der
+    Verbindung des Kindes geht mit ihm. **Eltern der Forschung übernehmen** schreibt in der Forschung nichts, und die
+    App zeigt nach dem Laden der Forschungsversion das Kind bei seinen Eltern aus der Forschung;
+  - **eine in einer Kopie gelöschte Person** (Seiten **Geändert** und **Gelöscht**): **Person im Stammbaum behalten**
+    oder **Person löschen**. Das Löschen wird in der App noch bestätigt; in der Forschung ist es umkehrbar, und die
+    Entscheidung lässt sich auch umgekehrt ändern;
+  - beides bietet die App nur mit einer Forschung an, die ihr diese Widersprüche mit den Seiten sendet (die Funktionen
+    `decide.parents` und `decide.person` in `/status` der Brücke); sonst bleibt **In der Forschung entscheiden**;
+  - einen Widerspruch zum Partner legt die Forschung nicht an: ein in der App hinzugefügter oder entfernter Partner
+    wird direkt in die Forschung geschrieben und lässt sich wie eine andere Sendung zurücknehmen.
 
+<!-- zdroj 3.37.0: app:f90cc1b7, 8b98cb8d src/research-decide.ts DECIDE_FACTS (FAMC s decide.parents, PERSON s decide.person; nikdy FAMS, HUSB, WIFE), canDecideInApp · src/ui/conflict-decide-ui.ts · strings.ts conflict.parentsHead, keepParents, takeParents, parentUnknownMother, parentUnknownFather, newPair, moveInResearch, moveInApp, personHead, sideEdited, sideDeleted, keepPerson, deletePerson, deletePersonAsk · research:92d093d0, 7576afcb src/core/decide.ts (FAMC take user: rodina páru nebo nová, stará vyřazena vratně jen bez druhého rodiče, události, poznámky a dítěte; take research nic nezapíše; PERSON _STROM_EFFECT keep/remove, vratně) · ZADANI_VYZKUM_rozhodnuti-v-aplikaci odpověď V2, V4, V5 -->
 <!-- zdroj: 3.32.0: app:src/conflict-devices.ts conflictDeviceWords, deviceWords, conflictKeepWords · src/ui/conflict-decide-ui.ts:137-147, 224-303 researchConflictDevices · src/ui/conflict-panel-ui.ts:265 · strings.ts conflict.device, conflict.sideFrom, conflict.keepFrom, conflict.keepNoteFrom, conflict.takeNoteFrom · CHANGELOG.cs.md 3.32.0 Práce s výzkumem -->
 <!-- zdroj: research:src/core/conflicts.ts:48-62 BY_SIDE, sidesOf · app:v3.21.2 research-decide.ts:28-66 DECIDE_FACTS, canDecideInApp · ui/research-removed-ui.ts:97-125 · strings.ts conflict.person.* -->
+
+<a id="R5.6.2"></a>
+### R5.6.2 Die App mit der Forschung koppeln
+
+Damit die App auf dem Computer mit der Forschung Widersprüche und Hypothesen ohne Terminal entscheidet, wird sie
+einmal mit der Forschung gekoppelt, mit einem Code aus einem Systemfenster. Ein Programm, das nur die Adresse der
+Brücke kennt, entscheidet ohne Kopplung nichts; auch der Agent nicht.
+
+- **Prüft der Code:**
+  - die Kopplung beginnt nur von den Seiten der Strom-App aus. Die Forschung zeigt ein Systemfenster **Strom**
+    mit einem sechsstelligen Code: „Die Strom-App auf diesem Computer bittet darum, in der Forschung … zu
+    entscheiden. Code: … Den Code nur in der Strom-App eingeben; hat die App nicht darum gebeten, das Fenster
+    schließen.“ Den Code kennt nur die Forschung, im Speicher;
+  - der Code gilt 10 Minuten und für 5 Versuche. Es wartet immer nur eine Kopplung;
+  - die gekoppelte App ist in der Forschung als Gerät erfasst (in `strom phone list` die Zeile „Strom-App hier“). Sie
+    gilt nur für die Brücke auf diesem Computer, auch wenn die Verbindung mit Geräten ([S5.1](S5-phone.md#S5.1))
+    nicht eingeschaltet ist;
+  - entschieden wird nur über die Kopplung. Eine gewöhnliche Anfrage an die Brücke mit ihrer Adresse entscheidet
+    weder einen Widerspruch noch eine Hypothese.
+- **App:**
+  - nach dem Verbinden der Forschung bietet sie einmal „Widersprüche und Hypothesen lassen sich direkt in der App
+    entscheiden, sobald sie einmal mit der Forschung gekoppelt ist.“ mit **Koppeln** an (nicht auf einem Gerät und
+    nicht im Beispiel-Stammbaum). Sonst koppelt die Karte eines Widerspruchs oder einer Hypothese mit der Schaltfläche
+    **Koppeln und senden**: „Einmal auf diesem Computer: Die Forschung zeigt in einem Fenster von Strom Research einen
+    Code, der hier eingegeben wird. Auswahl und Begründung werden dann gesendet.“;
+  - „Warten auf die Forschung…“, dann das Feld **Code aus dem Fenster von Strom Research** („Die Forschung zeigt in
+    einem Fenster von Strom Research einen Code; er gehört hierher:“) und **Abbrechen**;
+  - ein falscher Code: „Der Code stimmt nicht. Noch 2 Versuche.“; nach 10 Minuten oder dem letzten Versuch „Der Code
+    ist abgelaufen.“; wartet eine andere Kopplung: „Die Forschung wartet schon auf den Code einer anderen Kopplung.
+    Gleich geht es wieder.“; kann die Forschung das Fenster nicht zeigen: „Die Forschung kann auf diesem Computer
+    kein Fenster mit dem Code zeigen; entschieden wird im Terminal.“ mit **In der Forschung entscheiden**;
+  - nach der Kopplung „Die App ist mit der Forschung gekoppelt.“, und die Wahl mit der Begründung wird gleich
+    gesendet.
+- **Widerruf:** im Terminal zeigt `strom phone list` die Kopplung, und `strom phone remove dv_…` hebt sie auf. Die App
+  sagt dann bei der nächsten Entscheidung „Die Kopplung mit der Forschung gilt nicht mehr; die Entscheidung wurde
+  nicht gesendet.“ und bietet an, erneut zu koppeln. Eine Liste der Kopplungen und ihr Aufheben hat die App nicht.
+  Eine eigene Einstellung der Forschung, die das Entscheiden aus der App einschalten würde, gibt es nicht: die
+  Zustimmung ist der aus dem Fenster der Forschung abgeschriebene Code.
+- **Grenzen:** nur die App auf dem Computer, auf dem die Forschung läuft. Telefon, Tablet und ein weiterer Computer
+  entscheiden über die Verbindung mit Geräten ([R5.6.3](#R5.6.3), [S5.12](S5-phone.md#S5.12)).
+- **Bedienung:** App: **Koppeln** in der Meldung, **Koppeln und senden** auf der Karte; das Systemfenster **Strom**
+  mit dem Code (die App nennt es Fenster von Strom Research). Terminal: `strom phone list`, `strom phone remove dv_…`.
+- **Gilt seit:** App 3.37.0 mit Forschung 1.42.0
+
+<!-- zdroj: research:c8e74f30, 5bff8324 src/core/live-here.ts (POST device/here jen ze stránek aplikace, jinak 403 app.only; kód jen v paměti; device/here/pair; 10 min, 5 pokusů → 410 pair.expired; 409 pair.asking; 409 pair.no-window) · src/core/device-gateway.ts (kind computer, here: true, jen most na 127.0.0.1, nezávisle na devices.mode) · src/core/live.ts POST /conflict/X → 403 decide.link · assets/lang/cs.json ui.here.window.message, ui.phone.kind.here · help phone remove (dv_…) · app:982ba692, e45c6855 src/research-here.ts · src/ui/conflict-decide-ui.ts researchConflictFootHtml (pairSend, toTerminal při noWindow) · strings.ts conflict.pairOffer, pairOfferAction, pairSend, pairNote, pairAsking, pairCode, pairCodeLabel, pairWrong, pairExpired, pairNoWindow, pairBusy, pairLost, pairCancel, pairedToast · research-here.ts listHereDevices, removeHereDevice (bez UI) · dirigent:spec/174 rozhodnutí 1 -->
+
+<a id="R5.6.3"></a>
+### R5.6.3 Entscheiden in der App: Wahl, Begründung, Senden
+
+Ein Widerspruch wird in der App in zwei Schritten entschieden: die Wahl einer Seite, dann **Senden**. Die Forschung
+erfasst ihn so, als hätte ein Mensch im Terminal entschieden. Hypothesen ebenso
+([R10.3.3](R10-people-and-hypotheses.md#R10.3.3)).
+
+- **Karte des Widerspruchs:** die Optionen **Wert aus der App behalten** und **Wert der Forschung übernehmen** (bei
+  Eltern und bei einer gelöschten Person deren eigene Optionen, [R5.6.1](#R5.6.1)); darunter das Feld **Begründung
+  (optional)** („z. B. das Taufregister nennt andere Eltern“), höchstens 200 Zeichen (Zähler ab 160), und **Senden**.
+- **Prüft der Code:**
+  - erfasst wird eine Entscheidung des Menschen wie mit `strom conflict resolve`. Die Begründung bleibt bei der
+    Entscheidung in der Forschung mit dem Zusatz „(Entscheidung des Nutzers)“; ohne Begründung „in der Strom-App
+    gewählt (Entscheidung des Nutzers)“;
+  - auf einem Gerät (Telefon, Tablet, weiterer Computer, [S5.12](S5-phone.md#S5.12)) wird ebenso entschieden. Die
+    Begründung wird so erfasst, wie sie ist; ohne Begründung „auf dem Gerät … entschieden“ mit dem Namen des Geräts;
+  - vor dem eigenen Schreiben liest das Terminal den Widerspruch erneut; hat ihn inzwischen die App entschieden, sagt
+    es das und schreibt nichts.
+- **Nach der Entscheidung:**
+  - **Wert aus der App behalten** ändert den Stammbaum in der App nicht;
+  - Übernahme, Eltern, Person und Hypothese: die App lädt die Forschungsversion und legt vorher eine Sicherung an. Hat
+    die Forschungsversion auch andere Änderungen, fragt sie (**Laden**);
+  - eine Meldung mit **Zeigen**; Strg+Z nimmt die Entscheidung nicht zurück.
+- **Bedienung:** App: **Was die Forschung weiß** → **Widersprüche**, beim Bearbeiten einer Person **Widerspruch ›**,
+  die Karte des Widerspruchs im Forschungsbereich; **Senden**.
+- **Gilt seit:** App 3.37.0 mit Forschung 1.42.0
+
+<!-- zdroj: app:937e2914, 8b98cb8d, f90cc1b7 src/ui/conflict-decide-ui.ts (volba + Odeslat, důvod, výsledek, load verze) · src/ui/decide-reason.ts (NOTE_MAX 200, počítadlo od 160) · src/research-conflict-card.ts · strings.ts conflict.keepLink, takeLink, send, reasonLabel, reasonHint, show · research:92d093d0 src/core/decide.ts (conflict resolve --take --from-app --reasoning; DECIDE_TEXT_MAX 500; každá položka vlastní commit) · assets/lang/cs.json ui.link.conflict.by („{why} (rozhodnutí uživatele)“), why „vybráno v aplikaci Strom“, device.decided · terminál čte znovu před zápisem (odpověď V3) · dirigent:spec/174 rozhodnutí 2 -->
+
+<a id="R5.6.4"></a>
+### R5.6.4 Mehrere Widersprüche oder Hypothesen auf einmal
+
+In **Wartet auf Bearbeitung** lassen sich mehrere Widersprüche oder mehrere Hypothesen auswählen und mit einer
+einzigen Wahl entscheiden.
+
+- **App:**
+  - ein Kontrollkästchen bei jedem Widerspruch und jeder Hypothese, **Alle Widersprüche auswählen** / **Alle
+    Hypothesen auswählen**, „3 ausgewählt“, **Auswahl aufheben**. Auswählen geht nur in einer Gruppe („Auswahl nur in
+    einer Gruppe: …“), höchstens 50 („Höchstens 50 auswählbar“);
+  - **Entscheidung für die Auswahl:** bei Widersprüchen **Aus der App behalten** oder **Aus der Forschung
+    übernehmen**, bei Hypothesen **Vorschläge des Agenten annehmen** oder **Offen lassen**; Hypothesen ohne Vorschlag
+    werden ausgelassen („2 von 5 haben keinen Vorschlag und werden übersprungen.“). Eine freiwillige **Begründung**
+    für alle, dann **Entscheiden**;
+  - löscht die Wahl eine Person, fragt die App noch einmal („3 Widersprüche entscheiden?“) und sagt, was geschieht
+    (etwa „2 Kinder wechseln in andere Familien, 1 Person wird gelöscht (Josef Horák)“ und „Vorher wird eine
+    Sicherung gespeichert.“): **Löschen und entscheiden** oder **Zurück**;
+  - der Fortschritt „Wird in die Forschung geschrieben…“; bei jedem Eintrag **Entschieden**, „Bereits entschieden
+    (…)“ oder „Fehlgeschlagen –“ mit **Erneut versuchen**; die Zusammenfassung „5 von 6 entschieden · 1 bereits
+    anderswo entschieden“ und die Meldung „Widersprüche entschieden: 5 von 6.“
+- **Prüft der Code:** die Forschung nimmt auf einmal höchstens 50 Einträge und schreibt jeden einzeln, als einzelne
+  Entscheidung. Einen Eintrag, der eine Person löscht, schreibt sie nur mit Bestätigung des Löschens; sonst lehnt sie
+  ihn ab und schreibt die übrigen.
+- **Grenzen:**
+  - eine nicht gekoppelte App wird vor der ersten Entscheidung mehrerer auf einmal gekoppelt ([R5.6.2](#R5.6.2));
+  - Widersprüche stehen in **Wartet auf Bearbeitung** (Chip **Entscheidungen**) nur mit einer Forschung, die sie der
+    App sendet; Hypothesen wie bisher ([S3.5.2](S3-what-the-research-knows.md#S3.5.2));
+  - auf einem Gerät geht die Auswahl mit einer einzigen Anfrage, wenn die Verbindung mit Geräten das kann, sonst
+    Eintrag für Eintrag.
+- **Bedienung:** App: **Forschungsübersicht** → **Wartet auf Bearbeitung**, die Kontrollkästchen und die Auswahlleiste
+  unten in der Gruppe.
+- **Gilt seit:** App 3.37.0 mit Forschung 1.42.0
+
+<!-- zdroj: app:6f4029cf, f730e1d5 src/ui/decide-bulk-ui.ts decideBatch (výběr jedné skupiny, ≤ 50, potvrzení jen když volba maže osobu, pair dialog, výsledek po položkách) · src/research-waiting.ts waitingSection (conflict → decide) · strings.ts conflict.decideSelectAll, decideSelected, decideClear, decideOneGroup, decideMax, decideKeep, decideTake, decideAcceptAll, decideLeaveAll, decideChoiceLabel, decideSkip, decideRun, decideWriting, decideItemDone, decideItemAlready, decideItemFailed, decideResult, decideBatchToast, decideConfirmTitle, decideConfirmDelete, decideConfirmBack, bulkChildrenTake, bulkRemoved, bulkBackup · research:11208e18 src/core/decide.ts device/decide (DECIDE_BULK_MAX 50, 400 decide.too-many; 409 conflict.removes bez confirm: remove) · src/core/live.ts /status.waiting conflictsApp · dirigent:spec/174 rozhodnutí 3, 4 -->
+
+<a id="R5.6.5"></a>
+### R5.6.5 Wenn die Entscheidung in der App nicht geht
+
+Was die Forschung nicht annimmt, sagt die App beim Widerspruch samt Grund; nichts wird erfasst.
+
+- **Ablehnung durch die Forschung:**
+  - inzwischen anderswo entschieden: „In der Forschung bereits entschieden: …“ und in Klammern wer und wann („im
+    Terminal“, „in der App“, „auf …“, „vom Agenten“);
+  - ein Widerspruch, der nicht aus einer Änderung in der App stammt, wird im Terminal entschieden;
+  - Eltern: „Nicht möglich: die Eltern des Kindes haben sich in der Forschung inzwischen geändert.“, „Nicht möglich:
+    das Kind wäre sein eigener Vorfahr.“, „Nicht möglich: ein Elternteil ist nicht mehr in der Forschung.“;
+  - die Forschung schreibt gerade, oder eine andere Sitzung hält den Stammbaum in der Forschung: „Die Forschung
+    schreibt gerade. Gleich geht es wieder.“ und **Erneut versuchen**.
+- **Die Forschung läuft nicht oder ist anderswo:**
+  - die Forschung läuft auf diesem Computer nicht: „Die Forschung läuft gerade nicht; entschieden wird im Terminal.“;
+  - ein Browser auf einem anderen Computer und ein Gerät, das nicht entscheiden kann: „Entschieden wird auf dem
+    Computer mit der Forschung oder auf einem gekoppelten Gerät.“;
+  - eine ältere Forschung: die Wahl öffnet das Terminal der Forschung wie bisher ([R5.6](#R5.6)).
+- **Begründung:** hat inzwischen jemand anderswo entschieden, verliert die App die eingegebene Begründung nicht: „Die
+  eingegebene Begründung wurde nicht gesendet: „…““ mit **Begründung kopieren**.
+- **Gilt seit:** App 3.37.0 mit Forschung 1.42.0
+
+<!-- zdroj: app:f90cc1b7, 5a2ae6d0, 5c6f9c5e src/research-decide.ts (refused: unpaired, busy 409/503, locked 423, conflict.no-edit, conflict.refused reasonCode) · src/research-conflict-card.ts (busy a locked → decideBusy, retry) · src/ui/conflict-decide-ui.ts · strings.ts conflict.decidedElsewhereBy, decidedBy, notPossible, refused.parents.moved, family.own-ancestor, parents.person-gone, decideBusy, decideDown, decideAway, reasonNotSent, copyReason · research:src/core/decide.ts (404 record.none; 409 conflict.decided s decided {by, device, at}; 422 conflict.no-edit; 422 conflict.refused; 423; 503 research.busy) · assets/lang/cs.json ui.decide.refused.decided -->

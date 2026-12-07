@@ -216,7 +216,13 @@ na komputerze, na którym działa badanie. Aplikacja otwiera badanie w terminalu
     z badania** (w archiwum **Przyjęcie wartości z Archiwum Strom**), **Pozostaw otwartą**.
 - **Od badania 1.36.0:** przy **Uruchamianie agenta z aplikacji Strom: bez potwierdzenia** **Zostaw agentowi**
   zaczyna się bez pytania ([S4.5.5](S4-research-from-the-app.md#S4.5.5)).
+- **Od aplikacji 3.37.0 (badanie 1.42.0):** sprzeczność ze zmiany rozstrzyga się bezpośrednio w aplikacji, bez
+  terminala, gdy aplikacja jest sparowana z badaniem ([R5.6.2](#R5.6.2)): wybór strony, nieobowiązkowy **Powód**
+  i **Wyślij** ([R5.6.3](#R5.6.3)), kilka sprzeczności naraz w **Czeka na załatwienie** ([R5.6.4](#R5.6.4)).
+  Sprzeczność między źródłami nadal rozstrzyga się w badaniu. Terminal pozostaje, gdy badanie nie działa, nie może
+  pokazać okna z kodem albo chodzi o starsze badanie ([R5.6.5](#R5.6.5)).
 
+<!-- zdroj 3.37.0: app:982ba692, e45c6855, 937e2914 src/research-decide.ts decideMode (here | pair | link | device | none) · CHANGELOG.cs.md 3.37.0 · research:c8e74f30, 5bff8324 CHANGELOG.cs.md 1.42.0 „Rozhodování v aplikaci Strom na tomto počítači“ · dirigent:spec/174 -->
 <!-- zdroj: research:src/core/waiting.ts:127 TERMINAL_ONLY, :443-449 · src/cli/menu-waiting.ts:486-513 decideConflictHere · src/cli/menu-links.ts:510-561 decideConflict, pickClaim · src/commands/links.ts:235-246 · src/core/live.ts:2063 decide.link · src/core/stromapp.ts APP_DECIDES_CONFLICTS="3.11.0" · app:v3.21.2 strings.ts research.knows, research.conflicts, research.conflictTag, research.decide, research.leaveToAgent, conflict.*, cardDensity.cardConflict · ui/person-research-ui.ts:139-150, :178-210 · ui/conflict-decide-ui.ts · research-decide.ts:55 canDecideInApp · 1.26.0: research:cs.json ui.wait.conflict.take.*, ui.link.conflict.whyMaybe, ui.link.conflict.inApp (commit 1189532f) · app:src/research-conflict-card.ts conflictCardView (agent u rozporu z úpravy) -->
 
 <a id="R5.6.1"></a>
@@ -239,6 +245,148 @@ badania.
   [S2.2.1](S2-edits-from-the-app.md#S2.2.1)) z opcją **Zachowaj zmianę z …** przy każdej; menu Badanie i zdania pod
   opcjami mówią o obu zmianach. Wysłanie, które nie podało przeglądarki, to „zmiana z wcześniejszego wysłania” /
   „późniejszego wysłania”.
+- **Od aplikacji 3.37.0 (badanie 1.42.0):**
+  - **rodziców dziecka** można rozstrzygnąć stroną. Karta pokazuje **Rodzice** obu stron (**W aplikacji**, **W
+    badaniu**; brakujący rodzic „nieznana matka” / „nieznany ojciec”, para, której badanie nie ma, „nowa para, której
+    badanie jeszcze nie ma”). **Zachowaj rodziców z aplikacji** przenosi dziecko w badaniu do rodziców z aplikacji:
+    do ich rodziny, a gdy badanie jej nie ma, do nowej rodziny pary. Pierwotna rodzina zostaje odwracalnie wycofana
+    tylko wtedy, gdy po przeniesieniu nie ma drugiego rodzica, wydarzenia, notatki ani innego dziecka; cytat
+    powiązania dziecka idzie razem z nim. **Przyjmij rodziców z badania** w badaniu nic nie zapisuje, a aplikacja po
+    wczytaniu wersji badania pokazuje dziecko przy jego rodzicach z badania;
+  - **osoba usunięta w jednej kopii** (strony **Zmieniona** i **Usunięta**): **Zachowaj osobę w drzewie** albo **Usuń
+    osobę**. Usunięcie aplikacja jeszcze potwierdza; w badaniu jest odwracalne, a rozstrzygnięcie można zmienić także
+    w drugą stronę;
+  - oba przypadki aplikacja proponuje tylko z badaniem, które wysyła jej te sprzeczności ze stronami (funkcje
+    `decide.parents` i `decide.person` w `/status` mostu); w przeciwnym razie zostaje **Rozstrzygnij w badaniu**;
+  - sprzeczności dotyczącej partnera badanie nie zakłada: partner dodany lub usunięty w aplikacji zapisuje się do
+    badania bezpośrednio, a cofnąć go można jak inne wysłanie.
 
+<!-- zdroj 3.37.0: app:f90cc1b7, 8b98cb8d src/research-decide.ts DECIDE_FACTS (FAMC s decide.parents, PERSON s decide.person; nikdy FAMS, HUSB, WIFE), canDecideInApp · src/ui/conflict-decide-ui.ts · strings.ts conflict.parentsHead, keepParents, takeParents, parentUnknownMother, parentUnknownFather, newPair, moveInResearch, moveInApp, personHead, sideEdited, sideDeleted, keepPerson, deletePerson, deletePersonAsk · research:92d093d0, 7576afcb src/core/decide.ts (FAMC take user: rodina páru nebo nová, stará vyřazena vratně jen bez druhého rodiče, události, poznámky a dítěte; take research nic nezapíše; PERSON _STROM_EFFECT keep/remove, vratně) · ZADANI_VYZKUM_rozhodnuti-v-aplikaci odpověď V2, V4, V5 -->
 <!-- zdroj: 3.32.0: app:src/conflict-devices.ts conflictDeviceWords, deviceWords, conflictKeepWords · src/ui/conflict-decide-ui.ts:137-147, 224-303 researchConflictDevices · src/ui/conflict-panel-ui.ts:265 · strings.ts conflict.device, conflict.sideFrom, conflict.keepFrom, conflict.keepNoteFrom, conflict.takeNoteFrom · CHANGELOG.cs.md 3.32.0 Práce s výzkumem -->
 <!-- zdroj: research:src/core/conflicts.ts:48-62 BY_SIDE, sidesOf · app:v3.21.2 research-decide.ts:28-66 DECIDE_FACTS, canDecideInApp · ui/research-removed-ui.ts:97-125 · strings.ts conflict.person.* -->
+
+<a id="R5.6.2"></a>
+### R5.6.2 Parowanie aplikacji z badaniem
+
+Aby aplikacja na komputerze z badaniem rozstrzygała sprzeczności i hipotezy bez terminala, paruje się z badaniem
+jeden raz, kodem z okna systemu. Program, który zna tylko adres mostu, bez sparowania nic nie rozstrzygnie; agent
+również.
+
+- **Pilnuje kod:**
+  - parowanie zaczyna się tylko ze stron aplikacji Strom. Badanie pokazuje okno systemu **Strom**
+    z sześciocyfrowym kodem: „Aplikacja Strom na tym komputerze prosi o rozstrzyganie w badaniu … Kod: … Kod wpisać
+    tylko w aplikacji Strom; jeśli aplikacja o to nie prosiła, okno zamknąć.” Kod zna tylko badanie w pamięci;
+  - kod obowiązuje 10 minut i na 5 prób. Naraz czeka tylko jedno parowanie;
+  - sparowana aplikacja jest zapisana w badaniu jako urządzenie (w `strom phone list` wiersz „aplikacja Strom
+    tutaj”). Obowiązuje tylko dla mostu na tym komputerze, także gdy połączenie z urządzeniami
+    ([S5.1](S5-phone.md#S5.1)) nie jest włączone;
+  - rozstrzygnięcie jest możliwe tylko przez sparowanie. Zwykłe żądanie do mostu z jego adresem nie rozstrzygnie
+    sprzeczności ani hipotezy.
+- **Aplikacja:**
+  - po połączeniu badania raz proponuje „Sprzeczności i hipotezy można rozstrzygać bezpośrednio w aplikacji, gdy raz
+    zostanie sparowana z badaniem.” z **Sparuj** (nie na urządzeniu i nie w przykładzie). W przeciwnym razie paruje
+    karta sprzeczności lub hipotezy przyciskiem **Sparuj i wyślij**: „Jednorazowo na tym komputerze: badanie pokaże
+    w oknie Strom Research kod, który przepisuje się tutaj. Wybór i powód zostaną wtedy wysłane.”;
+  - „Oczekiwanie na badanie…”, potem pole **Kod z okna Strom Research** („Badanie pokazało w oknie Strom Research
+    kod; należy go tu wpisać:”) i **Anuluj**;
+  - błędny kod: „Kod się nie zgadza. Pozostałe próby: 2.”; po 10 minutach lub po ostatniej próbie „Kod wygasł.”;
+    gdy czeka inne parowanie: „Badanie czeka już na kod innego parowania. Za chwilę będzie można.”; gdy badanie nie
+    może pokazać okna: „Badanie nie może pokazać na tym komputerze okna z kodem; rozstrzyga się w terminalu.”
+    z **Rozstrzygnij w badaniu**;
+  - po sparowaniu „Aplikacja jest sparowana z badaniem.”, a wybór z powodem zostaje od razu wysłany.
+- **Odwołanie:** w terminalu `strom phone list` pokazuje sparowanie, a `strom phone remove dv_…` je usuwa. Aplikacja
+  przy następnym rozstrzygnięciu powie wtedy „Parowanie z badaniem już nie obowiązuje; rozstrzygnięcie nie zostało
+  wysłane.” i zaproponuje ponowne sparowanie. Listy sparowań ani ich usuwania aplikacja nie ma. Osobnej opcji
+  badania, która włączałaby rozstrzyganie z aplikacji, nie ma: zgodą jest kod przepisany z okna badania.
+- **Granice:** tylko aplikacja na komputerze, na którym działa badanie. Telefon, tablet i inny komputer rozstrzygają
+  przez połączenie z urządzeniami ([R5.6.3](#R5.6.3), [S5.12](S5-phone.md#S5.12)).
+- **Obsługa:** aplikacja: **Sparuj** w powiadomieniu, **Sparuj i wyślij** na karcie; okno systemu **Strom** z kodem (aplikacja nazywa je oknem Strom Research).
+  Terminal: `strom phone list`, `strom phone remove dv_…`.
+- **Obowiązuje od:** aplikacja 3.37.0 z badaniem 1.42.0
+
+<!-- zdroj: research:c8e74f30, 5bff8324 src/core/live-here.ts (POST device/here jen ze stránek aplikace, jinak 403 app.only; kód jen v paměti; device/here/pair; 10 min, 5 pokusů → 410 pair.expired; 409 pair.asking; 409 pair.no-window) · src/core/device-gateway.ts (kind computer, here: true, jen most na 127.0.0.1, nezávisle na devices.mode) · src/core/live.ts POST /conflict/X → 403 decide.link · assets/lang/cs.json ui.here.window.message, ui.phone.kind.here · help phone remove (dv_…) · app:982ba692, e45c6855 src/research-here.ts · src/ui/conflict-decide-ui.ts researchConflictFootHtml (pairSend, toTerminal při noWindow) · strings.ts conflict.pairOffer, pairOfferAction, pairSend, pairNote, pairAsking, pairCode, pairCodeLabel, pairWrong, pairExpired, pairNoWindow, pairBusy, pairLost, pairCancel, pairedToast · research-here.ts listHereDevices, removeHereDevice (bez UI) · dirigent:spec/174 rozhodnutí 1 -->
+
+<a id="R5.6.3"></a>
+### R5.6.3 Rozstrzygnięcie w aplikacji: wybór, Powód, Wyślij
+
+Sprzeczność rozstrzyga się w aplikacji w dwóch krokach: wybór strony, potem **Wyślij**. Zapisuje ją badanie tak
+samo, jakby rozstrzygnął człowiek w terminalu. Hipotezy tak samo ([R10.3.3](R10-people-and-hypotheses.md#R10.3.3)).
+
+- **Karta sprzeczności:** opcje **Zachowaj wartość z aplikacji** i **Przyjmij wartość z badania** (przy rodzicach
+  i przy usuniętej osobie ich opcje, [R5.6.1](#R5.6.1)); pod nimi pole **Powód (opcjonalnie)** („np. księga chrztów
+  podaje innych rodziców”), najwyżej 200 znaków (licznik od 160), i **Wyślij**.
+- **Pilnuje kod:**
+  - zapis jest decyzją człowieka jak `strom conflict resolve`. Powód zostaje przy rozstrzygnięciu w badaniu
+    z dopiskiem „(decyzja użytkownika)”; bez powodu „wybrane w aplikacji Strom (decyzja użytkownika)”;
+  - na urządzeniu (telefon, tablet, inny komputer, [S5.12](S5-phone.md#S5.12)) rozstrzyga się tak samo. Powód
+    zapisuje się taki, jaki jest; bez powodu „rozstrzygnięto na urządzeniu …” z nazwą urządzenia;
+  - terminal przed własnym zapisem czyta sprzeczność ponownie; gdy w międzyczasie rozstrzygnęła ją aplikacja, mówi to
+    i nic nie zapisuje.
+- **Po rozstrzygnięciu:**
+  - **Zachowaj wartość z aplikacji** nie zmienia drzewa w aplikacji;
+  - przyjęcie, rodzice, osoba i hipoteza: aplikacja wczytuje wersję badania, a wcześniej zapisuje kopię zapasową.
+    Jeśli wersja badania ma także inne zmiany, pyta (**Wczytaj**);
+  - powiadomienie z **Pokaż**; Ctrl+Z rozstrzygnięcia nie cofa.
+- **Obsługa:** aplikacja: **Co wie badanie** → **Sprzeczności**, w edycji osoby **sprzeczność ›**, karta sprzeczności
+  w panelu badania; **Wyślij**.
+- **Obowiązuje od:** aplikacja 3.37.0 z badaniem 1.42.0
+
+<!-- zdroj: app:937e2914, 8b98cb8d, f90cc1b7 src/ui/conflict-decide-ui.ts (volba + Odeslat, důvod, výsledek, load verze) · src/ui/decide-reason.ts (NOTE_MAX 200, počítadlo od 160) · src/research-conflict-card.ts · strings.ts conflict.keepLink, takeLink, send, reasonLabel, reasonHint, show · research:92d093d0 src/core/decide.ts (conflict resolve --take --from-app --reasoning; DECIDE_TEXT_MAX 500; každá položka vlastní commit) · assets/lang/cs.json ui.link.conflict.by („{why} (rozhodnutí uživatele)“), why „vybráno v aplikaci Strom“, device.decided · terminál čte znovu před zápisem (odpověď V3) · dirigent:spec/174 rozhodnutí 2 -->
+
+<a id="R5.6.4"></a>
+### R5.6.4 Kilka sprzeczności lub hipotez naraz
+
+W **Czeka na załatwienie** można zaznaczyć kilka sprzeczności lub kilka hipotez i rozstrzygnąć je jednym wyborem.
+
+- **Aplikacja:**
+  - pole wyboru przy każdej sprzeczności i hipotezie, **Zaznacz wszystkie sprzeczności** / **Zaznacz wszystkie
+    hipotezy**, „Zaznaczono 3”, **Wyczyść zaznaczenie**. Zaznaczać można tylko w jednej grupie („Zaznaczać można
+    tylko w jednej grupie: …”), najwyżej 50 („Można zaznaczyć najwyżej 50”);
+  - **Rozstrzygnięcie dla zaznaczonych:** przy sprzecznościach **Zachowaj z aplikacji** lub **Przejmij z badania**,
+    przy hipotezach **Przyjmij propozycje agenta** lub **Pozostaw otwarte**; hipotezy bez propozycji zostają pominięte
+    („2 z 5 nie ma propozycji i zostaną pominięte.”). Jeden nieobowiązkowy **Powód** dla wszystkich, potem
+    **Rozstrzygnij**;
+  - gdy wybór usuwa osobę, aplikacja pyta jeszcze raz („Rozstrzygnąć 3 sprzeczności?”) i mówi, co się stanie (np.
+    „2 dzieci przejdą do innych rodzin, 1 osoba zostanie usunięta (Josef Horák)” i „Wcześniej zostanie zapisana kopia
+    zapasowa.”): **Usuń i rozstrzygnij** lub **Wstecz**;
+  - postęp „Zapisywanie do badania…”; przy każdej pozycji **Rozstrzygnięto**, „Już rozstrzygnięto (…)” lub „Nie
+    powiodło się –” ze **Spróbuj ponownie**; podsumowanie „Rozstrzygnięto 5 z 6 · 1 już rozstrzygnięto gdzie indziej”
+    i powiadomienie „Sprzeczności rozstrzygnięte: 5 z 6.”
+- **Pilnuje kod:** badanie przyjmuje naraz najwyżej 50 pozycji i każdą zapisuje osobno, jako pojedyncze
+  rozstrzygnięcie. Pozycję, która usuwa osobę, zapisuje tylko z potwierdzeniem usunięcia; w przeciwnym razie ją
+  odrzuca, a pozostałe zapisuje.
+- **Granice:**
+  - niesparowana aplikacja paruje się przed pierwszym rozstrzygnięciem zbiorczym ([R5.6.2](#R5.6.2));
+  - sprzeczności są w **Czeka na załatwienie** (chip **Decyzje**) tylko z badaniem, które wysyła je aplikacji;
+    hipotezy jak dotąd ([S3.5.2](S3-what-the-research-knows.md#S3.5.2));
+  - na urządzeniu zaznaczenie odchodzi jednym żądaniem, gdy połączenie z urządzeniami to umożliwia, w przeciwnym razie
+    po jednej pozycji.
+- **Obsługa:** aplikacja: **Przegląd badania** → **Czeka na załatwienie**, pola wyboru i pasek zaznaczenia na dole
+  grupy.
+- **Obowiązuje od:** aplikacja 3.37.0 z badaniem 1.42.0
+
+<!-- zdroj: app:6f4029cf, f730e1d5 src/ui/decide-bulk-ui.ts decideBatch (výběr jedné skupiny, ≤ 50, potvrzení jen když volba maže osobu, pair dialog, výsledek po položkách) · src/research-waiting.ts waitingSection (conflict → decide) · strings.ts conflict.decideSelectAll, decideSelected, decideClear, decideOneGroup, decideMax, decideKeep, decideTake, decideAcceptAll, decideLeaveAll, decideChoiceLabel, decideSkip, decideRun, decideWriting, decideItemDone, decideItemAlready, decideItemFailed, decideResult, decideBatchToast, decideConfirmTitle, decideConfirmDelete, decideConfirmBack, bulkChildrenTake, bulkRemoved, bulkBackup · research:11208e18 src/core/decide.ts device/decide (DECIDE_BULK_MAX 50, 400 decide.too-many; 409 conflict.removes bez confirm: remove) · src/core/live.ts /status.waiting conflictsApp · dirigent:spec/174 rozhodnutí 3, 4 -->
+
+<a id="R5.6.5"></a>
+### R5.6.5 Gdy rozstrzygnięcie w aplikacji nie jest możliwe
+
+Czego badanie nie przyjmie, aplikacja mówi przy sprzeczności razem z powodem; nic się nie zapisuje.
+
+- **Odmowa przez badanie:**
+  - rozstrzygnięte w międzyczasie gdzie indziej: „W badaniu już rozstrzygnięto: …” i w nawiasie kto i kiedy („w
+    terminalu”, „w aplikacji”, „na urządzeniu …”, „przez agenta”);
+  - sprzeczność, która nie pochodzi ze zmiany w aplikacji, rozstrzyga się w terminalu;
+  - rodzice: „Nie można: rodzice dziecka zmienili się w międzyczasie w badaniu.”, „Nie można: dziecko byłoby własnym
+    przodkiem.”, „Nie można: jednego z rodziców nie ma już w badaniu.”;
+  - badanie właśnie zapisuje albo drzewo w badaniu trzyma inna sesja: „Badanie właśnie zapisuje. Za chwilę będzie
+    można.” i **Spróbuj ponownie**.
+- **Badanie nie działa lub jest gdzie indziej:**
+  - badanie na tym komputerze nie działa: „Badanie teraz nie działa; rozstrzyga się w terminalu.”;
+  - przeglądarka na innym komputerze i urządzenie, które rozstrzygać nie może: „Rozstrzyga się na komputerze
+    z badaniem lub na sparowanym urządzeniu.”;
+  - starsze badanie: wybór otwiera terminal badania jak dotąd ([R5.6](#R5.6)).
+- **Powód:** gdy w międzyczasie rozstrzygnął ktoś gdzie indziej, aplikacja nie traci wpisanego powodu: „Wpisany powód
+  nie został wysłany: „…”” ze **Skopiuj powód**.
+- **Obowiązuje od:** aplikacja 3.37.0 z badaniem 1.42.0
+
+<!-- zdroj: app:f90cc1b7, 5a2ae6d0, 5c6f9c5e src/research-decide.ts (refused: unpaired, busy 409/503, locked 423, conflict.no-edit, conflict.refused reasonCode) · src/research-conflict-card.ts (busy a locked → decideBusy, retry) · src/ui/conflict-decide-ui.ts · strings.ts conflict.decidedElsewhereBy, decidedBy, notPossible, refused.parents.moved, family.own-ancestor, parents.person-gone, decideBusy, decideDown, decideAway, reasonNotSent, copyReason · research:src/core/decide.ts (404 record.none; 409 conflict.decided s decided {by, device, at}; 422 conflict.no-edit; 422 conflict.refused; 423; 503 research.busy) · assets/lang/cs.json ui.decide.refused.decided -->

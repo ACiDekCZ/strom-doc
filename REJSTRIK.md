@@ -1911,6 +1911,18 @@ Pojmy aplikace a jejího spojení s výzkumem, v abecedním pořadí.
 
 - **Čísla:** [S5.2](cs/S5-phone.md#S5.2), S5.6
 
+<a id="pair-and-send"></a>
+### Spárovat a odeslat
+
+| Jazyk | Termín | Definice |
+|---|---|---|
+| cs | Spárovat a odeslat · Spárovat (app) | Jednorázové spárování aplikace Strom s výzkumem na tomtéž počítači kódem z okna Strom Research. Teprve spárovaná aplikace rozhoduje rozpory a hypotézy sama, bez terminálu; zrušit ho jde v terminálu. |
+| en | Pair and send · Pair (app) | One-time pairing of the Strom app with the research on the same computer by a code from the Strom Research window. Only a paired app decides conflicts and hypotheses itself, without the terminal; it is removed at the terminal. |
+| de | Koppeln und senden · Koppeln (app) | Einmaliges Koppeln der Strom-App mit der Forschung auf demselben Computer durch einen Code aus dem Fenster von Strom Research. Erst eine gekoppelte App entscheidet Widersprüche und Hypothesen selbst, ohne Terminal; aufgehoben wird die Kopplung im Terminal. |
+| pl | Sparuj i wyślij · Sparuj (app) | Jednorazowe sparowanie aplikacji Strom z badaniem na tym samym komputerze kodem z okna Strom Research. Dopiero sparowana aplikacja sama rozstrzyga sprzeczności i hipotezy, bez terminala; usuwa się je w terminalu. |
+
+- **Čísla:** [R5.6.2](cs/R5-conflicts.md#R5.6.2), R5.6.3, R5.6.5
+
 <a id="join-into-one-event"></a>
 ### Spojit do jedné události
 

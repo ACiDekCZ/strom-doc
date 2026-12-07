@@ -1028,6 +1028,10 @@ a co jen ve výzkumu, říká [R6.5](R6-awaiting-action.md#R6.5).
   aplikace 3.26.0. Hypotézy od aplikace 3.27.0 s výzkumem 1.31.0. Více značek na kartičce od aplikace 3.27.0
   ([S4.4.1](#S4.4.1)).
 - **Od aplikace 3.28.0:** v **Přehledu výzkumu** má oddíl od 10 položek pole hledání ([S4.4.2](#S4.4.2)).
+- **Od aplikace 3.37.0 (výzkum 1.42.0):** s výzkumem, který je aplikaci posílá, jsou pod čipem **Rozhodnutí** také
+  rozpory z úprav. Spárovaná aplikace rozhodne rozpory i hypotézy přímo v řádku nebo víc najednou: zaškrtávátka,
+  **Vybrat vše v Rozporech** / **Vybrat vše v Hypotézách**, volba pro vybrané, nepovinný **Důvod** a **Rozhodnout**
+  ([R5.6.4](R5-conflicts.md#R5.6.4)).
 - **Od aplikace 3.30.0:** v **Přehledu výzkumu** jde oddíl seřadit od nejnovějších nebo nejstarších položek
   ([S4.4.3](#S4.4.3)).
 - **Od aplikace 3.30.0 s výzkumem 1.35.0:** položky jdou seskupit podle knihy, s pořadím **Nejvíc úkolů**
@@ -1830,7 +1834,11 @@ v terminálu výzkumu, i když to začne kliknutím v aplikaci.
 - **Od aplikace 3.28.0:** s výzkumem 1.32.0 jde o samostatnou práci agenta na frontě požádat z aplikace
   ([S4.2.3](#S4.2.3)). Spustí ji terminál výzkumu až po potvrzení ([R7.1.2](R7-when-the-agent-works.md#R7.1.2));
   podmínka a její nastavení zůstávají v terminálu.
+- **Od aplikace 3.37.0 (výzkum 1.42.0):** rozpory z úprav a hypotézy rozhodne aplikace spárovaná s výzkumem bez
+  terminálu; spárování potvrdí člověk kódem z okna výzkumu ([R5.6.2](R5-conflicts.md#R5.6.2)). Vrátit hypotézu na
+  otevřenou a rozpor mezi prameny zůstávají v terminálu.
 
+<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 -->
 <!-- zdroj: research:v1.25.2 src/core/links.ts (hlavička: nic se nezapíše bez slova člověka v terminálu) · src/core/live.ts (hlavička mostu) · app:v3.21.2 src/research-link.ts:66 · HEAD src/research-directions-write.ts · 3.28.0: app 9cf43b22 src/ui/queue-work-dialog.ts (aplikace nic nespouští, odkaz work) · spec 052 K6.2 (cesta terminál) -->
 
 <a id="S4.7"></a>

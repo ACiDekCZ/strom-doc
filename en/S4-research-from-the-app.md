@@ -1143,6 +1143,10 @@ with in the app and what only in the research is said in [R6.5](R6-awaiting-acti
   this way since app 3.26.0. Hypotheses from app 3.27.0 with research 1.31.0. Several marks on a card from app 3.27.0
   ([S4.4.1](#S4.4.1)).
 - **From app 3.28.0:** in the **Research overview** the section has a search field from 10 items ([S4.4.2](#S4.4.2)).
+- **From app 3.37.0 (research 1.42.0):** with a research that sends them to the app, conflicts from edits are also
+  under the chip **Decisions**. A paired app decides conflicts and hypotheses right in the row or several at once:
+  checkboxes, **Select all conflicts** / **Select all hypotheses**, the choice for the selected, an optional
+  **Reason** and **Decide** ([R5.6.4](R5-conflicts.md#R5.6.4)).
 - **From app 3.30.0:** in the **Research overview** the section can be sorted from the newest or the oldest items
   ([S4.4.3](#S4.4.3)).
 - **From app 3.30.0 with research 1.35.0:** the items can be grouped by book, with the order **Most tasks** and the
@@ -2027,7 +2031,11 @@ research's terminal, even when it starts with a click in the app.
 - **From app 3.28.0:** with research 1.32.0 the agent's work alone on the queue can be asked for from the app
   ([S4.2.3](#S4.2.3)). The research's terminal starts it only after confirmation
   ([R7.1.2](R7-when-the-agent-works.md#R7.1.2)); the condition and its settings stay in the terminal.
+- **From app 3.37.0 (research 1.42.0):** conflicts from edits and hypotheses are decided by an app paired with the
+  research without the terminal; a person confirms the pairing with a code from the research's window
+  ([R5.6.2](R5-conflicts.md#R5.6.2)). Reopening a hypothesis and a conflict between sources stay in the terminal.
 
+<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 -->
 <!-- zdroj: research:v1.25.2 src/core/links.ts (hlavička: nic se nezapíše bez slova člověka v terminálu) · src/core/live.ts (hlavička mostu) · app:v3.21.2 src/research-link.ts:66 · HEAD src/research-directions-write.ts · 3.28.0: app 9cf43b22 src/ui/queue-work-dialog.ts (aplikace nic nespouští, odkaz work) · spec 052 K6.2 (cesta terminál) -->
 
 <a id="S4.7"></a>

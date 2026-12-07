@@ -1541,7 +1541,16 @@ mit seinem Wort: **Finden** sucht die Karte, **Suchen** die Forschung, **Von Han
   · **Nicht gesucht** · **Erledigt**.
 - **Gilt seit:** App 3.37.0 (früher begann das Fenster mit einem einleitenden Satz, und die Zustände hießen **Noch
   nicht auf der Karte**, **Wird gesucht…**, **Nicht bestimmt** und **Prüfen**)
+- **Ab App 3.37.0:** die kleine Karte bei einer verdächtigen Position (**Auf der Karte zeigen**) zeigt die Position
+  zwischen den übrigen Orten des Stammbaums in einem Ausschnitt um den Ort, nicht den ganzen Stammbaum (früher ein
+  Ausschnitt um alle Orte des Stammbaums). Im Ausschnitt sind die Orte des Stammbaums bis 60 km und bei einer Position
+  weit von der Familie ([R4.4.1](R4-places.md#R4.4.1)) auch die Orte der Familie, von denen aus die Entfernung
+  gemessen wird: der nächste von ihnen und die, die nicht weiter als das Doppelte seiner Entfernung liegen. Gibt es
+  nichts davon, ist im Ausschnitt der nächste Ort des Stammbaums bis 300 km, sonst der Ort allein (ein Ausschnitt von
+  etwa 40 km). Die Karte zoomt nicht weiter als bis Stufe 13; die übrigen Orte des Stammbaums sind eingezeichnet, wo
+  sie in den Ausschnitt fallen.
 
+<!-- zdroj: app:82931802 src/place-find.ts checkMapFit, smallMapView, MINI_MAX_ZOOM 13 · src/place-check.ts farComparedPoints (místa rodiny nálezu „daleko“), PLACE_FAR_KM 60 · src/ui/places-find-ui.ts drawPlaceCheckMap · strings.ts places.find.showOnMap, hideMap · test src/__tests__/place-check-map.test.ts · 387db149 (malá mapa u polohy k prověření od 3.25.0) -->
 <!-- zdroj: app:1f5c4013, a53a05b6, f987f2bb, abf369d6, c8d6c28e, 3899773a, 9bf77959 (ověřeno na 9acab771) src/place-identity.ts placeTurn, PLACE_TURNS (decide, none, research, done), PLACE_CHIPS (decide, research, none, done), glyfy stavů · src/places-dialog.ts placeRowActions, canCheck, hasWhyHere, placesStepsOpen, DEFAULT_PLACES_SORT='state' · src/ui/places-manager-ui.ts (bez úvodní věty, kroky, nadpisy skupin jen při state, decide → waitingN, research → runNow) · src/ui/places-identify-ui.ts (run/data-run, searchWho, pick, byTown pick, prázdný výsledek → markPlacesMissed, emptyNext, noneFits, pinHead) · strings.ts places.state, places.dialog.chip, turn, turnSub, steps.*, findAgain, hand, searchWho, empty*, pinHead, research.checkAll, lookAll · v3.36.0 strings places.state -->
 
 <a id="A6.5.11"></a>

@@ -37,7 +37,11 @@ tylko w nim. Lista jest za każdym razem obliczana z badania, nic się do niej n
 - Strona na telefon tylko czyta: bez pozycji tylko dla terminala, z opowieściami, najpierw 20 pozycji, najwyżej 200
   naraz. Podaje **Decyzje podejmuje się na komputerze w Przeglądzie badania.**
 - **Obowiązuje od:** badanie 1.21.0. Strona na telefon od 1.18.0, zapamiętana liczba w menu od 1.22.0.
+- **Od badania 1.42.0 (aplikacja 3.37.0):** sprzeczności ze zmian dostaje także aplikacja Strom, która umie je
+  rozstrzygnąć (sparowana z badaniem, [R5.6.4](R5-conflicts.md#R5.6.4)); w terminalu są wtedy pod **Także w aplikacji
+  Strom**. Badanie wysyła je tylko tej wersji aplikacji, którą zna.
 
+<!-- zdroj 1.42.0: research:c8e74f30, 11208e18 src/core/live.ts conflictsApp (rozpory v /status.waiting jen aplikaci, kterou zná: stromapp.ts APP_DECIDES_HERE) · src/core/waiting.ts:757 · app:6f4029cf src/research-waiting.ts waitingSection (conflict → decide) -->
 <!-- zdroj: research:src/core/waiting.ts:127 TERMINAL_ONLY, :139 waitingSplit, :149 waitingLine · src/cli/menu-waiting.ts:215-232 · src/core/waitkept.ts · src/core/phone-watch.ts WAITING_SHOWN, WAITING_ASKED · assets/lang/cs.json ui.waiting.split*, ui.wait.only.head, ui.phone.page.waiting.where -->
 
 <a id="R6.2"></a>
@@ -234,6 +238,8 @@ transkrypcje**, zob. [R3.4.1](R3-verification-and-citation.md#R3.4.1)). Decyzje 
 - **Obowiązuje od:** badanie 1.28.0
 - **Od badania 1.29.0:** także otwarte hipotezy bez propozycji (**Rozstrzygnąć**, **Zostawić otwartą**), **Zmienić
   rozstrzygnięcie** i wybór **Kto rozstrzyga hipotezy**.
+- **Od badania 1.42.0 (aplikacja 3.37.0):** sparowana aplikacja rozstrzyga hipotezę bez terminala, z nieobowiązkowym
+  powodem, także kilka naraz ([R10.3.3](R10-people-and-hypotheses.md#R10.3.3), [R5.6.4](R5-conflicts.md#R5.6.4)).
 
 <!-- zdroj: research:src/core/waiting.ts (kind hypothesis, section decide, DECIDE_RANK 0, open: priority -1 a hypothesesOpen jen při person, leftOpen, TERMINAL_ONLY hypotheses, actsAsArchive) · src/cli/menu-waiting.ts decideHypothesis (proposed / open / decided) · src/cli/menu-research.ts:532 · assets/lang/cs.json wait.group.hypotheses, ui.wait.hypothesis.proposed/accept/other/keep/decide/keepOpen/change/byAgent · CHANGELOG.cs.md 1.29.0 · src/cli/wizard.ts 5c (doporučení) · app:src/ui/person-research-ui.ts HYPOTHESES_OFFER_MIN -->
 
@@ -338,6 +344,9 @@ Decyzje i zgody przyjmuje tylko terminal; przyciski, które ich wymagają, otwie
 - **Od badania 1.38.0 (aplikacja 3.33.0):** **Wysłano** pyta o dzień wysłania, a dzień wysłanej pozycji można
   poprawić: w aplikacji **Zmień datę wysłania**, w terminalu **Poprawić datę wysłania** ([R6.7](#R6.7)). W aplikacji
   listę można zawęzić do jednej linii lub jednej osoby ([S4.4](S4-research-from-the-app.md#S4.4)).
+- **Od badania 1.42.0 (aplikacja 3.37.0):** sprzeczności ze zmian i hipotezy rozstrzyga sama aplikacja sparowana
+  z badaniem, bez terminala, pojedynczo i także kilka naraz ([R5.6.2](R5-conflicts.md#R5.6.2)–[R5.6.4](R5-conflicts.md#R5.6.4)).
+  Przywrócić hipotezę jako otwartą można nadal tylko w terminalu.
 
 <!-- zdroj: research:src/core/live.ts:60-80 (POST /waiting, /group, PUT /media X-Strom-Task, POST /places/answer, /conflict 403), :2761 · src/core/waiting.ts:78-88 actionsOf · app:src/ui/research-overview-ui.ts · strings.ts:9972, :10078, :11953 · 1.38.0: research:fdfc1f26 src/core/live.ts POST /waiting {"do":"sent","at"}, /group (waiting.sentDay), src/cli/menu-waiting.ts ui.wait.a.redate · 1bc0d87c src/core/waiting.ts personsOf (waiting.persons) · app:6112d1eb src/research-waiting-write.ts waitingWrites (sentDay) · e4360924 src/research-waiting.ts WaitingScope, scopedWaiting -->
 

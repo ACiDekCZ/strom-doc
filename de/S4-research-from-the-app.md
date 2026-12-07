@@ -1231,6 +1231,11 @@ erledigen lässt und was nur in der Forschung, sagt [R6.5](R6-awaiting-action.md
   seit App 3.26.0. Hypothesen seit App 3.27.0 mit Forschung 1.31.0. Mehrere Marken auf dem Kärtchen seit App 3.27.0
   ([S4.4.1](#S4.4.1)).
 - **Ab App 3.28.0:** in der **Forschungsübersicht** hat der Abschnitt ab 10 Einträgen ein Suchfeld ([S4.4.2](#S4.4.2)).
+- **Ab App 3.37.0 (Forschung 1.42.0):** mit einer Forschung, die sie der App sendet, stehen unter dem Chip
+  **Entscheidungen** auch Widersprüche aus Änderungen. Eine gekoppelte App entscheidet Widersprüche und Hypothesen
+  direkt in der Zeile oder mehrere auf einmal: Kontrollkästchen, **Alle Widersprüche auswählen** / **Alle
+  Hypothesen auswählen**, die Wahl für die Auswahl, eine freiwillige **Begründung** und **Entscheiden**
+  ([R5.6.4](R5-conflicts.md#R5.6.4)).
 - **Ab App 3.30.0:** in der **Forschungsübersicht** lässt sich der Abschnitt von den neuesten oder den ältesten
   Einträgen an ordnen ([S4.4.3](#S4.4.3)).
 - **Ab App 3.30.0 mit Forschung 1.35.0:** die Einträge lassen sich nach Buch gruppieren, mit der Reihenfolge
@@ -2169,7 +2174,12 @@ immer im Terminal der Forschung bestätigt, auch wenn es mit einem Klick in der 
 - **Ab App 3.28.0:** mit Forschung 1.32.0 lässt sich um selbstständige Arbeit des Agenten an der Warteschlange aus
   der App bitten ([S4.2.3](#S4.2.3)). Gestartet wird sie vom Terminal der Forschung erst nach der Bestätigung
   ([R7.1.2](R7-when-the-agent-works.md#R7.1.2)); die Bedingung und ihre Einstellung bleiben im Terminal.
+- **Ab App 3.37.0 (Forschung 1.42.0):** Widersprüche aus Änderungen und Hypothesen entscheidet eine mit der
+  Forschung gekoppelte App ohne Terminal; die Kopplung bestätigt der Mensch mit einem Code aus dem Fenster der
+  Forschung ([R5.6.2](R5-conflicts.md#R5.6.2)). Eine Hypothese wieder öffnen und ein Widerspruch zwischen Quellen
+  bleiben im Terminal.
 
+<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 -->
 <!-- zdroj: research:v1.25.2 src/core/links.ts (hlavička: nic se nezapíše bez slova člověka v terminálu) · src/core/live.ts (hlavička mostu) · app:v3.21.2 src/research-link.ts:66 · HEAD src/research-directions-write.ts · 3.28.0: app 9cf43b22 src/ui/queue-work-dialog.ts (aplikace nic nespouští, odkaz work) · spec 052 K6.2 (cesta terminál) -->
 
 <a id="S4.7"></a>

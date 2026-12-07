@@ -158,7 +158,20 @@ nigdy nie pobiera sam: ani poleceniem, ani skryptem, ani swoją przeglądarką.
   człowiek). Aplikacja: Czeka na załatwienie.
 - **Obowiązuje od:** badanie 1.0.0 (pobieranie tylko przez strom); poziomy warunków i tempo człowieka 1.14.0; skan
   z kafelków zgłasza `strom connector test` od 1.30.0, `strom fetch` od 1.31.0
+- **Od badania 1.42.0:** limit archiwum wyczerpany na dłużej niż 15 minut nie zatrzymuje pracy, a agent na niego nie
+  czeka:
+  - `strom fetch` w sesji, w której skany może pobrać pobieranie w tle, czeka najwyżej 15 minut. Potem kończy się
+    kodem 7 i podaje gotowe polecenie z `--background`, gdy archiwum wyda skany w ciągu 30 minut: pobieranie w tle
+    samo poczeka na archiwum i rejestruje skany, w miarę jak przychodzą; agent w tym czasie wykonuje inną pracę
+    (skany, które już ma, inną księgę) albo kolejne zadanie. Gdzie pobieranie w tle nie jest możliwe (droga przez
+    przeglądarkę człowieka, dłuższe czekanie), inna praca i kolejne zadanie;
+  - wyszukiwanie w katalogu (`--find`, `--list`) w otwartej sesji także czeka najwyżej 15 minut, potem kod 7 i inna
+    praca;
+  - pobieranie poza sesją czeka na pierwszym planie najwyżej 30 minut;
+  - czytanie skanów, które pobieranie w tle przyniesie dopiero po limicie: [R8.3.6](#R8.3.6); przebieg, który na takie
+    pobieranie czeka: [R7](R7-when-the-agent-works.md).
 
+<!-- zdroj 1.42.0: research:05728e55, 46344d8b src/core/fetching.ts BACKGROUND_OFFER_MS 15 min · src/commands/connectors.ts FETCH_WAIT_MS 30 min, limitWait (v sezení nebo kde jde pozadí: 15 min), later (exit 7, data.background s --background jen když archiv dá snímky do FETCH_WAIT_MS; jinak jiná práce a další úkol), backgroundFits · src/core/errors.ts EXIT.later 7 · assets/method/core.md (žádné čekání, jiná práce) · CHANGELOG.cs.md 1.42.0 -->
 <!-- zdroj: research:src/core/terms.ts:1-30 (úrovně), :52-59 LEVELS, WAYS · src/core/net.ts:39 DEFAULT_PACE, :45 HUMAN_PACE · assets/method/reading.md:44-49, :89-104 · assets/method/locate.md:15-21 · cs.json ui.archive.level.* · CHANGELOG.cs.md 1.14.0, 1.15.0 · research:773c475a src/commands/connectors.ts HEAVY_IMAGE = 10 · research:a7a9e196 src/commands/connectors.ts heavyFetch (jednou za běh, od 2. snímku, „this fetch goes on at that pace“, --stop B… na pozadí), src/core/fetching.ts HEAVY_IMAGE, BOOK_GUESS = 200, heavySaid (--status, brief), data heavy v --json · CHANGELOG.cs.md 1.31.0 -->
 
 <a id="R8.3"></a>
@@ -307,7 +320,15 @@ Czytelnik pisze raport na bieżąco, po każdym skanie, nie na końcu. Na każdy
   wypisuje dokładnie; nie są czytane i nie liczą się jako daremne.
 - **Dlaczego:** szybszy odczyt; archiwum dostaje te same zapytania w tym samym tempie.
 - **Obowiązuje od:** badanie 1.15.0
+- **Od badania 1.42.0:** na skany, które pobieranie w tle przyniesie dopiero po limicie archiwum za dłużej niż
+  15 minut, `strom read` nie czeka. Skany, które już tu są, odczytuje, a o reszcie mówi, kiedy przyjdą; gdy nie ma tu
+  żadnego, kończy się od razu kodem 7 (`read.later`) i czasem, kiedy skany przyjdą. Agent w tym czasie wykonuje inną
+  pracę i odczyta skany, gdy dotrą. `strom run` zadania, którego pobieranie w tle jeszcze trwa, nie kończy ani nie
+  odkłada: gdy nic innego nie zostaje, czeka na nie („⏸ oczekiwanie na pobieranie w tle dla T0388 (B0012: 12 z 40
+  skanów tutaj; limit archiwum do 14:30) – zadanie wróci, gdy się zakończy (Ctrl-C kończy przebieg)”) i potem bierze
+  zadanie ponownie, najwyżej trzy razy.
 
+<!-- zdroj 1.42.0: research:46344d8b src/commands/read.ts lateSaid, lateError (exit 7, read.later; jen když zde nic a nic brzy, jinak čte, co je zde) · src/core/fetching.ts (snímky po BACKGROUND_OFFER_MS) · src/commands/session.ts ownFetches, waitFetches, FETCH_RESUMES_MAX 3 · assets/lang/cs.json ui.run.fetch.wait, ui.run.fetch.until · CHANGELOG.cs.md 1.42.0 -->
 <!-- zdroj: research:src/commands/read.ts:195-196, :238-253, :411-456, :599-633 · CHANGELOG.cs.md 1.15.0 „Rychlejší čtení“ -->
 
 <a id="R8.3.7"></a>

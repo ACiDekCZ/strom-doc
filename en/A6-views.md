@@ -1453,7 +1453,15 @@ its own word: **Find** is the map's search, **Look up** the research's, **Place 
   **Not looked up** · **Done**.
 - **Since:** app 3.37.0 (formerly the window began with an introductory sentence and the states were called **Not on
   the map yet**, **Being looked up…**, **Not identified** and **Check**)
+- **From app 3.37.0:** the small map at a suspicious location (**Show on the map**) shows the location among the
+  tree's other places in a frame around the place, not the whole tree (formerly a frame around all the tree's places).
+  In the frame are the tree's places within 60 km and, for a location far from the family
+  ([R4.4.1](R4-places.md#R4.4.1)), also the family's places the distance is measured from: the nearest of them and
+  those no further than twice its distance. When there is none of these, the frame holds the nearest place of the tree
+  within 300 km, otherwise the place alone (a frame of about 40 km). The map zooms in no further than level 13; the
+  tree's other places are drawn wherever they fall in the frame.
 
+<!-- zdroj: app:82931802 src/place-find.ts checkMapFit, smallMapView, MINI_MAX_ZOOM 13 · src/place-check.ts farComparedPoints (místa rodiny nálezu „daleko“), PLACE_FAR_KM 60 · src/ui/places-find-ui.ts drawPlaceCheckMap · strings.ts places.find.showOnMap, hideMap · test src/__tests__/place-check-map.test.ts · 387db149 (malá mapa u polohy k prověření od 3.25.0) -->
 <!-- zdroj: app:1f5c4013, a53a05b6, f987f2bb, abf369d6, c8d6c28e, 3899773a, 9bf77959 (ověřeno na 9acab771) src/place-identity.ts placeTurn, PLACE_TURNS (decide, none, research, done), PLACE_CHIPS (decide, research, none, done), glyfy stavů · src/places-dialog.ts placeRowActions, canCheck, hasWhyHere, placesStepsOpen, DEFAULT_PLACES_SORT='state' · src/ui/places-manager-ui.ts (bez úvodní věty, kroky, nadpisy skupin jen při state, decide → waitingN, research → runNow) · src/ui/places-identify-ui.ts (run/data-run, searchWho, pick, byTown pick, prázdný výsledek → markPlacesMissed, emptyNext, noneFits, pinHead) · strings.ts places.state, places.dialog.chip, turn, turnSub, steps.*, findAgain, hand, searchWho, empty*, pinHead, research.checkAll, lookAll · v3.36.0 strings places.state -->
 
 <a id="A6.5.11"></a>

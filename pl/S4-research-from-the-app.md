@@ -1115,6 +1115,10 @@ w aplikacji, a co tylko w badaniu, mówi [R6.5](R6-awaiting-action.md#R6.5).
   działają tak od aplikacji 3.26.0. Hipotezy od aplikacji 3.27.0 z badaniem 1.31.0. Kilka oznaczeń na karcie od
   aplikacji 3.27.0 ([S4.4.1](#S4.4.1)).
 - **Od aplikacji 3.28.0:** w **Przeglądzie badania** sekcja ma od 10 pozycji pole wyszukiwania ([S4.4.2](#S4.4.2)).
+- **Od aplikacji 3.37.0 (badanie 1.42.0):** z badaniem, które je aplikacji wysyła, pod chipem **Decyzje** są także
+  sprzeczności ze zmian. Sparowana aplikacja rozstrzyga sprzeczności i hipotezy bezpośrednio w wierszu albo kilka
+  naraz: pola wyboru, **Zaznacz wszystkie sprzeczności** / **Zaznacz wszystkie hipotezy**, wybór dla zaznaczonych,
+  nieobowiązkowy **Powód** i **Rozstrzygnij** ([R5.6.4](R5-conflicts.md#R5.6.4)).
 - **Od aplikacji 3.30.0:** w **Przeglądzie badania** sekcję można posortować od najnowszych albo najstarszych pozycji
   ([S4.4.3](#S4.4.3)).
 - **Od aplikacji 3.30.0 z badaniem 1.35.0:** pozycje można pogrupować według księgi, z kolejnością **Najwięcej zadań**
@@ -1994,7 +1998,11 @@ zawsze w terminalu badania, nawet gdy zaczyna się kliknięciem w aplikacji.
 - **Od aplikacji 3.28.0:** z badaniem 1.32.0 o samodzielną pracę agenta nad kolejką można poprosić z aplikacji
   ([S4.2.3](#S4.2.3)). Uruchamia ją terminal badania dopiero po potwierdzeniu
   ([R7.1.2](R7-when-the-agent-works.md#R7.1.2)); warunek i jego ustawienie zostają w terminalu.
+- **Od aplikacji 3.37.0 (badanie 1.42.0):** sprzeczności ze zmian i hipotezy rozstrzyga aplikacja sparowana
+  z badaniem bez terminala; sparowanie potwierdza człowiek kodem z okna badania ([R5.6.2](R5-conflicts.md#R5.6.2)).
+  Przywrócenie hipotezy jako otwartej i sprzeczność między źródłami zostają w terminalu.
 
+<!-- zdroj 3.37.0: app:982ba692, e45c6855 src/research-decide.ts decideMode · research:c8e74f30 src/core/live-here.ts · dirigent:spec/174 rozhodnutí 1, 5 -->
 <!-- zdroj: research:v1.25.2 src/core/links.ts (hlavička: nic se nezapíše bez slova člověka v terminálu) · src/core/live.ts (hlavička mostu) · app:v3.21.2 src/research-link.ts:66 · HEAD src/research-directions-write.ts · 3.28.0: app 9cf43b22 src/ui/queue-work-dialog.ts (aplikace nic nespouští, odkaz work) · spec 052 K6.2 (cesta terminál) -->
 
 <a id="S4.7"></a>

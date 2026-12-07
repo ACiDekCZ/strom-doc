@@ -39,7 +39,11 @@ nur dort erledigt wird. Die Liste wird jedes Mal aus der Forschung berechnet, in
 - Die Seite für das Telefon liest nur: ohne die Einträge nur für das Terminal, mit Erzählungen, zuerst 20 Einträge,
   höchstens 200 auf einmal. Sie schreibt **Entscheiden lässt sich am Computer in der Forschungsübersicht.**
 - **Gilt seit:** Forschung 1.21.0. Die Seite für das Telefon seit 1.18.0, die gemerkte Zahl im Menü seit 1.22.0.
+- **Ab Forschung 1.42.0 (App 3.37.0):** Widersprüche aus Änderungen bekommt auch die Strom-App, die sie entscheiden
+  kann (mit der Forschung gekoppelt, [R5.6.4](R5-conflicts.md#R5.6.4)); im Terminal stehen sie dann unter **Auch in
+  der Strom-App**. Die Forschung sendet sie nur der Version der App, die sie kennt.
 
+<!-- zdroj 1.42.0: research:c8e74f30, 11208e18 src/core/live.ts conflictsApp (rozpory v /status.waiting jen aplikaci, kterou zná: stromapp.ts APP_DECIDES_HERE) · src/core/waiting.ts:757 · app:6f4029cf src/research-waiting.ts waitingSection (conflict → decide) -->
 <!-- zdroj: research:src/core/waiting.ts:127 TERMINAL_ONLY, :139 waitingSplit, :149 waitingLine · src/cli/menu-waiting.ts:215-232 · src/core/waitkept.ts · src/core/phone-watch.ts WAITING_SHOWN, WAITING_ASKED · assets/lang/cs.json ui.waiting.split*, ui.wait.only.head, ui.phone.page.waiting.where -->
 
 <a id="R6.2"></a>
@@ -246,6 +250,9 @@ zu entscheiden**, siehe [R3.4.1](R3-verification-and-citation.md#R3.4.1)). Entsc
 - **Gilt seit:** Forschung 1.28.0
 - **Ab Forschung 1.29.0:** auch offene Hypothesen ohne Vorschlag (**Entscheiden**, **Offen lassen**), **Entscheidung
   ändern** und die Wahl **Wer die Hypothesen entscheidet**.
+- **Ab Forschung 1.42.0 (App 3.37.0):** eine gekoppelte App entscheidet eine Hypothese ohne Terminal, mit einer
+  freiwilligen Begründung, auch mehrere auf einmal ([R10.3.3](R10-people-and-hypotheses.md#R10.3.3),
+  [R5.6.4](R5-conflicts.md#R5.6.4)).
 
 <!-- zdroj: research:src/core/waiting.ts (kind hypothesis, section decide, DECIDE_RANK 0, open: priority -1 a hypothesesOpen jen při person, leftOpen, TERMINAL_ONLY hypotheses, actsAsArchive) · src/cli/menu-waiting.ts decideHypothesis (proposed / open / decided) · src/cli/menu-research.ts:532 · assets/lang/cs.json wait.group.hypotheses, ui.wait.hypothesis.proposed/accept/other/keep/decide/keepOpen/change/byAgent · CHANGELOG.cs.md 1.29.0 · src/cli/wizard.ts 5c (doporučení) · app:src/ui/person-research-ui.ts HYPOTHESES_OFFER_MIN -->
 
@@ -356,6 +363,10 @@ brauchen, öffnen das Terminal der Forschung auf dem Computer.
   Eintrags lässt sich berichtigen: in der App **Versanddatum ändern**, im Terminal **Versanddatum berichtigen**
   ([R6.7](#R6.7)). In der App lässt sich die Liste auf eine Richtung oder eine Person eingrenzen
   ([S4.4](S4-research-from-the-app.md#S4.4)).
+- **Ab Forschung 1.42.0 (App 3.37.0):** Widersprüche aus Änderungen und Hypothesen entscheidet eine mit der Forschung
+  gekoppelte App selbst, ohne Terminal, einzeln und auch mehrere auf einmal
+  ([R5.6.2](R5-conflicts.md#R5.6.2)–[R5.6.4](R5-conflicts.md#R5.6.4)). Eine Hypothese wieder öffnen geht weiterhin nur
+  im Terminal.
 
 <!-- zdroj: research:src/core/live.ts:60-80 (POST /waiting, /group, PUT /media X-Strom-Task, POST /places/answer, /conflict 403), :2761 · src/core/waiting.ts:78-88 actionsOf · app:src/ui/research-overview-ui.ts · strings.ts:9972, :10078, :11953 · 1.38.0: research:fdfc1f26 src/core/live.ts POST /waiting {"do":"sent","at"}, /group (waiting.sentDay), src/cli/menu-waiting.ts ui.wait.a.redate · 1bc0d87c src/core/waiting.ts personsOf (waiting.persons) · app:6112d1eb src/research-waiting-write.ts waitingWrites (sentDay) · e4360924 src/research-waiting.ts WaitingScope, scopedWaiting -->
 

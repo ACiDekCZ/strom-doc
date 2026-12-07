@@ -162,7 +162,21 @@ The agent never downloads by itself: not by a command, a script or its own brows
   only). App: Awaiting action.
 - **Since:** research 1.0.0 (downloading only through strom); the levels of terms and a person's pace 1.14.0;
   an image of tiles reported by `strom connector test` since 1.30.0, by `strom fetch` since 1.31.0
+- **From research 1.42.0:** an archive's limit used up for more than 15 minutes does not stop the work, and the agent
+  does not wait for it:
+  - `strom fetch` in a session where a download in the background can fetch the images waits at most 15 minutes. Then
+    it ends with code 7 and gives a ready command with `--background` when the archive gives the images within 30
+    minutes: the download in the background waits for the archive by itself and registers the images as they come;
+    meanwhile the agent does other work (images it already has, another book) or the next task. Where a download in
+    the background is not possible (the way through the person's browser, a longer wait), other work and the next
+    task;
+  - searching the catalogue (`--find`, `--list`) in an open session also waits at most 15 minutes, then code 7 and
+    other work;
+  - downloading outside a session waits in the foreground at most 30 minutes;
+  - reading images that a download in the background brings only after the limit: [R8.3.6](#R8.3.6); a run that waits
+    for such a download: [R7](R7-when-the-agent-works.md).
 
+<!-- zdroj 1.42.0: research:05728e55, 46344d8b src/core/fetching.ts BACKGROUND_OFFER_MS 15 min · src/commands/connectors.ts FETCH_WAIT_MS 30 min, limitWait (v sezení nebo kde jde pozadí: 15 min), later (exit 7, data.background s --background jen když archiv dá snímky do FETCH_WAIT_MS; jinak jiná práce a další úkol), backgroundFits · src/core/errors.ts EXIT.later 7 · assets/method/core.md (žádné čekání, jiná práce) · CHANGELOG.cs.md 1.42.0 -->
 <!-- zdroj: research:src/core/terms.ts:1-30 (úrovně), :52-59 LEVELS, WAYS · src/core/net.ts:39 DEFAULT_PACE, :45 HUMAN_PACE · assets/method/reading.md:44-49, :89-104 · assets/method/locate.md:15-21 · cs.json ui.archive.level.* · CHANGELOG.cs.md 1.14.0, 1.15.0 · research:773c475a src/commands/connectors.ts HEAVY_IMAGE = 10 · research:a7a9e196 src/commands/connectors.ts heavyFetch (jednou za běh, od 2. snímku, „this fetch goes on at that pace“, --stop B… na pozadí), src/core/fetching.ts HEAVY_IMAGE, BOOK_GUESS = 200, heavySaid (--status, brief), data heavy v --json · CHANGELOG.cs.md 1.31.0 -->
 
 <a id="R8.3"></a>
@@ -309,7 +323,15 @@ A reader writes its report as it goes, after each image, not at the end. For eac
   exactly; they are not read and do not count as fruitless.
 - **Why:** faster reading; the archive gets the same requests at the same pace.
 - **Since:** research 1.15.0
+- **From research 1.42.0:** `strom read` does not wait for images that a download in the background brings only after
+  an archive's limit of more than 15 minutes. It reads the images already here and says of the rest when they will
+  come; when none is here, it ends at once with code 7 (`read.later`) and the time when the images will come.
+  Meanwhile the agent does other work and reads the images once they arrive. `strom run` neither ends nor postpones a
+  task whose download in the background is still running: when nothing else is left, it waits for it ("⏸ waiting for
+  the fetch in the background of T0388 (B0012: 12 of 40 images here; the archive's limit until 14:30) — the task
+  comes back once it ended (Ctrl-C ends the run)") and then takes the task again, at most three times.
 
+<!-- zdroj 1.42.0: research:46344d8b src/commands/read.ts lateSaid, lateError (exit 7, read.later; jen když zde nic a nic brzy, jinak čte, co je zde) · src/core/fetching.ts (snímky po BACKGROUND_OFFER_MS) · src/commands/session.ts ownFetches, waitFetches, FETCH_RESUMES_MAX 3 · assets/lang/cs.json ui.run.fetch.wait, ui.run.fetch.until · CHANGELOG.cs.md 1.42.0 -->
 <!-- zdroj: research:src/commands/read.ts:195-196, :238-253, :411-456, :599-633 · CHANGELOG.cs.md 1.15.0 „Rychlejší čtení“ -->
 
 <a id="R8.3.7"></a>
