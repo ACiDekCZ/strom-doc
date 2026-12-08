@@ -645,7 +645,7 @@ In Claude Code with the Claude in Chrome extension, strom saves a run of images 
 in batches. The agent opens the first image's page once and repeats one short call. strom loads the page of each next
 image inside the archive's tab at the time it reserved for it ahead, and saves what the archive's image viewer shows.
 
-- **Guarded by code:**
+- **Enforced by the code:**
   - one call takes up to 120 images in Claude Code, else at most 10; the command refuses more. Batches, or one image
     at a time, strom decides, not the agent;
   - a book's first image in a session goes alone as a trial, until a saved image of that book came from the archive

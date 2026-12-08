@@ -458,9 +458,9 @@ research writes the conclusion and the reason.
   - without a reason the research writes nothing and adds no default reason. A side for a conflict between sources,
     or a claim for a conflict from an edit, the research does not take;
   - a conflict between sources is decided one at a time, never in bulk ([R5.6.4](#R5.6.4)).
-- **Control:** the app: **What the research knows** → **Conflicts** → **Decide**, a choice, **Reason**, **Send**; the
+- **Controls:** the app: **What the research knows** → **Conflicts** → **Decide**, a choice, **Reason**, **Send**; the
   person page **Decide**. The terminal: `strom conflict resolve X… --resolution "…" --reasoning "…"`.
-- **Valid since:** app 3.37.0 with research 1.42.0
+- **Since:** app 3.37.0 with research 1.42.0
 
 <!-- zdroj 3.37.0: app:b6c4739d src/research-decide.ts canDecideInApp → canDecideClaimsInApp (open, ne conflictFromEdit, ne kind, researchConflictRef, researchPersonRef, 2 ≤ values ≤ CLAIMS_MAX 20, DECIDE_CLAIMS_FEATURE decide.claims + DECIDE_HERE_FEATURE), DEVICE_CONFLICT_CLAIMS_ACTION conflict.claims · src/ui/conflict-claims-ui.ts researchClaimsDialogOpening, researchClaimsFoldedHtml, researchClaimSourceHtml, researchClaimsCardHtml, researchClaimsMeasure, researchClaimsReady, researchClaimsBody · src/ui/conflict-decide-ui.ts researchConflictFootHtml · src/ui/decide-reason.ts (NOTE_MAX 200, REASON_COUNT_FROM 160) · src/person-page.ts researchItems (research:claims, decideClaims) · strings.ts conflict.claims*, claimOther*, reasonRequiredLabel, reasonNeeded, personPage.decideClaims · research:47e319a6 src/core/decide.ts claimAsk, src/commands/analysis.ts conflict resolve · docs/ZADANI_VYZKUM_rozpor-pramenu.md Odpověď výzkumu V1–V8 · dirigent:spec/177 K1.1–K1.3, K1.7, rozhodnutí 7. 12. 1–4, N2, N3; ZADANI_DEV_rozpor-pramenu D3 -->
 
@@ -511,6 +511,6 @@ the choice and the text stay in the card.
 - **The terminal:** `strom conflict show X…` shows the conclusion (“decision”) and the reason (“why”) together with
   “(the user's decision)”; where it was decided is said only by the output `--json` (`decidedIn`, for a device
   `decidedVia`).
-- **Valid since:** app 3.37.0 with research 1.42.0
+- **Since:** app 3.37.0 with research 1.42.0
 
 <!-- zdroj 3.37.0: app:b6c4739d src/ui/conflict-claims-ui.ts researchClaimsAnswered, researchClaimsCardHtml (decidedTag, valid, claimsDecidedLine + claimsInApp, claimsFactKept, decidedElsewhereBy, reasonNotSent, copyReason, claimsChanged, claimsGone), researchClaimsFoldLater (DECIDED_CARD_MS) · src/ui/person-research-ui.ts researchConflictWhyHtml · researchClaimsFoldedHtml (decideDown, decideAway) · src/ui/research-overview-ui.ts (waitingClaims, claimsCount) · src/ui/decide-bulk-ui.ts (prs-nobox, claimsOneByOne) · a4e46310 src/gift-research-trace.ts protectResearchRefs (rozpory) · research:47e319a6, 8fa00a01 src/core/decide.ts, src/core/waiting.ts archiveWaiting, src/gedcom/export.ts DECI › _STROM_WHY, _BY, _STROM_DEVICE, _AT localDayOf, src/core/stromapp.ts APP_DECIDES_CLAIMS · src/commands/analysis.ts conflict show · dirigent:spec/177 K1.4–K1.6, N1, N4 -->

@@ -82,7 +82,7 @@ updated.
 - **Controls:** terminal: `strom app`, `strom app --live`. App: **Research → Other actions → Research for this
   tree…**
 - **Since:** app 3.0.0, research 1.0.0
-- **Since research 1.30.0:** on macOS the research hands the address for the app installed from a Chromium browser
+- **From research 1.30.0:** on macOS the research hands the address for the app installed from a Chromium browser
   (Chrome, Edge…) to the browser already running, as its own second start would hand it over. No other program starts
   and no browser icon is added to the Dock. When the browser is not running or does not answer within 5 s, the
   research starts it as before.

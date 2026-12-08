@@ -235,6 +235,50 @@ for (const lang of seen.keys()) {
   }
 }
 
+// --- the labels of a rule's Controls / Since lines, per language ---------------
+// The app turns the top-level list items "- **<label>:**" into a rule's Controls / Since block only with the
+// labels of its language (the app's src/help/help-convert.ts, META_LABELS). Each numbered section of a
+// translation has as many of them as the same section in cs: another wording ("Control:", "Valid since:")
+// would be plain text in the app.
+
+const META_LABELS = {
+  cs: { controls: 'Ovládání', since: 'Platí od' },
+  en: { controls: 'Controls', since: 'Since' },
+  de: { controls: 'Bedienung', since: 'Gilt seit' },
+  pl: { controls: 'Obsługa', since: 'Obowiązuje od' },
+};
+const metaCounts = (lang, lines) => {
+  const out = new Map(); // num -> { controls, since, line }
+  const { controls, since } = META_LABELS[lang];
+  let inFence = false;
+  let cur = null;
+  lines.forEach((line, i) => {
+    if (line.startsWith('```')) inFence = !inFence;
+    if (inFence) return;
+    const h = line.match(HEADING);
+    if (h) { cur = { controls: 0, since: 0, line: i + 1 }; out.set(h[2], cur); return; }
+    if (!cur) return;
+    if (line.startsWith(`- **${controls}:**`)) cur.controls++;
+    if (line.startsWith(`- **${since}:**`)) cur.since++;
+  });
+  return out;
+};
+for (const t of texts.filter((x) => x.lang === SOURCE && x.file !== 'README.md')) {
+  const src = metaCounts(SOURCE, t.lines);
+  for (const lang of LANGS.filter((l) => l !== SOURCE)) {
+    const tr = texts.find((x) => x.lang === lang && x.file === t.file);
+    if (!tr) continue;
+    const { controls, since } = META_LABELS[lang];
+    for (const [num, c] of metaCounts(lang, tr.lines)) {
+      const s = src.get(num);
+      if (!s) continue;
+      const where = `${lang}/${t.file}:${c.line}`;
+      if (c.controls !== s.controls) err(`${where}: ${num} has ${c.controls} "- **${controls}:**" lines, ${SOURCE} has ${s.controls}`);
+      if (c.since !== s.since) err(`${where}: ${num} has ${c.since} "- **${since}:**" lines, ${SOURCE} has ${s.since}`);
+    }
+  }
+}
+
 // --- the index of terms (REJSTRIK.md) ----------------------------------------
 // Each term: <a id="<english-slug>"></a>, a "### " heading, a table with a row per language
 // (| cs | <term as the UI says it> | <definition> |) and the numbers that explain or use it.

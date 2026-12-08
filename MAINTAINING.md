@@ -170,6 +170,8 @@ detail before or without its rule; a link or a reference to a number or a term
 that does not exist; a number of the register missing from the Czech text; a
 chapter missing from the contents; a number that was in the register at `HEAD`
 (or `--base <ref>`) and is gone; a pre-release named in any file (a marker, the
-word for it in any of the four languages, a version `X.Y.Z-…`). Warnings: a translation that is missing or
+word for it in any of the four languages, a version `X.Y.Z-…`); a numbered section of a translation with
+more or fewer `- **Controls:**` / `- **Since:**` lines (in the labels of its language: cs Ovládání / Platí od,
+de Bedienung / Gilt seit, pl Obsługa / Obowiązuje od) than the same section in cs. Warnings: a translation that is missing or
 whose title differs from the register; rows out of order. While the register is
 a concept, a vanished number is only a warning.

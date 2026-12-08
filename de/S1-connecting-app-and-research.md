@@ -86,7 +86,7 @@ wird derselbe aktualisiert.
 - **Bedienung:** Terminal: `strom app`, `strom app --live`. App: **Forschung → Weitere Aktionen → Forschung für
   diesen Stammbaum…**
 - **Gilt seit:** App 3.0.0, Forschung 1.0.0
-- **Seit Forschung 1.30.0:** unter macOS übergibt die Forschung die Adresse für die aus einem Chromium-Browser
+- **Ab Forschung 1.30.0:** unter macOS übergibt die Forschung die Adresse für die aus einem Chromium-Browser
   installierte App (Chrome, Edge…) dem schon laufenden Browser, so wie sie sein eigener zweiter Start übergeben würde.
   Kein weiteres Programm startet, und im Dock kommt kein Browser-Symbol hinzu. Läuft der Browser nicht oder antwortet
   er nicht innerhalb von 5 s, startet die Forschung ihn wie bisher.

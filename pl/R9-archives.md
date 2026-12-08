@@ -524,7 +524,7 @@ przeglądarką archiwum przybliżoną albo w pełnej rozdzielczości.
   Człowieka pyta tylko wtedy, gdy tego nie rozpozna, nigdy przez oczekiwanie zadania. Brief wymienia takie pliki przy
   księdze. Zadanie, które na nie czeka (rodzaj **inne**), można zwrócić agentowi
   ([R6.7.3](R6-awaiting-action.md#R6.7.3)).
-- **Od badań 1.40.0 (wpis ostrzej):**
+- **Od badania 1.40.0 (wpis ostrzej):**
   - `strom media save … --crop x,y,w,h` zapisuje tylko wpis: przeglądarka agenta przybliża przeglądarkę archiwum na to
     miejsce i zapisuje je tak ostro, jak ma je archiwum (najwyżej 2 400 px na dłuższym boku). Od razu zostaje
     zarejestrowane jako część skanu; nic nie jest odkładane ani potwierdzane. Miejsce podaje się w ułamkach
