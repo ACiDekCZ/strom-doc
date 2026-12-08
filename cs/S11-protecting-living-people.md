@@ -137,6 +137,8 @@ Každý výstup ven nabízí stejné režimy ve stejném pořadí.
     bere jako jméno. S **Plnými daty** se texty nemění.
   - **Od výzkumu 1.41.0** platí totéž pro stopu výzkumu v `strom export gedcom --person … --extended`
     ([S11.8.1](#S11.8.1)): otázky a verze hypotéz.
+  - **Od aplikace 3.37.0** platí totéž pro rozpory výzkumu zemřelých: název, tvrzení, rozhodnutí, důvod a jméno
+    zařízení ([R5.6.7](R5-conflicts.md#R5.6.7)); čísla chráněných osob z rozporu zmizí. Týká se i aplikace Dárku.
 
 <!-- zdroj: app:61f9b492 src/privacy.ts PRIVACY_ORDER, privacyModeLabel, stripDetails, stripPartnershipDetails, applyLivingPrivacy (merges, house name, keepDeceasedSources) · fe52bfb2 applyOutputPrivacy (keepDeceasedSources: true všude) · src/ui/privacy-block.ts privacyBlockHtml, privacyDescText · strings.ts privacy.label, modeFull, modeInitials, modeMinimal, modeAnonymous, short, desc.*, deceasedStay, livingPerson · app:24f94c3e nápověda bloku a řádku Nastavení → S11 · dirigent:spec/151 K1.2, K1.4, Mimo rozsah (vyprávění) -->
 <!-- zdroj: 3.36.0: app:a9d624e0 src/privacy.ts stripPartnershipDetails (Iniciály: rok jen bez dvou chráněných žijících) · aaafe612 src/privacy.ts (účastník odkázaný na chráněnou žijící osobu: role a odkaz, bez jména a poznámky z matriky; omit → účastník pryč), src/ged-exporter.ts _WITN · CHANGELOG.cs.md 3.36.0 „Ochrana žijících ve všech výstupech“ · dirigent:spec/166 K1.1, B3 -->

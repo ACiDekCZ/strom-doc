@@ -145,6 +145,9 @@ Każdy wynik na zewnątrz oferuje te same tryby w tej samej kolejności.
     imienia na początku zdania liczy się jako imię. Przy **Pełne dane** teksty się nie zmieniają.
   - **Od badania 1.41.0** to samo dotyczy śladu badania w `strom export gedcom --person … --extended`
     ([S11.8.1](#S11.8.1)): pytań i wersji hipotez.
+  - **Od aplikacji 3.37.0** to samo dotyczy sprzeczności badania dotyczących zmarłych: tytułu, twierdzeń,
+    rozstrzygnięcia, powodu i nazwy urządzenia ([R5.6.7](R5-conflicts.md#R5.6.7)); numery chronionych osób znikają
+    ze sprzeczności. Dotyczy to także aplikacji prezentu.
 
 <!-- zdroj: app:61f9b492 src/privacy.ts PRIVACY_ORDER, privacyModeLabel, stripDetails, stripPartnershipDetails, applyLivingPrivacy (merges, house name, keepDeceasedSources) · fe52bfb2 applyOutputPrivacy (keepDeceasedSources: true všude) · src/ui/privacy-block.ts privacyBlockHtml, privacyDescText · strings.ts privacy.label, modeFull, modeInitials, modeMinimal, modeAnonymous, short, desc.*, deceasedStay, livingPerson · app:24f94c3e nápověda bloku a řádku Nastavení → S11 · dirigent:spec/151 K1.2, K1.4, Mimo rozsah (vyprávění) -->
 <!-- zdroj: 3.36.0: app:a9d624e0 src/privacy.ts stripPartnershipDetails (Iniciály: rok jen bez dvou chráněných žijících) · aaafe612 src/privacy.ts (účastník odkázaný na chráněnou žijící osobu: role a odkaz, bez jména a poznámky z matriky; omit → účastník pryč), src/ged-exporter.ts _WITN · CHANGELOG.cs.md 3.36.0 „Ochrana žijících ve všech výstupech“ · dirigent:spec/166 K1.1, B3 -->

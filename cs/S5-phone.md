@@ -355,6 +355,10 @@ počítači s výzkumem.“).
   ([R5.6.3](R5-conflicts.md#R5.6.3), [R5.6.4](R5-conflicts.md#R5.6.4)). Bez důvodu se zapíše „rozhodnuto na zařízení
   …“. Vrátit hypotézu na otevřenou jde jen na počítači s výzkumem. Obrazovka **Výzkum** na telefonu volbu hodnoty
   rozporu dál nemá ([S5.11](#S5.11)).
+- **Od aplikace 3.37.0 (výzkum 1.42.0):** rozpor mezi prameny se na zařízení rozhoduje kartou jako na počítači:
+  tvrzení nebo **Jiný závěr**, povinný **Důvod**, **Odeslat** ([R5.6.6](R5-conflicts.md#R5.6.6)). Jen když to brána
+  výzkumu dovolí; záznam nese jméno zařízení. Se starší bránou karta řekne „Rozhoduje se na počítači s výzkumem nebo
+  na spárovaném zařízení.“
 - **Od aplikace 3.37.0 (výzkum 1.42.0):** na ověření webu jde odpovědět i ze zařízení, když to brána výzkumu dovolí;
   odpověď nese jméno zařízení ([R6.2.2](R6-awaiting-action.md#R6.2.2)). Řádek spárování v panelu výzkumu
   ([R5.6.2](R5-conflicts.md#R5.6.2)) zařízení nemá: zařízení páruje propojení se zařízeními.

@@ -39,7 +39,9 @@ The list is worked out from the research each time; nothing is written into it.
 - **Since:** research 1.21.0. The page for the phone from 1.18.0, the remembered count in the menu from 1.22.0.
 - **From research 1.42.0 (app 3.37.0):** conflicts from edits also go to a Strom app that can decide them (paired
   with the research, [R5.6.4](R5-conflicts.md#R5.6.4)); in the terminal they are then under **Also in the Strom app**.
-  The research sends them only to a version of the app it knows.
+  The research sends them only to a version of the app it knows. In a Strom archive and in a research that waits for
+  its agent, an app that can do it also gets conflicts between sources; they are decided one by one
+  ([R5.6.7](R5-conflicts.md#R5.6.7)).
 - **From research 1.42.0:** files of a book set aside ([R9.5.1](R9-archives.md#R9.5.1)) do not count in the number
   **only here in the terminal**; the Strom app deals with them at the book.
 

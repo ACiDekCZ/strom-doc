@@ -1154,7 +1154,10 @@ with in the app and what only in the research is said in [R6.5](R6-awaiting-acti
   - a proposed wording of a transcript: **Decide at the source** opens the source viewer with the proposal
     ([R3.4.1](R3-verification-and-citation.md#R3.4.1));
   - a conflict has its sides ("From the app: … · In the research: …"), a person no longer in the tree has the name
-    and the year of birth ([R5.6.1](R5-conflicts.md#R5.6.1)).
+    and the year of birth ([R5.6.1](R5-conflicts.md#R5.6.1));
+  - a conflict between sources (in a Strom archive and in a research that waits for its agent) with the claims “… · …”
+    and “one by one” instead of a checkbox; a click opens its card in **What the research knows**
+    ([R5.6.7](R5-conflicts.md#R5.6.7)).
 
   Only with a research that can do it; with an older one the link to the terminal stays.
 - **From app 3.30.0:** in the **Research overview** the section can be sorted from the newest or the oldest items
@@ -2043,7 +2046,9 @@ research's terminal, even when it starts with a click in the app.
   ([R7.1.2](R7-when-the-agent-works.md#R7.1.2)); the condition and its settings stay in the terminal.
 - **From app 3.37.0 (research 1.42.0):** conflicts from edits and hypotheses are decided by an app paired with the
   research without the terminal; a person confirms the pairing with a code from the research's window
-  ([R5.6.2](R5-conflicts.md#R5.6.2)). Reopening a hypothesis and a conflict between sources stay in the terminal.
+  ([R5.6.2](R5-conflicts.md#R5.6.2)). Reopening a hypothesis stays in the terminal. A conflict between sources is
+  decided by the app with a claim or an own conclusion and a reason ([R5.6.6](R5-conflicts.md#R5.6.6)); with an
+  older research it stays in the terminal.
 
 - **From app 3.37.0 (research 1.42.0):** without the terminal also a check of a site
   ([R6.2.2](R6-awaiting-action.md#R6.2.2)) and a proposed wording of a transcript at the source

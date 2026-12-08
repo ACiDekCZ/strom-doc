@@ -146,6 +146,10 @@ a jak se rozhoduje, popisuje [R5.6](R5-conflicts.md#R5.6). Rozhodnutí stranou z
   **Důvod** a **Odeslat** ([R5.6.3](R5-conflicts.md#R5.6.3)), u rodičů dítěte a smazané osoby také
   ([R5.6.1](R5-conflicts.md#R5.6.1)). Nespárovaná aplikace nabídne **Spárovat a odeslat**
   ([R5.6.2](R5-conflicts.md#R5.6.2)).
+- **Od aplikace 3.37.0 (výzkum 1.42.0):** rozpor mezi prameny se v oddílu rozhodne také: tvrzení nebo **Jiný závěr**,
+  povinný **Důvod** a **Odeslat**; ostatní rozpory mezi prameny mají **Rozhodnout** ([R5.6.6](R5-conflicts.md#R5.6.6)).
+  Rozhodnutý rozpor s důvodem má pod řádkem „rozhodnuto: …“ den, kde se rozhodlo, a důvod
+  ([R5.6.7](R5-conflicts.md#R5.6.7)).
 
 <!-- zdroj: app:src/ui/person-research-ui.ts showPersonResearchDialog (Rozpory), activeResearchNoAgent · research:src/gedcom/export.ts:760-805 · HEAD person-research-ui.ts conflictFromEdit, strings.ts conflict.editOnly · HEAD research-decide.ts conflictFromEdit -->
 

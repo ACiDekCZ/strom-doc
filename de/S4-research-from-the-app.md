@@ -1244,7 +1244,10 @@ erledigen lässt und was nur in der Forschung, sagt [R6.5](R6-awaiting-action.md
   - die vorgeschlagene Fassung einer Abschrift: **An der Quelle entscheiden** öffnet den Quellenbetrachter mit dem
     Vorschlag ([R3.4.1](R3-verification-and-citation.md#R3.4.1));
   - bei einem Widerspruch stehen die Seiten („Aus der App: … · In der Forschung: …“), bei einer Person, die nicht mehr
-    im Stammbaum ist, ihr Name und Geburtsjahr ([R5.6.1](R5-conflicts.md#R5.6.1)).
+    im Stammbaum ist, ihr Name und Geburtsjahr ([R5.6.1](R5-conflicts.md#R5.6.1));
+  - ein Widerspruch zwischen Quellen (im Strom-Archiv und in einer Forschung, die auf ihren Agenten wartet) mit den
+    Angaben „… · …“ und „einzeln“ statt eines Kontrollkästchens; ein Klick öffnet seine Karte in **Was die Forschung
+    weiß** ([R5.6.7](R5-conflicts.md#R5.6.7)).
 
   Nur mit einer Forschung, die das kann; mit einer älteren bleibt der Link ins Terminal.
 - **Ab App 3.30.0:** in der **Forschungsübersicht** lässt sich der Abschnitt von den neuesten oder den ältesten
@@ -2187,8 +2190,9 @@ immer im Terminal der Forschung bestätigt, auch wenn es mit einem Klick in der 
   ([R7.1.2](R7-when-the-agent-works.md#R7.1.2)); die Bedingung und ihre Einstellung bleiben im Terminal.
 - **Ab App 3.37.0 (Forschung 1.42.0):** Widersprüche aus Änderungen und Hypothesen entscheidet eine mit der
   Forschung gekoppelte App ohne Terminal; die Kopplung bestätigt der Mensch mit einem Code aus dem Fenster der
-  Forschung ([R5.6.2](R5-conflicts.md#R5.6.2)). Eine Hypothese wieder öffnen und ein Widerspruch zwischen Quellen
-  bleiben im Terminal.
+  Forschung ([R5.6.2](R5-conflicts.md#R5.6.2)). Eine Hypothese wieder öffnen bleibt im Terminal. Einen Widerspruch
+  zwischen Quellen entscheidet die App durch eine Angabe oder einen eigenen Schluss mit Begründung
+  ([R5.6.6](R5-conflicts.md#R5.6.6)); mit einer älteren Forschung bleibt er im Terminal.
 
 - **Ab App 3.37.0 (Forschung 1.42.0):** ohne Terminal auch die Prüfung einer Website
   ([R6.2.2](R6-awaiting-action.md#R6.2.2)) und die vorgeschlagene Fassung einer Abschrift bei der Quelle

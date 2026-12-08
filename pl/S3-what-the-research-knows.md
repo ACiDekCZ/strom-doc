@@ -153,6 +153,10 @@ stroną z aplikacji opisuje [R5.6.1](R5-conflicts.md#R5.6.1).
   nieobowiązkowy **Powód** i **Wyślij** ([R5.6.3](R5-conflicts.md#R5.6.3)), także przy rodzicach dziecka i usuniętej
   osobie ([R5.6.1](R5-conflicts.md#R5.6.1)). Niesparowana aplikacja proponuje **Sparuj i wyślij**
   ([R5.6.2](R5-conflicts.md#R5.6.2)).
+- **Od aplikacji 3.37.0 (badanie 1.42.0):** w sekcji rozstrzyga się także sprzeczność między źródłami: twierdzenie
+  albo **Inny wniosek**, obowiązkowy **Powód** i **Wyślij**; pozostałe sprzeczności między źródłami mają
+  **Rozstrzygnij** ([R5.6.6](R5-conflicts.md#R5.6.6)). Rozstrzygnięta sprzeczność z powodem ma pod wierszem
+  „rozstrzygnięto: …” dzień, gdzie rozstrzygnięto, i powód ([R5.6.7](R5-conflicts.md#R5.6.7)).
 
 <!-- zdroj: app:src/ui/person-research-ui.ts showPersonResearchDialog (Rozpory), activeResearchNoAgent · research:src/gedcom/export.ts:760-805 · HEAD person-research-ui.ts conflictFromEdit, strings.ts conflict.editOnly · HEAD research-decide.ts conflictFromEdit -->
 

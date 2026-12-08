@@ -531,7 +531,7 @@ konci. Všechny mají definice ve všech čtyřech jazycích.
 | pl | sprzeczność (`ui.wait.kind.conflict`, `research.conflicts` Sprzeczności) | Zapis, że źródła o jednej danej się nie zgadzają: co najmniej dwa twierdzenia ze źródłami, otwarty do rozstrzygnięcia z uzasadnieniem. |
 
 - **Genealogicky:** konflikt důkazů (conflicting evidence); jeho vyřešení je součástí GPS.
-- **Čísla:** [R5.1](cs/R5-conflicts.md#R5.1), R5.1.1, R5.3, R5.6, R3.10, S3.4, S3.4.1
+- **Čísla:** [R5.1](cs/R5-conflicts.md#R5.1), R5.1.1, R5.3, R5.6, R5.6.6, R5.6.7, R3.10, S3.4, S3.4.1
 
 <a id="location-conflict"></a>
 ### Rozpor polohy

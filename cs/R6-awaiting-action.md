@@ -37,7 +37,8 @@ Seznam se pokaždé spočítá z výzkumu, nic se do něj nezapisuje.
 - **Platí od:** výzkum 1.21.0. Stránka pro telefon od 1.18.0, zapamatovaný počet v menu od 1.22.0.
 - **Od výzkumu 1.42.0 (aplikace 3.37.0):** rozpory z úprav dostane i aplikace Strom, která je umí rozhodnout
   (spárovaná s výzkumem, [R5.6.4](R5-conflicts.md#R5.6.4)); v terminálu jsou pak pod **I v aplikaci Strom**. Výzkum je
-  posílá jen té verzi aplikace, kterou zná.
+  posílá jen té verzi aplikace, kterou zná. V Archivu Stromu a ve výzkumu, který čeká na agenta, dostane aplikace,
+  která to umí, i rozpory mezi prameny; rozhodují se po jednom ([R5.6.7](R5-conflicts.md#R5.6.7)).
 - **Od výzkumu 1.42.0:** odložené soubory knihy ([R9.5.1](R9-archives.md#R9.5.1)) se do čísla **jen tady v terminálu**
   nepočítají; aplikace Strom je vyřizuje u knihy.
 

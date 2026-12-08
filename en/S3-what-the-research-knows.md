@@ -157,6 +157,10 @@ Deciding by a side from the app is described in [R5.6.1](R5-conflicts.md#R5.6.1)
   side, an optional **Reason** and **Send** ([R5.6.3](R5-conflicts.md#R5.6.3)), for a child's parents and a deleted
   person too ([R5.6.1](R5-conflicts.md#R5.6.1)). An app that is not paired offers **Pair and send**
   ([R5.6.2](R5-conflicts.md#R5.6.2)).
+- **From app 3.37.0 (research 1.42.0):** a conflict between sources is decided in the section too: a claim or
+  **Another conclusion**, a required **Reason** and **Send**; the other conflicts between sources have **Decide**
+  ([R5.6.6](R5-conflicts.md#R5.6.6)). A decided conflict with a reason has under the row “decided: …” the day, where it
+  was decided and the reason ([R5.6.7](R5-conflicts.md#R5.6.7)).
 
 <!-- zdroj: app:src/ui/person-research-ui.ts showPersonResearchDialog (Rozpory), activeResearchNoAgent · research:src/gedcom/export.ts:760-805 · HEAD person-research-ui.ts conflictFromEdit, strings.ts conflict.editOnly · HEAD research-decide.ts conflictFromEdit -->
 

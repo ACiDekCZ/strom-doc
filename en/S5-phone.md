@@ -382,6 +382,10 @@ and the app hides the action ("Only on the computer with the research.").
   at once ([R5.6.3](R5-conflicts.md#R5.6.3), [R5.6.4](R5-conflicts.md#R5.6.4)). Without a reason, “decided on the
   device …” is written. Reopening a hypothesis is possible only on the computer with the research. The phone's
   screen **Research** still has no choice of a conflict's value ([S5.11](#S5.11)).
+- **From app 3.37.0 (research 1.42.0):** a conflict between sources is decided on a device with the card as on the
+  computer: a claim or **Another conclusion**, a required **Reason**, **Send** ([R5.6.6](R5-conflicts.md#R5.6.6)).
+  Only when the research's gate allows it; the record carries the device's name. With an older gate the card says
+  “Decided on the computer with the research or on a paired device.”
 - **From app 3.37.0 (research 1.42.0):** a check of a site can be answered from a device too, when the research's
   gateway allows it; the answer carries the device's name ([R6.2.2](R6-awaiting-action.md#R6.2.2)). A device has no
   pairing row in the research panel ([R5.6.2](R5-conflicts.md#R5.6.2)): a device is paired by the connection of

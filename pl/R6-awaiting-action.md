@@ -39,7 +39,9 @@ tylko w nim. Lista jest za każdym razem obliczana z badania, nic się do niej n
 - **Obowiązuje od:** badanie 1.21.0. Strona na telefon od 1.18.0, zapamiętana liczba w menu od 1.22.0.
 - **Od badania 1.42.0 (aplikacja 3.37.0):** sprzeczności ze zmian dostaje także aplikacja Strom, która umie je
   rozstrzygnąć (sparowana z badaniem, [R5.6.4](R5-conflicts.md#R5.6.4)); w terminalu są wtedy pod **Także w aplikacji
-  Strom**. Badanie wysyła je tylko tej wersji aplikacji, którą zna.
+  Strom**. Badanie wysyła je tylko tej wersji aplikacji, którą zna. W Archiwum Strom i w badaniu, które czeka na
+  swojego agenta, aplikacja, która to umie, dostaje także sprzeczności między źródłami; rozstrzyga się je pojedynczo
+  ([R5.6.7](R5-conflicts.md#R5.6.7)).
 - **Od badania 1.42.0:** odłożone pliki księgi ([R9.5.1](R9-archives.md#R9.5.1)) nie liczą się do liczby **tylko
   tutaj w terminalu**; aplikacja Strom załatwia je przy księdze.
 

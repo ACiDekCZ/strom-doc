@@ -41,7 +41,9 @@ nur dort erledigt wird. Die Liste wird jedes Mal aus der Forschung berechnet, in
 - **Gilt seit:** Forschung 1.21.0. Die Seite für das Telefon seit 1.18.0, die gemerkte Zahl im Menü seit 1.22.0.
 - **Ab Forschung 1.42.0 (App 3.37.0):** Widersprüche aus Änderungen bekommt auch die Strom-App, die sie entscheiden
   kann (mit der Forschung gekoppelt, [R5.6.4](R5-conflicts.md#R5.6.4)); im Terminal stehen sie dann unter **Auch in
-  der Strom-App**. Die Forschung sendet sie nur der Version der App, die sie kennt.
+  der Strom-App**. Die Forschung sendet sie nur der Version der App, die sie kennt. Im Strom-Archiv und in einer
+  Forschung, die auf ihren Agenten wartet, bekommt eine App, die das kann, auch Widersprüche zwischen Quellen; sie
+  werden einzeln entschieden ([R5.6.7](R5-conflicts.md#R5.6.7)).
 - **Ab Forschung 1.42.0:** zurückgelegte Dateien eines Buchs ([R9.5.1](R9-archives.md#R9.5.1)) zählen nicht in die
   Zahl **nur hier im Terminal**; die Strom-App bearbeitet sie beim Buch.
 

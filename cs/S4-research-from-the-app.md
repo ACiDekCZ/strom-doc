@@ -1039,7 +1039,9 @@ a co jen ve výzkumu, říká [R6.5](R6-awaiting-action.md#R6.5).
   - návrh znění přepisu: **Rozhodnout u zdroje** otevře prohlížeč pramene s návrhem
     ([R3.4.1](R3-verification-and-citation.md#R3.4.1));
   - u rozporu stojí strany („Z aplikace: … · Ve výzkumu: …“), u osoby, která už ve stromu není, její jméno a rok
-    narození ([R5.6.1](R5-conflicts.md#R5.6.1)).
+    narození ([R5.6.1](R5-conflicts.md#R5.6.1));
+  - rozpor mezi prameny (v Archivu Stromu a ve výzkumu, který čeká na agenta) s tvrzeními „… · …“ a „po jednom“
+    místo zaškrtávátka; klik otevře jeho kartu v **Co ví výzkum** ([R5.6.7](R5-conflicts.md#R5.6.7)).
 
   Jen s výzkumem, který to umí; se starším zůstává odkaz do terminálu.
 - **Od aplikace 3.30.0:** v **Přehledu výzkumu** jde oddíl seřadit od nejnovějších nebo nejstarších položek
@@ -1846,7 +1848,8 @@ v terminálu výzkumu, i když to začne kliknutím v aplikaci.
   podmínka a její nastavení zůstávají v terminálu.
 - **Od aplikace 3.37.0 (výzkum 1.42.0):** rozpory z úprav a hypotézy rozhodne aplikace spárovaná s výzkumem bez
   terminálu; spárování potvrdí člověk kódem z okna výzkumu ([R5.6.2](R5-conflicts.md#R5.6.2)). Vrátit hypotézu na
-  otevřenou a rozpor mezi prameny zůstávají v terminálu.
+  otevřenou zůstává v terminálu. Rozpor mezi prameny rozhodne aplikace tvrzením nebo vlastním závěrem s důvodem
+  ([R5.6.6](R5-conflicts.md#R5.6.6)); se starším výzkumem zůstává v terminálu.
 
 - **Od aplikace 3.37.0 (výzkum 1.42.0):** bez terminálu také ověření webu ([R6.2.2](R6-awaiting-action.md#R6.2.2))
   a návrh znění přepisu u pramene ([R3.4.1](R3-verification-and-citation.md#R3.4.1)). Spárování jde zapnout

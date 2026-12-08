@@ -1126,7 +1126,10 @@ w aplikacji, a co tylko w badaniu, mówi [R6.5](R6-awaiting-action.md#R6.5).
   - propozycję brzmienia transkrypcji: **Zdecydować przy źródle** otwiera podgląd źródła z propozycją
     ([R3.4.1](R3-verification-and-citation.md#R3.4.1));
   - przy sprzeczności stoją strony („Z aplikacji: … · W badaniu: …”), przy osobie, której już nie ma w drzewie, jej
-    imię i nazwisko oraz rok urodzenia ([R5.6.1](R5-conflicts.md#R5.6.1)).
+    imię i nazwisko oraz rok urodzenia ([R5.6.1](R5-conflicts.md#R5.6.1));
+  - sprzeczność między źródłami (w Archiwum Strom i w badaniu, które czeka na swojego agenta) z twierdzeniami „… · …”
+    i „pojedynczo” zamiast pola wyboru; kliknięcie otwiera jej kartę w **Co wie badanie**
+    ([R5.6.7](R5-conflicts.md#R5.6.7)).
 
   Tylko z badaniem, które to umie; przy starszym zostaje odnośnik do terminala.
 - **Od aplikacji 3.30.0:** w **Przeglądzie badania** sekcję można posortować od najnowszych albo najstarszych pozycji
@@ -2010,7 +2013,9 @@ zawsze w terminalu badania, nawet gdy zaczyna się kliknięciem w aplikacji.
   ([R7.1.2](R7-when-the-agent-works.md#R7.1.2)); warunek i jego ustawienie zostają w terminalu.
 - **Od aplikacji 3.37.0 (badanie 1.42.0):** sprzeczności ze zmian i hipotezy rozstrzyga aplikacja sparowana
   z badaniem bez terminala; sparowanie potwierdza człowiek kodem z okna badania ([R5.6.2](R5-conflicts.md#R5.6.2)).
-  Przywrócenie hipotezy jako otwartej i sprzeczność między źródłami zostają w terminalu.
+  Przywrócenie hipotezy jako otwartej zostaje w terminalu. Sprzeczność między źródłami rozstrzyga aplikacja
+  twierdzeniem albo własnym wnioskiem i powodem ([R5.6.6](R5-conflicts.md#R5.6.6)); przy starszym badaniu zostaje
+  w terminalu.
 
 - **Od aplikacji 3.37.0 (badanie 1.42.0):** bez terminala także sprawdzenie witryny
   ([R6.2.2](R6-awaiting-action.md#R6.2.2)) i propozycja brzmienia transkrypcji przy źródle

@@ -115,6 +115,8 @@ człowiek. Każde rozstrzygnięcie ma wniosek i uzasadnienie: który dowód prze
     edit-decisions`. Rozstrzygnięcie agenta zostaje w notatce sprzeczności, dane się nie zmieniają. Poprawkę uruchamia
     tylko człowiek w terminalu, w Archiwum Strom jej nie ma. Dopóki nie zostanie wykonana, `strom check` zwraca uwagę
     na takie sprzeczności.
+- **Od badania 1.42.0 (aplikacja 3.37.0):** sprzeczność między źródłami człowiek rozstrzyga także w aplikacji:
+  twierdzenie albo własny wniosek i obowiązkowy powód, zapisane jak z odnośnika ([R5.6.6](#R5.6.6)).
 
 <!-- zdroj: research:assets/method/recording.md:76-78 · src/commands/analysis.ts:515-598 conflict resolve (by :561, poznámka „earlier decided“ :572-573, zápis :581) · src/core/conflicts.ts:105-113 againAllowed conflict.decided · src/core/conflicts.ts:27 conflictsToDecide · src/cli/context.ts:577 actor · cs.json ui.link.conflict.by, ui.conflict.earlier.* · 1.26.0: src/commands/analysis.ts:525, :572 conflict.users, :625 conflict leave (commit 1189532f) · src/commands/fixes.ts edit-decisions, strom check agent-decided-edit (commit 740e1893) -->
 
@@ -219,8 +221,9 @@ na komputerze, na którym działa badanie. Aplikacja otwiera badanie w terminalu
 - **Od aplikacji 3.37.0 (badanie 1.42.0):** sprzeczność ze zmiany rozstrzyga się bezpośrednio w aplikacji, bez
   terminala, gdy aplikacja jest sparowana z badaniem ([R5.6.2](#R5.6.2)): wybór strony, nieobowiązkowy **Powód**
   i **Wyślij** ([R5.6.3](#R5.6.3)), kilka sprzeczności naraz w **Czeka na załatwienie** ([R5.6.4](#R5.6.4)).
-  Sprzeczność między źródłami nadal rozstrzyga się w badaniu. Terminal pozostaje, gdy badanie nie działa, nie może
-  pokazać okna z kodem albo chodzi o starsze badanie ([R5.6.5](#R5.6.5)).
+  Sprzeczność między źródłami rozstrzyga się w aplikacji twierdzeniem albo własnym wnioskiem z obowiązkowym powodem
+  ([R5.6.6](#R5.6.6), [R5.6.7](#R5.6.7)). Terminal pozostaje, gdy badanie nie działa, nie może pokazać okna z kodem
+  albo chodzi o starsze badanie ([R5.6.5](#R5.6.5)).
 
 <!-- zdroj 3.37.0: app:982ba692, e45c6855, 937e2914 src/research-decide.ts decideMode (here | pair | link | device | none) · CHANGELOG.cs.md 3.37.0 · research:c8e74f30, 5bff8324 CHANGELOG.cs.md 1.42.0 „Rozhodování v aplikaci Strom na tomto počítači“ · dirigent:spec/174 -->
 <!-- zdroj: research:src/core/waiting.ts:127 TERMINAL_ONLY, :443-449 · src/cli/menu-waiting.ts:486-513 decideConflictHere · src/cli/menu-links.ts:510-561 decideConflict, pickClaim · src/commands/links.ts:235-246 · src/core/live.ts:2063 decide.link · src/core/stromapp.ts APP_DECIDES_CONFLICTS="3.11.0" · app:v3.21.2 strings.ts research.knows, research.conflicts, research.conflictTag, research.decide, research.leaveToAgent, conflict.*, cardDensity.cardConflict · ui/person-research-ui.ts:139-150, :178-210 · ui/conflict-decide-ui.ts · research-decide.ts:55 canDecideInApp · 1.26.0: research:cs.json ui.wait.conflict.take.*, ui.link.conflict.whyMaybe, ui.link.conflict.inApp (commit 1189532f) · app:src/research-conflict-card.ts conflictCardView (agent u rozporu z úpravy) -->
@@ -374,7 +377,9 @@ W **Czeka na załatwienie** można zaznaczyć kilka sprzeczności lub kilka hipo
   - sprzeczności są w **Czeka na załatwienie** (chip **Decyzje**) tylko z badaniem, które wysyła je aplikacji;
     hipotezy jak dotąd ([S3.5.2](S3-what-the-research-knows.md#S3.5.2));
   - na urządzeniu zaznaczenie odchodzi jednym żądaniem, gdy połączenie z urządzeniami to umożliwia, w przeciwnym razie
-    po jednej pozycji.
+    po jednej pozycji;
+  - sprzeczność między źródłami do zaznaczenia nie należy: w **Czeka na załatwienie** ma zamiast pola wyboru
+    „pojedynczo”, a badanie nie zapisze jej zbiorczo ([R5.6.7](#R5.6.7)).
 - **Obsługa:** aplikacja: **Przegląd badania** → **Czeka na załatwienie**, pola wyboru i pasek zaznaczenia na dole
   grupy.
 - **Obowiązuje od:** aplikacja 3.37.0 z badaniem 1.42.0
@@ -389,7 +394,8 @@ Czego badanie nie przyjmie, aplikacja mówi przy sprzeczności razem z powodem; 
 - **Odmowa przez badanie:**
   - rozstrzygnięte w międzyczasie gdzie indziej: „W badaniu już rozstrzygnięto: …” i w nawiasie kto i kiedy („w
     terminalu”, „w aplikacji”, „na urządzeniu …”, „przez agenta”);
-  - sprzeczność, która nie pochodzi ze zmiany w aplikacji, rozstrzyga się w terminalu;
+  - sprzeczności między źródłami nie rozstrzyga się stroną: w aplikacji twierdzeniem albo własnym wnioskiem
+    ([R5.6.6](#R5.6.6)), przy starszym badaniu w terminalu;
   - rodzice: „Nie można: rodzice dziecka zmienili się w międzyczasie w badaniu.”, „Nie można: dziecko byłoby własnym
     przodkiem.”, „Nie można: jednego z rodziców nie ma już w badaniu.”;
   - badanie właśnie zapisuje albo drzewo w badaniu trzyma inna sesja: „Badanie właśnie zapisuje. Za chwilę będzie
@@ -404,3 +410,104 @@ Czego badanie nie przyjmie, aplikacja mówi przy sprzeczności razem z powodem; 
 - **Obowiązuje od:** aplikacja 3.37.0 z badaniem 1.42.0
 
 <!-- zdroj: app:f90cc1b7, 5a2ae6d0, 5c6f9c5e src/research-decide.ts (refused: unpaired, busy 409/503, locked 423, conflict.no-edit, conflict.refused reasonCode) · src/research-conflict-card.ts (busy a locked → decideBusy, retry) · src/ui/conflict-decide-ui.ts · strings.ts conflict.decidedElsewhereBy, decidedBy, notPossible, refused.parents.moved, family.own-ancestor, parents.person-gone, decideBusy, decideDown, decideAway, reasonNotSent, copyReason · research:src/core/decide.ts (404 record.none; 409 conflict.decided s decided {by, device, at}; 422 conflict.no-edit; 422 conflict.refused; 423; 503 research.busy) · assets/lang/cs.json ui.decide.refused.decided -->
+
+<a id="R5.6.6"></a>
+### R5.6.6 Sprzeczność między źródłami w aplikacji: twierdzenie, Inny wniosek, Powód
+
+Sprzeczność między źródłami można rozstrzygnąć w aplikacji bez terminala: wybrać twierdzenie, które obowiązuje, albo
+napisać własny wniosek, i zawsze dopisać powód. Rozstrzygnięcie sprzeczności między źródłami nie zmienia danej
+osoby; badanie zapisuje wniosek i powód.
+
+- **Gdzie:**
+  - **Co wie badanie** → **Sprzeczności**: pierwsza sprzeczność, którą można rozstrzygnąć, jest otwarta jako karta
+    z opcjami. Pozostałe mają tabelę twierdzeń ze zdaniem „Źródła się tu różnią. Można wybrać twierdzenie, które
+    obowiązuje, albo wpisać własny wniosek.” i przyciskiem **Rozstrzygnij**, który otwiera kartę na miejscu;
+  - znacznik **≠** na karcie osoby i **Czeka na załatwienie** otwierają **Co wie badanie** przy karcie tej
+    sprzeczności;
+  - strona osoby: przy sprzeczności przycisk **Rozstrzygnij** zamiast **Otwórz w badaniu**; otwiera **Co wie
+    badanie** przy karcie sprzeczności;
+  - **Zostaw agentowi** zostaje obok (nie w Archiwum Strom).
+- **Karta:**
+  - każde twierdzenie to jedna opcja, w kolejności badania: tekst twierdzenia, a pod nim źródło. Źródło otwiera się
+    w aplikacji; twierdzenie bez źródła ma „bez źródła”, twierdzenie ze źródłem wycofanym w badaniu „źródło wycofane”
+    i zdanie „Źródło tego twierdzenia zostało w badaniu wycofane.”, źródło, którego plik nie ma, tylko swój numer
+    (S…). Długie twierdzenie jest skrócone do 4 wierszy z **Pełny tekst** / **Mniej**;
+  - ostatnia opcja **Inny wniosek** z polem na własne słowa („np. ok. 1812–1813; dokładna data nieudokumentowana”);
+  - żadna opcja nie jest wybrana z góry. Pod opcjami zdanie „Rozstrzygnięcie zamknie sprzeczność; dane osoby
+    pozostaną bez zmian.”;
+  - pole **Powód** jest obowiązkowe („np. wiek przy ślubie bywa dokładniejszy niż wiek przy zgonie”). Własny wniosek
+    i powód mają najwyżej 200 znaków, licznik od 160;
+  - **Wyślij** działa po wybraniu opcji. Gdy brakuje powodu, pod polem stoi „Brakuje powodu.”, gdy brakuje własnego
+    wniosku, „Brakuje wniosku.”; nic nie zostaje wysłane. **Anuluj** odrzuca wybór i napisany tekst;
+  - niesparowana aplikacja ma zamiast **Wyślij** przycisk **Sparuj i wyślij** ([R5.6.2](#R5.6.2)).
+- **Pilnuje kod:**
+  - kartę aplikacja proponuje tylko przy otwartej sprzeczności między źródłami (nie ze zmiany, nie propozycji agenta)
+    osoby badania, która ma od 2 do 20 twierdzeń, i tylko z badaniem, które to umie (funkcje `decide.claims`
+    i `decide.here` w `/status` mostu);
+  - aplikacja wysyła pozycję twierdzenia i jego tekst, tak jak je pokazała; wniosek badanie składa tak samo jak
+    terminal: tekst twierdzenia i numer źródła w nawiasie („1813 (S…)”), bez źródła sam tekst. Własny wniosek
+    zapisuje się taki, jaki jest;
+  - zapis jest decyzją człowieka jak `strom conflict resolve X… --resolution "…" --reasoning "…"` z odnośnika
+    aplikacji: powód z dopiskiem „(decyzja użytkownika)”, z zapisanym miejscem rozstrzygnięcia (aplikacja, urządzenie
+    z nazwą). Dana osoby nie zmienia się ani w badaniu, ani w aplikacji. Agent rozstrzyga taką decyzję ponownie tylko
+    według [R5.4](#R5.4);
+  - bez powodu badanie nic nie zapisuje i nie dopisuje żadnego domyślnego powodu. Strony przy sprzeczności między
+    źródłami ani twierdzenia przy sprzeczności ze zmiany badanie nie przyjmuje;
+  - sprzeczność między źródłami rozstrzyga się pojedynczo, nigdy zbiorczo ([R5.6.4](#R5.6.4)).
+- **Obsługa:** aplikacja: **Co wie badanie** → **Sprzeczności** → **Rozstrzygnij**, opcja, **Powód**, **Wyślij**;
+  strona osoby **Rozstrzygnij**. Terminal: `strom conflict resolve X… --resolution "…" --reasoning "…"`.
+- **Obowiązuje od:** aplikacja 3.37.0 z badaniem 1.42.0
+
+<!-- zdroj 3.37.0: app:b6c4739d src/research-decide.ts canDecideClaimsInApp (open, ne conflictFromEdit, ne kind, researchConflictRef, researchPersonRef, 2 ≤ values ≤ CLAIMS_MAX 20, DECIDE_CLAIMS_FEATURE decide.claims + DECIDE_HERE_FEATURE), DEVICE_CONFLICT_CLAIMS_ACTION conflict.claims · src/ui/conflict-claims-ui.ts researchClaimsDialogOpening (první rozhodnutelný nebo vyžádaný), researchClaimsFoldedHtml (claimsLead, claimsOpen, Nechat na agentovi bez archivu), researchClaimSourceHtml (prs-src, retracted, missingSourceIds, claimNoSource), researchClaimsCardHtml (claimRetractedNote, claimOther, claimsKeep), researchClaimsMeasure (claimMore/claimLess, 4 řádky), researchClaimsReady (claimOtherNeeded, reasonNeeded), researchClaimsBody ({claim, claims, was, reasoning} | {resolution, reasoning, claims}) · src/ui/conflict-decide-ui.ts researchConflictFootHtml (claims: required, Zrušit prs-cancel, pairSend) · src/ui/decide-reason.ts (NOTE_MAX 200, REASON_COUNT_FROM 160, required) · src/person-page.ts researchItems (research:claims, decideClaims) · src/ui/person-page-ui.ts research:claims · strings.ts conflict.claims*, claimOther*, reasonRequiredLabel, reasonNeeded, personPage.decideClaims · research:47e319a6 src/core/decide.ts claimAsk (claimResolution jako pickClaim, --from-app, ui.link.conflict.by; conflict.needs-reasoning, conflict.by-side, conflict.no-edit; decide.one-by-one), src/commands/analysis.ts conflict resolve (decidedIn app, decidedVia) · docs/ZADANI_VYZKUM_rozpor-pramenu.md Odpověď výzkumu V1–V8 · dirigent:spec/177 K1.1–K1.3, K1.7, rozhodnutí 7. 12. 1–4, N2, N3; ZADANI_DEV_rozpor-pramenu D3 (věta o údaji osoby) -->
+
+<a id="R5.6.7"></a>
+### R5.6.7 Sprzeczność między źródłami po rozstrzygnięciu i gdy się nie uda
+
+Po wysłaniu karta mówi, co obowiązuje i dlaczego. Gdy badanie rozstrzygnięcia nie przyjmie, nic się nie zapisuje,
+a wybór i tekst zostają w karcie.
+
+- **Po rozstrzygnięciu:**
+  - karta ma etykietę **Rozstrzygnięto**, wiersz **Obowiązuje** z tekstem twierdzenia i tytułem źródła (przy własnym
+    wniosku tylko jego słowa), pod nim „Rozstrzygnięto 8.12.2026 w aplikacji · …” z powodem i „Dane osoby pozostały
+    bez zmian: …”;
+  - powiadomienie się nie pokazuje. Sprzeczność przestaje być otwarta, a znacznik **≠** przelicza się od razu.
+    Aplikacja przejmuje wersję badania bez komunikatu o nowszej wersji, bo w drzewie nic się nie zmienia. Ctrl+Z
+    rozstrzygnięcia nie cofa;
+  - po chwili karta zwija się do wiersza rozstrzygniętej sprzeczności. Pod wnioskiem pokazuje on dzień, gdzie
+    rozstrzygnięto, i powód („8.12.2026 w aplikacji · …”; dalej „w terminalu”, „na urządzeniu …”, „przez agenta”).
+    Dotyczy to każdej rozstrzygniętej sprzeczności, do której badanie wysyła powód.
+- **Gdy się nie uda:**
+  - rozstrzygnięte w międzyczasie gdzie indziej (terminal, agent, inne okno, urządzenie): „W badaniu już
+    rozstrzygnięto: … (kto, kiedy).”, wiersz **Obowiązuje** z wnioskiem badania i „Wpisany powód nie został wysłany:
+    „…”” ze **Skopiuj powód**. Napisany własny wniosek się nie kopiuje;
+  - twierdzenia zmieniły się w międzyczasie w badaniu (inna liczba albo inny tekst wybranego): karta pokazuje
+    twierdzenia takie, jakie są teraz, i „Twierdzenia zmieniły się w międzyczasie w badaniu; wybór został anulowany,
+    powód pozostał.”;
+  - sprzeczności nie ma już w badaniu: „Tej sprzeczności nie ma już w badaniu.”;
+  - badanie właśnie zapisuje: „Badanie właśnie zapisuje. Za chwilę będzie można.” i **Spróbuj ponownie**; odmowa
+    z powodem: „Nie można: …”.
+- **Gdzie rozstrzygnąć się nie da:**
+  - badanie na tym komputerze nie działa: tabela twierdzeń, „Badanie teraz nie działa; rozstrzyga się
+    w terminalu.”, **Rozstrzygnij w badaniu** i **Zostaw agentowi**;
+  - przeglądarka na innym komputerze albo urządzenie, które rozstrzygać nie może: „Rozstrzyga się na komputerze
+    z badaniem lub na sparowanym urządzeniu.”, bez opcji;
+  - starsze badanie: jak dotąd „Tutaj różnią się źródła; rozstrzyga się to w badaniu.” z **Rozstrzygnij
+    w badaniu** ([R5.6](#R5.6)).
+- **Czeka na załatwienie:** sprzeczność między źródłami jest tam tylko tam, gdzie ma ją także terminal: w Archiwum
+  Strom i w badaniu, które czeka na swojego agenta. W badaniu z agentem nie; na karcie i stronie osoby rozstrzyga się
+  zawsze. Wiersz niesie osobę i twierdzenia oddzielone „ · ”, zamiast pola wyboru „pojedynczo”; kliknięcie otwiera
+  kartę sprzeczności.
+- **Urządzenia:** telefon, tablet i inny komputer rozstrzygają tą samą kartą, gdy pozwala na to bramka badania;
+  zapis niesie nazwę urządzenia ([S5.12](S5-phone.md#S5.12)).
+- **Plik Strom:** pod rozstrzygnięciem (`2 DECI`) każdej rozstrzygniętej sprzeczności badanie wysyła aplikacji powód
+  słowami człowieka lub agenta, bez „(decyzja użytkownika)” (`3 _STROM_WHY`), kto rozstrzygnął (`3 _BY` `terminal`,
+  `app`, `device`, `agent`; w Archiwum Strom nigdy `agent`), nazwę urządzenia (`3 _STROM_DEVICE`) i dzień
+  rozstrzygnięcia według kalendarza komputera (`3 _AT`). Tylko aplikacji, która umie rozstrzygnąć sprzeczność między
+  źródłami. Chronione wyniki aplikacji chronią te teksty ([S11.2](S11-protecting-living-people.md#S11.2)); chroniony
+  plik badania nie niesie sprzeczności wcale.
+- **Terminal:** `strom conflict show X…` pokazuje wniosek („rozstrzygnięcie”) i powód („dlaczego”) razem
+  z „(decyzja użytkownika)”; gdzie rozstrzygnięto, mówi tylko wydruk `--json` (`decidedIn`, przy urządzeniu
+  `decidedVia`).
+- **Obowiązuje od:** aplikacja 3.37.0 z badaniem 1.42.0
+
+<!-- zdroj 3.37.0: app:b6c4739d src/ui/conflict-claims-ui.ts researchClaimsAnswered (claimed, claimsElsewhere, gone, conflict.changed → changed, needs-reasoning, unpaired → pairLost, claimsError busy/locked/refused), researchClaimsCardHtml (decidedTag, valid, claimsDecidedLine + claimsInApp, claimsFactKept/Plain, decidedElsewhereBy, reasonNotSent, copyReason, claimsChanged, claimsGone), researchClaimsFoldLater (DECIDED_CARD_MS), researchConflictKeptLoad · src/ui/person-research-ui.ts researchConflictWhyHtml (claimsWhy, decidedBy terminal/app/device/agent, jen s why) · researchClaimsFoldedHtml (decideDown, decideAway) · src/ui/research-overview-ui.ts (waitingClaims, claimsCount) · src/ui/decide-bulk-ui.ts (prs-nobox, claimsOneByOne) · a4e46310 src/gift-research-trace.ts protectResearchRefs (rozpory) · research:47e319a6, 8fa00a01 src/core/decide.ts (409 conflict.decided, conflict.changed s claimsNow, 404 record.none, 400 decide.one-by-one), src/core/waiting.ts archiveWaiting (conflictsApp, claimsApp), src/gedcom/export.ts DECI › _STROM_WHY (reasonWords), _BY, _STROM_DEVICE, _AT localDayOf (opts.decideClaims), src/core/stromapp.ts APP_DECIDES_CLAIMS · src/commands/analysis.ts conflict show (ui.conflict.resolution, ui.conflict.reasoning, data.conflict) · dirigent:spec/177 K1.4–K1.6, N1, N4 -->

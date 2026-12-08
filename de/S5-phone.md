@@ -409,6 +409,11 @@ nicht darf, lehnt die Forschung ab, und die App blendet die Aktion aus („Nur a
   [R5.6.4](R5-conflicts.md#R5.6.4)). Ohne Begründung wird „auf dem Gerät … entschieden“ erfasst. Eine Hypothese
   wieder öffnen geht nur auf dem Computer mit der Forschung. Der Bildschirm **Forschung** auf dem Telefon hat die Wahl
   des Werts eines Widerspruchs weiterhin nicht ([S5.11](#S5.11)).
+- **Ab App 3.37.0 (Forschung 1.42.0):** ein Widerspruch zwischen Quellen wird auf einem Gerät mit der Karte wie auf
+  dem Computer entschieden: eine Angabe oder **Anderer Schluss**, eine verpflichtende **Begründung**, **Senden**
+  ([R5.6.6](R5-conflicts.md#R5.6.6)). Nur wenn das Gateway der Forschung es erlaubt; der Eintrag trägt den Namen des
+  Geräts. Mit einem älteren Gateway sagt die Karte „Entschieden wird auf dem Computer mit der Forschung oder auf
+  einem gekoppelten Gerät.“
 - **Ab App 3.37.0 (Forschung 1.42.0):** eine Prüfung einer Website lässt sich auch von einem Gerät aus beantworten,
   wenn das Gateway der Forschung es erlaubt; die Antwort trägt den Namen des Geräts
   ([R6.2.2](R6-awaiting-action.md#R6.2.2)). Die Zeile der Kopplung im Forschungspanel

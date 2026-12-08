@@ -163,6 +163,11 @@ Quellenbetrachter öffnen. Was ein Widerspruch ist, wo er zu sehen ist und wie e
   Wahl einer Seite, eine freiwillige **Begründung** und **Senden** ([R5.6.3](R5-conflicts.md#R5.6.3)), auch bei den
   Eltern eines Kindes und einer gelöschten Person ([R5.6.1](R5-conflicts.md#R5.6.1)). Eine nicht gekoppelte App
   bietet **Koppeln und senden** an ([R5.6.2](R5-conflicts.md#R5.6.2)).
+- **Ab App 3.37.0 (Forschung 1.42.0):** ein Widerspruch zwischen Quellen wird im Abschnitt ebenfalls entschieden:
+  eine Angabe oder **Anderer Schluss**, eine verpflichtende **Begründung** und **Senden**; die übrigen Widersprüche
+  zwischen Quellen haben **Entscheiden** ([R5.6.6](R5-conflicts.md#R5.6.6)). Ein entschiedener Widerspruch mit
+  Begründung hat unter der Zeile „entschieden: …“ den Tag, den Ort der Entscheidung und die Begründung
+  ([R5.6.7](R5-conflicts.md#R5.6.7)).
 
 <!-- zdroj: app:src/ui/person-research-ui.ts showPersonResearchDialog (Rozpory), activeResearchNoAgent · research:src/gedcom/export.ts:760-805 · HEAD person-research-ui.ts conflictFromEdit, strings.ts conflict.editOnly · HEAD research-decide.ts conflictFromEdit -->
 
