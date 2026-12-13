@@ -143,11 +143,30 @@ House numbers changed in the past; records from before a confirmed renumbering a
 - **From app 3.38.0 (research 1.43.0):** a small muted house stands at the house number when the house itself has
   a picture of its look ([S10.7](#S10.7)); the label “Picture of the house's look”. The search finds a house also by
   the house's code in the research (`a0043` and `A0043`). With an older research no mark and no search by the code.
+- **From app 3.39.0:** a house's row shows a small house portrait ([S10.3.5](#S10.3.5)); the small house at the number
+  means a photo of the house stored in the research, only at a house without a portrait. A town with a house with a
+  location has **On the map** ([S10.2.1](#S10.2.1)).
 
 <!-- zdroj: app:b9a5ad6c src/ui/houses-ui.ts (summary.lookImage, house.lookImage; plný i jednoduchý řádek), strings.ts houses.lookImage · app:b8cfeb67 src/houses-view.ts (hledání podle id záznamu domu z GET /houses) -->
 
 <!-- zdroj: 3.35.0: app:56f6db78 src/ui/house-state-ui.ts houseStoryLookHtml (jedna značka na druh, task před status, waiting/held → queued, úkol podoby se stavem řádku queued bez druhé značky), src/house-bridge.ts rowWork (neznámá hodnota nic), src/research-link.ts house.storyState · strings.ts houses.st.story, storyDraft, storyQueued, storyRunning, look, lookUnknown, lookQueued, lookRunning · e2e/houses-research.spec.ts · CHANGELOG.cs.md 3.35.0 · dirigent:spec/145 T12 -->
 <!-- zdroj: app:src/ui/houses-ui.ts (lišta, obce, řádek, HOUSES_BATCH 40, openHouseRowMenu, akce výzkumu i pod prahem 96c78f0a) · src/houses-view.ts (hledání) · src/ui/tree-actions.ts housesRows (isActive && hasNumberedHouse, 0c97014e) · strings.ts houses.menu, intro, terms, searchPh, townOnly, onlyHistory, researchedOnly (169c35b0), sortLabel, sortNumber, sortOldest, sortPeople, sortResearched, count, townMeta, more, moreWhy, emptyHistory, emptyResearched, townHouses, pageItem · nález N3: okno i u adresy s ulicí a číslem -->
+
+<a id="S10.2.1"></a>
+### S10.2.1 A town's houses on the map
+
+A town in the **Houses** window that has at least one house with a location has **On the map** at its heading. It
+opens the **Map** on the town's houses: the view is on them, the town's houses are highlighted and the houses of other
+towns muted.
+
+- Above the map is a strip "Houses of Lhota" with "3 houses without a location ›" (back to the town in the **Houses**
+  window) and **×** (**Close the town view**).
+- The layer **Family houses** is turned on only for this view; the saved choice of layers does not change. The view
+  ends with **×**, by turning the layer off, by **Migration over time** or by another view.
+- **Controls:** **Actions › Tree › Houses…** › **On the map** at the town's heading.
+- **Since:** app 3.39.0
+
+<!-- zdroj: app:59d37588, 7bd0d4bf, 9d9fbfeb src/ui/houses-ui.ts (Na mapě u nadpisu obce s domem s bodem), mapa: pohled obce (výřez, zvýraznění, vrstva Rodinné domy jen pro pohled) · strings.ts houses.townOnMapAria, townMapTitle, townMapWithout, townMapList, townMapClose · CHANGELOG.cs.md 3.39.0 „Všechny domy obce na mapě“ · dirigent:spec/145 T13 -->
 
 <a id="S10.3"></a>
 ## S10.3 The house page
@@ -340,6 +359,47 @@ The outputs still protect those people's names, years and events ([S10.3.2](#S10
   the research; the research keeps them and returns them to an app that can read them ([S10.15](#S10.15)).
 
 <!-- zdroj: app:438de916 src/house-privacy.ts houseOutputFilter (do 3.33.0 před T10 location jen bez recentPeople; locationBy recent|manual; locationSure confirmed: user.location nebo research.location.confirmed), src/house-map-shot.ts (HOUSE_SHOT_TIMEOUT_MS 10 000, today = OSM dlaždice, vrstvy výzkumu jen HTML, ShotCache), src/ui/house-map-shots.ts (IndexedDB strom-map-shots, tilesAllowed: isMapTilesAcknowledged), src/book-houses.ts (figure, houseCoordsText, houseSureText), src/book-options.ts bookHouseMaps (výchozí zapnuto), src/book-memory.ts houseMaps, src/ui/book-ui.ts book-house-maps, src/types.ts HouseUserData.hideLocation (ne v ged-houses.ts) · strings.ts houses.page.map.outShown, outHidden, hideOut, showOut, sureConfirmed, sureAssumed, osmAttribution; book.dlg.houseMaps, houseMapsHint; book.houseChapterProtected; map.tilesNoticeOk · 3.35.0: app:2352da98 src/privacy.ts applyLivingPrivacy (mode !== 'full' || gift || options.shared → applyHouseLocations), applyOutputPrivacy opts.shared, src/export.ts share.shared, src/ui/share-ui.ts shared: true, src/__tests__/house-location-outputs.test.ts · dirigent:spec/145 T10 · dirigent:spec/145 T3 · prace/1127-app-145-vypraveni-poloha Výsledek · T10: app:51223455 src/house-privacy.ts houseOutputFilter (locationBy manual|output, HouseOutputChoice.location; „Not personal data“), src/settings.ts isOutputHouseLocation/setOutputHouseLocation (výchozí !== false), index.html output-house-location-setting, src/ui/book-ui.ts sw houseMaps outputHouseLocation.housesSwitch/housesSwitchHint (bookHouseMapsState shown; stránky: housesWithLocation u domů jako stránky; opts.houseMaps z book-memory, jinak isOutputHouseLocation), src/ui/gift-tree-ui.ts gift-house-location (jen dům s location a bez hideLocation, dataSwitchHint, giftRestart → Nastavení), src/gift-memory.ts houseLocations, src/ui/encryption-ui.ts setupExportHouseLocation (jen html, ne rychlý export; vždy z Nastavení), src/ui/house-page-ui.ts showHouseSaveDialog house-location · app:6ec8204e src/gift-package.ts houseShots (stránky a kniha daru, ne při houseLocations false; kniha houseMaps podle přepínače balíčku), src/ui/gift-tree-ui.ts giftHouseShots (vrstvy z houseStatus), src/book-css.ts (Otevřít jinde jen na obrazovce) · app:4c403da2 · src/house-map.ts HOUSE_SHOT_SWITCH_MAX 8, src/house-page-css.ts .hmap-sw (:has, bez skriptu) · strings.ts outputHouseLocation.*, houses.page.map.outShown, houses.hiddenSummary, book.houseChapterProtected · CHANGELOG.cs.md 3.33.0 -->
+
+<a id="S10.3.5"></a>
+### S10.3.5 House portrait
+
+The house page has a square house portrait at the top, cut out like a person's portrait
+([A12](A12-portrait-and-couple-photo.md)). Under it are the author, the licence and a link to the original source
+("Source: commons.wikimedia.org ↗"). A click enlarges it; in the enlargement **Portrait · Whole picture** switches.
+
+| Where the portrait comes from | What the choice **House portrait** offers |
+|---|---|
+| **Pictures of the house from the research** | pictures of the house stored in the research ([S10.7.2](#S10.7.2)) and pictures of the look that can be loaded; when the research is not running, only their number |
+| **House materials** | pictures from the house's materials, newest first; the same picture once |
+| **From the computer…** (on a touch device **From this device…**) | an own photo; with **Also to the research as house material** the whole photo goes to the research too |
+
+- **Crop:** a square in the editor with a preview of the **Houses list** row, the house page and the family pages. A
+  small picture: "The picture is small, the portrait may be blurry." A house that already has a portrait: "The house
+  already has a portrait. Done replaces it; this can be undone." Saving, a new crop and removing are each one undo
+  step.
+- **Automatic portrait:** when the research stores a picture of the house, the app cuts the portrait out of it by
+  itself ("Cut automatically from the picture of the house in the research."); one at a time, at most five a minute,
+  not in a tree that cannot be changed. A portrait chosen by hand always comes first.
+- **Only a link:** a house for which the research knows only the picture's page has **Take over the house picture**:
+  a research task downloads the picture ([S10.7.2](#S10.7.2)). A picture of the town or a web page cannot be a
+  portrait.
+- **The Houses window:** a column with a small portrait, only when at least one house of the list has one; the small
+  house at the number now means a photo of the house stored in the research ("Photo of the house in the research"),
+  only at a house without a portrait.
+- **Outputs:** the saved house page always has the portrait (embedded in the file). The family pages, the gift and the
+  book's **Houses** chapter (under the house's heading, with the author, licence and source in the caption) follow
+  the photo settings. A picture of the house stored in the research goes into outputs at most at 800 px and only with
+  **Web photos in outputs** ([S10.7.1](#S10.7.1)); otherwise a caption with a link.
+- **Limits:**
+  - data version 31: an older app opens a tree with a house portrait read-only;
+  - a phone and other devices through the gate: only **From this device…**;
+  - taking over a picture needs research 1.44.0 or later.
+- **Controls:** house page: **Add house portrait…** (when there is something to take it from), **⋯** › **Add house
+  portrait…**, **Change house portrait…**, **Edit portrait crop**, **Remove portrait**, **Take over the house
+  picture**.
+- **Since:** app 3.39.0 (taking over a picture research 1.44.0)
+
+<!-- zdroj: app:e6b1954a (verze dat 31, portrét, zdroj, vlastní fotka, automatický portrét, POST /houses/picture) · 267b716d src/ui/portrait-picker-ui.ts, portrait-editor.ts, house-portrait-ui.ts (jeden krok zpět) · a6078140 hlavička, zvětšení, automatické portréty (po jednom, nejvýš 5 za minutu, ne ve stromu, který nejde měnit) · 5eb616d9 seznam Domy · 0ce14a33 výstupy (800 px, náhled 512, Fotky z webu ve výstupech) · d9352eb2 · strings.ts houses.portrait.*, portrait.fromComputer, fromDevice · CHANGELOG.cs.md 3.39.0 „Portrét domu“ · dirigent:spec/145 T14 -->
 
 <a id="S10.4"></a>
 ## S10.4 Requesting a house's history
@@ -662,6 +722,31 @@ address on the web.
 
 <!-- zdroj: app:51223455 src/ui/house-page-ui.ts showHouseSaveDialog house-photos (outputWebPhotos.bookSwitch, fileHint, z isOutputWebPhotos, HouseSaveChoice.webPhotos) · app:45d99711 src/settings.ts isOutputWebPhotos (výchozí true), setOutputWebPhotos · index.html output-web-photos-setting (settings.groupData) · src/ui/misc.ts output-web-photos · src/house-page.ts housePicturesOf, webPictures (c.app vždy), pictureImg (alt "", referrerpolicy no-referrer, bez onerror), look.images jen s license, town.pictures safeHttpUrl · src/book-houses.ts picturesHtml (seen: obrázek jednou za kapitolu, P.lookPictures) · src/ui/book-ui.ts book-house-photos (kniha: avail.houses && parts.houses && housePicturesOf; stránky: houses === 'pages'), data-switch webPhotos → SettingsManager · strings.ts outputWebPhotos.setting, load, link, settingHint, bookSwitch, bookSwitchHint; book.dialogTitle, dlg.parts, dlg.houseMaps · dirigent:spec/145 T8, prace/1128-app-dum-export-navrh-fotky -->
 
+<a id="S10.7.2"></a>
+### S10.7.2 A picture of the house in the research: `strom house add look-picture`, `strom house picture`
+
+A picture that shows the house itself is stored by the research in the house's materials, with the author, the
+licence and a link to the source. A picture on which the house is among others (a village green, a street) stays only
+a link.
+
+- **Taking over:** strom downloads the file itself: one request at the site's pace, by its robots.txt, only https,
+  only an image (JPEG, PNG, WebP, GIF, TIFF), at most 25 MB; where the source offers a smaller version, it takes that
+  (about 2560 px). It stores it as a photo of the house and a picture of its look. The licence and the author are
+  written as the source gives them; they do not decide the taking over. The same page again replaces the picture,
+  never two.
+- **The look task** ([S10.7](#S10.7)) takes over the picture of the house by itself.
+- **Pictures found earlier** are taken over by `strom house picture` on a person's word: a look task that only takes
+  over pictures goes first in the queue. The research refuses a house without a picture address and a house whose
+  picture is already taken over.
+- **In the app:** **Take over the house picture** in the section **The building** and in the **⋯** of the house page;
+  the state "Picture takeover queued.", "Picture takeover running.", or "The research did not take the picture over:
+  …". A house portrait is made from the stored picture ([S10.3.5](#S10.3.5)).
+- **Controls:** terminal: `strom house add look-picture <house> --url <page> --file <file> --credit … --license …`
+  (`--overview`: only a link), `strom house picture <house> [--yes]`.
+- **Since:** research 1.44.0 (app 3.39.0)
+
+<!-- zdroj: strom help house add look-picture, strom help house picture · research:4bb83f65 CHANGELOG.cs.md 1.44.0 „Obrázek domu“ · app:e6b1954a, a6078140 strings.ts houses.portrait.take, takeQueued, takeRunning, notTaken · dirigent:spec/145 T14 -->
+
 <a id="S10.8"></a>
 ## S10.8 Own research and material for a house
 
@@ -823,6 +908,7 @@ follow-up task only when a person asks for one.
 | `strom house import` | own research ([S10.8](#S10.8)) |
 | `strom house request` | requesting a house ([S10.4.1](#S10.4.1)) |
 | `strom house story <house>` | requesting the story of a house ([S10.14.1](#S10.14.1)) |
+| `strom house picture <house>` | taking over pictures of the house (from research 1.44.0, [S10.7.2](#S10.7.2)) |
 | `strom fixes house-numbers` | houses written in two ways |
 
 - **Reference to a house:** `A0001`, the key (`lhota|16`), `L12 16` or `Lhota 16`. The research refuses an ambiguous
