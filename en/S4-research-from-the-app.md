@@ -1255,7 +1255,7 @@ people") and an estimate ("about 5 tasks").
     ancestors without parents").
   - A branch's suggestion is the same suggestion as in **Awaiting action** ([S4.3.2](#S4.3.2)): what is decided in
     one place goes from the other; **Undo** brings both back.
-  - A direction that already exists: "The direction was not created." with **Show**. A suggestion that no longer
+  - A direction that already exists: "The direction was not created." with **Show it**. A suggestion that no longer
     holds meanwhile: "The suggestion no longer applies: the tree has changed meanwhile." A partial refusal of
     **Create all…** stays in the window with the list of those not created.
   - Without suggestions and in the archive there is no row. When the bridge is not running, the last suggestions stay
@@ -1387,7 +1387,20 @@ with in the app and what only in the research is said in [R6.5](R6-awaiting-acti
     ([S4.4.16](#S4.4.16)); the chip **Archives and offices** is called **Letters**;
   - a task that wants to take back a fact or a record has **Yes, take back** and **No, keep** above the answer field
     ([S4.9.6](#S4.9.6)).
+- **From app 3.39.0:**
+  - an open task item has the task's number quietly at the end of its details line (`T0412`, the tooltip **Task
+    number**), the same as in the research (`strom task show`);
+  - what a person did at an item and the research accepted stays, after the notice disappears, as a quiet line until
+    the overview is closed: “Answered 14:02 · the task is back in the queue”, “Returned to the agent 14:02 · the task
+    is back in the queue”, “Images added 14:02 · the task is back in the queue” (on another day with the day too). An
+    item that has gone has its line at the top of the section (**Just done**: what it was, the task's number and what
+    happened); an item marked as sent that awaits a reply has in its detail “Marked as sent 14:02 · awaiting a
+    reply”. At most 20 lines for one research, only the last one at an item; undoing the action deletes the line. The
+    lines are only in the main window, not in the overview's own window ([S4.1.6](#S4.1.6));
+  - the link `?…&show=waiting&task=T…` opens the task's item with its detail
+    ([S1.2.1](S1-connecting-app-and-research.md#S1.2.1)).
 
+<!-- zdroj: app:4d689f7c src/ui/research-overview-ui.ts (taskNo v meta řádku detailu, waitingDoneGoneEl na vrcholu oddílu, waitingDoneLineEl jen sent v detailu; clearWaitingDone při zavření), src/waiting-done.ts (WAITING_DONE_MAX 20, jedna poznámka na položku, forgetWaitingDone), src/ui/research-waiting-write-ui.ts noteWaitingDone (answered, retried, images při woken, sent) · strings.ts live.waitingTask.taskNo, doneList, done.* · e2e/waiting-done-line.spec.ts -->
 <!-- zdroj: app:7cbdb386 src/person-page.ts waitingOpen (i bez sledování, researchBridgeUp), src/ui/person-page-ui.ts (openWaitingScope person) -->
 <!-- zdroj: 3.38.0 (1209): app:5fd52189 src/ui/research-ui.ts showPersonWaitingItems (live, jinak overviewDrawsResearch: viewing nebo researchBridgeUp; jinak showPersonWaiting) · src/ui/research-overview-ui.ts openWaitingScope (sledovaný, jinak overviewViewing; neotevřený → openResearchOverview; group: i phase: pryč), sectionPartOpen fáze při scope person · src/research-waiting.ts waitingGroupOpenByDefault(person) · src/ui/research-offline-ui.ts answerGrowingBranch, changeBranchMode, showBranchTasks přes researchSession · app:74110722 src/research-device.ts noteResearchWaiting (personIds), src/ui/overview-window-view.ts setWindowWaitingFocus (extras.waitingFocus) · strings.ts live.waitingPhaseTodo, waitingPhaseSent · e2e/card-waiting-answer.spec.ts · CHANGELOG.cs.md 3.38.0 · dirigent:prace/1209-app-drobnosti-338, 338b -->
 <!-- zdroj: 3.38.0: app:43112f04 src/ui/card-signals-ui.ts answerPersonWaiting (jedna položka bez terminal → go; jinak showPersonWaitingItems) · src/ui/waiting-task-ui.ts waitingAnswerAction → { go, terminal } (is-terminal akce řádku; answerResearchTask terminal kromě researchTaskAnswersInApp: import, houseStory s domem) · src/ui/research-ui.ts showPersonWaitingItems (živé sezení stromu, ne prohlížení; 1 položka → showOverviewWaitingItem; víc → openWaitingScope person jen s researchPersonRef, jinak showPersonWaiting), panel: Odpovědět s researchLinkMark('task') i u waitingFocusIds · src/ui/research-overview-ui.ts showOverviewWaitingItem (okno Přehledu nebo okno sekce → revealWaitingInWindows), revealOverviewWaitingItem (filtr, hledání, scope pryč; detail; scrollIntoView) · src/ui/context-menu.ts signal-waiting-list · src/ui/sat-research-main.ts · e2e/card-waiting-answer.spec.ts · CHANGELOG.cs.md 3.38.0 · dirigent:prace/1208-app-znacka-ceka -->

@@ -817,6 +817,7 @@ nenapsáno) · `neplatí od <verze>`.
 | S10.3.3 | S10-houses.md | aplikace 3.33.0 | platí | Časová osa ze zápisů stromu | The timeline from the tree's records | Die Zeitleiste aus den Einträgen des Stammbaums | Oś czasu z zapisów drzewa |
 | S10.3.4 | S10-houses.md | aplikace 3.33.0 | platí | Poloha domu ve výstupech | The house location in outputs | Die Lage des Hauses in Ausgaben | Położenie domu w wynikach |
 | S10.3.5 | S10-houses.md | aplikace 3.39.0 | platí | Portrét domu | House portrait | Hausporträt | Portret domu |
+| S10.3.6 | S10-houses.md | aplikace 3.39.0, výzkum 1.44.0 | platí | Dohledat portrét domu | Look up house portrait | Hausporträt suchen | Wyszukaj portret domu |
 | S10.4 | S10-houses.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Vyžádat historii domu | Requesting a house's history | Die Geschichte eines Hauses anfordern | Zamówić historię domu |
 | S10.4.1 | S10-houses.md | výzkum 1.38.0 | platí | Vyžádání v terminálu a z odkazu | Requesting in the terminal and from a link | Anfordern im Terminal und über einen Link | Zamówienie w terminalu i z linku |
 | S10.5 | S10-houses.md | výzkum 1.38.0 | platí | Historie domů: domy samy | House history: houses on their own | Hausgeschichte: Häuser von selbst | Historia domów: domy same |
@@ -827,6 +828,8 @@ nenapsáno) · `neplatí od <verze>`.
 | S10.7 | S10-houses.md | výzkum 1.38.0, aplikace 3.33.0 | platí | Podoba domu | The look of the house | Das Aussehen des Hauses | Wygląd domu |
 | S10.7.1 | S10-houses.md | aplikace 3.33.0 | platí | Fotky domu a obce ve výstupech | Pictures of the house and the town in outputs | Bilder des Hauses und des Ortes in Ausgaben | Zdjęcia domu i miejscowości w wynikach |
 | S10.7.2 | S10-houses.md | výzkum 1.44.0, aplikace 3.39.0 | platí | Obrázek domu ve výzkumu: `strom house add look-picture`, `strom house picture` | A picture of the house in the research: `strom house add look-picture`, `strom house picture` | Ein Bild des Hauses in der Forschung: `strom house add look-picture`, `strom house picture` | Zdjęcie domu w badaniu: `strom house add look-picture`, `strom house picture` |
+| S10.7.3 | S10-houses.md | výzkum 1.44.0 | platí | Hledání obrázku domu: `strom house candidates`, `strom house add look-map` | Looking for a picture of the house: `strom house candidates`, `strom house add look-map` | Suche nach einem Bild des Hauses: `strom house candidates`, `strom house add look-map` | Wyszukiwanie zdjęcia domu: `strom house candidates`, `strom house add look-map` |
+| S10.7.4 | S10-houses.md | výzkum 1.44.0, aplikace 3.39.0 | platí | Obrázky pro soukromé použití | Pictures for private use | Bilder für private Nutzung | Obrazy do użytku prywatnego |
 | S10.8 | S10-houses.md | výzkum 1.38.0, aplikace 3.33.0 | platí | Vlastní rešerše a materiál k domu | Own research and material for a house | Eigene Recherche und Material zum Haus | Własna kwerenda i materiał do domu |
 | S10.9 | S10-houses.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Probrat dům s agentem | Discussing a house with the agent | Ein Haus mit dem Agenten besprechen | Omówić dom z agentem |
 | S10.10 | S10-houses.md | aplikace 3.33.0 | platí | Domy v knize a ve stránkách | Houses in the book and the pages | Häuser im Buch und in den Seiten | Domy w księdze i na stronach |
@@ -847,3 +850,7 @@ nenapsáno) · `neplatí od <verze>`.
 | S11.7 | S11-protecting-living-people.md | aplikace 3.33.0, výzkum 1.38.0 | platí | Ochrana v souborech výzkumu | Protection in the research's files | Schutz in den Dateien der Forschung | Ochrona w plikach badania |
 | S11.8 | S11-protecting-living-people.md | výzkum 1.40.0 | platí | Rodokmen osoby ze souboru výzkumu | A person's family tree from the research's file | Stammbaum einer Person aus der Datei der Forschung | Rodowód osoby z pliku badania |
 | S11.8.1 | S11-protecting-living-people.md | výzkum 1.41.0 | platí | Rozšířený rodokmen osoby pro další výzkum | A person's family tree extended for further research | Stammbaum einer Person erweitert für weitere Forschung | Rodowód osoby rozszerzony do dalszych badań |
+| S12 | S12-an-agent-that-controls-the-screen.md | aplikace 3.39.0, výzkum 1.44.0 | platí | Práce s agentem, který ovládá obrazovku | Working with an agent that controls the screen | Arbeit mit einem Agenten, der den Bildschirm steuert | Praca z agentem, który steruje ekranem |
+| S12.1 | S12-an-agent-that-controls-the-screen.md | výzkum 1.29.0 | platí | Co Strom hlídá a co ne | What Strom watches and what not | Was Strom überwacht und was nicht | Czego Strom pilnuje, a czego nie |
+| S12.2 | S12-an-agent-that-controls-the-screen.md | aplikace 3.39.0 | platí | Co jde na obrazovce udělat | What can be done on the screen | Was sich auf dem Bildschirm erledigen lässt | Co można zrobić na ekranie |
+| S12.3 | S12-an-agent-that-controls-the-screen.md | aplikace 3.39.0, výzkum 1.44.0 | platí | Co zůstává člověku | What stays with the person | Was dem Menschen bleibt | Co pozostaje człowiekowi |

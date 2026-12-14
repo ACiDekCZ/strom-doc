@@ -1359,7 +1359,7 @@ außerhalb der Richtungen: 12 Aufgaben, +6 Personen“) und eine Schätzung („
     wiederkam, hat sein Warum („seit dem Schließen: +2 Vorfahren ohne Eltern“).
   - Der Vorschlag eines Zweigs ist derselbe Vorschlag wie in **Wartet auf Bearbeitung** ([S4.3.2](#S4.3.2)): was an
     einer Stelle entschieden wird, verschwindet an der anderen; **Rückgängig** holt beide zurück.
-  - Eine Richtung, die es schon gibt: „Die Richtung wurde nicht angelegt.“ mit **Zeigen**. Ein Vorschlag, der
+  - Eine Richtung, die es schon gibt: „Die Richtung wurde nicht angelegt.“ mit **Anzeigen**. Ein Vorschlag, der
     inzwischen nicht mehr gilt: „Der Vorschlag gilt nicht mehr: der Stammbaum hat sich inzwischen geändert.“ Eine
     teilweise Ablehnung von **Alle anlegen…** bleibt im Fenster mit der Liste der nicht angelegten.
   - Ohne Vorschläge und im Archiv gibt es die Zeile nicht. Läuft die Brücke nicht, bleiben die letzten Vorschläge zum
@@ -1503,7 +1503,22 @@ erledigen lässt und was nur in der Forschung, sagt [R6.5](R6-awaiting-action.md
     Phase ([S4.4.16](#S4.4.16)); der Chip **Archive und Ämter** heißt **Briefe**;
   - eine Aufgabe, die eine Tatsache oder einen Datensatz zurücknehmen möchte, hat über dem Feld der Antwort **Ja,
     zurücknehmen** und **Nein, behalten** ([S4.9.6](#S4.9.6)).
+- **Ab App 3.39.0:**
+  - ein geöffneter Eintrag einer Aufgabe hat am Ende seiner Zeile mit den Angaben still die Nummer der Aufgabe
+    (`T0412`, Tooltip **Aufgabennummer**), dieselbe wie in der Forschung (`strom task show`);
+  - was der Mensch bei einem Eintrag getan und die Forschung angenommen hat, bleibt nach dem Verschwinden der Meldung
+    als stille Zeile, bis die Übersicht geschlossen wird: „Beantwortet 14:02 · die Aufgabe ist wieder in der
+    Warteschlange“, „An den Agenten zurückgegeben 14:02 · die Aufgabe ist wieder in der Warteschlange“, „Bilder
+    hinzugefügt 14:02 · die Aufgabe ist wieder in der Warteschlange“ (an einem anderen Tag auch der Tag). Ein Eintrag,
+    der verschwunden ist, hat seine Zeile oben im Abschnitt (**Gerade erledigt**: was es war, die Nummer der Aufgabe
+    und was geschah); bei einem als gesendet vermerkten Eintrag, der auf Antwort wartet, steht in seinem Detail „Als
+    gesendet vermerkt 14:02 · wartet auf Antwort“. Für eine Forschung höchstens 20 Zeilen, bei einem Eintrag nur die
+    letzte; das Rückgängigmachen der Aktion löscht die Zeile. Die Zeilen gibt es nur im Hauptfenster, nicht im
+    eigenen Fenster der Übersicht ([S4.1.6](#S4.1.6));
+  - der Link `?…&show=waiting&task=T…` öffnet den Eintrag der Aufgabe mit dem Detail
+    ([S1.2.1](S1-connecting-app-and-research.md#S1.2.1)).
 
+<!-- zdroj: app:4d689f7c src/ui/research-overview-ui.ts (taskNo v meta řádku detailu, waitingDoneGoneEl na vrcholu oddílu, waitingDoneLineEl jen sent v detailu; clearWaitingDone při zavření), src/waiting-done.ts (WAITING_DONE_MAX 20, jedna poznámka na položku, forgetWaitingDone), src/ui/research-waiting-write-ui.ts noteWaitingDone (answered, retried, images při woken, sent) · strings.ts live.waitingTask.taskNo, doneList, done.* · e2e/waiting-done-line.spec.ts -->
 <!-- zdroj: app:7cbdb386 src/person-page.ts waitingOpen (i bez sledování, researchBridgeUp), src/ui/person-page-ui.ts (openWaitingScope person) -->
 <!-- zdroj: 3.38.0 (1209): app:5fd52189 src/ui/research-ui.ts showPersonWaitingItems (live, jinak overviewDrawsResearch: viewing nebo researchBridgeUp; jinak showPersonWaiting) · src/ui/research-overview-ui.ts openWaitingScope (sledovaný, jinak overviewViewing; neotevřený → openResearchOverview; group: i phase: pryč), sectionPartOpen fáze při scope person · src/research-waiting.ts waitingGroupOpenByDefault(person) · src/ui/research-offline-ui.ts answerGrowingBranch, changeBranchMode, showBranchTasks přes researchSession · app:74110722 src/research-device.ts noteResearchWaiting (personIds), src/ui/overview-window-view.ts setWindowWaitingFocus (extras.waitingFocus) · strings.ts live.waitingPhaseTodo, waitingPhaseSent · e2e/card-waiting-answer.spec.ts · CHANGELOG.cs.md 3.38.0 · dirigent:prace/1209-app-drobnosti-338, 338b -->
 <!-- zdroj: 3.38.0: app:43112f04 src/ui/card-signals-ui.ts answerPersonWaiting (jedna položka bez terminal → go; jinak showPersonWaitingItems) · src/ui/waiting-task-ui.ts waitingAnswerAction → { go, terminal } (is-terminal akce řádku; answerResearchTask terminal kromě researchTaskAnswersInApp: import, houseStory s domem) · src/ui/research-ui.ts showPersonWaitingItems (živé sezení stromu, ne prohlížení; 1 položka → showOverviewWaitingItem; víc → openWaitingScope person jen s researchPersonRef, jinak showPersonWaiting), panel: Odpovědět s researchLinkMark('task') i u waitingFocusIds · src/ui/research-overview-ui.ts showOverviewWaitingItem (okno Přehledu nebo okno sekce → revealWaitingInWindows), revealOverviewWaitingItem (filtr, hledání, scope pryč; detail; scrollIntoView) · src/ui/context-menu.ts signal-waiting-list · src/ui/sat-research-main.ts · e2e/card-waiting-answer.spec.ts · CHANGELOG.cs.md 3.38.0 · dirigent:prace/1208-app-znacka-ceka -->

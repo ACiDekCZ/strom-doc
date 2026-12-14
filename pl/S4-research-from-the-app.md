@@ -1227,7 +1227,7 @@ linia. Założenie nic nie kosztuje.” Każda propozycja ma rodzaj (przodków l
     przywraca ją od razu. Propozycja, która wróciła sama, ma powód („od zamknięcia: +2 przodków bez rodziców”).
   - Propozycja gałęzi to ta sama propozycja co w **Czeka na załatwienie** ([S4.3.2](#S4.3.2)): co się rozstrzygnie
     w jednym miejscu, znika z drugiego; **Cofnij** przywraca obie.
-  - Linia, która już istnieje: „Nie założono linii.” z **Pokaż**. Propozycja, która w międzyczasie przestała
+  - Linia, która już istnieje: „Nie założono linii.” z **Pokaż ją**. Propozycja, która w międzyczasie przestała
     obowiązywać: „Propozycja jest już nieaktualna: drzewo się w międzyczasie zmieniło.” Częściowa odmowa **Załóż
     wszystkie…** zostaje w oknie z listą niezałożonych.
   - Bez propozycji i w archiwum wiersza nie ma. Gdy most nie działa, ostatnie propozycje zostają do odczytu („stan na
@@ -1360,7 +1360,20 @@ w aplikacji, a co tylko w badaniu, mówi [R6.5](R6-awaiting-action.md#R6.5).
     ([S4.4.16](#S4.4.16)); chip **Archiwa i urzędy** nazywa się **Listy**;
   - zadanie, które chce wycofać fakt lub rekord, ma nad polem odpowiedzi **Tak, wycofać** i **Nie, zostawić**
     ([S4.9.6](#S4.9.6)).
+- **Od aplikacji 3.39.0:**
+  - otwarta pozycja zadania ma na końcu wiersza danych dyskretnie numer zadania (`T0412`, podpowiedź **Numer
+    zadania**), ten sam co w badaniu (`strom task show`);
+  - to, co człowiek zrobił przy pozycji, a badanie przyjęło, zostaje po zniknięciu komunikatu jako dyskretny wiersz,
+    dopóki przegląd nie zostanie zamknięty: „Odpowiedziano 14:02 · zadanie wróciło do kolejki”, „Zwrócono agentowi
+    14:02 · zadanie wróciło do kolejki”, „Skany dodane 14:02 · zadanie wróciło do kolejki” (innego dnia także dzień).
+    Pozycja, która zniknęła, ma wiersz na górze sekcji (**Właśnie załatwione**: co to było, numer zadania i co się
+    stało); przy wysłanej pozycji, która czeka na odpowiedź, stoi w jej szczegółach „Zapisano jako wysłane 14:02 ·
+    czeka na odpowiedź”. Dla jednego badania najwyżej 20 wierszy, przy pozycji tylko ostatni; cofnięcie akcji wiersz
+    usuwa. Wiersze są tylko w głównym oknie, nie w osobnym oknie przeglądu ([S4.1.6](#S4.1.6));
+  - odnośnik `?…&show=waiting&task=T…` otworzy pozycję zadania ze szczegółami
+    ([S1.2.1](S1-connecting-app-and-research.md#S1.2.1)).
 
+<!-- zdroj: app:4d689f7c src/ui/research-overview-ui.ts (taskNo v meta řádku detailu, waitingDoneGoneEl na vrcholu oddílu, waitingDoneLineEl jen sent v detailu; clearWaitingDone při zavření), src/waiting-done.ts (WAITING_DONE_MAX 20, jedna poznámka na položku, forgetWaitingDone), src/ui/research-waiting-write-ui.ts noteWaitingDone (answered, retried, images při woken, sent) · strings.ts live.waitingTask.taskNo, doneList, done.* · e2e/waiting-done-line.spec.ts -->
 <!-- zdroj: app:7cbdb386 src/person-page.ts waitingOpen (i bez sledování, researchBridgeUp), src/ui/person-page-ui.ts (openWaitingScope person) -->
 <!-- zdroj: 3.38.0 (1209): app:5fd52189 src/ui/research-ui.ts showPersonWaitingItems (live, jinak overviewDrawsResearch: viewing nebo researchBridgeUp; jinak showPersonWaiting) · src/ui/research-overview-ui.ts openWaitingScope (sledovaný, jinak overviewViewing; neotevřený → openResearchOverview; group: i phase: pryč), sectionPartOpen fáze při scope person · src/research-waiting.ts waitingGroupOpenByDefault(person) · src/ui/research-offline-ui.ts answerGrowingBranch, changeBranchMode, showBranchTasks přes researchSession · app:74110722 src/research-device.ts noteResearchWaiting (personIds), src/ui/overview-window-view.ts setWindowWaitingFocus (extras.waitingFocus) · strings.ts live.waitingPhaseTodo, waitingPhaseSent · e2e/card-waiting-answer.spec.ts · CHANGELOG.cs.md 3.38.0 · dirigent:prace/1209-app-drobnosti-338, 338b -->
 <!-- zdroj: 3.38.0: app:43112f04 src/ui/card-signals-ui.ts answerPersonWaiting (jedna položka bez terminal → go; jinak showPersonWaitingItems) · src/ui/waiting-task-ui.ts waitingAnswerAction → { go, terminal } (is-terminal akce řádku; answerResearchTask terminal kromě researchTaskAnswersInApp: import, houseStory s domem) · src/ui/research-ui.ts showPersonWaitingItems (živé sezení stromu, ne prohlížení; 1 položka → showOverviewWaitingItem; víc → openWaitingScope person jen s researchPersonRef, jinak showPersonWaiting), panel: Odpovědět s researchLinkMark('task') i u waitingFocusIds · src/ui/research-overview-ui.ts showOverviewWaitingItem (okno Přehledu nebo okno sekce → revealWaitingInWindows), revealOverviewWaitingItem (filtr, hledání, scope pryč; detail; scrollIntoView) · src/ui/context-menu.ts signal-waiting-list · src/ui/sat-research-main.ts · e2e/card-waiting-answer.spec.ts · CHANGELOG.cs.md 3.38.0 · dirigent:prace/1208-app-znacka-ceka -->
