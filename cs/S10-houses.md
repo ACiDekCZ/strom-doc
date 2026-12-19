@@ -219,7 +219,7 @@ portrétu, který má uložený pohled shora, ukáže ten.
   shora, jinak dům v souboru není.
 - **Rodinné stránky:** mají pod **Rejstříkem domů** stránku **Galerie domů**, když je v sadě stránka domu
   s obrázkem. Má tytéž domy a tytéž obrázky jako stránky domů sady, tedy i tutéž ochranu žijících
-  ([S11](S11-protecting-living-people.md)); s fotkami **žádné**, s **Jen zmínka o domě bez jeho stránek** a **Bez
+  ([S11](S11-protecting-living-people.md)); s **Fotky a portréty** › **Bez**, s **Jen zmínka o domě bez jeho stránek** a **Bez
   domů** ji sada nemá. Vede na ni řádek „Galerie domů › 3 domy s obrázkem“ v rejstříku domů a **Galerie domů ›** na
   stránce domu s obrázkem; číslo domu v galerii je odkaz na stránku domu. V souboru má každý dům zvětšení (‹ ›,
   šipky, přejetí, **Zavřít**, **Stránka domu ›**). Dárek, uložené HTML i ZIP ji dostanou se sadou.
