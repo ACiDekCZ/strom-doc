@@ -759,7 +759,8 @@ léta prošel („Zkoumáno 1820–1910“), a nabídne jít dál.
 ### S10.3.10 Řádek domu je osoba ze stromu
 
 Držitel nebo obyvatel, který ve stromu už je, se s touto osobou propojí a možnou rodinou není. Jistou shodu propojí
-výzkum sám ([S10.6.7](#S10.6.7)), ostatní člověk; jeho rozhodnutí výzkum nikdy nepřepíše.
+výzkum sám ([S10.6.7](#S10.6.7)), ostatní člověk; jeho rozhodnutí výzkum nikdy nepřepíše. Kdo se shoduje jen jménem,
+obcí a roky, je pouze v nabídce.
 
 - **Je to osoba ze stromu…** v podrobnosti řádku mimo strom ([S10.3.8](#S10.3.8)), s možnou rodinou i bez ní. Dialog
   **Propojit s osobou ze stromu**:
@@ -1216,10 +1217,14 @@ osobou ze stromu. Dělá to sám, bez agenta: když skončí úkol historie domu
 
 - **Jistá shoda** je jméno a příjmení a k nim jedno z toho:
   - manžel nebo manželka, které zápis u řádku jmenuje;
-  - roky řádku uvnitř života osoby (tolerance 2 roky) a zároveň její údaj v téže obci nebo v tomto domě. Osoba musí
-    mít známé narození a příjmení jako své, ne jen po manželovi.
+  - roky řádku uvnitř života osoby (tolerance 2 roky) a zároveň její údaj v tomto domě, nejvýš 30 let od let řádku.
+    Osoba musí mít známé narození a příjmení jako své, ne jen po manželovi.
+- **Jen jméno, obec a roky** nestačí, stejně by seděl i jmenovec. Výzkum takový řádek nepropojí a osobu jen nabídne
+  v **Je to osoba ze stromu…** ([S10.3.10](#S10.3.10)).
 - **Jen jediný možný:** když řádku odpovídají dva lidé, výzkum nepropojí nikoho; rozhodnout mezi nimi smí jen
-  manžel/ka shodného jména i rodného příjmení. Osoba, jejíž známí manželé mají jiná jména, než říká zápis, se nepočítá.
+  manžel/ka shodného jména i rodného příjmení.
+- **Jiný manžel/ka propojení vylučuje:** osobu, jejíž známí manželé neodpovídají tomu, koho jmenuje zápis, výzkum
+  nepropojí ani při údaji v tomto domě.
 - **Bez manžela/ky výzkum nepropojí** řádek, který mluví o synovi nebo dceři, uvádí jiný rok úmrtí (rozdíl nad 2 roky),
   ani „st.“ a „ml.“ téhož domu k jedné osobě. „st.“ a „ml.“ samy shodě jména nebrání.
 - **Nikdy nepropojí:** řádek z posledních zhruba 100 let, řádek více lidí nebo s nejistým čtením jména a řádek, jehož
@@ -1230,15 +1235,15 @@ osobou ze stromu. Dělá to sám, bez agenta: když skončí úkol historie domu
 - **Slovo člověka má přednost:** ruční propojení výzkum nezmění; řádek, u kterého člověk propojení zrušil nebo o jeho
   možné rodině rozhodl, už sám nepropojí. Vlastní propojení výzkumu smí člověk potvrdit nebo dát jiné osobě.
 - **Historie domů z dřívějška** opraví `house-people`: propojí jen jisté shody podle stejných pravidel, zdarma a na
-  slovo člověka. `strom fixes show house-people` je vypíše s důvodem, `run` po potvrzení propojí, `undo` propojení
-  opravy zruší a hypotézy otevře; co se mezitím změnilo, nechá. V archivu se nenabízí.
+  slovo člověka. `strom fixes show house-people` vypíše všechny řádky s důvodem, `run` po potvrzení propojí, `undo`
+  propojení opravy zruší a hypotézy otevře; co se mezitím změnilo, nechá. V archivu se nenabízí.
 - **Ovládání:** aplikace: [S10.3.10](#S10.3.10). Terminál: `strom house family link <dům> --item <řádek> --person
   <osoba> --same` (řádek je tato osoba), `strom house family link <dům> --item <řádek> --unlink` (zrušit),
   `strom fixes show|run|undo house-people`.
 - **Platí od:** výzkum 1.45.0
 - **Hlídá kód:** celé pravidlo.
 
-<!-- zdroj: research:176cc69d, 33b5e001 src/core/housepeople.ts saidName (několik lidí, nejisté čtení → nic; open P…; st./ml.), judge (±2 roky, narození, own, child, died, near HOUSE_SPAN 30), sureOf (jediný kandidát nebo jediný manžel/ka s rodným příjmením), sureLinks (ne recentItem, ne unlinked, ne rozhodnutá hypotéza, st. × ml.), link (aside, úkol dropped), unlinkItem, applyHousePeople, undoHousePeople; src/core/houseauto.ts houseTaskDone → linkSure; src/core/housefamily.ts familyFind → linkSure; src/commands/house.ts link --same|--unlink; src/commands/fixchecks.ts HOUSE_PEOPLE (agentWork) · assets/terms/spouses.json · cs.json ui.fixes.house-people.* · CHANGELOG.cs.md 1.45.0 „Domy“ · dirigent:spec/145 T36 -->
+<!-- zdroj: research:7b24b313, 176cc69d, 33b5e001 src/core/housepeople.ts saidName (několik lidí, nejisté čtení → nic; open P…; st./ml.), judge (±2 roky, narození, own, child, died, near HOUSE_SPAN 30), sureOf (manžel/ka, nebo told + years + near; spouse „no“ vyloučen; jediný kandidát nebo jediný manžel/ka s rodným příjmením; jen obec → personCandidates), sureLinks (ne recentItem, ne unlinked, ne rozhodnutá hypotéza, st. × ml.), link (aside, úkol dropped), unlinkItem, applyHousePeople, undoHousePeople; src/core/houseauto.ts houseTaskDone → linkSure; src/core/housefamily.ts familyFind → linkSure; src/commands/house.ts link --same|--unlink; src/commands/fixchecks.ts HOUSE_PEOPLE (agentWork); src/commands/fixes.ts whole (show vypíše vše) · assets/terms/spouses.json · cs.json ui.fixes.house-people.* · CHANGELOG.cs.md 1.45.0 „Domy“ · dirigent:spec/145 T36 -->
 
 <a id="S10.7"></a>
 ## S10.7 Podoba domu
