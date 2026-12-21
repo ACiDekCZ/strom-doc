@@ -799,6 +799,7 @@ jakie lata przeszło („Zbadano 1820–1910”), i proponuje iść dalej.
 
 Właściciel lub mieszkaniec, który już jest w drzewie, zostaje powiązany z tą osobą i nie jest możliwą rodziną. Pewną
 zgodność badanie wiąże samo ([S10.6.7](#S10.6.7)), pozostałe człowiek; jego decyzji badanie nigdy nie nadpisuje.
+Kto pasuje tylko imieniem i nazwiskiem, miejscowością i latami, jest jedynie w propozycjach.
 
 - **To osoba z drzewa…** w szczegółach wiersza spoza drzewa ([S10.3.8](#S10.3.8)), z „może rodzina” i bez. Okno
   **Powiąż z osobą z drzewa**:
@@ -1289,11 +1290,14 @@ osobą z drzewa. Robi to samo, bez agenta: gdy kończy się zadanie historii dom
 
 - **Pewna zgodność** to imię i nazwisko, a do nich jedno z tego:
   - mąż lub żona, których zapis przy wierszu wymienia;
-  - lata wiersza w granicach życia osoby (tolerancja 2 lata), a zarazem jej dane w tej samej miejscowości albo w tym
-    domu. Urodzenie osoby musi być znane, a nazwisko jej własne, nie tylko po mężu.
+  - lata wiersza w granicach życia osoby (tolerancja 2 lata), a zarazem jej dane w tym domu, najwyżej 30 lat od lat
+    wiersza. Urodzenie osoby musi być znane, a nazwisko jej własne, nie tylko po mężu.
+- **Samo imię i nazwisko, miejscowość i lata** nie wystarczą, tak samo pasowałby imiennik. Takiego wiersza badanie nie
+  wiąże, a osobę tylko proponuje w **To osoba z drzewa…** ([S10.3.10](#S10.3.10)).
 - **Tylko jedna możliwa osoba:** gdy do wiersza pasują dwie osoby, badanie nie wiąże nikogo; rozstrzygnąć między nimi
-  może tylko małżonek o zgodnym imieniu i nazwisku rodowym. Osoba, której znani małżonkowie mają inne imiona, niż mówi
-  zapis, się nie liczy.
+  może tylko małżonek o zgodnym imieniu i nazwisku rodowym.
+- **Inny małżonek wyklucza powiązanie:** osoby, której znani małżonkowie nie zgadzają się z tym, kogo wymienia zapis,
+  badanie nie wiąże nawet przy danych w tym domu.
 - **Bez małżonka badanie nie wiąże** wiersza, który mówi o synu albo córce lub podaje inny rok zgonu (różnica ponad
   2 lata), ani starszego i młodszego („st.”, „ml.”) z jednego domu z jedną osobą. Same „st.” i „ml.” nie przeszkadzają
   w zgodności imienia i nazwiska.
@@ -1306,16 +1310,16 @@ osobą z drzewa. Robi to samo, bez agenta: gdy kończy się zadanie historii dom
   powiązanie albo rozstrzygnął możliwą rodzinę, już nigdy samo nie powiąże. Własne powiązanie badania człowiek może
   potwierdzić albo dać innej osobie.
 - **Historie domów z wcześniejszego czasu** poprawia `house-people`: wiąże tylko pewne zgodności według tych samych
-  reguł, bezpłatnie i na słowo człowieka. `strom fixes show house-people` wypisuje je z powodem, `run` po potwierdzeniu
-  je wiąże, `undo` usuwa powiązania tej poprawki i otwiera hipotezy; co się tymczasem zmieniło, zostaje. W archiwum nie
-  jest proponowana.
+  reguł, bezpłatnie i na słowo człowieka. `strom fixes show house-people` wypisuje wszystkie wiersze z powodem, `run` po
+  potwierdzeniu je wiąże, `undo` usuwa powiązania tej poprawki i otwiera hipotezy; co się tymczasem zmieniło, zostaje.
+  W archiwum nie jest proponowana.
 - **Obsługa:** aplikacja: [S10.3.10](#S10.3.10). Terminal: `strom house family link <dom> --item <wiersz> --person
   <osoba> --same` (wiersz to ta osoba), `strom house family link <dom> --item <wiersz> --unlink` (usunięcie), `strom
   fixes show|run|undo house-people`.
 - **Obowiązuje od:** badanie 1.45.0
 - **Pilnuje kod:** cała reguła.
 
-<!-- zdroj: research:176cc69d, 33b5e001 src/core/housepeople.ts saidName (několik lidí, nejisté čtení → nic; open P…; st./ml.), judge (±2 roky, narození, own, child, died, near HOUSE_SPAN 30), sureOf (jediný kandidát nebo jediný manžel/ka s rodným příjmením), sureLinks (ne recentItem, ne unlinked, ne rozhodnutá hypotéza, st. × ml.), link (aside, úkol dropped), unlinkItem, applyHousePeople, undoHousePeople; src/core/houseauto.ts houseTaskDone → linkSure; src/core/housefamily.ts familyFind → linkSure; src/commands/house.ts link --same|--unlink; src/commands/fixchecks.ts HOUSE_PEOPLE (agentWork) · assets/terms/spouses.json · cs.json ui.fixes.house-people.* · CHANGELOG.cs.md 1.45.0 „Domy“ · dirigent:spec/145 T36 -->
+<!-- zdroj: research:7b24b313, 176cc69d, 33b5e001 src/core/housepeople.ts saidName (několik lidí, nejisté čtení → nic; open P…; st./ml.), judge (±2 roky, narození, own, child, died, near HOUSE_SPAN 30), sureOf (manžel/ka, nebo told + years + near; spouse „no“ vyloučen; jediný kandidát nebo jediný manžel/ka s rodným příjmením; jen obec → personCandidates), sureLinks (ne recentItem, ne unlinked, ne rozhodnutá hypotéza, st. × ml.), link (aside, úkol dropped), unlinkItem, applyHousePeople, undoHousePeople; src/core/houseauto.ts houseTaskDone → linkSure; src/core/housefamily.ts familyFind → linkSure; src/commands/house.ts link --same|--unlink; src/commands/fixchecks.ts HOUSE_PEOPLE (agentWork); src/commands/fixes.ts whole (show vypíše vše) · assets/terms/spouses.json · cs.json ui.fixes.house-people.* · CHANGELOG.cs.md 1.45.0 „Domy“ · dirigent:spec/145 T36 -->
 
 <a id="S10.7"></a>
 ## S10.7 Wygląd domu

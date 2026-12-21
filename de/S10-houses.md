@@ -893,7 +893,7 @@ gehen.
 
 Ein Besitzer oder Bewohner, der schon im Stammbaum ist, wird mit dieser Person verknüpft und ist nicht vielleicht
 verwandt. Eine sichere Übereinstimmung verknüpft die Forschung selbst ([S10.6.7](#S10.6.7)), die übrigen ein Mensch;
-seine Entscheidung überschreibt die Forschung nie.
+seine Entscheidung überschreibt die Forschung nie. Wer nur nach Name, Ort und Jahren passt, wird bloß vorgeschlagen.
 
 - **Ist eine Person des Stammbaums…** in den Einzelheiten einer Zeile außerhalb des Stammbaums
   ([S10.3.8](#S10.3.8)), mit „vielleicht verwandt“ und ohne. Der Dialog **Mit einer Person des Stammbaums verknüpfen**:
@@ -1428,12 +1428,15 @@ Hausgeschichte endet und bei **Familie außerhalb des Stammbaums finden**.
 
 - **Sichere Übereinstimmung** sind Vor- und Nachname und dazu eines davon:
   - der Ehemann oder die Ehefrau, die der Eintrag bei der Zeile nennt;
-  - die Jahre der Zeile innerhalb des Lebens der Person (Toleranz 2 Jahre) und zugleich eine Angabe zu ihr im selben Ort
-    oder in diesem Haus. Die Geburt der Person muss bekannt sein und der Nachname ihr eigener, nicht nur der
-    angeheiratete.
+  - die Jahre der Zeile innerhalb des Lebens der Person (Toleranz 2 Jahre) und zugleich eine Angabe zu ihr in diesem
+    Haus, höchstens 30 Jahre von den Jahren der Zeile entfernt. Die Geburt der Person muss bekannt sein und der Nachname
+    ihr eigener, nicht nur der angeheiratete.
+- **Nur Name, Ort und Jahre** reichen nicht, ein Namensvetter würde ebenso passen. Die Forschung verknüpft eine solche
+  Zeile nicht und schlägt die Person nur unter **Ist eine Person des Stammbaums…** vor ([S10.3.10](#S10.3.10)).
 - **Nur eine mögliche Person:** passen zwei Menschen zur Zeile, verknüpft die Forschung niemanden; zwischen ihnen
-  entscheiden darf nur ein Ehepartner mit übereinstimmendem Vornamen und Geburtsnamen. Eine Person, deren bekannte
-  Ehepartner andere Namen haben, als der Eintrag sagt, zählt nicht.
+  entscheiden darf nur ein Ehepartner mit übereinstimmendem Vornamen und Geburtsnamen.
+- **Ein anderer Ehepartner schließt die Verknüpfung aus:** eine Person, deren bekannte Ehepartner nicht zu dem im
+  Eintrag genannten passen, verknüpft die Forschung nicht, auch nicht bei einer Angabe in diesem Haus.
 - **Ohne Ehepartner verknüpft die Forschung nicht** eine Zeile, die von einem Sohn oder einer Tochter spricht oder ein
   anderes Todesjahr angibt (Unterschied über 2 Jahre), und auch nicht den Älteren und den Jüngeren („st.“, „ml.“) eines
   Hauses mit einer Person. „st.“ und „ml.“ selbst stehen einer Übereinstimmung des Namens nicht im Weg.
@@ -1447,16 +1450,16 @@ Hausgeschichte endet und bei **Familie außerhalb des Stammbaums finden**.
   Verknüpfung ein Mensch aufgehoben oder deren mögliche Verwandtschaft er entschieden hat, verknüpft sie nie mehr
   selbst. Die eigene Verknüpfung der Forschung darf ein Mensch bestätigen oder einer anderen Person geben.
 - **Hausgeschichten von früher** berichtigt `house-people`: es verknüpft nur sichere Übereinstimmungen nach denselben
-  Regeln, kostenlos und auf das Wort eines Menschen. `strom fixes show house-people` listet sie mit dem Grund auf, `run`
-  verknüpft sie nach Bestätigung, `undo` hebt die Verknüpfungen der Berichtigung auf und öffnet die Hypothesen; was sich
-  inzwischen geändert hat, bleibt. In einem Archiv wird es nicht angeboten.
+  Regeln, kostenlos und auf das Wort eines Menschen. `strom fixes show house-people` listet alle Zeilen mit dem Grund
+  auf, `run` verknüpft sie nach Bestätigung, `undo` hebt die Verknüpfungen der Berichtigung auf und öffnet die
+  Hypothesen; was sich inzwischen geändert hat, bleibt. In einem Archiv wird es nicht angeboten.
 - **Bedienung:** App: [S10.3.10](#S10.3.10). Terminal: `strom house family link <Haus> --item <Zeile> --person <Person>
   --same` (die Zeile ist diese Person), `strom house family link <Haus> --item <Zeile> --unlink` (aufheben), `strom
   fixes show|run|undo house-people`.
 - **Gilt seit:** Forschung 1.45.0
 - **Prüft der Code:** die ganze Regel.
 
-<!-- zdroj: research:176cc69d, 33b5e001 src/core/housepeople.ts saidName (několik lidí, nejisté čtení → nic; open P…; st./ml.), judge (±2 roky, narození, own, child, died, near HOUSE_SPAN 30), sureOf (jediný kandidát nebo jediný manžel/ka s rodným příjmením), sureLinks (ne recentItem, ne unlinked, ne rozhodnutá hypotéza, st. × ml.), link (aside, úkol dropped), unlinkItem, applyHousePeople, undoHousePeople; src/core/houseauto.ts houseTaskDone → linkSure; src/core/housefamily.ts familyFind → linkSure; src/commands/house.ts link --same|--unlink; src/commands/fixchecks.ts HOUSE_PEOPLE (agentWork) · assets/terms/spouses.json · cs.json ui.fixes.house-people.* · CHANGELOG.cs.md 1.45.0 „Domy“ · dirigent:spec/145 T36 -->
+<!-- zdroj: research:7b24b313, 176cc69d, 33b5e001 src/core/housepeople.ts saidName (několik lidí, nejisté čtení → nic; open P…; st./ml.), judge (±2 roky, narození, own, child, died, near HOUSE_SPAN 30), sureOf (manžel/ka, nebo told + years + near; spouse „no“ vyloučen; jediný kandidát nebo jediný manžel/ka s rodným příjmením; jen obec → personCandidates), sureLinks (ne recentItem, ne unlinked, ne rozhodnutá hypotéza, st. × ml.), link (aside, úkol dropped), unlinkItem, applyHousePeople, undoHousePeople; src/core/houseauto.ts houseTaskDone → linkSure; src/core/housefamily.ts familyFind → linkSure; src/commands/house.ts link --same|--unlink; src/commands/fixchecks.ts HOUSE_PEOPLE (agentWork); src/commands/fixes.ts whole (show vypíše vše) · assets/terms/spouses.json · cs.json ui.fixes.house-people.* · CHANGELOG.cs.md 1.45.0 „Domy“ · dirigent:spec/145 T36 -->
 
 <a id="S10.7"></a>
 ## S10.7 Das Aussehen des Hauses

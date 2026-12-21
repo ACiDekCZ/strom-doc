@@ -823,6 +823,7 @@ The research of a house goes only through the family's time in the house ([S10.6
 
 A holder or resident who is in the tree already is linked to that person and is not maybe family. A certain match the
 research links by itself ([S10.6.7](#S10.6.7)), the others a person; the research never overwrites a person's decision.
+Whoever matches only by name, town and years is just suggested.
 
 - **It is a person of the tree…** in the detail of a row outside the tree ([S10.3.8](#S10.3.8)), with or without maybe
   family. The dialog **Link to a person of the tree**:
@@ -1326,11 +1327,15 @@ a person of the tree for certain. It does so by itself, without an agent: when t
 
 - **A certain match** is the given name and surname, and with them one of these:
   - the husband or wife the record names at the row;
-  - the row's years within the person's life (a tolerance of 2 years) and also a record of theirs in the same town or
-    in this house. The person must have a known birth and the surname as their own, not only by marriage.
+  - the row's years within the person's life (a tolerance of 2 years) and also a record of theirs in this house, at most
+    30 years from the row's years. The person must have a known birth and the surname as their own, not only by
+    marriage.
+- **Only the name, the town and the years** are not enough, a namesake would fit just as well. The research does not
+  link such a row and only suggests the person in **It is a person of the tree…** ([S10.3.10](#S10.3.10)).
 - **Only one possible:** when two people fit the row, the research links nobody; only a spouse with both the given name
-  and the birth surname matching may decide between them. A person whose known spouses have other names than the record
-  says does not count.
+  and the birth surname matching may decide between them.
+- **Another spouse rules the link out:** a person whose known spouses do not match the one the record names is not
+  linked, not even with a record in this house.
 - **Without a spouse the research does not link** a row that speaks of a son or daughter or gives another year of death
   (a difference over 2 years), nor the elder and the younger (“st.”, “ml.”) of one house to one person. “st.” and
   “ml.” themselves do not stand in the way of a match of the name.
@@ -1343,7 +1348,7 @@ a person of the tree for certain. It does so by itself, without an agent: when t
   or whose maybe family they decided, it never links by itself again. The research's own link a person may confirm or
   give to someone else.
 - **House histories from before** are set right by `house-people`: it links only certain matches by the same rules, free
-  and on a person's word. `strom fixes show house-people` lists them with the reason, `run` links them after a
+  and on a person's word. `strom fixes show house-people` lists every row with the reason, `run` links them after a
   confirmation, `undo` removes the fix's links and opens the hypotheses; what has changed since stays. In an archive it
   is not offered.
 - **Controls:** app: [S10.3.10](#S10.3.10). Terminal: `strom house family link <house> --item <row> --person <person>
@@ -1352,7 +1357,7 @@ a person of the tree for certain. It does so by itself, without an agent: when t
 - **Since:** research 1.45.0
 - **Enforced by the code:** the whole rule.
 
-<!-- zdroj: research:176cc69d, 33b5e001 src/core/housepeople.ts saidName (několik lidí, nejisté čtení → nic; open P…; st./ml.), judge (±2 roky, narození, own, child, died, near HOUSE_SPAN 30), sureOf (jediný kandidát nebo jediný manžel/ka s rodným příjmením), sureLinks (ne recentItem, ne unlinked, ne rozhodnutá hypotéza, st. × ml.), link (aside, úkol dropped), unlinkItem, applyHousePeople, undoHousePeople; src/core/houseauto.ts houseTaskDone → linkSure; src/core/housefamily.ts familyFind → linkSure; src/commands/house.ts link --same|--unlink; src/commands/fixchecks.ts HOUSE_PEOPLE (agentWork) · assets/terms/spouses.json · cs.json ui.fixes.house-people.* · CHANGELOG.cs.md 1.45.0 „Domy“ · dirigent:spec/145 T36 -->
+<!-- zdroj: research:7b24b313, 176cc69d, 33b5e001 src/core/housepeople.ts saidName (několik lidí, nejisté čtení → nic; open P…; st./ml.), judge (±2 roky, narození, own, child, died, near HOUSE_SPAN 30), sureOf (manžel/ka, nebo told + years + near; spouse „no“ vyloučen; jediný kandidát nebo jediný manžel/ka s rodným příjmením; jen obec → personCandidates), sureLinks (ne recentItem, ne unlinked, ne rozhodnutá hypotéza, st. × ml.), link (aside, úkol dropped), unlinkItem, applyHousePeople, undoHousePeople; src/core/houseauto.ts houseTaskDone → linkSure; src/core/housefamily.ts familyFind → linkSure; src/commands/house.ts link --same|--unlink; src/commands/fixchecks.ts HOUSE_PEOPLE (agentWork); src/commands/fixes.ts whole (show vypíše vše) · assets/terms/spouses.json · cs.json ui.fixes.house-people.* · CHANGELOG.cs.md 1.45.0 „Domy“ · dirigent:spec/145 T36 -->
 
 <a id="S10.7"></a>
 ## S10.7 The look of the house
