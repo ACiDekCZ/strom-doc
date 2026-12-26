@@ -886,7 +886,17 @@ nur die Listen **Für Beschenkte**, schreibgeschützt; Arbeitslisten sind nicht 
   - eine Datei im Ansichtsmodus beginnt mit einem Einstieg mit den empfohlenen Listen
     ([A9.9.4](A9-using-the-app.md#A9.9.4)); ⭐ **Empfohlen** wird nach dem Schließen des Einstiegs eine Weile
     hervorgehoben.
+- **App neuer als 3.41.0:** empfohlen werden auch Listen von Häusern und Materialien **Für Beschenkte**
+  ([A11.13](#A11.13)), im Einstieg und im Panel; die Anzahl bei **Empfohlen** zählt sie mit. Die Schaltfläche gibt es
+  auch ohne Personenliste. Im gespeicherten HTML stehen weiterhin nur Personenlisten.
+  - **Diashow** bei jeder Liste startet ihre Diashow sofort, mit der letzten Wahl und ohne Dialog
+    ([A6.9](A6-views.md#A6.9)). Der Einstieg oder das Panel bleibt darunter offen, und am Ende kehrt der Fokus auf die
+    Schaltfläche zurück;
+  - **Öffnen ›** öffnet bei einer Häuserliste das Fenster **Häuser** nur mit den Häusern der Liste, bei einer Liste
+    von Materialien das Fenster **Materialien**;
+  - eine Führung haben weiterhin nur Personenlisten.
 
+<!-- zdroj Promítnout: app:a870f20d, 963e9154 src/ui/person-list-alert-ui.ts recommended, recommendActs, recommendStartHtml, playRecommended, openRecommendedItems, src/ui/browse-start-ui.ts · strings.ts lists.alert.recommendPlay, recommendOpen · dirigent:spec/203 K3.1–K3.3 -->
 <!-- zdroj: app:da1e3412 src/ui/person-list-alert-ui.ts (recommend: jen isBrowse, tourSteps: seznamy v pořadí alertLists, osoba jednou s notes všech, listNote u první), src/person-list-alerts.ts alertIndex mode browse (jen gift) · app:3b635a9e src/gift-alerts.ts (V3 relations při tvorbě), startAlertTour (konec vrátí obdarovaného), D3 vztah ne ve vlastním stromu · strings.ts lists.alert.recommend, recommendAria, recommendTitle, recommendRow, recommendLead, tourStart, tourEnd, tourPrev, tourNext, tourClose, tourAlso, tourPos · ZADANI_DEV_seznam-upozornit.md §11, §14 · dirigent:prace/1217-app-189-u4 (pořadí prohlídky = pořadí panelu: pro obdarované, pak podle názvu) -->
 
 <!-- zdroj 3.40.0: app:dfa25986 src/person-list-alerts.ts (pořadí podle režimu: prohlížení pořadí dat, úpravy podle názvu), src/ui/person-list-alert-ui.ts (řádek seznamu s vlastní prohlídkou, tourAll) · strings.ts lists.alert.recommendLead, tourAll · app:06caefdd src/ui/rec-light.ts (⭐ po zavření úvodu) · CHANGELOG.cs.md 3.40.0 „Darování rodokmenu“ -->
@@ -897,11 +907,13 @@ nur die Listen **Für Beschenkte**, schreibgeschützt; Arbeitslisten sind nicht 
 Die Führung durch die empfohlenen Personen ([A11.11.5](#A11.11.5)) geht durch eine Liste oder durch alle und merkt
 sich, wo sie endete.
 
-- **Umfang:** das Panel **Zum Ansehen empfohlen** mit mehreren Listen hat bei jeder Liste **Rundgang ▶** (eine
-  Führung nur durch diese Liste) und die Hauptschaltfläche **Alle ansehen · n ▶**; mit einer Liste **N Personen
-  ansehen ▶**. Die Karte der Führung nennt ihre Liste mit einer Schaltfläche mit ▾ (**Liste der Führung**): sie wählt
+- **Umfang:** das Panel **Zum Ansehen empfohlen** mit mehreren Listen hat bei jeder Liste **Rundgang ▶** (eine Führung
+  nur durch diese Liste) und die Hauptschaltfläche **Alle ansehen · n ▶**; mit einer Liste **N Personen ansehen ▶**.
+  Die Karte der Führung nennt ihre Liste mit einer Schaltfläche mit ▾ (**Liste der Führung**): sie wählt
   **Alle Listen · n** oder eine Liste (ein Menü, am Telefon ein Blatt). Darunter „1 von n“ und ein Balken mit einem
-  Teil für jede Liste des gewählten Umfangs.
+  Teil für jede Liste des gewählten Umfangs. Sind unter den empfohlenen auch Listen von Häusern oder Materialien (App
+  neuer als 3.41.0), heißt die Hauptschaltfläche statt **Alle ansehen · n ▶** **N Personen ansehen ▶**: die Führung
+  geht nur durch Personen.
 - **Karte:** Name, Jahre, Beziehung (im Geschenk), die Notiz der Liste und zur Person; eine Notiz länger als 4
   Zeilen (am Telefon 2) ist eingeklappt mit **Ganze Notiz** / **Kürzer**. **Person öffnen** und **Erzählung** (wenn
   die Person eine hat) öffnen ein Fenster über der Karte; die Karte verschwindet und kehrt nach dem Schließen des
@@ -920,6 +932,7 @@ sich, wo sie endete.
 - **Link in die Führung:** die Adresse der App mit `#tour=<Liste>` oder `#tour=all` startet die Führung, sobald der
   Stammbaum gezeichnet ist, ohne Einstieg, und nimmt sie aus der Adresse; eine unbekannte Liste öffnet die App wie
   ohne sie. Solche Links hat der Begleitbrief des Geschenks ([A7.9.4](A7-book-pages-and-export.md#A7.9.4)).
+- **Link in die Diashow** (App neuer als 3.41.0): `#play=<Liste>` startet ebenso die Diashow einer empfohlenen Liste.
 - **Telefon und Tablet:** die Karte steht über der unteren Leiste, am Telefon höchstens 40 % der Höhe mit der Leiste
   in einer Zeile (**Beenden** · ‹ · **Weiter ›**) und ⭐ mit der Anzahl in der oberen Leiste; auf einem quer
   gehaltenen Telefon ist die Karte ein Panel rechts.
@@ -1091,9 +1104,14 @@ Auftrag für den Agenten hat sie nicht.
 - **Verweis auf eine andere Liste:** Häuser und Materialien können auf eine Personenliste verweisen, Materialien auch
   auf eine Häuserliste und Personen auf eine Häuserliste (**Wohnte im Haus**, [A11.2.5](#A11.2.5)). Eine Regel, die in
   einen Kreis führen würde, lässt sich nicht speichern, auch wenn der Kreis über Listen verschiedener Art führt.
-- **Was nur die Forschung weiß** (Hausgeschichte und Geschichte aus der Forschung, Materialien der Forschung): bis die
-  App es aus der Forschung lädt, zeigt die Liste den zuletzt gespeicherten Inhalt, statt der Anzahl kann „–“ stehen,
-  und einfrieren lässt sie sich nicht.
+- **Was die Forschung weiß:** Hausgeschichte, Geschichte aus der Forschung und Materialien der Forschung kennt nur die
+  Forschung. Lage, Bild und Namen eines Hauses nimmt die Regel aus dem Stammbaum und aus der Forschung. Bis die App
+  die nötige Angabe aus der Forschung lädt oder solange die Forschung nicht verbunden ist, zeigt die Liste den zuletzt
+  gespeicherten Inhalt, statt der Anzahl kann „–“ stehen, und einfrieren lässt sie sich nicht. In einem Stammbaum ohne
+  Forschung gelten Lage, Bild und Name aus dem Stammbaum.
+- **Ort oder Umgebung** mit einer Umgebung in km misst von dem Punkt, an dem die Karte das Haus zeichnet: der von
+  einem Menschen gesetzte Punkt, sonst der aus der Forschung, und erst ohne Punkt der Ort. Ein Haus mit einem Punkt
+  außerhalb des Umkreises gehört nicht in die Liste, auch wenn sein Ort darin liegt.
 - **Filter als Liste speichern…** in den Fenstern **Materialien** und **Häuser** macht aus dem eingestellten Filter
   eine Regel; **Aktuell halten** ist hier von vornherein eingeschaltet. Das geht nur bei einem Filter, den die Regel
   genau ausdrückt: sonst ist die Auswahl nicht verfügbar und nennt den Teil des Filters, der stört (im Fenster
@@ -1103,15 +1121,21 @@ Auftrag für den Agenten hat sie nicht.
 - **Eine Notiz** zu einem Eintrag hat höchstens 300 Zeichen.
 - **Eine Liste von Häusern kann hinweisen:** die Häuser der Liste erhalten ein Symbol und eine Notiz auf der
   Hausseite, im Fenster **Häuser** und in der Tabelle. Ein Klick auf das Symbol öffnet die Notiz, und ‹ › führt zum
-  nächsten Haus der Liste. Eine Liste von Materialien weist nicht hin.
+  nächsten Haus der Liste.
+- **Eine Liste von Materialien** gibt den Dateien nirgends ein Zeichen; ihr Symbol und ihre Notiz sind nur für das
+  Geschenk und den Ansichtsmodus.
+- **Für Beschenkte (Geschenk und Ansichtsmodus)** im Abschnitt **Hinweisen** haben Listen von Häusern und Materialien,
+  standardmäßig aus. Eine solche Liste ist im Geschenk vorausgewählt ([A7.9.3](A7-book-pages-and-export.md#A7.9.3))
+  und lässt sich unter den empfohlenen öffnen und als Diashow zeigen ([A11.11.5](#A11.11.5)).
 - **Ein Eintrag, den es im Stammbaum nicht mehr gibt,** bleibt in der Liste mit den Worten „Nicht mehr im Stammbaum“
   und **Entfernen**. Eine entfernte Datei wird nie durch eine andere Datei gleichen Namens ersetzt.
 - **Das Löschen einer Liste** löscht weder Häuser noch Dateien.
 - **Grenzen:**
   - höchstens 1500 Einträge und 256 KiB je feste Liste; eine automatische, die mehr ergibt, lässt sich nicht einfrieren;
-  - die Listen tragen nur die vollständige JSON-Sicherung und das vollständige GEDCOM; eine gespeicherte HTML-Seite
-    und ein Geschenk tragen sie nie. Eine Personenliste, deren Regel auf eine Häuserliste führt, geht als feste Liste
-    hinein, mit den Personen, die sie in dem Moment hat;
+  - die Listen tragen die vollständige JSON-Sicherung und das vollständige GEDCOM; eine gespeicherte HTML-Seite nie.
+    Ein Geschenk trägt nur die gewählten Listen mit Hinweis, als feste und nur mit dem, was darin ist
+    ([A7.9.3](A7-book-pages-and-export.md#A7.9.3)). Eine Personenliste, deren Regel auf eine Häuserliste führt, geht
+    in HTML und Geschenk als feste Liste, mit den Personen, die sie in dem Moment hat;
   - einen Stammbaum mit einer solchen Liste (Datenversion 34) öffnet eine ältere App nur zum Lesen;
   - die Forschung bewahrt die Listen auf und gibt sie unverändert zurück ([S2.2.4](S2-edits-from-the-app.md#S2.2.4)).
     `strom list ls` und `strom list show` zeigen sie, eine automatische mit dem Inhalt vom letzten Senden aus der App; weder eine Person noch eine Aufgabe fügt die Forschung ihnen
@@ -1125,5 +1149,6 @@ Auftrag für den Agenten hat sie nicht.
   **Liste**), Fenster **Häuser** → **⋯**.
 - **Gilt seit:** App neuer als 3.41.0; Aufbewahrung in der Forschung in einer Forschung neuer als 1.46.0
 
+<!-- zdroj: app:f4c77953 src/ui/person-list-alert-detail.ts itemAlertSectionHtml (giftHint) · app:3a47985b src/item-list-rules.ts askedOfResearch, NO_HOUSE_RESEARCH, hiddenOut (hNear: bod mapy, jinak obec), src/map-houses.ts mapHouseLocation · strings.ts lists.rules.unknownHint · dirigent:spec/203, spec/202 -->
 <!-- zdroj: app:eb3a44b6 src/item-list-rules.ts, src/item-list-rules-media.ts, src/item-list-filter-rule.ts, src/lists-out.ts withListsPinned · strings.ts lists.items, lists.rules.h, lists.rules.m · research:f9a18dee src/core/apprecords.ts autoOf · dirigent:spec/202 -->
 <!-- zdroj: app:1b6a738a, 1dac9cec, 68ed44bf, 7f5ab520, e70b5542, 3f6bd287, 34b9a3ca, 357a91da src/item-lists.ts (ITEM_SORTS, MAX_LIST_ITEMS 1500, MAX_LIST_BYTES 256 KiB), src/list-kinds.ts, src/version.ts v34 · strings.ts lists.items · research:9fb92de1 (lists.kinds) · dirigent:spec/191 -->

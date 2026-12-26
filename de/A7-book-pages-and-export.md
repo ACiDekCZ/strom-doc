@@ -761,7 +761,18 @@ Die ZIP-Datei `Stammbaum – <Name> – <Jahr>.zip` enthält den Ordner `Stammba
     ([S6.5](S6-tree-from-another-program.md#S6.5));
   - die Wahl wird für die beschenkte Person gemerkt; eine neue beschenkte Person beginnt mit der letzten Wahl im selben
     Stammbaum. Das Geschenk in Serie hat eine Wahl für alle.
+- **App neuer als 3.41.0:** der Abschnitt **Hinweise** bietet zusammen mit den Personenlisten auch Listen von Häusern
+  und Materialien mit eingeschaltetem Hinweis an ([A11.13](A11-lists-of-people.md#A11.13)); die Listen
+  **Für Beschenkte** sind vorausgewählt.
+  - bei der Liste steht, wie viel davon das Geschenk trägt („2 von 4 Häusern im Stammbaum“);
+  - ins Geschenk geht sie als feste Liste und nur mit den Häusern und Dateien, die wirklich im Geschenk sind. Keine
+    Datei kommt wegen einer Liste hinzu; ohne Fotos im Paket hat eine Liste von Materialien nichts zu tragen;
+  - eine Liste, von der nichts im Geschenk ist, wird weggelassen, und war sie gewählt, sagt es Schritt 6 („Liste …
+    weggelassen – keines ihrer Häuser ist im Geschenk.“);
+  - eine Notiz zur Liste, zu einem Haus oder einer Datei, die eine geschützte lebende Person nennt, wird weggelassen,
+    und Schritt 6 sagt es.
 
+<!-- zdroj seznamy domů a materiálů: app:f4c77953, 49f1d534 src/gift-alerts.ts planGiftItemLists (z chráněných dat Dárku), orderedGiftPlans, giftAlertSummary (empty, itemNotesHidden), src/ui/gift-tree-ui.ts (bez fotek media {}) · strings.ts giftTree.alert.countItems, emptyList, itemNotesHidden · dirigent:spec/203 K2.1–K2.3, K4.1 -->
 <!-- zdroj: app:79039ce6 src/ui/gift-tree-ui.ts (gift-replies, keepBaseline), src/gift-memory.ts (replies, LAST_REPLIES_KEY) · strings.ts giftTree.pkg.replies, repliesHint -->
 <!-- zdroj rozestupy a předvolba: app:b7fdb71e src/ui/gift-tree-ui.ts giftCardSpacingRow, gift-prev (Zpět zavře vlastní obrazovku), src/gift-memory.ts loadGiftLastCustom (@lastCards), src/gift-tree.ts view.treeSpacing · strings.ts spacing.*, giftTree.pkg.customSpacingScope -->
 <!-- zdroj 3.40.0: app:dfa25986 src/ui/gift-tree-ui.ts (Výš/Níž v kroku 4, nově zaškrtnutý na konec, telefon pod detailem), src/gift-alerts.ts (pořadí výběru do balíčku a souhrnu), src/person-list-alerts.ts (prohlížení drží pořadí dat) · strings.ts giftTree.alert.moveUp, moveDown, orderNote · app:4832e491 src/gift-tree.ts GIFT_CARDS (compact, normal, detailed, register, tree, custom), src/ui/gift-tree-ui.ts giftCardsSub, giftCardsScreen, src/gift-memory.ts @cardLook (staré a vadné → Podrobná), giftCardView · test gift-package.test.ts (chráněný žijící s Vlastní… = Podrobná) · strings.ts giftTree.pkg.cardsH, cardsNote, asTree, custom, customEdit, customH, customNote, customDone, cardDensity.* · CHANGELOG.cs.md 3.40.0 „Darování rodokmenu“ · dirigent:prace/_drobnosti/app.md ř. 551 -->
@@ -808,7 +819,12 @@ Die ZIP-Datei `Stammbaum – <Name> – <Jahr>.zip` enthält den Ordner `Stammba
     Tippen oder Klick, Karte, Zeitleiste, Fächer (und Häuser, wenn der Ausschnitt Häuser mit Nummer hat), die
     empfohlenen Listen unter ⭐ in der Leiste und dass sich dort nichts aus Versehen ändert; der Einstieg
     ([A9.9.4](A9-using-the-app.md#A9.9.4)) öffnet sich wieder im Menü **Aktionen**, am Telefon im Blatt **Mehr**.
+- **App neuer als 3.41.0:** der Abschnitt hat auch die gewählten Listen von Häusern (höchstens 5 Häuser mit Notiz) und
+  Materialien (nur die Anzahl). Mit der App im Paket hat jede Liste den Link **Diashow in der App ›**, der die App
+  direkt in der Diashow der Liste öffnet ([A6.9](A6-views.md#A6.9)); eine Liste von Materialien nur, wenn sie
+  mindestens ein Bild enthält.
 
+<!-- zdroj seznamy domů a materiálů: app:a870f20d src/gift-cover.ts coverLists (plays: aspoň jeden obrázek), recommendSectionHtml, #play= · strings.ts giftTree.cover.recommendPlayGo · dirigent:spec/203 K3.3 -->
 <!-- zdroj 3.40.0: app:dfa25986 src/gift-cover.ts (odkaz #tour=<seznam> jen s aplikací, pořadí dárce) · test gift-alerts-189.test.ts · app:06caefdd, 679f9aac src/gift-cover.ts inAppHtml (inApp1–inApp4, domy jen s domem s číslem, ⭐ jen se seznamem) · strings.ts giftTree.cover.recommendListGo, inAppH, inApp1, inApp2, inApp3, inApp4, browseStart.menuIntro -->
 <!-- zdroj 3.39.0: app:3b635a9e src/gift-cover.ts recommendSectionHtml (COVER_LIST_PEOPLE 5, cardYears, alertRelations, alertPages, recommendMore jen s aplikací, recommendGo), src/gift-package.ts alertPages · strings.ts giftTree.cover.recommendH, recommendMore, recommendGo · ZADANI_DEV_seznam-upozornit.md §15 · dirigent:spec/189 K1.7 -->
 <!-- zdroj 3.37.0: app:001ec1a6 src/gift-cover.ts (oddíl #znacky, outputLegendHtml) · strings.ts giftCover.marksLead · dirigent:spec/167 §4 -->
