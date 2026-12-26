@@ -75,6 +75,9 @@ Przy eksporcie obok ochrony wybiera się **Zawartość**: co zapisze się w plik
   ([S11.2](S11-protecting-living-people.md#S11.2)). Blok **Ochrona osób żyjących** zaczyna od trybu domyślnego
   z Ustawień, kopia zapasowa JSON od Pełne dane ([S11.3](S11-protecting-living-people.md#S11.3),
   [S11.5](S11-protecting-living-people.md#S11.5)).
+- **Aplikacja nowsza niż 3.41.0:** plik niesie także obrazy źródeł, które są tylko w badaniu, gdy badanie działa; tak samo
+  księga ([A7.4](#A7.4)), strony rodu ([A7.5](#A7.5)), zapisana strona osoby ([A7.6](#A7.6)) i zapisany HTML
+  ([A7.7](#A7.7)). Ilu brakuje, mówi okno ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - **Od aplikacji 3.36.0:** **Lista osób** w **Co eksportować** trafia także do **Wyślij rodzinie**, **Aplikacja
   z danymi (HTML)**, **Plakat**, **Księga rodu**, **Połączone strony** i **Tabela osób (CSV)**, jak **Tylko bieżący
   widok**: wynik ma osoby listy i chroni żyjących tak samo ([S11.2](S11-protecting-living-people.md#S11.2)).
@@ -619,6 +622,10 @@ ZIP `Drzewo – <imię> – <rok>.zip` zawiera folder `Drzewo – <imię>`:
 - Każdą część poza listem przewodnim można wyłączyć; domyślnie wszystkie są włączone, ze zdjęciami. Kreator pokazuje
   szacunek rozmiaru po kompresji, także bez zdjęć i bez aplikacji.
 - Księga ma ustawienia księgi ([A7.4](#A7.4), **Ustawienia księgi…**), wachlarz swój wygląd (**Wygląd wachlarza…**).
+- **Aplikacja nowsza niż 3.41.0:** przełącznik **Dołącz obrazy źródeł z badania (N)** jest przy paczce ze zdjęciami
+  z góry włączony. Obrazy, których aplikacja nie ma, wczytują się podczas tworzenia paczki; gdy badanie nie działa, krok
+  mówi, ilu w paczce nie będzie, a ilu nie udało się wczytać, mówi zakończenie
+  ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - Nazwy plików są w języku listu przewodniego; nazwę ZIP-a można zmienić w kroku 6.
 - **Granice:** na Macu ZIP poprawnie rozpakowuje Finder; narzędzie `unzip` w terminalu nie radzi sobie z nazwami ze
   znakami diakrytycznymi.
@@ -952,6 +959,7 @@ Zdjęcia są w pliku najcięższe. Okno podaje rozmiar pliku, zanim go utworzy.
 - **Plik ze zmianami** niesie tylko nowe i zmienione zdjęcia („Tylko nowe i zmienione zdjęcia: 3 zdjęcia,
   zmniejszone.”), z **Bez zdjęć** żadnych („Nowe i zmienione zdjęcia nie trafią do pliku.”). Zmniejszona kopia
   zdjęcia, które w drzewie się nie zmieniło, nie jest zmianą.
+- **Obrazów źródeł,** które są tylko w badaniu, plik nie niesie ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - **Obsługa:** **Wyślij rodzinie** › **Zdjęcia**; u krewnego **Odeślij** tak samo.
 - **Obowiązuje od:** aplikacja 3.38.0
 

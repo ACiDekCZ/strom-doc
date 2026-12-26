@@ -191,7 +191,7 @@ i z Tabeli**, w kolejności tabeli.
 | **Wiek w chwili śmierci** | wiek w chwili śmierci jak kolumna Tabeli | do 5 lat; 0–130 |
 | **Żyjący / zmarły** | osoby żyjące albo zmarłe jak chip Tabeli | żyjący |
 | **Miejsce i okolica** | urodzenie, śmierć, ślub albo zamieszkanie w miejscu i jego okolicy ([A11.2.7](#A11.2.7)) | wszystkie cztery wydarzenia, **tylko miejsce** |
-| **Mieszkał(a) w domu** | urodzenie, ślub, spis, zamieszkanie lub zgon w jednym domu drzewa ([S10](S10-houses.md)) | dom się wybiera; **w latach** opcjonalnie |
+| **Mieszkał(a) w domu** | urodzenie, ślub, spis, zamieszkanie lub zgon w jednym domu drzewa ([S10](S10-houses.md)); w aplikacji nowszej niż 3.41.0 także w dowolnym domu z listy domów ([A11.13](#A11.13)) | wybiera się dom lub listę domów; **w latach** opcjonalnie |
 | **Ma dom** | to samo w dowolnym domu drzewa | bez ustawień |
 | **Mieszkał(a) w domu z historią** | to samo w domu powyżej progu (2 pokolenia lub 30 lat) | **w latach** opcjonalnie |
 | **Wszedł(a) do domu przez ślub** | kto przyszedł do domu przez ślub | **dowolny dom** albo jeden dom; **w latach** opcjonalnie |
@@ -329,6 +329,7 @@ teraz.
 
 - Lista, przez którą reguła prowadziłaby z powrotem do edytowanej listy (także przez kolejne listy), jest w wyborze
   niedostępna, z drogą pętli: „utworzyłoby pętlę: {A → B → A}”. Reguły z pętlą nie da się zapisać.
+  Pętla jest rozpoznawana także przez listy domów i materiałów ([A11.13](#A11.13)).
 - Od 9 list wybór ma pole **Szukaj**.
 - Usunięcie listy, której używa inna lista, najpierw pyta ([A11.3](#A11.3)); warunek pokaże się potem jako „brak”
   ([A11.2.11](#A11.2.11)).
@@ -983,12 +984,37 @@ Badanie zna listy aplikacji, a agent pracuje z nimi poleceniami `strom list`.
 ## A11.13 Listy domów i materiałów
 
 Oprócz osób na listę można dać także domy ([S10](S10-houses.md)) albo pliki z okna **Materiały**
-([A3.5.1](A3-evidence-in-the-app.md#A3.5.1)). Lista ma zawsze tylko jeden rodzaj pozycji i jest zawsze stała: reguły,
-odhaczania ani zlecenia dla agenta nie ma.
+([A3.5.1](A3-evidence-in-the-app.md#A3.5.1)). Lista ma zawsze tylko jeden rodzaj pozycji. Jest
+**stała** albo **automatyczna**: automatyczna aktualizuje się sama według reguły. Odhaczania ani zlecenia dla agenta
+nie ma.
 
 - **Tworzenie:** **Nowa lista…** w oknie **Listy** ma wiersz **Rodzaj**. Albo **Do listy…** przy domu lub pliku:
   kliknięcie listy dodaje pozycję, przy jednej pozycji drugie kliknięcie ją usuwa; przy kilku dodawane są te, których
   na liście brakuje.
+- **Regułę** składa się tak jak własną regułę listy osób: grupy **Wszystkie** / **Którykolwiek** i „oprócz”
+  ([A11.2.4](#A11.2.4)). Zacząć można też od gotowego wyboru (**Domy rodu**, **Domy osób z listy**, **Z obrazem**;
+  **Materiały rodu**, **Materiały osób z listy**). Warunki:
+
+  | Lista | Warunki |
+  |---|---|
+  | domy | osoby przy domu (rodu, linii badania, listy osób albo jedna osoba; opcjonalnie co najmniej N osób i okres) · **Ktoś wszedł do niego przez ślub** · **Ma informację** (obraz, położenie, opowieść, historia z badania, własna nazwa; ma albo nie ma) · **Dom z historią** · **Liczba** osób lub pokoleń · **Miejscowość lub okolica** · **Udokumentowany w okresie** · **Konkretny dom** · **Inna lista domów** · **Tekst w nazwie** |
+  | materiały | osoby przy materiale (rodu, linii badania, listy osób albo jedna osoba) · **Bez osoby** · **Należy do domu** (dowolny dom, jeden dom albo lista domów) · **Rodzaj** · **Partia** · **Data w okresie** (cała rozpiętość daty mieści się w okresie; bez daty nie należy) · **Dodano w okresie** · **Konkretny plik** · **Inna lista materiałów** · **Tekst w nazwie lub opisie** (tytuł, nazwa pliku, folder, notatki) |
+
+- **Aktualizuj automatycznie** czyni listę automatyczną; wyłączone (domyślnie) wybiera pozycje raz, a **Uzupełnij według
+  reguły** później je uzupełnia. Pozycja, która zaczyna lub przestaje spełniać regułę, na liście automatycznej sama się
+  pojawia albo znika. Ukrytego pliku nigdy na niej nie ma.
+- **Listy automatycznej nie wypełnia się ręcznie.** Jedną pozycję więcej dodaje warunek **Konkretny dom** / **Konkretny
+  plik** z „lub”, a wyłącza ją „oprócz”. ⋯ → **Zamroź** robi z niej listę stałą z obecną zawartością; **Utrzymuj według
+  reguły** przywraca automatyczną.
+- **Odwołanie do innej listy:** domy i materiały mogą odwoływać się do listy osób, materiały także do listy domów,
+  a osoby do listy domów (**Mieszkał(a) w domu**, [A11.2.5](#A11.2.5)). Reguły, która prowadziłaby do pętli, nie da się
+  zapisać, także gdy pętla biegnie przez listy różnych rodzajów.
+- **Co wie tylko badanie** (opowieść i historia domu, materiały badania): dopóki aplikacja nie wczyta tego z badania,
+  lista pokazuje ostatnio zapisaną zawartość, zamiast liczby może być „–”, a zamrozić jej nie można.
+- **Zapisz filtr jako listę…** w oknach **Materiały** i **Domy** robi z ustawionego filtra regułę; **Aktualizuj
+  automatycznie** jest tu z góry włączone. Działa to tylko przy filtrze, który reguła wyraża dokładnie: w przeciwnym
+  razie wybór jest niedostępny i mówi, która część filtra przeszkadza (w oknie **Domy** np. wyszukiwanie albo domy
+  przodków).
 - **Sortowanie:** domy **Ręcznie**, **Według miejscowości i numeru**, **Alfabetycznie**; materiały **Ręcznie**,
   **Według daty**, **Alfabetycznie**. Pierwsze ręczne przesunięcie przełącza sortowanie na ręczne.
 - **Notatka** do pozycji ma najwyżej 300 znaków.
@@ -998,16 +1024,19 @@ odhaczania ani zlecenia dla agenta nie ma.
   pliku nigdy nie zastępuje inny plik o tej samej nazwie.
 - **Usunięcie listy** nie usuwa domów ani plików.
 - **Granice:**
-  - najwyżej 1500 pozycji i 256 KiB na listę;
-  - listy niesie tylko pełna kopia zapasowa JSON i pełny GEDCOM; zapisana strona HTML i Prezent nie niosą ich nigdy;
+  - najwyżej 1500 pozycji i 256 KiB na listę stałą; automatycznej, która daje więcej, nie można zamrozić;
+  - listy niesie tylko pełna kopia zapasowa JSON i pełny GEDCOM; zapisana strona HTML i Prezent nie niosą ich nigdy.
+    Lista osób, której reguła prowadzi do listy domów, trafia do nich jako stała, z osobami, które ma w tej chwili;
   - drzewo z taką listą (wersja danych 34) starsza aplikacja otwiera tylko do odczytu;
   - badanie listy przechowuje i oddaje bez zmian ([S2.2.4](S2-edits-from-the-app.md#S2.2.4)). `strom list ls` i
-    `strom list show` je pokazują; osoby ani zadania badanie do nich nie dodaje. Zmienia się je tylko w aplikacji.
+    `strom list show` je pokazują, automatyczną z zawartością z ostatniego wysłania z aplikacji; osoby ani zadania badanie do nich nie dodaje. Zmienia się je tylko w aplikacji.
 - **Pokaz slajdów** w szczegółach listy osób, domów lub materiałów (na telefonie w ⋯) otwiera pokaz w kolejności listy
   ([A6.9](A6-views.md#A6.9)).
 - **Obsługa:** **Akcje → Listy…**. **Do listy…**: ⋯ domu w oknie **Domy**, kafelek galerii i ⋯ strony domu,
   **Tabela › Domy** (także kilka zaznaczonych); w oknie **Materiały** pasek zaznaczenia, ⋯ pliku i przeglądarka
-  plików. Lista materiałów: **Otwórz w Materiałach** albo filtr **Lista**.
+  plików. Lista materiałów: **Otwórz w Materiałach** albo filtr **Lista**. **Zapisz filtr jako listę…**: okno
+  **Materiały** → **Lista ▾** (na telefonie **Filtry** → **Lista**), okno **Domy** → **⋯**.
 - **Obowiązuje od:** aplikacja nowsza niż 3.41.0; przechowywanie w badaniu nowszym niż 1.46.0
 
+<!-- zdroj: app:eb3a44b6 src/item-list-rules.ts, src/item-list-rules-media.ts, src/item-list-filter-rule.ts, src/lists-out.ts withListsPinned · strings.ts lists.items, lists.rules.h, lists.rules.m · research:f9a18dee src/core/apprecords.ts autoOf · dirigent:spec/202 -->
 <!-- zdroj: app:1b6a738a, 1dac9cec, 68ed44bf, 7f5ab520, e70b5542, 3f6bd287, 34b9a3ca, 357a91da src/item-lists.ts (ITEM_SORTS, MAX_LIST_ITEMS 1500, MAX_LIST_BYTES 256 KiB), src/list-kinds.ts, src/version.ts v34 · strings.ts lists.items · research:9fb92de1 (lists.kinds) · dirigent:spec/191 -->

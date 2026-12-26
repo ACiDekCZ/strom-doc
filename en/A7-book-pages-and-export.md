@@ -75,6 +75,10 @@ In the export, next to privacy, the **Content** is chosen: what is saved into th
   ([S11.2](S11-protecting-living-people.md#S11.2)). The block **Protecting living people** starts with the default
   mode from Settings, the JSON backup with Full details ([S11.3](S11-protecting-living-people.md#S11.3),
   [S11.5](S11-protecting-living-people.md#S11.5)).
+- **An app newer than 3.41.0:** the file carries also the source images that are only in the research, when the research
+  is running; so do the book ([A7.4](#A7.4)), the family pages ([A7.5](#A7.5)), a person's saved page ([A7.6](#A7.6))
+  and the saved HTML ([A7.7](#A7.7)). How many are missing is told by the window
+  ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - **From app 3.36.0:** **List of people** in **What to export** also goes to **Send to a relative**, **App with data
   (HTML)**, **Poster**, **Family book**, **Linked pages** and **Person table (CSV)**, as **Current view only**: the
   output has the people of the list and protects the living the same way
@@ -639,6 +643,10 @@ The ZIP `Family tree – <name> – <year>.zip` holds the folder `Family tree �
 - Every part except the cover letter can be turned off; by default all are on, with photos. The guide shows an
   estimate of the compressed size, also without photos and without the app.
 - The book has the book settings ([A7.4](#A7.4), **Book settings…**), the fan its look (**Fan look…**).
+- **An app newer than 3.41.0:** the switch **Include source images from the research (N)** is on beforehand for a
+  package with photos. Images the app does not have are loaded while the package is made; when the research is not
+  running, the step tells how many will not be in the package, and the end tells how many could not be loaded
+  ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - The file names are in the language of the cover letter; the ZIP's name can be changed in step 6.
 - **Limits:** on a Mac the ZIP is unpacked correctly by the Finder; the `unzip` tool in the terminal cannot handle
   names with diacritics.
@@ -978,6 +986,7 @@ Photos are the heaviest part of the file. The dialog tells the file's size befor
 - **A change file** carries only new and changed photos (“Only new and changed photos: 3 photos, smaller.”), with **No
   photos** none (“New and changed photos stay out of the file.”). A smaller copy of a photo that did not change in the
   tree is not a change.
+- **Source images** that are only in the research are not in the file ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - **Controls:** **Send to a relative** › **Photos**; at the relative **Send back** the same.
 - **Since:** app 3.38.0
 

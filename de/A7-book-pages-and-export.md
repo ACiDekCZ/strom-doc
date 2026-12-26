@@ -76,6 +76,10 @@ Beim Export wird neben dem Schutz der **Inhalt** gewählt: was in die Datei gesp
   ([S11.2](S11-protecting-living-people.md#S11.2)). Der Block **Schutz lebender Personen** beginnt mit der
   Standardstufe aus den Einstellungen, die Datensicherung (JSON) mit Alle Angaben
   ([S11.3](S11-protecting-living-people.md#S11.3), [S11.5](S11-protecting-living-people.md#S11.5)).
+- **App neuer als 3.41.0:** die Datei trägt auch die Quellenbilder, die nur in der Forschung sind, wenn die Forschung
+  läuft; ebenso das Buch ([A7.4](#A7.4)), die Familienseiten ([A7.5](#A7.5)), die gespeicherte Seite einer Person
+  ([A7.6](#A7.6)) und das gespeicherte HTML ([A7.7](#A7.7)). Wie viele fehlen, sagt das Fenster
+  ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - **Ab App 3.36.0:** **Personenliste** in **Was exportieren** geht auch in **An Verwandte senden**, **App mit den
   Daten (HTML)**, **Poster**, **Familienbuch**, **Verknüpfte Seiten** und **Personentabelle (CSV)**, wie **Nur aktuelle
   Ansicht**: die Ausgabe hat die Personen der Liste und schützt die Lebenden gleich
@@ -667,6 +671,10 @@ Die ZIP-Datei `Stammbaum – <Name> – <Jahr>.zip` enthält den Ordner `Stammba
   zeigt eine Schätzung der komprimierten Größe, auch ohne Fotos und ohne App.
 - Das Buch hat die Bucheinstellungen ([A7.4](#A7.4), **Bucheinstellungen…**), der Fächer sein Aussehen (**Aussehen des
   Fächers…**).
+- **App neuer als 3.41.0:** der Schalter **Quellenbilder aus der Forschung beilegen (N)** ist bei einem Paket mit Fotos
+  von vornherein eingeschaltet. Bilder, die die App nicht hat, werden beim Erstellen des Pakets geladen; läuft die
+  Forschung nicht, sagt der Schritt, wie viele im Paket fehlen werden, und wie viele sich nicht laden ließen, sagt der
+  Schluss ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - Die Dateinamen sind in der Sprache des Begleitbriefs; der Name der ZIP-Datei lässt sich in Schritt 6 ändern.
 - **Grenzen:** auf dem Mac entpackt der Finder die ZIP-Datei richtig; das Werkzeug `unzip` im Terminal kann Namen
   mit diakritischen Zeichen nicht.
@@ -1023,6 +1031,7 @@ Fotos sind das Schwerste in der Datei. Der Dialog nennt die Dateigröße, noch b
 - **Die Änderungsdatei** trägt nur neue und geänderte Fotos („Nur neue und geänderte Fotos: 3 Fotos, verkleinert.“),
   mit **Ohne Fotos** keine („Neue und geänderte Fotos kommen nicht in die Datei.“). Die verkleinerte Kopie eines
   Fotos, das sich im Stammbaum nicht geändert hat, ist keine Änderung.
+- **Quellenbilder,** die nur in der Forschung sind, trägt die Datei nicht ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - **Bedienung:** **An Verwandte senden** › **Fotos**; beim Familienmitglied beim Zurücksenden ebenso.
 - **Gilt seit:** App 3.38.0
 
