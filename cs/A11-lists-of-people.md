@@ -185,7 +185,7 @@ z Tabulky**, v pořadí tabulky.
 | **Věk při úmrtí** | věk při úmrtí jako sloupec Tabulky | do 5 let; 0–130 |
 | **Žijící / zemřelý** | žijící, nebo zemřelé osoby jako čip Tabulky | žijící |
 | **Místo a okolí** | narození, úmrtí, sňatek nebo bydliště v místě a jeho okolí ([A11.2.7](#A11.2.7)) | všechny čtyři události, **jen místo** |
-| **Žil(a) v domě** | narození, sňatek, sčítání, bydliště nebo úmrtí v jednom domě stromu ([S10](S10-houses.md)) | dům se vybere; **v letech** volitelně |
+| **Žil(a) v domě** | narození, sňatek, sčítání, bydliště nebo úmrtí v jednom domě stromu ([S10](S10-houses.md)); v aplikaci novější než 3.41.0 i v kterémkoli domě seznamu domů ([A11.13](#A11.13)) | dům nebo seznam domů se vybere; **v letech** volitelně |
 | **Má dům** | totéž v kterémkoli domě stromu | bez nastavení |
 | **Žil(a) v domě s historií** | totéž v domě nad prahem (2 generace nebo 30 let) | **v letech** volitelně |
 | **Přiženil(a) se / přivdala se do domu** | kdo přišel do domu sňatkem | **kterýkoli dům** nebo jeden dům; **v letech** volitelně |
@@ -316,7 +316,8 @@ z Tabulky**, v pořadí tabulky.
 **Jiný seznam** vezme osoby jiného seznamu: u pevného jeho osoby, u automatického ty, které jeho pravidlo najde teď.
 
 - Seznam, přes který by pravidlo vedlo zpět do upravovaného seznamu (i přes další seznamy), je ve výběru nedostupný
-  s cestou kruhu: „vedlo by do kruhu: {A → B → A}“. Pravidlo s kruhem nejde uložit.
+  s cestou kruhu: „vedlo by do kruhu: {A → B → A}“. Pravidlo s kruhem nejde uložit. Kruh se pozná i přes seznamy domů
+  a materiálů ([A11.13](#A11.13)).
 - Výběr má od 9 seznamů pole **Hledat**.
 - Smazání seznamu, který jiný seznam používá, se nejdřív zeptá ([A11.3](#A11.3)); podmínka se pak ukáže jako
   „chybí“ ([A11.2.11](#A11.2.11)).
@@ -950,11 +951,33 @@ Výzkum zná seznamy aplikace a agent s nimi pracuje příkazy `strom list`.
 ## A11.13 Seznamy domů a materiálů
 
 Vedle osob jde do seznamu dát i domy ([S10](S10-houses.md)) nebo soubory z okna **Materiály**
-([A3.5.1](A3-evidence-in-the-app.md#A3.5.1)). Seznam má vždy jen jeden druh položek a je vždy pevný: pravidlo,
-odškrtávání ani zadání pro agenta nemá.
+([A3.5.1](A3-evidence-in-the-app.md#A3.5.1)). Seznam má vždy jen jeden druh položek. Je **pevný**, nebo **automatický**:
+automatický se udržuje sám podle pravidla. Odškrtávání ani zadání pro agenta nemá.
 
 - **Vznik:** **Nový seznam…** v okně **Seznamy** má řádek **Druh**. Nebo **Do seznamu…** u domu či souboru: klik na
   seznam položku přidá, u jedné položky druhý klik ji odebere; u více položek se přidají ty, které v seznamu chybí.
+- **Pravidlo** se skládá stejně jako vlastní pravidlo seznamu osob: skupiny **Platí všechny** / **Platí kterákoli**
+  a „kromě“ ([A11.2.4](#A11.2.4)). Začít jde i hotovou volbou (**Domy rodu**, **Domy lidí ze seznamu**, **S obrázkem**;
+  **Materiály rodu**, **Materiály lidí ze seznamu**). Podmínky:
+
+  | Seznam | Podmínky |
+  |---|---|
+  | domy | lidé u domu (rodu, linie výzkumu, seznamu osob nebo jedna osoba; volitelně aspoň N osob a období) · **Někdo se do něj přiženil** · **Má údaj** (obrázek, poloha, příběh, historie z výzkumu, vlastní název; má, nebo nemá) · **Dům s historií** · **Počet** osob nebo generací · **Obec nebo okolí** · **Doložen v období** · **Konkrétní dům** · **Jiný seznam domů** · **Text v názvu** |
+  | materiály | lidé u materiálu (rodu, linie výzkumu, seznamu osob nebo jedna osoba) · **Bez osoby** · **Patří k domu** (kterýkoli dům, jeden dům nebo seznam domů) · **Druh** · **Dávka** · **Datum v období** (celé rozpětí data leží v období; bez data nepatří) · **Přidáno za období** · **Konkrétní soubor** · **Jiný seznam materiálů** · **Text v názvu nebo popisu** (název, jméno souboru, složka, poznámky) |
+
+- **Udržovat aktuální** udělá seznam automatický; vypnuté (výchozí) vybere položky jednou a **Doplnit podle pravidla**
+  je později doplní. Položka, která pravidlu začne nebo přestane odpovídat, v automatickém seznamu sama přibude nebo
+  zmizí. Skrytý soubor v něm není nikdy.
+- **Ručně se automatický seznam neplní.** Jednu položku navíc přidá podmínka **Konkrétní dům** / **Konkrétní soubor**
+  s „nebo“, vyřadí ji „kromě“. ⋯ → **Zmrazit** z něj udělá pevný se současným obsahem; **Udržovat podle pravidla** ho vrátí.
+- **Odkaz na jiný seznam:** domy i materiály umějí odkázat na seznam osob, materiály i na seznam domů a osoby na
+  seznam domů (**Žil(a) v domě**, [A11.2.5](#A11.2.5)). Pravidlo, které by vedlo do kruhu, nejde uložit, ani když kruh vede přes
+  seznamy různých druhů.
+- **Co ví jen výzkum** (příběh a historie domu, materiály výzkumu): dokud to aplikace z výzkumu nenačte, ukazuje
+  seznam poslední uložený obsah, místo počtu může být „–“ a zmrazit nejde.
+- **Uložit filtr jako seznam…** v oknech **Materiály** a **Domy** udělá z nastaveného filtru pravidlo; **Udržovat
+  aktuální** je tu předem zapnuté. Jde to jen u filtru, který pravidlo vyjádří přesně: jinak je volba nedostupná a řekne,
+  která část filtru vadí (v okně **Domy** např. hledání nebo domy předků).
 - **Řazení:** domy **Ručně**, **Podle obce a čísla**, **Abecedně**; materiály **Ručně**, **Podle data**, **Abecedně**.
   První ruční přesun přepne řazení na ruční.
 - **Poznámka** k položce má nejvýš 300 znaků.
@@ -964,16 +987,20 @@ odškrtávání ani zadání pro agenta nemá.
   se nikdy nenahradí jiným souborem téhož jména.
 - **Smazání seznamu** domy ani soubory nemaže.
 - **Hranice:**
-  - nejvýš 1500 položek a 256 KiB na seznam;
-  - seznamy nese jen plná záloha JSON a plný GEDCOM; uložená stránka HTML a Dárek je nenesou nikdy;
+  - nejvýš 1500 položek a 256 KiB na pevný seznam; automatický, který dává víc, zmrazit nejde;
+  - seznamy nese jen plná záloha JSON a plný GEDCOM; uložená stránka HTML a Dárek je nenesou nikdy. Seznam osob, jehož
+    pravidlo vede na seznam domů, jde do nich jako pevný, s osobami, které má v té chvíli;
   - strom s takovým seznamem (verze dat 34) otevře starší aplikace jen ke čtení;
   - výzkum seznamy uchová a vrátí beze změny ([S2.2.4](S2-edits-from-the-app.md#S2.2.4)). `strom list ls` a `strom
-    list show` je ukážou; osobu ani úkol k nim výzkum nepřidá. Upravují se jen v aplikaci.
+    list show` je ukážou, automatický s obsahem z posledního odeslání z aplikace; osobu ani úkol k nim výzkum nepřidá.
+    Upravují se jen v aplikaci.
 - **Promítat** v detailu seznamu osob, domů i materiálů (na telefonu v ⋯) otevře průlet v pořadí seznamu
   ([A6.9](A6-views.md#A6.9)).
 - **Ovládání:** **Akce → Seznamy…**. **Do seznamu…**: ⋯ domu v okně **Domy**, dlaždice galerie a ⋯ stránky domu,
   **Tabulka › Domy** (i víc vybraných); v okně **Materiály** lišta výběru, ⋯ souboru a prohlížeč. Seznam materiálů:
-  **Otevřít v Materiálech** nebo filtr **Seznam**.
+  **Otevřít v Materiálech** nebo filtr **Seznam**. **Uložit filtr jako seznam…**: okno **Materiály** → **Seznam ▾**
+  (na telefonu **Filtry** → **Seznam**), okno **Domy** → **⋯**.
 - **Platí od:** aplikace novější než 3.41.0; uložení ve výzkumu novějším než 1.46.0
 
+<!-- zdroj: app:eb3a44b6 src/item-list-rules.ts, src/item-list-rules-media.ts, src/item-list-filter-rule.ts, src/lists-out.ts withListsPinned · strings.ts lists.items, lists.rules.h, lists.rules.m · research:f9a18dee src/core/apprecords.ts autoOf · dirigent:spec/202 -->
 <!-- zdroj: app:1b6a738a, 1dac9cec, 68ed44bf, 7f5ab520, e70b5542, 3f6bd287, 34b9a3ca, 357a91da src/item-lists.ts (ITEM_SORTS, MAX_LIST_ITEMS 1500, MAX_LIST_BYTES 256 KiB), src/list-kinds.ts, src/version.ts v34 · strings.ts lists.items · research:9fb92de1 (lists.kinds) · dirigent:spec/191 -->

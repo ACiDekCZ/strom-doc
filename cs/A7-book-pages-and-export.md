@@ -73,6 +73,9 @@ Při exportu se vedle ochrany volí **Obsah**: co se uloží do souboru.
   prameny, citace a přílohy zemřelých zůstávají ve všech formátech ([S11.2](S11-protecting-living-people.md#S11.2)).
   Blok **Ochrana žijících osob** začíná výchozím režimem z Nastavení, záloha JSON Plnými daty
   ([S11.3](S11-protecting-living-people.md#S11.3), [S11.5](S11-protecting-living-people.md#S11.5)).
+- **Aplikace novější než 3.41.0:** soubor nese i obrazy pramenů, které jsou jen ve výzkumu, když výzkum běží; stejně
+  kniha ([A7.4](#A7.4)), stránky rodu ([A7.5](#A7.5)), uložená stránka osoby ([A7.6](#A7.6)) a uložené HTML
+  ([A7.7](#A7.7)). Kolik jich chybí, řekne okno ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - **Od aplikace 3.36.0:** **Seznam osob** v **Co exportovat** jde i do **Poslat rodině**, **Aplikace i s daty
   (HTML)**, **Plakát**, **Kniha rodu**, **Propojené stránky** a **Tabulka osob (CSV)**, jako **Jen aktuální pohled**:
   výstup má osoby seznamu a žijící chrání stejně ([S11.2](S11-protecting-living-people.md#S11.2)).
@@ -594,6 +597,9 @@ ZIP `Rodokmen – <jméno> – <rok>.zip` má uvnitř složku `Rodokmen – <jm�
 - Každou část kromě průvodního listu jde vypnout; výchozí jsou všechny zapnuté, s fotkami. Průvodce ukazuje odhad
   velikosti po kompresi, i bez fotek a bez aplikace.
 - Kniha má nastavení knihy ([A7.4](#A7.4), **Nastavení knihy…**), vějíř vzhled vějíře (**Vzhled vějíře…**).
+- **Aplikace novější než 3.41.0:** přepínač **Přibalit obrazy pramenů z výzkumu (N)** je u balíčku s fotkami předem
+  zapnutý. Obrazy, které aplikace nemá, se načtou při vytváření balíčku; když výzkum neběží, krok řekne, kolik jich
+  v balíčku nebude, a kolik se jich nenačetlo, řekne závěr ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - Jména souborů jsou v jazyce průvodního listu; jméno ZIPu jde v kroku 6 přepsat.
 - **Hranice:** na Macu rozbalí ZIP správně Finder; nástroj `unzip` v terminálu neumí jména s diakritikou.
 - **Ovládání:** krok **Co v balíčku bude**: **Části balíčku**, **Fotky** (**S fotkami** / **Bez fotek**), **Obsah
@@ -905,6 +911,7 @@ Fotky jsou v souboru nejtěžší. Dialog řekne velikost souboru ještě předt
   a **Bez fotek**, u sdílení, kterému jdou jen změny, i **Poslat jen změny**. Soubor jde uložit i tak.
 - **Soubor se změnami** nese jen nové a změněné fotky („Fotky jen nové a změněné: 3 fotky, zmenšené.“), s **Bez fotek**
   žádné („Nové a změněné fotky do souboru nepůjdou.“). Zmenšená kopie fotky, která se ve stromu nezměnila, není změna.
+- **Obrazy pramenů,** které jsou jen ve výzkumu, soubor nenese ([A3.8](A3-evidence-in-the-app.md#A3.8)).
 - **Ovládání:** **Poslat rodině** › **Fotky**; u příbuzného **Poslat zpět** stejně.
 - **Platí od:** aplikace 3.38.0
 
