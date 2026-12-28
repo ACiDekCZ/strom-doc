@@ -138,7 +138,8 @@ tylko człowiek. O archiwum, o którym nikt nie rozstrzygnął, strom nie pyta z
   najpierw pytać), `manual` (tylko ręcznie). Ostrzejszą wartość może ustawić każdy, łagodniejszą tylko człowiek.
 - Wcześniejsza decyzja człowieka obowiązuje dalej i ma pierwszeństwo przed drogą domyślną.
 - **Pilnuje kod:**
-  - zgodę daje tylko człowiek: w swoim terminalu albo w oknie systemowym, które pokazuje się, gdy polecenie uruchomi
+  - zgodę daje tylko człowiek: w swoim terminalu, w aplikacji na komputerze z badaniem ([R9.2.1](#R9.2.1)) albo w oknie
+    systemowym, które pokazuje się, gdy polecenie uruchomi
     agent lub aplikacja. Agent okna nie widzi i nie może go kliknąć. W sesji automatycznej bez okna polecenie kończy
     się błędem, a agent zapisuje zadanie dla człowieka;
   - zgoda obowiązuje dla archiwum we wszystkich badaniach na komputerze i jest zapisana w ustawieniach użytkownika.
@@ -160,8 +161,8 @@ tylko człowiek. O archiwum, o którym nikt nie rozstrzygnął, strom nie pyta z
 - **Dlaczego:** złagodzić archiwum może tylko człowiek; agent może archiwum tylko zaostrzyć.
 - **Obsługa:** terminal: `strom allow archive <witryna|pobieracz> --way slow|browser|manual`, `--revoke`, menu
   archiwów; `strom config set archive.way auto|ask|manual`, Ustawienia › Archiwa › **Archiwa bez decyzji**. Aplikacja:
-  odnośnik **Zgoda…** w notatce przy pozycji, która czeka na skany archiwum tylko przez przeglądarkę, i w wierszu
-  **Przeglądarka** ([R9.4.3](#R9.4.3)). Otwiera pytanie w badaniu w terminalu, nawet gdy do archiwum nie prowadzi
+  okno **Archiwa** ([R9.2.1](#R9.2.1)) i odnośnik **Zgoda…** w notatce przy pozycji, która czeka na skany archiwum tylko
+  przez przeglądarkę, i w wierszu **Przeglądarka** ([R9.4.3](#R9.4.3)). Odnośnik otwiera pytanie w badaniu w terminalu, nawet gdy do archiwum nie prowadzi
   żaden program pobierający.
 - **Obowiązuje od:** badanie 1.14.0. Zgoda dla archiwum tylko przez przeglądarkę bez programu pobierającego i
   **Zgoda…** do niej od 1.27.0. Droga domyślna i `archive.way` w badaniu nowszym niż 1.46.0; do badania 1.46.0 strom o
@@ -169,6 +170,39 @@ tylko człowiek. O archiwum, o którym nikt nie rozstrzygnął, strom nie pyta z
 
 <!-- zdroj (novější než 1.46.0): research:c48ac36d src/core/terms.ts autoWay, ownHand (setting, own hand, ask, slow, browser ready), src/core/archivetrouble.ts, browsernext.ts, src/core/config.ts archive.way · cs.json ui.archive.default.*, ui.archives.all.*, ui.archive.trouble.* · CHANGELOG.cs.md · dirigent:spec/205 -->
 <!-- zdroj: research:src/commands/archives.ts:575-738 allow archive (requireHuman :687, browserOnly + slow refused, bareArchive) · src/cli/context.ts:253 requireHuman · src/core/archivewait.ts:188 wakeForArchive (manual + images kept, saved in inbox) · src/core/terms.ts:1018 humanPace · src/core/net.ts:45 HUMAN_PACE · assets/lang/cs.json ui.archive.way.* · commit 74dcd58b -->
+
+<a id="R9.2.1"></a>
+### R9.2.1 Archiwa w ustawieniach aplikacji
+
+Okno **Archiwa** pokazuje, jaką drogą idą skany każdego archiwum i dlaczego, i można w nim tę drogę zmienić. U góry są
+archiwa, których używa otwarte badanie, pod nimi pozostałe. Wybór obowiązuje od razu i dla wszystkich badań na
+komputerze.
+
+| Wybór w aplikacji | Co oznacza |
+|---|---|
+| **Według Stromu (domyślnie)** | droga domyślna ([R9.2](#R9.2)); wcześniejsza decyzja zostaje zapomniana |
+| **Bezpośrednio** | tylko przy archiwum, które pozwala na automatyczne pobieranie |
+| **Powoli, w ludzkim tempie** | jak `--way slow` |
+| **Przez przeglądarkę** | jak `--way browser` |
+| **Tylko ręcznie** | jak `--way manual` |
+
+- **Szczegóły archiwum** mówią, co obowiązuje teraz i kto o tym zdecydował, i dlaczego: słowa archiwum ze źródłem i dniem
+  sprawdzenia. Proponują tylko drogi, na które archiwum pozwala. Archiwum, którego skany idą tylko ręcznie, nie ma
+  wyboru, a okno opisuje, jak się skany zapisuje.
+- **Archiwa bez decyzji:** **Domyślną drogą (zwykle)**, **Najpierw zapytać**, **Tylko ręcznie**; to ustawienie
+  `archive.way`.
+- **Granice:**
+  - na telefonie, tablecie i innym komputerze drogę i wspólny wybór można tylko zaostrzyć; łagodniejszą można wybrać
+    tylko na komputerze z badaniem;
+  - po zmianie zadania, które czekały na archiwum, wracają do kolejki, jeśli nowa droga im pomoże;
+  - gdy badanie nie działa, okno pokazuje ostatni znany stan i niczego nie można zmienić;
+  - stan **Przez przeglądarkę na własną odpowiedzialność** oznacza, że człowiek podpisał w badaniu, że skany tego archiwum
+    pobiera przeglądarka agenta, choć archiwum tego nie chce, a odpowiedzialność ponosi sam; **Odwołaj** w szczegółach
+    archiwum od razu to znosi.
+- **Obsługa:** aplikacja: **Badanie dla tego drzewa… → Archiwa → Archiwa…**; na telefonie ekran **Badanie → Archiwa**.
+- **Obowiązuje od:** aplikacja nowsza niż 3.41.0, badanie nowsze niż 1.46.0
+
+<!-- zdroj: app:a57692d4 src/strings.ts live.settings archives.* (optDefault…optManual, common*, deviceMilder, effectNow, effectTasks, down, signedSub, revokeNote), src/research-archives.ts archivesOnDevice, archiveRoutesShown, src/research-archives-write.ts · research:926ad606 src/core/live.ts archives/route, archives/common, archives/revoke (403 archives.raise z device), src/core/signed.ts · dirigent:spec/206 K1–K4 -->
 
 <a id="R9.3"></a>
 ## R9.3 Pobieranie stron przez agenta

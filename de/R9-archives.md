@@ -150,7 +150,8 @@ strom nicht im Voraus und geht auf dem Standardweg.
   Mensch.
 - Eine frühere Entscheidung des Menschen gilt weiter und hat Vorrang vor dem Standardweg.
 - **Prüft der Code:**
-  - die Erlaubnis gibt nur der Mensch: in seinem Terminal oder in einem Systemfenster, das erscheint, wenn der Agent
+  - die Erlaubnis gibt nur der Mensch: in seinem Terminal, in der App auf dem Computer mit der Forschung
+    ([R9.2.1](#R9.2.1)) oder in einem Systemfenster, das erscheint, wenn der Agent
     oder die App den Befehl startet. Der Agent sieht das Fenster nicht und kann nicht darauf klicken. In einer
     automatischen Sitzung ohne Fenster schlägt der Befehl fehl, und der Agent erfasst eine Aufgabe für den Menschen;
   - die Erlaubnis gilt für das Archiv in allen Forschungen auf dem Computer und ist in den Einstellungen des Benutzers
@@ -173,8 +174,9 @@ strom nicht im Voraus und geht auf dem Standardweg.
 - **Warum:** ein Archiv lockern darf nur der Mensch; der Agent darf ein Archiv nur verschärfen.
 - **Bedienung:** Terminal: `strom allow archive <Website|Downloader> --way slow|browser|manual`, `--revoke`, Menü der
   Archive; `strom config set archive.way auto|ask|manual`, Einstellungen › Archive › **Archive ohne Entscheidung**.
-  App: der Link **Erlaubnis…** im Hinweis bei einem Eintrag, der auf Bilder eines Archivs nur über den Browser wartet,
-  und in der Zeile **Browser** ([R9.4.3](#R9.4.3)). Er öffnet die Frage in der Forschung im Terminal, auch wenn zum
+  App: das Fenster **Archive** ([R9.2.1](#R9.2.1)) und der Link **Erlaubnis…** im Hinweis bei einem Eintrag, der auf
+  Bilder eines Archivs nur über den Browser wartet, und in der Zeile **Browser** ([R9.4.3](#R9.4.3)). Der Link öffnet die
+  Frage in der Forschung im Terminal, auch wenn zum
   Archiv kein Downloader führt.
 - **Gilt seit:** Forschung 1.14.0. Erlaubnis für ein Archiv nur über den Browser ohne Downloader und **Erlaubnis…**
   dafür seit 1.27.0. Der Standardweg und `archive.way` in einer Forschung neuer als 1.46.0; bis Forschung 1.46.0 fragt
@@ -182,6 +184,41 @@ strom nicht im Voraus und geht auf dem Standardweg.
 
 <!-- zdroj (novější než 1.46.0): research:c48ac36d src/core/terms.ts autoWay, ownHand (setting, own hand, ask, slow, browser ready), src/core/archivetrouble.ts, browsernext.ts, src/core/config.ts archive.way · cs.json ui.archive.default.*, ui.archives.all.*, ui.archive.trouble.* · CHANGELOG.cs.md · dirigent:spec/205 -->
 <!-- zdroj: research:src/commands/archives.ts:575-738 allow archive (requireHuman :687, browserOnly + slow refused, bareArchive) · src/cli/context.ts:253 requireHuman · src/core/archivewait.ts:188 wakeForArchive (manual + images kept, saved in inbox) · src/core/terms.ts:1018 humanPace · src/core/net.ts:45 HUMAN_PACE · assets/lang/cs.json ui.archive.way.* · commit 74dcd58b -->
+
+<a id="R9.2.1"></a>
+### R9.2.1 Archive in den Einstellungen der App
+
+Das Fenster **Archive** zeigt, auf welchem Weg die Bilder jedes Archivs kommen und warum, und der Weg lässt sich darin
+ändern. Oben stehen die Archive, die die geöffnete Forschung nutzt, darunter die übrigen. Die Wahl gilt sofort und für
+alle Forschungen auf dem Computer.
+
+| Wahl in der App | Was sie bedeutet |
+|---|---|
+| **Wie Strom es wählt (Standard)** | der Standardweg ([R9.2](#R9.2)); eine frühere Entscheidung wird vergessen |
+| **Direkt** | nur bei einem Archiv, das automatisches Herunterladen erlaubt |
+| **Langsam, im menschlichen Tempo** | wie `--way slow` |
+| **Über den Browser** | wie `--way browser` |
+| **Nur von Hand** | wie `--way manual` |
+
+- **Das Detail des Archivs** sagt, was jetzt gilt und wer es entschieden hat, und warum: die Worte des Archivs mit Quelle
+  und Tag der Prüfung. Es bietet nur Wege an, die das Archiv erlaubt. Ein Archiv, dessen Bilder nur von Hand kommen, hat
+  keine Wahl, und das Fenster beschreibt, wie die Bilder gespeichert werden.
+- **Archive ohne Entscheidung:** **Auf dem Standardweg (üblich)**, **Erst fragen**, **Nur von Hand**; das ist die
+  Einstellung `archive.way`.
+- **Grenzen:**
+  - auf Telefon, Tablet und einem weiteren Computer lassen sich der Weg und die gemeinsame Wahl nur verschärfen; milder
+    geht es nur am Computer mit der Forschung;
+  - nach einer Änderung kehren die Aufgaben, die auf das Archiv gewartet haben, in die Warteschlange zurück, wenn ihnen
+    der neue Weg hilft;
+  - läuft die Forschung nicht, zeigt das Fenster den letzten bekannten Stand, und ändern lässt sich nichts;
+  - der Stand **Über den Browser auf eigene Verantwortung** bedeutet, dass ein Mensch in der Forschung unterschrieben hat,
+    dass der Browser des Agenten die Bilder dieses Archivs holt, obwohl das Archiv es nicht will, und dass er die
+    Verantwortung selbst trägt; **Widerrufen** im Detail des Archivs hebt das sofort auf.
+- **Bedienung:** App: **Forschung für diesen Stammbaum → Archive → Archive…**; auf dem Telefon der Bildschirm **Forschung
+  → Archive**.
+- **Gilt seit:** App neuer als 3.41.0, Forschung neuer als 1.46.0
+
+<!-- zdroj: app:a57692d4 src/strings.ts live.settings archives.* (optDefault…optManual, common*, deviceMilder, effectNow, effectTasks, down, signedSub, revokeNote), src/research-archives.ts archivesOnDevice, archiveRoutesShown, src/research-archives-write.ts · research:926ad606 src/core/live.ts archives/route, archives/common, archives/revoke (403 archives.raise z device), src/core/signed.ts · dirigent:spec/206 K1–K4 -->
 
 <a id="R9.3"></a>
 ## R9.3 Webabruf durch den Agenten

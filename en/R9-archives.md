@@ -138,8 +138,8 @@ default way.
   (always ask first), `manual` (by hand only). Anyone may set a stricter value, only a person a milder one.
 - A person's earlier decision still holds and goes before the default way.
 - **Enforced by the code:**
-  - only a person gives permission: in their terminal, or in a system window that shows when the agent or the app
-    runs the command. The agent does not see the window and cannot click it. In an automatic session without a
+  - only a person gives permission: in their terminal, in the app on the computer with the research ([R9.2.1](#R9.2.1)),
+    or in a system window that shows when the agent or the app runs the command. The agent does not see the window and cannot click it. In an automatic session without a
     window the command fails and the agent writes a task for a person;
   - permission holds for the archive in all researches on the computer and is saved in the user's settings. It is
     revoked by the choice **Forget the decision** (`--revoke`): from then on the choice for archives with no decision
@@ -160,8 +160,8 @@ default way.
 - **Why:** only a person may make an archive milder; the agent may only make an archive stricter.
 - **Controls:** terminal: `strom allow archive <site|downloader> --way slow|browser|manual`, `--revoke`, the archives
   menu; `strom config set archive.way auto|ask|manual`, Settings › Archives › **Archives with no decision**. App: the
-  link **Permission…** in the note at an item that waits for images of an archive only through the browser, and in the
-  row **Browser** ([R9.4.3](#R9.4.3)). It opens the question in the research in the terminal, even when no downloader
+  window **Archives** ([R9.2.1](#R9.2.1)) and the link **Permission…** in the note at an item that waits for images of an
+  archive only through the browser, and in the row **Browser** ([R9.4.3](#R9.4.3)). The link opens the question in the research in the terminal, even when no downloader
   leads to the archive.
 - **Since:** research 1.14.0. Permission for an archive only through the browser without a downloader, and
   **Permission…** for it, from 1.27.0. The default way and `archive.way` in a research newer than 1.46.0; up to
@@ -169,6 +169,39 @@ default way.
 
 <!-- zdroj (novější než 1.46.0): research:c48ac36d src/core/terms.ts autoWay, ownHand (setting, own hand, ask, slow, browser ready), src/core/archivetrouble.ts, browsernext.ts, src/core/config.ts archive.way · cs.json ui.archive.default.*, ui.archives.all.*, ui.archive.trouble.* · CHANGELOG.cs.md · dirigent:spec/205 -->
 <!-- zdroj: research:src/commands/archives.ts:575-738 allow archive (requireHuman :687, browserOnly + slow refused, bareArchive) · src/cli/context.ts:253 requireHuman · src/core/archivewait.ts:188 wakeForArchive (manual + images kept, saved in inbox) · src/core/terms.ts:1018 humanPace · src/core/net.ts:45 HUMAN_PACE · assets/lang/cs.json ui.archive.way.* · commit 74dcd58b -->
+
+<a id="R9.2.1"></a>
+### R9.2.1 Archives in the app's settings
+
+The window **Archives** shows which way the images of each archive go and why, and the way can be changed in it. The
+archives the open research uses are at the top, the others below. A choice holds at once and for all researches on the
+computer.
+
+| Choice in the app | What it means |
+|---|---|
+| **As Strom chooses (default)** | the default way ([R9.2](#R9.2)); an earlier decision is forgotten |
+| **Directly** | only at an archive that allows automatic downloading |
+| **Slowly, at a human pace** | as `--way slow` |
+| **Through the browser** | as `--way browser` |
+| **By hand only** | as `--way manual` |
+
+- **The detail of an archive** says what holds now and who decided it, and why: the archive's words with the source and
+  the day they were checked. It offers only the ways the archive allows. An archive whose images go only by hand has no
+  choice, and the window describes how the images are saved.
+- **Archives without a decision:** **The default way (usual)**, **Ask first**, **By hand only**; this is the setting
+  `archive.way`.
+- **Limits:**
+  - on a phone, a tablet and another computer the way and the common choice can only be made stricter; a milder one can
+    be chosen only on the computer with the research;
+  - after a change, the tasks that waited for the archive return to the queue when the new way helps them;
+  - when the research is not running, the window shows the last known state and nothing can be changed;
+  - the state **Through the browser at own risk** means that a person signed in the research that the agent's browser
+    takes the images of this archive although the archive does not want it, and that the responsibility is their own;
+    **Revoke** in the archive's detail ends it at once.
+- **Controls:** app: **Research for this tree → Archives → Archives…**; on a phone the screen **Research → Archives**.
+- **Since:** app newer than 3.41.0, research newer than 1.46.0
+
+<!-- zdroj: app:a57692d4 src/strings.ts live.settings archives.* (optDefault…optManual, common*, deviceMilder, effectNow, effectTasks, down, signedSub, revokeNote), src/research-archives.ts archivesOnDevice, archiveRoutesShown, src/research-archives-write.ts · research:926ad606 src/core/live.ts archives/route, archives/common, archives/revoke (403 archives.raise z device), src/core/signed.ts · dirigent:spec/206 K1–K4 -->
 
 <a id="R9.3"></a>
 ## R9.3 The agent's web fetch

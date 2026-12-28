@@ -50,6 +50,9 @@ nenapsáno) · `neplatí od <verze>`.
 | R2.5.1 | R2-lines-and-queue.md | výzkum novější než 1.46.0 | platí | Co se souborem odejde a co zůstane | What goes with the file and what stays | Was mit der Datei mitgeht und was bleibt | Co odejdzie z plikiem, a co zostanie |
 | R2.5.2 | R2-lines-and-queue.md | výzkum novější než 1.46.0 | platí | Převzetí výsledku | Taking the result in | Übernahme des Ergebnisses | Przejęcie wyniku |
 | R2.5.3 | R2-lines-and-queue.md | výzkum novější než 1.46.0 | platí | Vzít úkol zpět, vrátit převzetí | Taking a task back, undoing the taking in | Aufgabe zurücknehmen, Übernahme rückgängig machen | Cofnięcie przekazania i przejęcia |
+| R2.5.4 | R2-lines-and-queue.md | výzkum novější než 1.46.0, aplikace novější než 3.41.0 | platí | Předání, vrácení a přijetí v aplikaci | Handing over, returning and accepting in the app | Übergeben, Zurückgeben und Annehmen in der App | Przekazanie, zwrot i przyjęcie w aplikacji |
+| R2.5.5 | R2-lines-and-queue.md | výzkum novější než 1.46.0, aplikace novější než 3.41.0 | platí | Víc úkolů v jednom souboru | Several tasks in one file | Mehrere Aufgaben in einer Datei | Kilka zadań w jednym pliku |
+| R2.5.6 | R2-lines-and-queue.md | výzkum novější než 1.46.0, aplikace novější než 3.41.0 | platí | Kdo rozhoduje o výsledku: posouzení agentem a Rozhoduje AI | Who decides a result: the agent's review and The AI decides | Wer über ein Ergebnis entscheidet: Prüfung durch den Agenten und Die KI entscheidet | Kto rozstrzyga o wyniku: ocena agenta i Rozstrzyga AI |
 | R3 | R3-verification-and-citation.md | výzkum 1.0.0 | platí | Ověřování a citace | Verification and citation | Prüfung und Zitation | Weryfikacja i cytowanie |
 | R3.1 | R3-verification-and-citation.md | výzkum 1.0.0 | platí | Stupně jistoty údaje | Degrees of certainty of a fact | Grade der Sicherheit einer Angabe | Stopnie pewności danej |
 | R3.1.1 | R3-verification-and-citation.md | výzkum 1.0.0 | platí | Výchozí stupeň a citace, která ho zvedne | The default degree and the citation that raises it | Standardgrad und die Zitation, die ihn hebt | Stopień domyślny i cytat, który go podnosi |
@@ -199,6 +202,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R9.1 | R9-archives.md | výzkum 1.14.0 | koncept | Druhy archivů | Kinds of archives | Arten von Archiven | Rodzaje archiwów |
 | R9.1.1 | R9-archives.md | výzkum 1.14.0 | koncept | Web, který výzkum nezná | A site the research does not know | Eine Website, die die Forschung nicht kennt | Strona, której badanie nie zna |
 | R9.2 | R9-archives.md | výzkum 1.14.0 | koncept | Svolení člověka | A person's permission | Die Erlaubnis des Menschen | Zgoda człowieka |
+| R9.2.1 | R9-archives.md | výzkum novější než 1.46.0, aplikace novější než 3.41.0 | platí | Archivy v nastavení aplikace | Archives in the app's settings | Archive in den Einstellungen der App | Archiwa w ustawieniach aplikacji |
 | R9.3 | R9-archives.md | výzkum 1.14.0 | koncept | Stažení webu agentem | The agent's web fetch | Webabruf durch den Agenten | Pobieranie stron przez agenta |
 | R9.4 | R9-archives.md | výzkum 1.27.0 | koncept | Prohlížeč agenta | The agent's browser | Der Browser des Agenten | Przeglądarka agenta |
 | R9.4.1 | R9-archives.md | výzkum 1.14.0 | koncept | Kdy sezení dostane Chrome | When a session gets Chrome | Wann eine Sitzung Chrome bekommt | Kiedy sesja dostaje Chrome |

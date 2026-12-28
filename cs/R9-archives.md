@@ -127,7 +127,8 @@ O cestě ke snímkům archivu s úrovní omezeno nebo neznámé rozhoduje člov�
   nejdřív zeptat), `manual` (jen ručně). Přísnější hodnotu smí nastavit kdokoli, mírnější jen člověk.
 - Dřívější rozhodnutí člověka platí dál a má před výchozí cestou přednost.
 - **Hlídá kód:**
-  - svolení dá jen člověk: ve svém terminálu, nebo v systémovém okně, které se ukáže, když příkaz spustí agent nebo
+  - svolení dá jen člověk: ve svém terminálu, v aplikaci na počítači s výzkumem ([R9.2.1](#R9.2.1)), nebo
+    v systémovém okně, které se ukáže, když příkaz spustí agent nebo
     aplikace. Agent okno nevidí a nemůže na něj kliknout. V automatickém sezení bez okna příkaz selže a agent si
     zapíše úkol pro člověka;
   - svolení platí pro archiv ve všech výzkumech na počítači a je uložené v nastavení uživatele. Odvolá se volbou
@@ -146,14 +147,44 @@ O cestě ke snímkům archivu s úrovní omezeno nebo neznámé rozhoduje člov�
 - **Proč:** zmírnit archiv smí jen člověk; agent smí archiv jen zpřísnit.
 - **Ovládání:** terminál: `strom allow archive <web|stahovač> --way slow|browser|manual`, `--revoke`, menu archivů;
   `strom config set archive.way auto|ask|manual`, Nastavení › Archivy › **Archivy bez rozhodnutí**.
-  Aplikace: odkaz **Svolení…** v poznámce u položky, která čeká na snímky archivu jen přes prohlížeč, a v řádku
-  **Prohlížeč** ([R9.4.3](#R9.4.3)). Otevře otázku ve výzkumu v terminálu, i když k archivu nevede žádný stahovač.
+  Aplikace: okno **Archivy** ([R9.2.1](#R9.2.1)) a odkaz **Svolení…** v poznámce u položky, která čeká na snímky archivu jen přes prohlížeč, a v řádku
+  **Prohlížeč** ([R9.4.3](#R9.4.3)). Odkaz otevře otázku ve výzkumu v terminálu, i když k archivu nevede žádný stahovač.
 - **Platí od:** výzkum 1.14.0. Svolení archivu jen přes prohlížeč bez stahovače a **Svolení…** k němu od 1.27.0.
   Výchozí cesta a `archive.way` ve výzkumu novějším než 1.46.0; do verze 1.46.0 se strom na každý takový archiv
   nejdřív zeptá a bez svolení snímky nestahuje.
 
 <!-- zdroj (novější než 1.46.0): research:c48ac36d src/core/terms.ts autoWay, ownHand (setting, own hand, ask, slow, browser ready), src/core/archivetrouble.ts, browsernext.ts, src/core/config.ts archive.way · cs.json ui.archive.default.*, ui.archives.all.*, ui.archive.trouble.* · CHANGELOG.cs.md · dirigent:spec/205 -->
 <!-- zdroj: research:src/commands/archives.ts:575-738 allow archive (requireHuman :687, browserOnly + slow refused, bareArchive) · src/cli/context.ts:253 requireHuman · src/core/archivewait.ts:188 wakeForArchive (manual + images kept, saved in inbox) · src/core/terms.ts:1018 humanPace · src/core/net.ts:45 HUMAN_PACE · assets/lang/cs.json ui.archive.way.* · commit 74dcd58b -->
+
+<a id="R9.2.1"></a>
+### R9.2.1 Archivy v nastavení aplikace
+
+Okno **Archivy** ukazuje, kterou cestou jdou snímky každého archivu a proč, a cestu v něm jde změnit. Nahoře jsou
+archivy, které používá otevřený výzkum, pod nimi ostatní. Volba platí hned a pro všechny výzkumy na počítači.
+
+| Volba v aplikaci | Co znamená |
+|---|---|
+| **Podle stromu (výchozí)** | výchozí cesta ([R9.2](#R9.2)); dřívější rozhodnutí se zapomene |
+| **Přímo** | jen u archivu, který automatické stahování dovoluje |
+| **Pomalu, lidským tempem** | jako `--way slow` |
+| **Přes prohlížeč** | jako `--way browser` |
+| **Jen ručně** | jako `--way manual` |
+
+- **Detail archivu** říká, co platí teď a kdo to rozhodl, a proč: slova archivu se zdrojem a dnem ověření. Nabízí jen
+  cesty, které archiv dovoluje. Archiv, jehož snímky jdou jen ručně, volbu nemá a okno popíše, jak se snímky ukládají.
+- **Archivy bez rozhodnutí:** **Výchozí cestou (obvyklé)**, **Nejdřív se zeptat**, **Jen ručně**; je to nastavení
+  `archive.way`.
+- **Hranice:**
+  - na telefonu, tabletu a dalším počítači jde cestu i společnou volbu jen zpřísnit; mírnější jde zvolit jen na počítači
+    s výzkumem;
+  - po změně se úkoly, které na archiv čekaly, vrátí do fronty, pokud jim nová cesta pomůže;
+  - když výzkum neběží, okno ukáže poslední známý stav a změnit nic nejde;
+  - stav **Přes prohlížeč na vlastní odpovědnost** znamená, že člověk ve výzkumu podepsal, že snímky tohoto archivu bere
+    prohlížeč agenta, ačkoli to archiv nechce, a odpovědnost nese sám; **Odvolat** v detailu archivu to hned zruší.
+- **Ovládání:** aplikace: **Výzkum u stromu → Archivy → Archivy…**; na telefonu obrazovka **Výzkum → Archivy**.
+- **Platí od:** aplikace novější než 3.41.0, výzkum novější než 1.46.0
+
+<!-- zdroj: app:a57692d4 src/strings.ts live.settings archives.* (optDefault…optManual, common*, deviceMilder, effectNow, effectTasks, down, signedSub, revokeNote), src/research-archives.ts archivesOnDevice, archiveRoutesShown, src/research-archives-write.ts · research:926ad606 src/core/live.ts archives/route, archives/common, archives/revoke (403 archives.raise z device), src/core/signed.ts · dirigent:spec/206 K1–K4 -->
 
 <a id="R9.3"></a>
 ## R9.3 Stažení webu agentem
