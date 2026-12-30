@@ -423,7 +423,7 @@ Opcja jest wyłączona, dopóki nie włączy jej człowiek.
   sparowanego telefonu.
   - aplikacja: **Badanie → Więcej → Badanie dla tego drzewa…**, pod grupą **Drugi czytający skany**; dotyczy tego
     drzewa;
-  - terminal: menu ustawień, **Drugi czytelnik skanów**, **Więcej pytań w jednym czytaniu**, albo `strom config set
+  - terminal: menu ustawień, **Drugi czytelnik skanów**, **Więcej pytań w jednym odczycie**, albo `strom config set
     read.together on --for-tree` (wyłączenie `off`; bez `--for-tree` dla wszystkich badań na komputerze);
   - agent dodaje pytanie przełącznikiem `--also "T0012: <pytanie>"`, tylko dla swojego zadania czyta z `--alone`.
     Odpowiedzi pokazuje `strom readings`.

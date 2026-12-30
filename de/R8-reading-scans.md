@@ -443,7 +443,7 @@ und denselben Jahren. Die Option ist aus, bis ein Mensch sie einschaltet.
   jederzeit, auch vom gekoppelten Telefon.
   - App: **Forschung → Weitere Aktionen → Forschung für diesen Stammbaum…**, unter der Gruppe **Zweiter Leser der
     Bilder**; gilt für diesen Stammbaum;
-  - Terminal: Menü der Einstellungen, **Zweiter Leser der Scans**, **Mehrere Fragen in einer Lesung**, oder `strom
+  - Terminal: Menü der Einstellungen, **Zweiter Leser der Scans**, **Mehr Fragen in einem Durchgang**, oder `strom
     config set read.together on --for-tree` (`off` schaltet aus; ohne `--for-tree` für alle Forschungen am Computer);
   - der Agent fügt eine Frage mit `--also "T0012: <Frage>"` hinzu, nur für seine Aufgabe liest er mit `--alone`. Die
     Antworten zeigt `strom readings`.
