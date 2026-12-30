@@ -1064,6 +1064,9 @@ Przegląd pokazuje linie badania ([R2.1](R2-lines-and-queue.md#R2.1)): co na kt�
   w wierszu linii jest odnośnikiem („2 czekają na załatwienie ›”, także w wąskim oknie i na telefonie). Otwiera
   **Czeka na załatwienie** zawężone do tej linii ([S4.4](#S4.4)). Bez pozycji tej linii albo ze starszym badaniem
   liczba jest tekstem jak dotąd.
+- **Z badaniem 1.49.0:** liczba zadań linii potomków i pytania jest niższa: linia bierze tylko zadania swoich osób,
+  a z zadań o domach, księgach, źródłach i miejscach te, które im służą ([R2.1.3](R2-lines-and-queue.md#R2.1.3)).
+  W linii potomków przybywają szukania, które badanie zaproponowało samo ([R2.1.6](R2-lines-and-queue.md#R2.1.6)).
 
 <!-- zdroj: app:e4360924 src/ui/research-directions-ui.ts directionWaitingEl (scopedWaiting kind line → odkaz dirWaitingOpen, jinak dirWaiting), openWaitingScope · src/research-waiting.ts WaitingScope, scopedWaiting (w.research) · strings.ts live.dirWaitingOpen, dirWaiting · research:1bc0d87c src/core/waiting.ts (research u položky) -->
 <!-- zdroj: app:v3.21.2 src/ui/research-directions-ui.ts:156 linesMulti, :350-353 appendOverviewDirections, :385 canDo, :528 dirWork · strings.ts live.dirTitle, live.dirOutside, live.dirInactive, live.dirWork · research:v1.25.2 assets/lang/cs.json ui.link.what.direction.pause/done/resume · 3.22.0: research-directions-ui.ts:703 dirEnded, :852 dirNow, :878 dirFoundIn, :720 sheet; strings.ts live.dirLimitGen, dirLimitBefore, dirFound* -->

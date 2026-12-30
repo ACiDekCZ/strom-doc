@@ -486,6 +486,9 @@ The runs of different lines and the run of the whole queue work side by side, ea
   (with more lines “ · N lines have a run of their own”). An empty queue is just **The task queue**. The lines are one
   step further, in a submenu. Before, the first choice was **the whole queue (the lines with a run of their own
   aside)** and the lines right under it.
+- **From research 1.49.0** the run of a line also takes the tasks about nobody (a house, a book, a place, history) that
+  serve its people ([R2.1.3](R2-lines-and-queue.md#R2.1.3)); before, it did not take them. The run of the whole queue
+  leaves them out while such a line has a run of its own; the others stay with it.
 
 <!-- zdroj: research:089875ec src/core/linerun.ts (lineHolds .strom/lines/<G>.json zámek s procesem, run.line.held, run.line.older pro strom před 1.25, lineRunFilter: obecný běh vynechá úkol s linií drženou jiným během; běh linie bere hlavní linii G nebo úkoly v G, jejichž hlavní linii nedrží jiný běh; linie úkolu = vlastní + hlavní (placer core/offline.ts) + linie jeho lidí; mimo linie, dějiny, místa žádnou; rememberLineAgent) · src/cli/menu.ts runMenu (ui.run.where, ui.run.whole, ui.run.line.item/busy/held, openInNewTerminal title Strom · strom · linie (G…), key linie, ui.run.window, ui.run.window.recent; dějiny jen celá fronta) · src/commands/session.ts:1107 enterRun (research, agent) · cs.json ui.run.line, ui.run.line.older, ui.run.beside, ui.run.others · help run (Runs of lines) · CHANGELOG.cs.md 1.36.0 · dirigent:spec/126 U11, prace/1121-research-126-linie-b1 · 1.38.0: research:6e4f24c6 src/cli/menu.ts runMenu (lines ≥ 2: choose ui.run.where [ui.run.whole | ui.run.whole.more | ui.run.whole.empty + ui.run.whole.held | ui.run.whole.held.more, ui.run.oneline] → ui.run.line.pick; úkol zkrácen na 70 znaků) · cs.json ui.run.* · CHANGELOG.cs.md 1.38.0 -->
 

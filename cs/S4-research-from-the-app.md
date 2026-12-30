@@ -983,6 +983,9 @@ se linie jen čtou; každá změna se potvrzuje v terminálu výzkumu.
 - **Od aplikace 3.33.0 s výzkumem 1.38.0:** když výzkum u čekajících položek říká jejich linii, je počet v řádku
   linie odkaz („2 čeká na vyřízení ›“, i v úzkém okně a na telefonu). Otevře **Čeká na vyřízení** zúžené na tu linii
   ([S4.4](#S4.4)). Bez položek té linie, nebo se starším výzkumem, je počet text jako dřív.
+- **S výzkumem 1.49.0:** počet úkolů linie potomků a otázky je nižší: linie bere jen úkoly svých osob a z úkolů
+  o domech, knihách, pramenech a místech ty, které jim slouží ([R2.1.3](R2-lines-and-queue.md#R2.1.3)). U linie potomků
+  přibývají hledání, která výzkum navrhl sám ([R2.1.6](R2-lines-and-queue.md#R2.1.6)).
 
 <!-- zdroj: app:e4360924 src/ui/research-directions-ui.ts directionWaitingEl (scopedWaiting kind line → odkaz dirWaitingOpen, jinak dirWaiting), openWaitingScope · src/research-waiting.ts WaitingScope, scopedWaiting (w.research) · strings.ts live.dirWaitingOpen, dirWaiting · research:1bc0d87c src/core/waiting.ts (research u položky) -->
 <!-- zdroj: app:v3.21.2 src/ui/research-directions-ui.ts:156 linesMulti, :350-353 appendOverviewDirections, :385 canDo, :528 dirWork · strings.ts live.dirTitle, live.dirOutside, live.dirInactive, live.dirWork · research:v1.25.2 assets/lang/cs.json ui.link.what.direction.pause/done/resume · 3.22.0: research-directions-ui.ts:703 dirEnded, :852 dirNow, :878 dirFoundIn, :720 sheet; strings.ts live.dirLimitGen, dirLimitBefore, dirFound* -->

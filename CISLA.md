@@ -35,6 +35,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R2.1.3 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Kdo do linie patří | Who belongs to a line | Wer zu einer Linie gehört | Kto należy do linii |
 | R2.1.4 | R2-lines-and-queue.md | výzkum 1.26.0 | platí | Pořadí linií je pořadí práce | The order of the lines is the order of work | Die Reihenfolge der Linien ist die Reihenfolge der Arbeit | Kolejność linii to kolejność pracy |
 | R2.1.5 | R2-lines-and-queue.md | výzkum 1.36.0 | platí | Převod úkolů do užší linie | Moving tasks into a narrower line | Aufgaben in eine engere Linie übernehmen | Przeniesienie zadań do węższej linii |
+| R2.1.6 | R2-lines-and-queue.md | výzkum 1.49.0 | platí | Co linie potomků sama hledá | What a descendants line looks for by itself | Was eine Linie der Nachkommen selbst sucht | Czego linia potomków szuka sama |
 | R2.2 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Fronta určuje, který úkol přijde na řadu | The queue sets which task comes next | Die Warteschlange bestimmt, welche Aufgabe an die Reihe kommt | Kolejka wyznacza, które zadanie przychodzi na kolej |
 | R2.2.1 | R2-lines-and-queue.md | výzkum 1.0.0 | platí | Strategie fronty | The queue strategy | Strategie der Warteschlange | Strategia kolejki |
 | R2.2.2 | R2-lines-and-queue.md | výzkum 1.1.0 | platí | Vyprávění na řadě | A story is due | Erzählung an der Reihe | Opowieść na kolei |
@@ -573,6 +574,7 @@ nenapsáno) · `neplatí od <verze>`.
 | A9.9.2 | A9-using-the-app.md | aplikace 3.33.0 | platí | Zapnout a vypnout | Turning it on and off | Ein- und ausschalten | Włączanie i wyłączanie |
 | A9.9.3 | A9-using-the-app.md | aplikace 3.33.0 | platí | Dárek a soubor HTML v režimu prohlížení | A gift and an HTML file in view mode | Geschenk und HTML-Datei im Ansichtsmodus | Prezent i plik HTML w trybie przeglądania |
 | A9.9.4 | A9-using-the-app.md | aplikace 3.40.0 | platí | Úvod obdarovaného | The recipient's introduction | Einstieg der beschenkten Person | Wprowadzenie dla obdarowanego |
+| A9.9.5 | A9-using-the-app.md | aplikace 3.44.0 | platí | Soubor otevřený znovu: uložená kopie | A file opened again: the saved copy | Eine Datei erneut geöffnet: die gespeicherte Kopie | Plik otwarty ponownie: zapisana kopia |
 | A9.10 | A9-using-the-app.md | aplikace 3.36.0 | platí | Hledání ve stromu | Search of the tree | Suche im Stammbaum | Wyszukiwanie w drzewie |
 | A9.10.1 | A9-using-the-app.md | aplikace 3.36.0 | platí | Panel Výsledky hledání | The panel Search results | Panel Suchergebnisse | Panel Wyniki wyszukiwania |
 | A9.10.2 | A9-using-the-app.md | aplikace 3.36.0 | platí | Kam vede výsledek | Where a result leads | Wohin ein Ergebnis führt | Dokąd prowadzi wynik |

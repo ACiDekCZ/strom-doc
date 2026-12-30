@@ -1086,6 +1086,10 @@ got. In app 3.21.2 directions are only read; every change is confirmed in the re
   a direction's row is a link (“2 awaiting an answer ›”, also in a narrow window and on a phone). It opens
   **Awaiting action** narrowed to that direction ([S4.4](#S4.4)). Without items of that direction, or with an older
   research, the count is text as before.
+- **With research 1.49.0:** a descendants or question direction counts fewer tasks: it takes only the tasks of its own
+  people and, of the tasks about houses, books, sources and places, those that serve them
+  ([R2.1.3](R2-lines-and-queue.md#R2.1.3)). A descendants direction gains searches the research proposed by itself
+  ([R2.1.6](R2-lines-and-queue.md#R2.1.6)).
 
 <!-- zdroj: app:e4360924 src/ui/research-directions-ui.ts directionWaitingEl (scopedWaiting kind line → odkaz dirWaitingOpen, jinak dirWaiting), openWaitingScope · src/research-waiting.ts WaitingScope, scopedWaiting (w.research) · strings.ts live.dirWaitingOpen, dirWaiting · research:1bc0d87c src/core/waiting.ts (research u položky) -->
 <!-- zdroj: app:v3.21.2 src/ui/research-directions-ui.ts:156 linesMulti, :350-353 appendOverviewDirections, :385 canDo, :528 dirWork · strings.ts live.dirTitle, live.dirOutside, live.dirInactive, live.dirWork · research:v1.25.2 assets/lang/cs.json ui.link.what.direction.pause/done/resume · 3.22.0: research-directions-ui.ts:703 dirEnded, :852 dirNow, :878 dirFoundIn, :720 sheet; strings.ts live.dirLimitGen, dirLimitBefore, dirFound* -->

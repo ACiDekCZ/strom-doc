@@ -1183,6 +1183,10 @@ sie gekommen ist. In App 3.21.2 werden Linien nur gelesen; jede Änderung wird i
   die Zahl in der Zeile einer Richtung ein Link („2 wartet auf Antwort ›“, auch im schmalen Fenster und auf dem
   Telefon). Er öffnet **Wartet auf Bearbeitung**, eingegrenzt auf diese Richtung ([S4.4](#S4.4)). Ohne Einträge
   dieser Richtung oder mit einer älteren Forschung ist die Zahl wie bisher Text.
+- **Mit Forschung 1.49.0:** eine Richtung der Nachkommen oder einer Frage zählt weniger Aufgaben: sie nimmt nur die
+  Aufgaben ihrer eigenen Personen und von den Aufgaben zu Häusern, Büchern, Quellen und Orten die, die ihnen dienen
+  ([R2.1.3](R2-lines-and-queue.md#R2.1.3)). Bei einer Richtung der Nachkommen kommen Suchen hinzu, die die Forschung
+  selbst vorgeschlagen hat ([R2.1.6](R2-lines-and-queue.md#R2.1.6)).
 
 <!-- zdroj: app:e4360924 src/ui/research-directions-ui.ts directionWaitingEl (scopedWaiting kind line → odkaz dirWaitingOpen, jinak dirWaiting), openWaitingScope · src/research-waiting.ts WaitingScope, scopedWaiting (w.research) · strings.ts live.dirWaitingOpen, dirWaiting · research:1bc0d87c src/core/waiting.ts (research u položky) -->
 <!-- zdroj: app:v3.21.2 src/ui/research-directions-ui.ts:156 linesMulti, :350-353 appendOverviewDirections, :385 canDo, :528 dirWork · strings.ts live.dirTitle, live.dirOutside, live.dirInactive, live.dirWork · research:v1.25.2 assets/lang/cs.json ui.link.what.direction.pause/done/resume · 3.22.0: research-directions-ui.ts:703 dirEnded, :852 dirNow, :878 dirFoundIn, :720 sheet; strings.ts live.dirLimitGen, dirLimitBefore, dirFound* -->

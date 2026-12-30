@@ -487,8 +487,8 @@ The app in a gift ([A7.9](A7-book-pages-and-export.md#A7.9)) always opens in vie
   in the mode), under them **Changes stay in this browser only.**
 - **Edit** (in the bar, in the bubble and in the notice) has at a file the tip **Changes stay in this browser only.**
   It saves the tree into this browser as a new tree without view mode and turns editing on (**Editing on. Changes
-  stay in this browser only.**). When a tree from the same file already is in the browser, the dialog **Tree already
-  exists** asks.
+  stay in this browser only.**). When a tree from the same file already is in the browser, the window of the
+  saved copy asks ([A9.9.5](#A9.9.5)).
 - The state bubble (on a phone the sheet) offers at a file also **Save in this browser**: the tree is saved and view
   mode stays with it until the recipient turns it off. The saved tree opens next time in its own state. **Go to
   stromapp.info ↗** opens the app on the web.
@@ -519,8 +519,8 @@ The app in a gift ([A7.9](A7-book-pages-and-export.md#A7.9)) always opens in vie
   - the option **Open in view mode** is on each time the dialog opens. A quick save does not have it and its file opens
     in view mode;
   - the option off: the file opens ready for editing. The tree is saved into the browser at once and a short message
-    says that changes stay only there. When a tree from the same file already is in the browser, the dialog asks as
-    before;
+    says that changes stay only there. When a tree from the same file already is in the browser, the window of the
+    saved copy asks ([A9.9.5](#A9.9.5));
   - the way to stromapp.info is in the bubble of view mode and in **About**. Only a file from a newer version of the
     app has a bar;
   - files saved by an older app do not change.
@@ -579,6 +579,42 @@ window of the former welcome, an introduction: what the tree offers and where to
 - **Since:** app 3.40.0
 
 <!-- zdroj: app:06caefdd src/browse-start.ts (model: seznamy, mapa jen s místy, časová osa s roky, domy s domem s číslem, vějíř, přehled; viděno podle exportId, jinak adresy, localStorage, jinak sessionStorage, odmítnuto obojí = pokaždé; tourHashScope), src/ui/browse-start-ui.ts (okno uvítání, Prohlížet hlavní, Doplnit, co vím jen s podpisem nebo vzkazem, Zavřít při znovuotevření, nápověda, coverHome jen na file:), src/ui/share-ui.ts (odpověď, novější verze, existující strom beze změny) · app:679f9aac (⋯ Úvod / Úvod a vzkaz jen v režimu prohlížení, v souboru první řádek, ve vlastní aplikaci pod přepínačem; Více, bublina oka, list stavu; Zavřít a ×, fokus zpět; telefon ≤ 640 celá obrazovka, vzkaz 4 řádky, Zpět zavře; na šířku dva sloupce; 44 px) · test browse-start.test.ts, browse-intro-menu.test.ts · strings.ts browseStart.* (secLook, secRead, secCan, show, personTitle, searchTitle, mediaTitle, familyTitle, help, fullMessage, menuIntro, menuIntroMsg, coverHome), share.welcomeBrowse, welcomeEdit · CHANGELOG.cs.md 3.40.0 „Darování rodokmenu“ · dirigent:prace/1221-app-darek-pruvodce (ZADANI_DEV_uvod-obdarovaneho.md) -->
+
+<a id="A9.9.5"></a>
+### A9.9.5 A file opened again: the saved copy
+
+Edits in a gift and in an HTML file are saved to a copy of the tree in the browser; the file itself does not change. When
+the same file is opened again, the window **This tree is already saved in the browser** asks which tree to continue with.
+
+- **When the window shows:** after opening a file whose tree is already saved in this browser, and after **Edit** in it.
+  A file with a reply to one's own shared tree offers a merge instead.
+
+| Choice | What it does | The saved copy |
+|---|---|---|
+| **Continue in the saved copy** (main) | opens the tree with all edits | work goes on in it |
+| **View the tree from the file** | shows the tree as it was sent, read-only | unchanged |
+| **Start again from the file…** | replaces the copy with the tree from the file and opens it | a backup of it is saved first |
+
+- **Limits:**
+  - the sentence “The copy was edited …” with the date is in the window only when the copy has something the replacement
+    would lose: a different fact, source, photo, file, list or saved view. When the time of the edit is not known, the
+    window says “The copy differs from the file.”;
+  - an edit taken back, mere viewing, the results of the tree check and the same photos stored in another way do not
+    count. What cannot be compared (a locked copy that was edited at some time) the app rather takes as changed;
+  - **Start again from the file…** first asks when the copy has changed (**Replace the copy**); an unchanged one it
+    replaces at once. The backup **Before import** is made in both cases, even with automatic backups off: **Manage
+    trees**, the menu of the tree, **Backups** ([S6.5](S6-tree-from-another-program.md#S6.5));
+  - an encrypted copy is unlocked first, before it is opened or replaced;
+  - until the copy is read, the file stays read-only. When it cannot be read, the file stays shown;
+  - Esc and × close the window; the file stays open for viewing and the copy does not change.
+- **Example:** Marie Vlková got a gift with a family tree and added a date in it. When the file is opened next time, the
+  window says “The copy was edited …”; **Continue in the saved copy** opens the tree with the added date.
+- **Controls:** only in a file: the window by itself after opening, or **Edit**.
+- **Since:** app 3.44.0. Up to app 3.43.0 the window was called **Tree already exists**, its choices **View stored
+  version**, **View embedded version** and **Update storage**, and it could report a change even when nothing was edited.
+  A file saved by an older app keeps the earlier window.
+
+<!-- zdroj: app:4078d9b71 src/stored-copy.ts sameStoredCopy, KEPT_BY_THE_APP, comparable · src/data.ts storedCopyChanged, importFromViewMode update (createSnapshot pre-import vždy), getExistingTreeFromExport · src/ui/app-mode.ts showExistingExportDialog, viewStoredVersion, viewEmbeddedVersion, updateStoredVersion, stayWithFile, initViewMode (ne u odpovědi) · app:3cf058f88 src/data.ts switchToStoredVersion, isLeavingFile · index.html #existing-export-modal · strings.ts viewMode.existingTitle, existingMessage, viewStored, viewEmbedded, startAgain, copyEdited, copyDiffers, startAgainConfirm, startAgainOk · dirigent:prace/1230-app-darek-ulozena-kopie -->
 
 <a id="A9.10"></a>
 ## A9.10 Search of the tree

@@ -460,8 +460,8 @@ Aplikace v dárku ([A7.9](A7-book-pages-and-export.md#A7.9)) se otevře v režim
   (zůstane v režimu), pod nimi **Změny zůstanou jen v tomto prohlížeči.**
 - **Upravovat** (v liště, v bublině i v oznámení) má u souboru tip **Změny zůstanou jen v tomto prohlížeči.**
   Uloží strom do tohoto prohlížeče jako nový strom bez režimu prohlížení a zapne úpravy (**Úpravy zapnuty. Změny
-  zůstanou jen v tomto prohlížeči.**). Když strom z téhož souboru už v prohlížeči je, zeptá se dialog **Strom již
-  existuje**.
+  zůstanou jen v tomto prohlížeči.**). Když strom z téhož souboru už v prohlížeči je, zeptá se okno
+  uložené kopie ([A9.9.5](#A9.9.5)).
 - Bublina stavu (na telefonu list) nabízí u souboru navíc **Uložit do tohoto prohlížeče**: strom se uloží
   a režim prohlížení mu zůstane, dokud ho obdarovaný nevypne. Uložený strom se příště otevře ve svém stavu.
   **Přejít na stromapp.info ↗** otevře aplikaci na webu.
@@ -491,7 +491,8 @@ Aplikace v dárku ([A7.9](A7-book-pages-and-export.md#A7.9)) se otevře v režim
   - volba **Otevřít v režimu prohlížení** je při každém otevření dialogu zapnutá. Rychlé uložení ji nemá a jeho soubor
     se otevře v režimu prohlížení;
   - vypnutá volba: soubor se otevře rovnou k úpravám. Strom se hned uloží do prohlížeče a krátká zpráva řekne, že změny
-    zůstanou jen v něm. Když strom z téhož souboru v prohlížeči už je, zeptá se dialog jako dosud;
+    zůstanou jen v něm. Když strom z téhož souboru v prohlížeči už je, zeptá se okno uložené
+    kopie ([A9.9.5](#A9.9.5));
   - přechod na stromapp.info je v bublině režimu prohlížení a v **O aplikaci**. Pruh má jen soubor z novější verze
     aplikace;
   - soubory uložené starší aplikací se nemění.
@@ -543,6 +544,42 @@ ukáže v okně dřívějšího uvítání jako úvod: co strom nabízí a kde z
 - **Platí od:** aplikace 3.40.0
 
 <!-- zdroj: app:06caefdd src/browse-start.ts (model: seznamy, mapa jen s místy, časová osa s roky, domy s domem s číslem, vějíř, přehled; viděno podle exportId, jinak adresy, localStorage, jinak sessionStorage, odmítnuto obojí = pokaždé; tourHashScope), src/ui/browse-start-ui.ts (okno uvítání, Prohlížet hlavní, Doplnit, co vím jen s podpisem nebo vzkazem, Zavřít při znovuotevření, nápověda, coverHome jen na file:), src/ui/share-ui.ts (odpověď, novější verze, existující strom beze změny) · app:679f9aac (⋯ Úvod / Úvod a vzkaz jen v režimu prohlížení, v souboru první řádek, ve vlastní aplikaci pod přepínačem; Více, bublina oka, list stavu; Zavřít a ×, fokus zpět; telefon ≤ 640 celá obrazovka, vzkaz 4 řádky, Zpět zavře; na šířku dva sloupce; 44 px) · test browse-start.test.ts, browse-intro-menu.test.ts · strings.ts browseStart.* (secLook, secRead, secCan, show, personTitle, searchTitle, mediaTitle, familyTitle, help, fullMessage, menuIntro, menuIntroMsg, coverHome), share.welcomeBrowse, welcomeEdit · CHANGELOG.cs.md 3.40.0 „Darování rodokmenu“ · dirigent:prace/1221-app-darek-pruvodce (ZADANI_DEV_uvod-obdarovaneho.md) -->
+
+<a id="A9.9.5"></a>
+### A9.9.5 Soubor otevřený znovu: uložená kopie
+
+Úpravy v dárku a v souboru HTML se ukládají do kopie stromu v prohlížeči, soubor sám se nemění. Když se tentýž soubor
+otevře znovu, okno **Tento strom už je v prohlížeči uložený** se zeptá, se kterým stromem pokračovat.
+
+- **Kdy se okno ukáže:** po otevření souboru, ze kterého už je v tomto prohlížeči uložený strom, a po **Upravovat**
+  v něm. Soubor s odpovědí na vlastní sdílený strom nabídne místo toho sloučení.
+
+| Volba | Co udělá | Uložená kopie |
+|---|---|---|
+| **Pokračovat v uložené kopii** (hlavní) | otevře strom i s úpravami | pokračuje se v ní |
+| **Prohlédnout strom ze souboru** | ukáže strom tak, jak byl poslán, jen ke čtení | beze změny |
+| **Začít znovu ze souboru…** | nahradí kopii stromem ze souboru a otevře ho | předtím se uloží její záloha |
+
+- **Hranice:**
+  - věta „Kopie byla upravena …“ s datem je v okně, jen když kopie má něco, co by nahrazení ztratilo: jiný údaj,
+    pramen, fotku, soubor, seznam nebo uložený pohled. Když čas úpravy není známý, okno říká „Kopie se od souboru
+    liší.“;
+  - úprava vzatá zpět, pouhé prohlížení, výsledky kontroly stromu ani jiné uložení týchž fotek se nepočítají. Co nejde
+    porovnat (zamčená kopie, která už byla upravená), bere aplikace raději jako změněné;
+  - **Začít znovu ze souboru…** se u změněné kopie nejdřív zeptá (**Nahradit kopii**), u nezměněné ji nahradí hned.
+    Záloha **Před importem** vznikne v obou případech, i s vypnutými automatickými zálohami: **Správa stromů**, nabídka
+    stromu, **Zálohy** ([S6.5](S6-tree-from-another-program.md#S6.5));
+  - zašifrovaná kopie se před otevřením i nahrazením nejdřív odemkne;
+  - dokud se kopie nenačte, zůstává soubor jen ke čtení. Když načíst nejde, zůstane zobrazený soubor;
+  - Esc a × okno zavřou, soubor zůstane otevřený k prohlížení a kopie se nezmění.
+- **Příklad:** Marie Vlková dostala dárek s rodokmenem a doplnila v něm datum. Při dalším otevření souboru okno řekne
+  „Kopie byla upravena …“; **Pokračovat v uložené kopii** otevře strom i s doplněným datem.
+- **Ovládání:** jen v souboru: okno samo po otevření, nebo **Upravovat**.
+- **Platí od:** aplikace 3.44.0. Do aplikace 3.43.0 se okno jmenovalo **Strom již existuje**, volby **Zobrazit uloženou
+  verzi**, **Zobrazit vloženou verzi** a **Aktualizovat úložiště**, a změnu mohlo hlásit, i když se nic neupravilo.
+  Soubor uložený starší aplikací má dál dřívější okno.
+
+<!-- zdroj: app:4078d9b71 src/stored-copy.ts sameStoredCopy, KEPT_BY_THE_APP, comparable · src/data.ts storedCopyChanged, importFromViewMode update (createSnapshot pre-import vždy), getExistingTreeFromExport · src/ui/app-mode.ts showExistingExportDialog, viewStoredVersion, viewEmbeddedVersion, updateStoredVersion, stayWithFile, initViewMode (ne u odpovědi) · app:3cf058f88 src/data.ts switchToStoredVersion, isLeavingFile · index.html #existing-export-modal · strings.ts viewMode.existingTitle, existingMessage, viewStored, viewEmbedded, startAgain, copyEdited, copyDiffers, startAgainConfirm, startAgainOk · dirigent:prace/1230-app-darek-ulozena-kopie -->
 
 <a id="A9.10"></a>
 ## A9.10 Hledání ve stromu
