@@ -1131,7 +1131,10 @@ dopiero po **Dodaj do kolejki**.
   drzewo pamięta, czego mapa nie znalazła. Na innym komputerze i na telefonie zamiast okna z wyjaśnieniem mówi to samo
   cichy wiersz. Przy śledzeniu wiersz miejsca bez położenia proponuje **Otwórz w Miejscach** zamiast **Wyszukać
   położenie**.
+- **Od aplikacji 3.44.0 (badanie 1.49.0):** **Ustal w badaniu** i **Sprawdź w badaniu** działają także ze sparowanego
+  urządzenia ([S5.12](S5-phone.md#S5.12)).
 
+<!-- zdroj 3.44.0: app:c733ec9f src/research-link.ts DEVICE_ALLOWS places-queue, places-check, places-unqueue: true · dirigent:spec/157 K3.7 -->
 <!-- zdroj 3.37.0: app:9bf77959, 43f85293 (ověřeno na 9acab771) src/place-actions.ts mapBarState (after = missingTried >= missing) · src/ui/map-ui.ts renderMapStatus (look jen stepAccess ok, stavy none/missed/undet; confirm jen po hledání; barSub, mapBarAwayLine), map-follow-ui.ts (map.locate, mapFollowAwayHtml) · strings.ts map.lookUp, missing, barSub, barSubAway, places.onMap.notFound, lookResearch, lookResearchShort, confirm; places.dialog.mainClosed, steps.old; map.locate (v3.36.0 „Dohledat polohu“) -->
 <!-- zdroj: app:src/ui/map-ui.ts (stavový pruh, lookResearch, lookable), src/ui/place-actions.ts, src/ui/places-research-ui.ts (bulkLook, bulkLookHead, bulkLookGo, nic dvakrát), src/ui/map-follow-ui.ts (noCoords + places.research.look, Undo) · strings.ts map.onMap.notFound, lookResearch, lookResearchShort, lookResearchTitle, confirm; places.dialog.elsewhere, phoneLine, oldResearch · CHANGELOG.cs.md 3.25.0 · commit 2246ca28 · spec 058 -->
 
@@ -1411,7 +1414,7 @@ i rysuje punkt pełny albo tylko konturowy.
   położenie i zdanie o pewności, przy położeniu od badania jego uzasadnienie. Przy podejrzanym położeniu jest powód
   („Podejrzane położenie: …”) oraz **Zachowaj**, **Zmień położenie** i **Sprawdź w badaniu**. Na telefonie i na innym
   komputerze niż ten, na którym działa badanie, zamiast ostatniego przycisku stoi „Sprawdzenie w badaniu działa na
-  komputerze z badaniem.”
+  komputerze z badaniem.” (na sparowanym urządzeniu tylko do aplikacji 3.43.0).
 - **Granice:**
   - źródło zapisuje się w drzewie razem z położeniem: mapa zapisuje **Mapa (OpenStreetMap)**, wybór z wyników
     **Wybrano z mapy**, umieszczenie pod krzyżykiem **Umieszczono ręcznie**; źródło położenia od badania przychodzi

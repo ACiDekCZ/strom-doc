@@ -1158,7 +1158,10 @@ only after **Queue**.
   opened again, because the tree remembers what the map did not find. On another computer and on a phone the quiet
   line says the same instead of the explaining window. While following, the line of a place without a location
   offers **Open in Places** instead of **Find position**.
+- **From app 3.44.0 (research 1.49.0):** **Look up in the research** and **Check in the research** work from a paired
+  device too ([S5.12](S5-phone.md#S5.12)).
 
+<!-- zdroj 3.44.0: app:c733ec9f src/research-link.ts DEVICE_ALLOWS places-queue, places-check, places-unqueue: true · dirigent:spec/157 K3.7 -->
 <!-- zdroj 3.37.0: app:9bf77959, 43f85293 (ověřeno na 9acab771) src/place-actions.ts mapBarState (after = missingTried >= missing) · src/ui/map-ui.ts renderMapStatus (look jen stepAccess ok, stavy none/missed/undet; confirm jen po hledání; barSub, mapBarAwayLine), map-follow-ui.ts (map.locate, mapFollowAwayHtml) · strings.ts map.lookUp, missing, barSub, barSubAway, places.onMap.notFound, lookResearch, lookResearchShort, confirm; places.dialog.mainClosed, steps.old; map.locate (v3.36.0 „Dohledat polohu“) -->
 <!-- zdroj: app:src/ui/map-ui.ts (stavový pruh, lookResearch, lookable), src/ui/place-actions.ts, src/ui/places-research-ui.ts (bulkLook, bulkLookHead, bulkLookGo, nic dvakrát), src/ui/map-follow-ui.ts (noCoords + places.research.look, Undo) · strings.ts map.onMap.notFound, lookResearch, lookResearchShort, lookResearchTitle, confirm; places.dialog.elsewhere, phoneLine, oldResearch · CHANGELOG.cs.md 3.25.0 · commit 2246ca28 · spec 058 -->
 
@@ -1455,8 +1458,8 @@ point filled, or only outlined.
 - **A place's bubble** on the map has the badge of the state and of the source, and at each location **Why here ›**:
   who picked the location and the sentence of sureness, for a location from the research its reasoning. At a
   suspicious location there is the reason ("Suspicious location: …") and **Keep**, **Change location** and **Check in
-  the research**. On a phone and on another computer than the one where the research runs, the last button is
-  replaced by "Check in the research works on the computer with the research."
+  the research**. On a phone and on another computer than the one where the research runs, the last button is replaced
+  by "Check in the research works on the computer with the research." (on a paired device only up to app 3.43.0).
 - **Limits:**
   - the source is written into the tree with the location: the map writes **Map (OpenStreetMap)**, a pick from the
     results **Picked from the map**, placing under the cross **Placed by hand**; the source of a location from the

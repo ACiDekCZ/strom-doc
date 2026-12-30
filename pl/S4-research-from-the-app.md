@@ -1678,7 +1678,8 @@ przez most do badania, więc obowiązują tak samo jak w terminalu.
   - Escape albo **Anuluj** zamyka podgląd bez zapisu; podczas „Zapisywanie w badaniu…” przyciski są niedostępne;
   - od badania 1.42.0 grupa po wyborze, poprawce i cofnięciu poprawki od razu pokazuje nowy stan (wybór, liczbę zadań
     z odwrotnym sposobem pobierania, **Cofnąć poprawkę**), nigdy stanu sprzed zapisu;
-  - tylko na komputerze z badaniem: urządzenie nie ma ani przełącznika, ani poprawki.
+  - tylko na komputerze z badaniem: urządzenie nie ma ani przełącznika, ani poprawki. Odłożony plik księgi można od
+    aplikacji 3.44.0 (badanie 1.49.0) załatwić także z urządzenia.
 - **Granice:** tylko z badaniem, które wysyła księgi; nie w Archiwum Strom ani w badaniu, które czeka na agenta. Gdy
   badanie w międzyczasie przełączy się na Archiwum Strom, grupa znika. **Cała księga do pobrania** tylko z badaniem,
   które zna przełącznik; w przeciwnym razie nic nowego się nie pokazuje.
@@ -2653,9 +2654,9 @@ do regionu**.
 ### S4.8.7 Urządzenie, archiwum, badanie niedziałające lub starsze
 
 - **Granice:**
-  - na urządzeniu można ukrywać, usuwać, przywracać i zmieniać kolejność zadań; **Zaplanuj**, **Wyszukiwanie**
-    i **Historia miejsc sama** tylko na komputerze („Planować można tylko na komputerze z badaniem.”,
-    [S5.12](S5-phone.md#S5.12));
+  - na urządzeniu można ukrywać, usuwać, przywracać i zmieniać kolejność zadań, od aplikacji 3.44.0 (badanie 1.49.0)
+    także wyszukać historię miejsca i **Zaplanuj**; **Wyszukiwanie** i **Historia miejsc sama** tylko na komputerze
+    (do tego czasu także **Zaplanuj**: „Planować można tylko na komputerze z badaniem.”, [S5.12](S5-phone.md#S5.12));
   - badanie jako archiwum: „Badanie jest archiwum: historii się w nim nie szuka ani nie planuje. Ukrywać i usuwać
     można.”;
   - badanie bez podłączonego agenta: „Planować będzie można, gdy agent zostanie podłączony.”; ukrywać i usuwać można;
@@ -2795,9 +2796,9 @@ w grupach.
   połowicznie nie wraca nic. Osobę, którą drzewo zna, zmiana wymienia z imienia i nazwiska tak, jak pokazuje je
   drzewo, nie numerem badania; osoba, której drzewo nie zna, zostaje numerem.
 - **Granice:**
-  - tylko zakończone zadanie, które jeszcze nie zostało cofnięte, i tylko na komputerze z badaniem (na urządzeniu:
-    „Cofnięcie jest możliwe na komputerze z badaniem.”); gdy badanie nie działa, przycisk jest wyszarzony („Zmiany
-    zadania można cofnąć, gdy badanie działa.”);
+  - tylko zakończone zadanie, które jeszcze nie zostało cofnięte, na komputerze z badaniem, od aplikacji 3.44.0
+    (badanie 1.49.0) także na urządzeniu (wcześniej tam „Cofnięcie jest możliwe na komputerze z badaniem.”); gdy
+    badanie nie działa, przycisk jest wyszarzony („Zmiany zadania można cofnąć, gdy badanie działa.”);
   - cofnięcia cofnięcia aplikacja nie oferuje; jest możliwe w terminalu `strom history back <head>`
     ([R11.8.2](R11-material-from-the-user.md#R11.8.2));
   - zadanie, które jeszcze się nie zaczęło, niczego nie zapisało: wystarczy usunąć je z kolejki.
@@ -2811,13 +2812,15 @@ w grupach.
 <a id="S4.9.5"></a>
 ### S4.9.5 Zadanie dla agenta na urządzeniu
 
-Na telefonie i innym sparowanym urządzeniu zadania dla agenta można tylko czytać: etykiety przy materiałach, wiersze
-w **Kolejce**, **Zakończone zadania dla agenta** i przegląd **Co zmieniło zadanie**. Zlecić zadania ani cofnąć jego
-zmian tam nie można; most urządzeniu odmawia.
+Na telefonie i innym sparowanym urządzeniu zadania dla agenta można czytać (etykiety przy materiałach, wiersze
+w **Kolejce**, **Zakończone zadania dla agenta**, przegląd **Co zmieniło zadanie**), zlecać i cofać ich zmiany
+([S4.9.4](#S4.9.4)). Zlecone zadanie trafia tylko do kolejki; agenta nie uruchamia.
 
-- **Obsługa:** urządzenie: **Kolejka**, **Materiały**, **Zmiany zadania**
-- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0
+- **Granice:** do aplikacji 3.43.0 i badania 1.48.0 zadania na urządzeniu można tylko czytać.
+- **Obsługa:** urządzenie: **Kolejka**, **Materiały**, **Zmiany zadania**, **Cofnięcie zmian zadania…**
+- **Obowiązuje od:** aplikacja 3.37.0, badanie 1.42.0; zlecanie i cofanie od aplikacji 3.44.0 z badaniem 1.49.0
 
+<!-- zdroj 1.49.0: app:c733ec9f src/research-link.ts DEVICE_ALLOWS agent-task: tasks.add, agent-task-undo: tasks.undo · research:5d3b09fe src/core/device-allow.ts · dirigent:spec/157 U7 -->
 <!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskReadOn (i na zařízení, ne viewMode), agentTaskGate (researchDeviceAllows agent-task), undoPhone · research:7520279b, 5ab372d2 (GET /tasks… zařízení, POST /tasks a /undo jen počítač, device.computer-only) · dirigent:spec/173 K1.7, spec 157 -->
 
 <a id="S4.9.6"></a>

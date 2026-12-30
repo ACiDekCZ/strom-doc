@@ -1545,7 +1545,8 @@ do výzkumu, takže platí stejně jako v terminálu.
   - Escape nebo **Zrušit** náhled zavře bez zápisu; během „Ukládá se do výzkumu…“ jsou tlačítka nedostupná;
   - od výzkumu 1.42.0 ukáže skupina po volbě, opravě i vrácení opravy hned nový stav (volbu, počet úkolů
     s opačným způsobem stažení, **Vrátit opravu**), nikdy stav z doby před zápisem;
-  - jen na počítači s výzkumem: zařízení přepínač ani opravu nemá.
+  - jen na počítači s výzkumem: zařízení přepínač ani opravu nemá. Odložený soubor knihy jde od aplikace 3.44.0
+    (výzkum 1.49.0) vyřídit i ze zařízení.
 - **Hranice:** jen s výzkumem, který knihy posílá; ne u Archivu Stromu ani u výzkumu, který čeká na agenta. Když se
   výzkum mezitím přepne na Archiv Stromu, skupina zmizí. **Celá kniha ke stažení** jen s výzkumem, který přepínač
   zná; jinak se nic nového neukáže.
@@ -2446,8 +2447,9 @@ Každé místo má stav vlastních dějin: **Dějiny místa:** **nehledané**, *
 ### S4.8.7 Zařízení, archiv, neběžící nebo starší výzkum
 
 - **Hranice:**
-  - na zařízení jde skrývat, mazat, obnovovat a měnit pořadí úkolů; **Naplánovat**, **Hledání** a **Dějiny míst
-    samy** jen na počítači („Naplánovat jde jen na počítači s výzkumem.“, [S5.12](S5-phone.md#S5.12));
+  - na zařízení jde skrývat, mazat, obnovovat a měnit pořadí úkolů, od aplikace 3.44.0 (výzkum 1.49.0) i vyhledat
+    dějiny místa a **Naplánovat**; **Hledání** a **Dějiny míst samy** jen na počítači (do té doby i **Naplánovat**:
+    „Naplánovat jde jen na počítači s výzkumem.“, [S5.12](S5-phone.md#S5.12));
   - výzkum jako archiv: „Výzkum je archiv: dějiny se v něm nehledají ani neplánují. Skrývat a mazat jde.“;
   - výzkum bez připojeného agenta: „Plánovat jde, až bude agent připojený.“; skrývat a mazat jde;
   - výzkum neběží: okno ukáže poslední známý stav („Stav z …“) se značkou **Výzkum vypnutý · Zapnout**
@@ -2579,8 +2581,9 @@ přiložené materiály a větu, kam úkol ve frontě přijde.
   v terminálu).“ **Vrátit změny** je pak vypnuté; napůl se nevrací nic. Osobu, kterou strom zná, jmenuje změna
   jménem, jak ho strom ukazuje, ne číslem výzkumu; osoba, kterou strom nezná, zůstane číslem.
 - **Hranice:**
-  - jen skončený úkol, který ještě vrácený nebyl, a jen na počítači s výzkumem (na zařízení: „Vrátit jde na počítači
-    s výzkumem.“); když výzkum neběží, je tlačítko šedé („Vrátit změny úkolu jde, když výzkum běží.“);
+  - jen skončený úkol, který ještě vrácený nebyl, na počítači s výzkumem, od aplikace 3.44.0 (výzkum 1.49.0)
+    i na zařízení (dřív tam „Vrátit jde na počítači s výzkumem.“); když výzkum neběží, je tlačítko šedé
+    („Vrátit změny úkolu jde, když výzkum běží.“);
   - vrácení vrácení aplikace nenabízí; jde v terminálu `strom history back <head>` ([R11.8.2](R11-material-from-the-user.md#R11.8.2));
   - úkol, který ještě nezačal, nic nezapsal: stačí ho vyřadit z fronty.
 - **Ovládání:** aplikace: **Co úkol změnil** → **Vrátit změny úkolu…**. Terminál: `strom task undo T…`, `--yes`.
@@ -2592,12 +2595,15 @@ přiložené materiály a větu, kam úkol ve frontě přijde.
 <a id="S4.9.5"></a>
 ### S4.9.5 Úkol pro agenta na zařízení
 
-Na telefonu a dalším spárovaném zařízení se úkoly pro agenta jen čtou: štítky u materiálů, řádky ve **Frontě**,
-**Hotové úkoly pro agenta** a přehled **Co úkol změnil**. Zadat úkol ani vrátit jeho změny tam nejde; most to
-zařízení odmítne.
+Na telefonu a dalším spárovaném zařízení jde úkoly pro agenta číst (štítky u materiálů, řádky ve **Frontě**, **Hotové
+úkoly pro agenta**, přehled **Co úkol změnil**), zadat a vrátit jejich změny ([S4.9.4](#S4.9.4)). Zadaný úkol se jen
+zařadí do fronty; agenta nespustí.
 
-- **Ovládání:** zařízení: **Fronta**, **Materiály**, **Zobrazit změny**
-- **Platí od:** aplikace 3.37.0, výzkum 1.42.0
+- **Hranice:** do aplikace 3.43.0 a výzkumu 1.48.0 se úkoly na zařízení jen čtou.
+- **Ovládání:** zařízení: **Fronta**, **Materiály**, **Zobrazit změny**, **Vrátit změny úkolu…**
+- **Platí od:** aplikace 3.37.0, výzkum 1.42.0; zadání a vrácení od aplikace 3.44.0 s výzkumem 1.49.0
+
+<!-- zdroj 1.49.0: app:c733ec9f src/research-link.ts DEVICE_ALLOWS agent-task: tasks.add, agent-task-undo: tasks.undo · research:5d3b09fe src/core/device-allow.ts · dirigent:spec/157 U7 -->
 
 <!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskReadOn (i na zařízení, ne viewMode), agentTaskGate (researchDeviceAllows agent-task), undoPhone · research:7520279b, 5ab372d2 (GET /tasks… zařízení, POST /tasks a /undo jen počítač, device.computer-only) · dirigent:spec/173 K1.7, spec 157 -->
 

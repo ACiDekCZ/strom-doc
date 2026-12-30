@@ -24,21 +24,20 @@ Der Ablauf in Kürze:
    [R9.9](#R9.9) und Beispiele in [R9.10](#R9.10).
 6. **Volkszählungen:** eine wahlweise Quelle, die nur der Mensch einschaltet; ab Forschung 1.36.0 ([R9.12](#R9.12)).
 
-> **Hinweis: wo genau der Browser des Agenten gilt.** Den Browser des Agenten überwacht strom bei **Claude Code**
-> mit der Erweiterung **Claude in Chrome**, im eingebauten Browser der App Claude
-> ([R12.2](R12-where-the-agent-works.md#R12.2)) und im Browser von Codex im Terminal nach den Adressen in seinem
-> Code, wenn der Mensch den Hook von strom bestätigt hat ([R12.5](R12-where-the-agent-works.md#R12.5)). Claude in
-> Chrome und der Browser von Codex im Terminal mit bestätigtem Hook von strom und dem Skill seines Browser-Plugins
-> sind der Weg von strom in ein Archiv,
-> das nur der Browser eines Menschen betreten darf ([R9.5](#R9.5)); in einem selbstständigen Lauf von Codex nur mit
-> persönlichen Erweiterungen des Agenten (`agent.addons on`). Der Browser
-> der App ChatGPT (Codex) läuft über die Cloud von ChatGPT, und strom überwacht ihn nicht
-> ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Den Browser eines anderen
-> Agenten (Antigravity und andere) und die Computersteuerung keines Agenten kann strom überwachen: der Agent geht damit
-> nicht von sich aus in ein Archiv, das nur der Browser eines Menschen betreten darf, und die Bilder speichert der
-> Mensch. Eingebaute Browser und Computersteuerung der Desktop-Apps der Agenten empfiehlt strom nicht; der Agent nutzt sie nur auf ausdrückliche
-> Bitte eines Menschen ([R9.4.2](#R9.4.2)). Wo mit dem Agenten gesprochen wird und was strom wo überwacht, fasst
-> [R12](R12-where-the-agent-works.md) zusammen.
+> **Hinweis: wo genau der Browser des Agenten gilt.** Den Browser des Agenten überwacht strom bei **Claude Code** mit
+> der Erweiterung **Claude in Chrome**, im eingebauten Browser der App Claude
+> ([R12.2](R12-where-the-agent-works.md#R12.2)) und im Browser von Codex im Terminal nach den Adressen in seinem Code,
+> wenn der Mensch den Hook von strom bestätigt hat ([R12.5](R12-where-the-agent-works.md#R12.5)). Claude in Chrome und
+> der Browser von Codex im Terminal mit bestätigtem Hook von strom und dem Skill seines Browser-Plugins sind der Weg
+> von strom in ein Archiv, das nur der Browser eines Menschen betreten darf ([R9.5](#R9.5)); in einem selbstständigen
+> Lauf von Codex nur mit persönlichen Erweiterungen des Agenten (`agent.addons on`). Den Browser der App ChatGPT
+> (Codex) überwacht strom mit demselben Hook, wenn die App im Ordner der Forschung auf diesem Computer arbeitet; die
+> Bilder eines Archivs werden darin von Hand gespeichert ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Den
+> Browser eines anderen Agenten (Antigravity und andere) und die Computersteuerung keines Agenten kann strom
+> überwachen: der Agent geht damit nicht von sich aus in ein Archiv, das nur der Browser eines Menschen betreten darf,
+> und die Bilder speichert der Mensch. Eingebaute Browser und Computersteuerung der Desktop-Apps der Agenten empfiehlt
+> strom nicht; der Agent nutzt sie nur auf ausdrückliche Bitte eines Menschen ([R9.4.2](#R9.4.2)). Wo mit dem Agenten
+> gesprochen wird und was strom wo überwacht, fasst [R12](R12-where-the-agent-works.md) zusammen.
 
 <!-- zdroj: research:CHANGELOG.cs.md 1.27.0, 1.29.0, 1.30.0 · src/core/browserhelp.ts GUARDED_BROWSER_AGENTS, ON_REQUEST, codexInChatgptApp (v1.30.0, 33ac2e38) · src/core/chromehook.ts:1-25 · src/core/codexhook.ts · app:CHANGELOG.cs.md 3.23.0 -->
 
@@ -352,9 +351,9 @@ Menschen. Genauso überwacht es den eingebauten Browser der App Claude
 ### R9.4.2 Eingebaute Browser und Computersteuerung: nicht empfohlen
 
 - In der Forschung wird an den Desktop-Apps der Agenten nichts abgeschaltet. Den eingebauten Browser der App Claude
-  (auch ihre Vorschau) überwacht strom wie Claude in Chrome ([R12.2](R12-where-the-agent-works.md#R12.2)). Der
-  Browser der App ChatGPT (Codex) läuft über die Cloud von ChatGPT, und strom überwacht ihn nicht, ob der Hook von
-  strom in Codex bestätigt ist oder nicht; über Websites entscheidet der Dialog von ChatGPT
+  (auch ihre Vorschau) überwacht strom wie Claude in Chrome ([R12.2](R12-where-the-agent-works.md#R12.2)). Den Browser
+  der App ChatGPT (Codex) überwacht strom im Ordner der Forschung auf diesem Computer mit bestätigten Hooks von strom;
+  ein Gespräch in der Cloud von ChatGPT oder in einem anderen Ordner nicht
   ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Die Computersteuerung der App Claude und der App ChatGPT
   überwacht strom nicht ([R12.10](R12-where-the-agent-works.md#R12.10)). Keinen davon empfiehlt strom.
 - Den Browser von Codex im Terminal (das Werkzeug `js`) überwacht strom nach den Adressen in seinem Code, sobald der
@@ -373,12 +372,13 @@ Menschen. Genauso überwacht es den eingebauten Browser der App Claude
   durchläuft er nie.
 - Der Agent arbeitet nie in einer Kopie der Forschung, die die Desktop-App des Agenten in einem eigenen Worktree
   öffnet.
-- **Warum:** vor den nicht überwachten hat strom keinen Hook, also prüft es die Seiten nicht, die sie öffnen. Der
-  Downloader des Archivs, der Webabruf von Seiten und der Browser des Agenten in Chrome halten sich immer an die
-  Regeln der Archive ([R9.3](#R9.3), [R9.4](#R9.4)).
+- **Warum:** über den Browser der App ChatGPT speichert strom die Bilder eines Archivs nicht, und vor den nicht
+  überwachten hat es keinen Hook, also prüft es die Seiten nicht, die sie öffnen. Der Downloader des Archivs, der
+  Webabruf von Seiten und der Browser des Agenten in Chrome halten sich immer an die Regeln der Archive
+  ([R9.3](#R9.3), [R9.4](#R9.4)).
 - **Bedienung:** Terminal: `strom doctor`, Zeile **Browser der Desktop-Apps**.
-- **Gilt seit:** Forschung 1.27.0; 1.29.0: eingebauter Browser der App Claude und Browser von Codex überwacht;
-  1.30.0: den Browser der App ChatGPT überwacht strom nicht; 1.39.0: selbstständiger Lauf von Codex ohne persönliche
+- **Gilt seit:** Forschung 1.27.0; 1.29.0: eingebauter Browser der App Claude und Browser von Codex überwacht; 1.49.0:
+  Browser der App ChatGPT im Ordner der Forschung überwacht; 1.39.0: selbstständiger Lauf von Codex ohne persönliche
   Erweiterungen ohne Browser, die Anweisungen von strom für alle Forschungen nennen den Browser von Codex im Terminal
   mit bestätigtem Hook als Weg von strom, und zwar nur mit dem Skill des Browser-Plugins von Codex
 
@@ -392,7 +392,7 @@ arbeitet:
 
 | Zustand | Was die Zeile sagt |
 |---|---|
-| ein Agent, dessen Browser strom nicht überwacht (ein anderer als Claude Code; Codex ohne bestätigten Hook von strom, ohne den Skill seines Browser-Plugins oder in der App ChatGPT) | nur über den Browser eines Menschen; mit Claude Code und der Erweiterung würde der Agent die Bilder selbst speichern, mit diesem Agenten werden sie von Hand gespeichert (Rat `strom agents use claude`) |
+| ein Agent, über dessen Browser strom keine Bilder speichert (ein anderer als Claude Code; Codex ohne bestätigten Hook von strom, ohne den Skill seines Browser-Plugins oder in der App ChatGPT) | nur über den Browser eines Menschen; mit Claude Code und der Erweiterung würde der Agent die Bilder selbst speichern, mit diesem Agenten werden sie von Hand gespeichert (Rat `strom agents use claude`) |
 | die Erweiterung fehlt | nur über den Browser eines Menschen; mit der Erweiterung Claude in Chrome würde der Agent die Bilder selbst speichern, bis dahin von Hand (mit einem Link zur Erweiterung) |
 | die Erlaubnis fehlt | mit der Erlaubnis „über den Browser“ für das Archiv speichert der Agent die Bilder selbst |
 | alles bereit | der Agent speichert die Bilder selbst über den Browser |
@@ -425,14 +425,17 @@ arbeitet:
   - ein anderer Agent, dessen Browser strom nicht überwacht: „mit Claude Code und der Erweiterung Claude in Chrome
     (den Browser von … überwacht strom nicht)“.
 
-  Der Schritt wird nicht genannt bei Codex, bei einem Archiv nur von Hand (verboten, abgelehnt oder mit
-  „Disallow: /“ in robots.txt), ohne gewählten Agenten, bei einer Forschung, die als Archiv dient, und wenn der
-  Agent die Bilder selbst speichert. Die Steuerung des Computers oder einen Browser, den strom nicht überwacht,
-  bietet der Schritt nie an. Ihn nennen **Was wartet** im Menü, `strom` und `strom status` (unter den wartenden
-  Aufgaben) und `strom doctor` (die Zeile **Browser (Claude in Chrome)** mit einer Warnung, bei der Installation mit
-  dem Link zur Erweiterung, bei einem anderen Agenten mit dem Rat `strom agents use claude`). Nichts wird irgendwohin
-  gesendet: die Forschung berechnet den Schritt jedes Mal neu. Die Forschung gibt ihn auch der Brücke für die App
-  Strom; die App 3.35.0 zeigt ihn noch nicht.
+  Der Schritt wird nicht genannt bei Codex, bei einem Archiv nur von Hand (verboten, abgelehnt oder mit „Disallow: /“
+  in robots.txt), ohne gewählten Agenten, bei einer Forschung, die als Archiv dient, und wenn der Agent die Bilder
+  selbst speichert. Die Steuerung des Computers oder einen Browser, den strom nicht überwacht, bietet der Schritt nie
+  an. Ihn nennen **Was wartet** im Menü, `strom` und `strom status` (unter den wartenden Aufgaben) und `strom doctor`
+  (die Zeile **Browser (Claude in Chrome)** mit einer Warnung, bei der Installation mit dem Link zur Erweiterung, bei
+  einem anderen Agenten mit dem Rat `strom agents use claude`). Nichts wird irgendwohin gesendet: die Forschung
+  berechnet den Schritt jedes Mal neu. Die Forschung gibt ihn auch der Brücke für die App Strom.
+- **Ab App 3.44.0** zeigt die App dasselbe als Karte in **Jetzt** in der Übersicht der Forschung, auch auf dem
+  Telefon: „Acta Publica: Bilder warten auf das Speichern von Hand (14 Bilder, 2 Aufgaben). …“. **Ausblenden** blendet
+  sie auf allen Geräten aus, bis Bilder eines weiteren Archivs warten oder sich der Schritt ändert; **Wieder
+  anzeigen** holt sie zurück.
 - Die App zeigt die Zeile **Browser** unter der Zeile **Agent** in den Dialogen **Forschung für diesen Stammbaum** und
   **Die Forschung ist bereit**: **Claude in Chrome verbunden.**, mit Archiven, die nur im Browser zugänglich sind,
   **… der Agent lädt auch aus Archiven, die nur im Browser zugänglich sind** (ohne Erlaubnis bei einigen: **Ohne
@@ -446,6 +449,7 @@ arbeitet:
 - **Gilt seit:** Forschung 1.27.0; Codex mit bestätigtem Hook von strom seit 1.29.0; nur mit dem Skill seines
   Browser-Plugins, die Zeile **Browser von Codex (Terminal)** und der Zusatz zum selbstständigen Arbeiten seit 1.39.0
 
+<!-- zdroj 3.44.0: app:c733ec9f strings.ts fixShow · research:src/core/browserfix.ts hideBrowserFix · dirigent:spec/156 -->
 <!-- zdroj: research:fd3172b6 src/core/browserfix.ts browserFix (K1.1, K1.2: waitsOf, bookBrowserArchive; install-extension, permit, other-agent; NO_BROWSER_ADVICE codex), browserFixWords, hideBrowserFix (.strom/browser-fix.json) · src/commands/setup.ts doctor browser (fix warn, ui.doc.browser.archives.byhand pro Codex) · src/commands/tasks.ts status (fixOf) · src/cli/menu-waiting.ts browserFixHere · src/core/live.ts /status browser.fix, POST browser/fix · assets/lang/cs.json ui.browser.fix, ui.browser.fix.install, .permit, .other, ui.doc.browser.archives.byhand · CHANGELOG.cs.md 1.40.0 „Snímky ukládané ručně“ · dirigent:spec/156 (K2.3/K2.4 odloženo, Milan 1. 12. 2026) -->
 <!-- zdroj: research:8e0271ca src/commands/setup.ts codexbrowser (ui.doc.codexbrowser.noskill warn, .off ok), codexAlone ui.doc.browser.codexaddons (chosen codex, agentAddons off), src/core/browserhelp.ts browserKept codexBrowserSkill · research:src/commands/setup.ts:490-516 · src/core/browserhelp.ts browserState, agentBrowserAdvice, personBrowserNote · assets/lang/cs.json ui.doc.browser.archives.* · app:src/research-browser.ts:75-98 browserRow, :170-201 browserNote · src/ui/research-browser-ui.ts:96-144 · src/strings.ts research.browser -->
 

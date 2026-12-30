@@ -26,8 +26,9 @@ Postup v kostce:
 > a v prohlížeči Codexu v terminálu podle adres v jeho kódu, když člověk potvrdil hook stromu
 > ([R12.5](R12-where-the-agent-works.md#R12.5)). Claude in Chrome a prohlížeč Codexu v terminálu s potvrzeným hookem
 > stromu a se skillem svého pluginu prohlížeče jsou cesta stromu do archivu, kam smí jen prohlížeč člověka ([R9.5](#R9.5)); v samostatném běhu Codexu
-> jen s osobními doplňky agenta (`agent.addons on`). Prohlížeč aplikace ChatGPT (Codex) běží přes cloud ChatGPT a strom
-> ho nehlídá ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Prohlížeč jiného agenta (Antigravity a další) a ovládání počítače
+> jen s osobními doplňky agenta (`agent.addons on`). Prohlížeč aplikace ChatGPT (Codex) strom hlídá stejným
+> hookem, když aplikace pracuje ve složce výzkumu na tomto počítači; snímky archivu se v ní ukládají ručně
+> ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Prohlížeč jiného agenta (Antigravity a další) a ovládání počítače
 > žádného agenta strom hlídat neumí: agent s nimi do archivu, kam smí jen prohlížeč člověka, sám nejde a snímky
 > uloží člověk. Vestavěné prohlížeče a ovládání
 > počítače desktopových aplikací agentů strom nedoporučuje; agent je použije jen na výslovnou žádost člověka
@@ -304,8 +305,8 @@ hlídá i vestavěný prohlížeč aplikace Claude ([R12.2](R12-where-the-agent-
 
 - Ve výzkumu se z desktopových aplikací agentů nic nevypíná. Vestavěný prohlížeč aplikace Claude (i její náhled)
   strom hlídá jako Claude in Chrome ([R12.2](R12-where-the-agent-works.md#R12.2)). Prohlížeč aplikace ChatGPT
-  (Codex) běží přes cloud ChatGPT a strom ho nehlídá, ať je hook stromu v Codexu potvrzený, nebo ne; o webech
-  rozhoduje dialog ChatGPT ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Ovládání počítače aplikace Claude ani
+  (Codex) hlídá strom ve složce výzkumu na tomto počítači s potvrzenými hooky stromu; konverzaci v cloudu ChatGPT nebo
+  v jiné složce ne ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Ovládání počítače aplikace Claude ani
   aplikace ChatGPT strom nehlídá ([R12.10](R12-where-the-agent-works.md#R12.10)). Žádné z nich strom nedoporučuje.
 - Prohlížeč Codexu v terminálu (nástroj `js`) strom hlídá podle adres v jeho kódu, až člověk potvrdí hook stromu
   ([R12.5](R12-where-the-agent-works.md#R12.5)). S potvrzeným hookem mezi nedoporučené nepatří: je to cesta stromu
@@ -320,13 +321,14 @@ hlídá i vestavěný prohlížeč aplikace Claude ([R12.2](R12-where-the-agent-
   strom tuto cestu hlídá, a co říkají podmínky archivu. Podmínky nikdy neobchází a kontrolu, zda je u počítače
   člověk, nikdy neprochází.
 - Agent nikdy nepracuje v kopii výzkumu, kterou desktopová aplikace agenta otevře ve vlastním worktree.
-- **Proč:** před nehlídanými strom nemá žádný hook, takže stránky, které otevřou, nekontroluje. Stahovač archivu,
-  stažení stránek webu a prohlížeč agenta v Chrome se pravidly archivů řídí vždy ([R9.3](#R9.3), [R9.4](#R9.4)).
+- **Proč:** přes prohlížeč aplikace ChatGPT strom snímky archivu neukládá a před nehlídanými nemá žádný hook, takže
+  stránky, které otevřou, nekontroluje. Stahovač archivu, stažení stránek webu a prohlížeč agenta v Chrome se pravidly
+  archivů řídí vždy ([R9.3](#R9.3), [R9.4](#R9.4)).
 - **Ovládání:** terminál: `strom doctor`, řádek **prohlížeč desktopových aplikací**.
-- **Platí od:** výzkum 1.27.0; 1.29.0: vestavěný prohlížeč aplikace Claude a prohlížeč Codexu hlídané; 1.30.0:
-  prohlížeč aplikace ChatGPT strom nehlídá; 1.39.0: samostatný běh Codexu bez osobních doplňků bez prohlížeče, pokyny
-  stromu pro všechny výzkumy jmenují prohlížeč Codexu v terminálu s potvrzeným hookem jako cestu stromu, a to jen
-  se skillem pluginu prohlížeče Codexu
+- **Platí od:** výzkum 1.27.0; 1.29.0: vestavěný prohlížeč aplikace Claude a prohlížeč Codexu hlídané; 1.49.0:
+  prohlížeč aplikace ChatGPT hlídaný ve složce výzkumu; 1.39.0: samostatný běh Codexu bez osobních doplňků bez
+  prohlížeče, pokyny stromu pro všechny výzkumy jmenují prohlížeč Codexu v terminálu s potvrzeným hookem jako cestu
+  stromu, a to jen se skillem pluginu prohlížeče Codexu
 
 <!-- zdroj: research:src/core/browserhelp.ts ON_REQUEST, browserKept · src/core/browser.ts CODEX_BROWSER_SERVERS, Claude_Browser matcher · src/brief/brief.ts · src/commands/guide.ts · src/commands/setup.ts:527 desktop · assets/lang/cs.json ui.doc.desktop.unwatched · CHANGELOG.cs.md 1.27.0, 1.29.0 · research:v1.30.0 (33ac2e38) src/core/browserhelp.ts codexInChatgptApp, browserKept; assets/lang/cs.json ui.doc.desktop.codex; CHANGELOG.cs.md 1.30.0 · dirigent:test/vysledek-062-u4-codex.md · 1.29.0 (53dba68d; dev 6968ab72): agent řekne, zda strom cestu hlídá -->
 
@@ -337,7 +339,7 @@ hlídá i vestavěný prohlížeč aplikace Claude ([R12.2](R12-where-the-agent-
 
 | Stav | Co řádek říká |
 |---|---|
-| agent, jehož prohlížeč strom nehlídá (jiný než Claude Code; Codex bez potvrzeného hooku stromu, bez skillu pluginu prohlížeče nebo v aplikaci ChatGPT) | jen přes prohlížeč člověka; s Claude Code a rozšířením by snímky uložil agent sám, s tímto agentem se ukládají ručně (rada `strom agents use claude`) |
+| agent, přes jehož prohlížeč strom snímky neukládá (jiný než Claude Code; Codex bez potvrzeného hooku stromu, bez skillu pluginu prohlížeče nebo v aplikaci ChatGPT) | jen přes prohlížeč člověka; s Claude Code a rozšířením by snímky uložil agent sám, s tímto agentem se ukládají ručně (rada `strom agents use claude`) |
 | chybí rozšíření | jen přes prohlížeč člověka; s rozšířením Claude in Chrome by snímky uložil agent sám, do té doby ručně (s odkazem na rozšíření) |
 | chybí svolení | se svolením „přes prohlížeč“ pro archiv uloží snímky agent sám |
 | vše připravené | snímky ukládá agent sám přes prohlížeč |
@@ -370,7 +372,12 @@ hlídá i vestavěný prohlížeč aplikace Claude ([R12.2](R12-where-the-agent-
   prohlížeč, který strom nehlídá, krok nikdy nenabídne. Řekne ho **Co čeká** v menu, `strom` a `strom status`
   (pod čekajícími úkoly) a `strom doctor` (řádek **prohlížeč** s varováním, u instalace s odkazem na rozšíření,
   u jiného agenta s radou `strom agents use claude`). Nic se nikam neposílá: výzkum krok počítá pokaždé znovu.
-  Výzkum ho dává i mostu pro aplikaci Strom; aplikace 3.35.0 ho zatím neukazuje.
+  Výzkum ho dává i mostu pro aplikaci Strom.
+- **Od aplikace 3.44.0** ukazuje aplikace totéž kartou v **Teď** v přehledu výzkumu, i na telefonu: „Acta Publica:
+  snímky čekají na ruční uložení (14 snímků, 2 úkoly). …“. **Skrýt** ji skryje na všech zařízeních, dokud nečekají
+  snímky z dalšího archivu nebo se krok nezmění; **Znovu ukázat** ji vrátí.
+
+<!-- zdroj 3.44.0: app:c733ec9f strings.ts fixShow · research:src/core/browserfix.ts hideBrowserFix · dirigent:spec/156 -->
 - Aplikace ukazuje řádek **Prohlížeč** pod řádkem **Agent** v dialogu **Výzkum u stromu** a **Výzkum je připravený**:
   **Claude in Chrome připojen.**, s archivy jen přes prohlížeč **… agent stahuje i z archivů jen přes prohlížeč**
   (bez svolení u některých: **Bez svolení:** první tři archivy, každý s odkazem **Svolení…**), **Rozšíření Claude in

@@ -233,6 +233,11 @@ z aplikace, čtení snímků a návrh znění přepisu (skupina **K rozhodnutí 
   Aplikace: odkaz do terminálu.
 - **Platí od:** výzkum 1.14.0; bez otázky předem a jedna otázka za archiv ve výzkumu novějším než 1.46.0. Do verze
   1.46.0, a s nastavením `archive.way ask` dál, čeká úkol na rozhodnutí hned, když stahování na takový archiv narazí
+- **Od výzkumu 1.49.0:** otázka stojí pod webem, na kterém kniha je, ne pod archivem knihy. Web, který knihy jen
+  eviduje a snímky nemá, se neotevírá: **Co čeká** místo toho nabídne **Nechat najít adresy knih v jejich archivu
+  (úkol pro agenta)**. Nic se tím nepovolí. Terminál: `strom recordset catalog <web>` (jeden úkol, nejvýš 20 knih)
+
+<!-- zdroj 1.49.0: research:789b49d0 src/core/catalogs.ts ADDRESS_BOOKS 20 · assets/lang/cs.json ui.archive.floor.catalog.* · strom help recordset catalog -->
 
 <!-- zdroj (novější než 1.46.0): research:c48ac36d src/core/terms.ts autoWay, src/core/archivetrouble.ts, browsernext.ts · cs.json ui.archive.trouble.* · dirigent:spec/205 -->
 <!-- zdroj: research:src/core/archivewait.ts:188-215 wakeForArchive (way "manual", check :205), waitingForDecision · src/core/waiting.ts:303-340 · assets/lang/cs.json wait.group.takeover -->

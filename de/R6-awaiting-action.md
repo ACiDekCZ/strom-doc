@@ -271,7 +271,12 @@ zu entscheiden**, siehe [R3.4.1](R3-verification-and-citation.md#R3.4.1)). Entsc
 - **Gilt seit:** Forschung 1.14.0; ohne Frage im Voraus und eine Frage je Archiv in einer Forschung neuer als 1.46.0.
   Bis Forschung 1.46.0, und mit der Einstellung `archive.way ask` weiterhin, wartet eine Aufgabe auf die Entscheidung,
   sobald das Herunterladen auf ein solches Archiv stößt
+- **Ab Forschung 1.49.0:** die Frage steht unter der Website, auf der das Buch ist, nicht unter dem Archiv des Buchs.
+  Eine Website, die die Bücher nur verzeichnet und keine Bilder hat, wird nicht geöffnet: **Was wartet** bietet
+  stattdessen **Die Adressen der Bücher bei ihrem Archiv suchen lassen (Aufgabe für den Agenten)** an. Erlaubt wird
+  damit nichts. Terminal: `strom recordset catalog <Website>` (eine Aufgabe, höchstens 20 Bücher)
 
+<!-- zdroj 1.49.0: research:789b49d0 src/core/catalogs.ts ADDRESS_BOOKS 20 · assets/lang/cs.json ui.archive.floor.catalog.* · strom help recordset catalog -->
 <!-- zdroj (novější než 1.46.0): research:c48ac36d src/core/terms.ts autoWay, src/core/archivetrouble.ts, browsernext.ts · cs.json ui.archive.trouble.* · dirigent:spec/205 -->
 <!-- zdroj: research:src/core/archivewait.ts:188-215 wakeForArchive (way "manual", check :205), waitingForDecision · src/core/waiting.ts:303-340 · assets/lang/cs.json wait.group.takeover -->
 

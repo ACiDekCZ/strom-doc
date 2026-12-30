@@ -106,7 +106,16 @@ angeboten.
 - **Ab App 3.33.0:** eine Datei mit geschützten Lebenden hat unter den Kacheln die Zeile „Die Datei ist geschützt
   ({Stufe}): die Angaben zu N lebenden Personen fehlen darin.“ Der Assistent des Imports beginnt mit der Wahl **Neuer
   Stammbaum**, und der Stammbaum heißt „{Datei} (geschützte Kopie)“ ([S11.6](S11-protecting-living-people.md#S11.6)).
+- **Ab App 3.44.0:**
+  - **Mediendateien anhängen…** bietet auch die Bilder an Quellenangaben an; ein angehängtes Bild ist ein Dokument der
+    Quelle. **Ordner wählen…** geht den ganzen Ordner mit Unterordnern durch und findet die Dateien nach dem Namen;
+  - passen zu einem Verweis mehrere Dateien gleich gut, wird keine angehängt, und das Ergebnis nennt sie („Nicht
+    angehängt, weil mehrere Dateien passen: …“). Dateien von Internetadressen werden nicht heruntergeladen;
+  - die Zusammenfassung zählt, was nicht angezeigt oder nicht übernommen wird: „Transkriptionen an Quellenangaben: N.
+    In Strom werden sie nicht angezeigt…“ und „Nicht übernommene Notizen an Quellenangaben, die Strom nicht liest (zum
+    Beispiel beim Ort): N.“
 
+<!-- zdroj 3.44.0: app:fc9a1655 src/ged-media-attach.ts, src/ui/import-export.ts · strings.ts attachFolder, mediaAmbiguous, citationTexts, citationNotes · docs/GEDCOM-IMPORT.md · dirigent:spec/214 K3.1–K3.4 -->
 <!-- zdroj 3.33.0: app:47500acc src/ui/import-export.ts:977 gedcom-protected, :818 openGedcomGuide protectedImport, :1500 protectedCopyName, :1930 import-tree-protected · src/ui/privacy-block.ts protectedImportLineHtml · strings.ts privacy.importProtected, protectedCopyName -->
 
 <!-- zdroj: app:src/ui/import-export.ts:374 handleGedcomFile, :410 showGedcomResultDialog · app:src/ged-parser.ts:3880 statistiky convertToStrom, :3186 pohlaví · strings.ts gedcom.*, importImages.* · 3.28.0: app:80c2ffb9 strings.ts gedcom.sharedConverted · 3.30.0: app:68c232ad ExternalMediaRef.partnershipId, src/ged-media-attach.ts attachGedcomMediaFile, strings.ts gedcom.externalMediaSplit, mediaAttachedParts -->

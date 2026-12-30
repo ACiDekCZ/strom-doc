@@ -22,20 +22,19 @@ Przebieg w skrócie:
    [R9.10](#R9.10).
 6. **Spisy ludności:** źródło opcjonalne, które włącza tylko człowiek; od badania 1.36.0 ([R9.12](#R9.12)).
 
-> **Uwaga: gdzie dokładnie obowiązuje przeglądarka agenta.** Przeglądarki agenta strom pilnuje przy **Claude Code**
-> z rozszerzeniem **Claude in Chrome**, we wbudowanej przeglądarce aplikacji Claude
+> **Uwaga: gdzie dokładnie obowiązuje przeglądarka agenta.** Przeglądarki agenta strom pilnuje przy **Claude Code** z
+> rozszerzeniem **Claude in Chrome**, we wbudowanej przeglądarce aplikacji Claude
 > ([R12.2](R12-where-the-agent-works.md#R12.2)) i w przeglądarce Codexu w terminalu według adresów w jej kodzie, gdy
 > człowiek potwierdził hook stroma ([R12.5](R12-where-the-agent-works.md#R12.5)). Claude in Chrome i przeglądarka
-> Codexu w terminalu z potwierdzonym hookiem stroma i ze skillem swojej wtyczki przeglądarki to droga stroma do archiwum, do którego wolno tylko przeglądarce
-> człowieka ([R9.5](#R9.5)); w samodzielnym biegu Codexu tylko z osobistymi dodatkami agenta (`agent.addons on`).
-> Przeglądarka aplikacji ChatGPT
-> (Codex) działa przez chmurę ChatGPT i strom jej nie pilnuje ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)).
-> Przeglądarki innego agenta (Antigravity
-> i inne) ani sterowania komputerem żadnego agenta strom pilnować nie potrafi: agent nie wchodzi z nimi sam do
-> archiwum, do którego wolno tylko przeglądarce człowieka, a skany zapisuje człowiek. Wbudowanych przeglądarek i sterowania komputerem
-> aplikacji desktopowych agentów strom nie poleca; agent używa ich tylko na wyraźną prośbę człowieka
-> ([R9.4.2](#R9.4.2)). Gdzie rozmawia się z agentem i czego strom gdzie pilnuje, podsumowuje
-> [R12](R12-where-the-agent-works.md).
+> Codexu w terminalu z potwierdzonym hookiem stroma i ze skillem swojej wtyczki przeglądarki to droga stroma do
+> archiwum, do którego wolno tylko przeglądarce człowieka ([R9.5](#R9.5)); w samodzielnym biegu Codexu tylko z
+> osobistymi dodatkami agenta (`agent.addons on`). Przeglądarki aplikacji ChatGPT (Codex) strom pilnuje tym samym
+> hookiem, gdy aplikacja pracuje w folderze badania na tym komputerze; skany archiwum zapisuje się w niej ręcznie
+> ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Przeglądarki innego agenta (Antigravity i inne) ani sterowania
+> komputerem żadnego agenta strom pilnować nie potrafi: agent nie wchodzi z nimi sam do archiwum, do którego wolno
+> tylko przeglądarce człowieka, a skany zapisuje człowiek. Wbudowanych przeglądarek i sterowania komputerem aplikacji
+> desktopowych agentów strom nie poleca; agent używa ich tylko na wyraźną prośbę człowieka ([R9.4.2](#R9.4.2)). Gdzie
+> rozmawia się z agentem i czego strom gdzie pilnuje, podsumowuje [R12](R12-where-the-agent-works.md).
 
 <!-- zdroj: research:CHANGELOG.cs.md 1.27.0, 1.29.0, 1.30.0 · src/core/browserhelp.ts GUARDED_BROWSER_AGENTS, ON_REQUEST, codexInChatgptApp (v1.30.0, 33ac2e38) · src/core/chromehook.ts:1-25 · src/core/codexhook.ts · app:CHANGELOG.cs.md 3.23.0 -->
 
@@ -330,11 +329,11 @@ człowieka. Tak samo pilnuje wbudowanej przeglądarki aplikacji Claude
 ### R9.4.2 Wbudowane przeglądarki i sterowanie komputerem: niepolecane
 
 - W badaniu nic z aplikacji desktopowych agentów się nie wyłącza. Wbudowanej przeglądarki aplikacji Claude (także jej
-  podglądu) strom pilnuje jak Claude in Chrome ([R12.2](R12-where-the-agent-works.md#R12.2)). Przeglądarka aplikacji
-  ChatGPT (Codex) działa przez chmurę ChatGPT i strom jej nie pilnuje, niezależnie od tego, czy hook stroma jest
-  w Codexie potwierdzony; o stronach decyduje okno dialogowe ChatGPT
-  ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Sterowania komputerem aplikacji Claude ani aplikacji ChatGPT
-  strom nie pilnuje ([R12.10](R12-where-the-agent-works.md#R12.10)). Żadnego z nich strom nie poleca.
+  podglądu) strom pilnuje jak Claude in Chrome ([R12.2](R12-where-the-agent-works.md#R12.2)). Przeglądarki aplikacji
+  ChatGPT (Codex) strom pilnuje w folderze badania na tym komputerze z potwierdzonymi hookami stroma; rozmowy
+  w chmurze ChatGPT albo w innym folderze nie ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Sterowania komputerem
+  aplikacji Claude ani aplikacji ChatGPT strom nie pilnuje ([R12.10](R12-where-the-agent-works.md#R12.10)). Żadnego
+  z nich strom nie poleca.
 - Przeglądarki Codexu w terminalu (narzędzie `js`) strom pilnuje według adresów w jej kodzie, gdy człowiek potwierdzi
   hook stroma ([R12.5](R12-where-the-agent-works.md#R12.5)). Z potwierdzonym hookiem nie należy do niepolecanych: to
   droga stroma jak Claude in Chrome ([R9.5](#R9.5)). Bez potwierdzonego hooka i w samodzielnym biegu bez osobistych
@@ -348,14 +347,14 @@ człowieka. Tak samo pilnuje wbudowanej przeglądarki aplikacji Claude
   człowieka: agent jednym zdaniem mówi, czy strom tej drogi pilnuje, i co mówią warunki archiwum. Warunków nigdy
   nie obchodzi, a sprawdzenia, czy przy komputerze jest człowiek, nigdy nie przechodzi.
 - Agent nigdy nie pracuje w kopii badania, którą aplikacja desktopowa agenta otwiera we własnym worktree.
-- **Dlaczego:** przed niepilnowanymi strom nie ma żadnego hooka, więc nie sprawdza stron, które otwierają. Program
-  pobierający archiwum, pobieranie stron witryny i przeglądarka agenta w Chrome zawsze kierują się zasadami archiwów
-  ([R9.3](#R9.3), [R9.4](#R9.4)).
+- **Dlaczego:** przez przeglądarkę aplikacji ChatGPT strom skanów archiwum nie zapisuje, a przed niepilnowanymi nie ma
+  żadnego hooka, więc nie sprawdza stron, które otwierają. Program pobierający archiwum, pobieranie stron witryny
+  i przeglądarka agenta w Chrome zawsze kierują się zasadami archiwów ([R9.3](#R9.3), [R9.4](#R9.4)).
 - **Obsługa:** terminal: `strom doctor`, wiersz **przeglądarka aplikacji desktopowych**.
 - **Obowiązuje od:** badanie 1.27.0; 1.29.0: wbudowana przeglądarka aplikacji Claude i przeglądarka Codexu pilnowane;
-  1.30.0: przeglądarki aplikacji ChatGPT strom nie pilnuje; 1.39.0: samodzielny bieg Codexu bez osobistych dodatków
-  bez przeglądarki, wskazówki stroma dla wszystkich badań wymieniają przeglądarkę Codexu w terminalu z potwierdzonym
-  hookiem jako drogę stroma, i to tylko ze skillem wtyczki przeglądarki Codexu
+  1.49.0: przeglądarka aplikacji ChatGPT pilnowana w folderze badania; 1.39.0: samodzielny bieg Codexu bez osobistych
+  dodatków bez przeglądarki, wskazówki stroma dla wszystkich badań wymieniają przeglądarkę Codexu w terminalu
+  z potwierdzonym hookiem jako drogę stroma, i to tylko ze skillem wtyczki przeglądarki Codexu
 
 <!-- zdroj: research:src/core/browserhelp.ts ON_REQUEST, browserKept · src/core/browser.ts CODEX_BROWSER_SERVERS, Claude_Browser matcher · src/brief/brief.ts · src/commands/guide.ts · src/commands/setup.ts:527 desktop · assets/lang/cs.json ui.doc.desktop.unwatched · CHANGELOG.cs.md 1.27.0, 1.29.0 · research:v1.30.0 (33ac2e38) src/core/browserhelp.ts codexInChatgptApp, browserKept; assets/lang/pl.json ui.doc.desktop.codex; CHANGELOG.pl.md 1.30.0 · dirigent:test/vysledek-062-u4-codex.md · 1.29.0 (53dba68d; dev 6968ab72): agent řekne, zda strom cestu hlídá -->
 
@@ -367,7 +366,7 @@ badanie pracuje:
 
 | Stan | Co mówi wiersz |
 |---|---|
-| agent, którego przeglądarki strom nie pilnuje (inny niż Claude Code; Codex bez potwierdzonego hooka stroma, bez skilla wtyczki przeglądarki lub w aplikacji ChatGPT) | tylko przez przeglądarkę człowieka; z Claude Code i rozszerzeniem agent zapisałby skany sam, z tym agentem zapisuje się je ręcznie (rada `strom agents use claude`) |
+| agent, przez którego przeglądarkę strom skanów nie zapisuje (inny niż Claude Code; Codex bez potwierdzonego hooka stroma, bez skilla wtyczki przeglądarki lub w aplikacji ChatGPT) | tylko przez przeglądarkę człowieka; z Claude Code i rozszerzeniem agent zapisałby skany sam, z tym agentem zapisuje się je ręcznie (rada `strom agents use claude`) |
 | brak rozszerzenia | tylko przez przeglądarkę człowieka; z rozszerzeniem Claude in Chrome agent zapisałby skany sam, do tego czasu ręcznie (z odnośnikiem do rozszerzenia) |
 | brak zgody | ze zgodą „przez przeglądarkę” dla archiwum agent zapisze skany sam |
 | wszystko gotowe | agent zapisuje skany sam przez przeglądarkę |
@@ -400,9 +399,13 @@ badanie pracuje:
   w robots.txt), bez wybranego agenta, przy badaniu, które służy jako archiwum, i gdy agent zapisuje skany sam.
   Sterowania komputerem ani przeglądarki, której strom nie pilnuje, krok nigdy nie proponuje. Podaje go **Co czeka**
   w menu, `strom` i `strom status` (pod czekającymi zadaniami) oraz `strom doctor` (wiersz **przeglądarka (Claude in
-  Chrome)** z ostrzeżeniem, przy instalacji z odnośnikiem do rozszerzenia, przy innym agencie z radą
-  `strom agents use claude`). Nic nigdzie się nie wysyła: badanie liczy krok za każdym razem od nowa. Badanie podaje
-  go też mostowi dla aplikacji Strom; aplikacja 3.35.0 jeszcze go nie pokazuje.
+  Chrome)** z ostrzeżeniem, przy instalacji z odnośnikiem do rozszerzenia, przy innym agencie z radą `strom agents use
+  claude`). Nic nigdzie się nie wysyła: badanie liczy krok za każdym razem od nowa. Badanie podaje go też mostowi dla
+  aplikacji Strom.
+- **Od aplikacji 3.44.0** aplikacja pokazuje to samo kartą w **Teraz** w przeglądzie badania, także na telefonie:
+  „Acta Publica: skany czekają na ręczne zapisanie (14 skanów, 2 zadania). …”. **Ukryj** ukrywa ją na wszystkich
+  urządzeniach, dopóki nie czekają skany z kolejnego archiwum albo krok się nie zmieni; **Pokaż ponownie** ją
+  przywraca.
 - Aplikacja pokazuje wiersz **Przeglądarka** pod wierszem **Agent** w oknach **Badanie dla drzewa** i **Badanie jest
   gotowe**: **Claude in Chrome połączony.**, z archiwami tylko przez przeglądarkę **… agent pobiera też z archiwów
   dostępnych tylko przez przeglądarkę** (gdy przy niektórych brak zgody: **Bez zgody:** pierwsze trzy archiwa, każde
@@ -416,6 +419,7 @@ badanie pracuje:
 - **Obowiązuje od:** badanie 1.27.0; Codex z potwierdzonym hookiem stroma od 1.29.0; tylko ze skillem wtyczki
   przeglądarki, wiersz **przeglądarka Codexa (terminal)** i dopisek o pracy samodzielnej od 1.39.0
 
+<!-- zdroj 3.44.0: app:c733ec9f strings.ts fixShow · research:src/core/browserfix.ts hideBrowserFix · dirigent:spec/156 -->
 <!-- zdroj: research:fd3172b6 src/core/browserfix.ts browserFix (K1.1, K1.2: waitsOf, bookBrowserArchive; install-extension, permit, other-agent; NO_BROWSER_ADVICE codex), browserFixWords, hideBrowserFix (.strom/browser-fix.json) · src/commands/setup.ts doctor browser (fix warn, ui.doc.browser.archives.byhand pro Codex) · src/commands/tasks.ts status (fixOf) · src/cli/menu-waiting.ts browserFixHere · src/core/live.ts /status browser.fix, POST browser/fix · assets/lang/cs.json ui.browser.fix, ui.browser.fix.install, .permit, .other, ui.doc.browser.archives.byhand · CHANGELOG.cs.md 1.40.0 „Snímky ukládané ručně“ · dirigent:spec/156 (K2.3/K2.4 odloženo, Milan 1. 12. 2026) -->
 <!-- zdroj: research:8e0271ca src/commands/setup.ts codexbrowser (ui.doc.codexbrowser.noskill warn, .off ok), codexAlone ui.doc.browser.codexaddons (chosen codex, agentAddons off), src/core/browserhelp.ts browserKept codexBrowserSkill · research:src/commands/setup.ts:490-516 · src/core/browserhelp.ts browserState, agentBrowserAdvice, personBrowserNote · assets/lang/cs.json ui.doc.browser.archives.* · app:src/research-browser.ts:75-98 browserRow, :170-201 browserNote · src/ui/research-browser-ui.ts:96-144 · src/strings.ts research.browser -->
 

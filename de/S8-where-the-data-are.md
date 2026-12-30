@@ -102,7 +102,8 @@ Inhalt, mit ihren Stellen im Stammbaum ([R11.5.1](R11-material-from-the-user.md#
     ([A12.3](A12-portrait-and-couple-photo.md#A12.3));
   - die Forschung bis 1.34 hält die Dateien des Stammbaums nicht: Porträts, Paarfotos und Anhänge sind nur in der App,
     und das Laden aus der Forschung lässt sie im Stammbaum ([A12.8](A12-portrait-and-couple-photo.md#A12.8));
-  - nur am Computer und nur mit der Brücke der Forschung.
+  - nur mit der Brücke der Forschung; Originale vom Gerät ab App 3.44.0 mit Forschung 1.49.0
+    ([S5.12](S5-phone.md#S5.12)).
 - **Bedienung:** App: Schreiben des Stammbaums (**Senden**, [S2](S2-edits-from-the-app.md)); **Forschung für diesen
   Stammbaum → Originaldateien senden**.
 - **Gilt seit:** App 3.30.0, Forschung 1.35.0

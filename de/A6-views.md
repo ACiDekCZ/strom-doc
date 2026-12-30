@@ -1239,7 +1239,10 @@ Forschung kommen die Orte erst nach **Vormerken**.
   erneutem Öffnen des Stammbaums, weil sich der Stammbaum merkt, was die Karte nicht gefunden hat. Auf einem anderen
   Computer und auf dem Telefon sagt dasselbe statt des erklärenden Fensters die leise Zeile. Beim Verfolgen bietet die
   Zeile eines Ortes ohne Position **In Orte öffnen** statt **Position suchen**.
+- **Ab App 3.44.0 (Forschung 1.49.0):** **In der Forschung suchen** und **In der Forschung prüfen** gehen auch von
+  einem gekoppelten Gerät ([S5.12](S5-phone.md#S5.12)).
 
+<!-- zdroj 3.44.0: app:c733ec9f src/research-link.ts DEVICE_ALLOWS places-queue, places-check, places-unqueue: true · dirigent:spec/157 K3.7 -->
 <!-- zdroj 3.37.0: app:9bf77959, 43f85293 (ověřeno na 9acab771) src/place-actions.ts mapBarState (after = missingTried >= missing) · src/ui/map-ui.ts renderMapStatus (look jen stepAccess ok, stavy none/missed/undet; confirm jen po hledání; barSub, mapBarAwayLine), map-follow-ui.ts (map.locate, mapFollowAwayHtml) · strings.ts map.lookUp, missing, barSub, barSubAway, places.onMap.notFound, lookResearch, lookResearchShort, confirm; places.dialog.mainClosed, steps.old; map.locate (v3.36.0 „Dohledat polohu“) -->
 <!-- zdroj: app:src/ui/map-ui.ts (stavový pruh, lookResearch, lookable), src/ui/place-actions.ts, src/ui/places-research-ui.ts (bulkLook, bulkLookHead, bulkLookGo, nic dvakrát), src/ui/map-follow-ui.ts (noCoords + places.research.look, Undo) · strings.ts map.onMap.notFound, lookResearch, lookResearchShort, lookResearchTitle, confirm; places.dialog.elsewhere, phoneLine, oldResearch · CHANGELOG.cs.md 3.25.0 · commit 2246ca28 · spec 058 -->
 
@@ -1550,7 +1553,7 @@ und zeichnet den Punkt gefüllt oder nur umrissen.
   deren Begründung. Bei einer verdächtigen Position steht der Grund („Verdächtige Position: …“) und **Beibehalten**,
   **Position ändern** und **In der Forschung prüfen**. Auf dem Telefon und auf einem anderen Computer als dem, auf dem
   die Forschung läuft, steht statt der letzten Schaltfläche „In der Forschung prüfen geht am Computer mit der
-  Forschung.“
+  Forschung.“ (auf einem gekoppelten Gerät nur bis App 3.43.0).
 - **Grenzen:**
   - die Herkunft wird mit der Position in den Stammbaum geschrieben: die Karte schreibt **Karte (OpenStreetMap)**, die
     Wahl aus den Ergebnissen **Aus der Karte gewählt**, das Setzen unter dem Kreuz **Von Hand gesetzt**; die Herkunft

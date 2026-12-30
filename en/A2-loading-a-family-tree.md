@@ -95,7 +95,16 @@ offered for linking.
 - **From app 3.33.0:** a file with living people protected has under the tiles the line “The file is protected
   ({mode}): the details of N living people are missing from it.” The import guide starts with the choice **New
   tree** and the tree is named “{file} (protected copy)” ([S11.6](S11-protecting-living-people.md#S11.6)).
+- **From app 3.44.0:**
+  - **Attach media files…** also offers the images at citations; an attached image is a document of the source.
+    **Choose folder…** goes through the whole folder with its subfolders and finds the files by name;
+  - when several files fit a link equally well, none is attached and the result names them ("Not attached, because
+    several files fit: …"). Files from internet addresses are not downloaded;
+  - the summary counts what is not shown or not carried over: "Transcripts at citations: N. They are not shown in
+    Strom…" and "Notes at citations that Strom does not read (for example under a place): N. They were not carried
+    over."
 
+<!-- zdroj 3.44.0: app:fc9a1655 src/ged-media-attach.ts, src/ui/import-export.ts · strings.ts attachFolder, mediaAmbiguous, citationTexts, citationNotes · docs/GEDCOM-IMPORT.md · dirigent:spec/214 K3.1–K3.4 -->
 <!-- zdroj 3.33.0: app:47500acc src/ui/import-export.ts:977 gedcom-protected, :818 openGedcomGuide protectedImport, :1500 protectedCopyName, :1930 import-tree-protected · src/ui/privacy-block.ts protectedImportLineHtml · strings.ts privacy.importProtected, protectedCopyName -->
 
 <!-- zdroj: app:src/ui/import-export.ts:374 handleGedcomFile, :410 showGedcomResultDialog · app:src/ged-parser.ts:3880 statistiky convertToStrom, :3186 pohlaví · strings.ts gedcom.*, importImages.* · 3.28.0: app:80c2ffb9 strings.ts gedcom.sharedConverted · 3.30.0: app:68c232ad ExternalMediaRef.partnershipId, src/ged-media-attach.ts attachGedcomMediaFile, strings.ts gedcom.externalMediaSplit, mediaAttachedParts -->

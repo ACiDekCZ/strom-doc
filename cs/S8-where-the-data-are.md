@@ -89,7 +89,7 @@ je předá všechny; výzkum každý soubor uloží jednou, podle obsahu, s jeho
     ([A12.3](A12-portrait-and-couple-photo.md#A12.3));
   - výzkum do 1.34 soubory stromu nedrží: portréty, fotky svazků a přílohy jsou jen v aplikaci a načtení z výzkumu
     je ve stromu ponechá ([A12.8](A12-portrait-and-couple-photo.md#A12.8));
-  - jen na počítači a jen s mostem výzkumu.
+  - jen s mostem výzkumu; originály ze zařízení od aplikace 3.44.0 s výzkumem 1.49.0 ([S5.12](S5-phone.md#S5.12)).
 - **Ovládání:** aplikace: zápis stromu (**Poslat**, [S2](S2-edits-from-the-app.md)); **Výzkum u stromu →
   Posílat originály souborů**.
 - **Platí od:** aplikace 3.30.0, výzkum 1.35.0

@@ -99,7 +99,8 @@ places in the tree ([R11.5.1](R11-material-from-the-user.md#R11.5.1)).
     but **Edit crop** works only inside the portrait's square ([A12.3](A12-portrait-and-couple-photo.md#A12.3));
   - the research up to 1.34 does not hold the tree's files: portraits, couples' photos and attachments are only in the
     app and loading from the research keeps them in the tree ([A12.8](A12-portrait-and-couple-photo.md#A12.8));
-  - only on a computer and only with the research's bridge.
+  - only with the research's bridge; originals from a device from app 3.44.0 with research 1.49.0
+    ([S5.12](S5-phone.md#S5.12)).
 - **Controls:** app: writing the tree (**Send**, [S2](S2-edits-from-the-app.md)); **Research for this tree → Send
   original files**.
 - **Since:** app 3.30.0, research 1.35.0

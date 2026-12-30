@@ -22,20 +22,19 @@ The procedure in brief:
    examples in [R9.10](#R9.10).
 6. **Census records:** an optional source that only a person switches on; since research 1.36.0 ([R9.12](#R9.12)).
 
-> **Note: where exactly the agent's browser applies.** strom watches the agent's browser with **Claude Code** and
-> the **Claude in Chrome** extension, in the Claude app's built-in browser
-> ([R12.2](R12-where-the-agent-works.md#R12.2)) and in the browser of Codex in the terminal by the addresses in its
-> code, when a person has confirmed strom's hook ([R12.5](R12-where-the-agent-works.md#R12.5)). Claude in Chrome and
-> the browser of Codex in the terminal with strom's hook confirmed and its browser plugin's skill are strom's way into an archive only a person's
-> browser may enter ([R9.5](#R9.5)); in a run alone of Codex only with the agent's personal add-ons
-> (`agent.addons on`). The ChatGPT app's
-> (Codex) browser runs through ChatGPT's cloud and strom does not watch it
-> ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). strom cannot watch the browser of
-> another agent (Antigravity and others) or the computer use of any agent: the agent does not take them of its own
-> accord into an archive only a person's browser may enter, and a person saves the images. The built-in browsers and computer use of the agents'
-> desktop apps strom does not recommend; the agent uses them only when a person explicitly asks
-> ([R9.4.2](#R9.4.2)). Where the agent is talked to and what strom watches where, [R12](R12-where-the-agent-works.md)
-> sums up.
+> **Note: where exactly the agent's browser applies.** strom watches the agent's browser with **Claude Code** and the
+> **Claude in Chrome** extension, in the Claude app's built-in browser ([R12.2](R12-where-the-agent-works.md#R12.2))
+> and in the browser of Codex in the terminal by the addresses in its code, when a person has confirmed strom's hook
+> ([R12.5](R12-where-the-agent-works.md#R12.5)). Claude in Chrome and the browser of Codex in the terminal with
+> strom's hook confirmed and its browser plugin's skill are strom's way into an archive only a person's browser may
+> enter ([R9.5](#R9.5)); in a run alone of Codex only with the agent's personal add-ons (`agent.addons on`). The
+> ChatGPT app's (Codex) browser strom watches by the same hook when the app works in the research folder on this
+> computer; an archive's images are saved by hand in it ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). strom
+> cannot watch the browser of another agent (Antigravity and others) or the computer use of any agent: the agent does
+> not take them of its own accord into an archive only a person's browser may enter, and a person saves the images.
+> The built-in browsers and computer use of the agents' desktop apps strom does not recommend; the agent uses them
+> only when a person explicitly asks ([R9.4.2](#R9.4.2)). Where the agent is talked to and what strom watches where,
+> [R12](R12-where-the-agent-works.md) sums up.
 
 <!-- zdroj: research:CHANGELOG.cs.md 1.27.0, 1.29.0, 1.30.0 · src/core/browserhelp.ts GUARDED_BROWSER_AGENTS, ON_REQUEST, codexInChatgptApp (v1.30.0, 33ac2e38) · src/core/chromehook.ts:1-25 · src/core/codexhook.ts · app:CHANGELOG.cs.md 3.23.0 -->
 
@@ -330,10 +329,10 @@ Claude app's built-in browser it watches the same way ([R12.2](R12-where-the-age
 
 - Nothing of the agents' desktop apps is switched off in the research. The Claude app's built-in browser (its preview
   too) strom watches as it does Claude in Chrome ([R12.2](R12-where-the-agent-works.md#R12.2)). The ChatGPT app's
-  (Codex) browser runs through ChatGPT's cloud and strom does not watch it, whether strom's hook in Codex is
-  confirmed or not; the sites are decided by ChatGPT's dialog ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)).
-  Computer use of the Claude app and of the ChatGPT app strom does not watch
-  ([R12.10](R12-where-the-agent-works.md#R12.10)). None of them strom recommends.
+  (Codex) browser strom watches in the research folder on this computer with strom's hooks confirmed; not a
+  conversation in ChatGPT's cloud or in another folder ([R12.5.1](R12-where-the-agent-works.md#R12.5.1)). Computer use
+  of the Claude app and of the ChatGPT app strom does not watch ([R12.10](R12-where-the-agent-works.md#R12.10)). None
+  of them strom recommends.
 - The browser of Codex in the terminal (the `js` tool) strom watches by the addresses in its code, once a person
   confirms strom's hook ([R12.5](R12-where-the-agent-works.md#R12.5)). With the hook confirmed it is not among the
   ones not recommended: it is strom's way like Claude in Chrome ([R9.5](#R9.5)). Without a confirmed hook and in a
@@ -348,14 +347,14 @@ Claude app's built-in browser it watches the same way ([R12.2](R12-where-the-age
   it is the person's choice: the agent says in one sentence whether strom watches that way and what the archive's
   terms say. It never gets around the terms and never passes a check that a person is at the computer.
 - The agent never works in a copy of the research that the agent's desktop app opens in its own worktree.
-- **Why:** before the unwatched ones strom has no hook, so it does not check the pages they open. The archive's
-  downloader, the web fetch of pages and the agent's browser in Chrome always follow the archives' rules
-  ([R9.3](#R9.3), [R9.4](#R9.4)).
+- **Why:** through the ChatGPT app's browser strom does not save an archive's images, and before the unwatched ones it
+  has no hook, so it does not check the pages they open. The archive's downloader, the web fetch of pages and the
+  agent's browser in Chrome always follow the archives' rules ([R9.3](#R9.3), [R9.4](#R9.4)).
 - **Controls:** terminal: `strom doctor`, the row **desktop apps' browser**.
-- **Since:** research 1.27.0; 1.29.0: the Claude app's built-in browser and Codex's browser watched; 1.30.0: the
-  ChatGPT app's browser strom does not watch; 1.39.0: a run alone of Codex without personal add-ons without a browser,
-  strom's instructions for all researches name Codex's browser in the terminal with a confirmed hook as strom's way,
-  and that only with the skill of Codex's browser plugin
+- **Since:** research 1.27.0; 1.29.0: the Claude app's built-in browser and Codex's browser watched; 1.49.0: the
+  ChatGPT app's browser watched in the research folder; 1.39.0: a run alone of Codex without personal add-ons without
+  a browser, strom's instructions for all researches name Codex's browser in the terminal with a confirmed hook as
+  strom's way, and that only with the skill of Codex's browser plugin
 
 <!-- zdroj: research:src/core/browserhelp.ts ON_REQUEST, browserKept · src/core/browser.ts CODEX_BROWSER_SERVERS, Claude_Browser matcher · src/brief/brief.ts · src/commands/guide.ts · src/commands/setup.ts:527 desktop · assets/lang/cs.json ui.doc.desktop.unwatched · CHANGELOG.cs.md 1.27.0, 1.29.0 · research:v1.30.0 (33ac2e38) src/core/browserhelp.ts codexInChatgptApp, browserKept; src/cli/ui.ts ui.doc.desktop.codex; CHANGELOG.md 1.30.0 · dirigent:test/vysledek-062-u4-codex.md · 1.29.0 (53dba68d; dev 6968ab72): agent řekne, zda strom cestu hlídá -->
 
@@ -367,7 +366,7 @@ works with:
 
 | State | What the row says |
 |---|---|
-| an agent whose browser strom does not watch (other than Claude Code; Codex without strom's hook confirmed, without its browser plugin's skill or in the ChatGPT app) | only through a person's browser; with Claude Code and the extension the agent would save the images itself, with this agent they are saved by hand (advice `strom agents use claude`) |
+| an agent through whose browser strom does not save images (other than Claude Code; Codex without strom's hook confirmed, without its browser plugin's skill or in the ChatGPT app) | only through a person's browser; with Claude Code and the extension the agent would save the images itself, with this agent they are saved by hand (advice `strom agents use claude`) |
 | the extension is missing | only through a person's browser; with the Claude in Chrome extension the agent would save the images itself, until then by hand (with a link to the extension) |
 | permission is missing | with the permission "through the browser" for the archive the agent saves the images itself |
 | all ready | the agent saves the images itself through the browser |
@@ -402,7 +401,10 @@ works with:
   waits** in the menu, `strom` and `strom status` (under the waiting tasks) and `strom doctor` (the row **browser
   (Claude in Chrome)** with a warning, at installing with the link to the extension, at another agent with the advice
   `strom agents use claude`). Nothing is sent anywhere: the research works the step out anew each time. The research
-  also gives it to the bridge for the Strom app; app 3.35.0 does not show it yet.
+  also gives it to the bridge for the Strom app.
+- **From app 3.44.0** the app shows the same as a card in **Now** in the research overview, on a phone too: "Acta
+  Publica: images wait to be saved by hand (14 images, 2 tasks). …". **Hide** hides it on all devices until images of
+  another archive wait or the step changes; **Show again** brings it back.
 - The app shows the row **Browser** under the row **Agent** in the dialogs **Research for this tree** and **The
   research is ready**: **Claude in Chrome connected.**, with browser-only archives **… the agent also downloads from
   browser-only archives** (without permission for some: **No permission yet:** the first three archives, each with
@@ -415,6 +417,7 @@ works with:
 - **Since:** research 1.27.0; Codex with strom's hook confirmed since 1.29.0; only with its browser plugin's skill,
   the row **Codex's browser (terminal)** and the addendum on working alone since 1.39.0
 
+<!-- zdroj 3.44.0: app:c733ec9f strings.ts fixShow · research:src/core/browserfix.ts hideBrowserFix · dirigent:spec/156 -->
 <!-- zdroj: research:fd3172b6 src/core/browserfix.ts browserFix (K1.1, K1.2: waitsOf, bookBrowserArchive; install-extension, permit, other-agent; NO_BROWSER_ADVICE codex), browserFixWords, hideBrowserFix (.strom/browser-fix.json) · src/commands/setup.ts doctor browser (fix warn, ui.doc.browser.archives.byhand pro Codex) · src/commands/tasks.ts status (fixOf) · src/cli/menu-waiting.ts browserFixHere · src/core/live.ts /status browser.fix, POST browser/fix · assets/lang/cs.json ui.browser.fix, ui.browser.fix.install, .permit, .other, ui.doc.browser.archives.byhand · CHANGELOG.cs.md 1.40.0 „Snímky ukládané ručně“ · dirigent:spec/156 (K2.3/K2.4 odloženo, Milan 1. 12. 2026) -->
 <!-- zdroj: research:8e0271ca src/commands/setup.ts codexbrowser (ui.doc.codexbrowser.noskill warn, .off ok), codexAlone ui.doc.browser.codexaddons (chosen codex, agentAddons off), src/core/browserhelp.ts browserKept codexBrowserSkill · research:src/commands/setup.ts:490-516 · src/core/browserhelp.ts browserState, agentBrowserAdvice, personBrowserNote · assets/lang/cs.json ui.doc.browser.archives.* · app:src/research-browser.ts:75-98 browserRow, :170-201 browserNote · src/ui/research-browser-ui.ts:96-144 · src/strings.ts research.browser -->
 

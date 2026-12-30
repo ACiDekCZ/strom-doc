@@ -252,7 +252,12 @@ decide**, see [R3.4.1](R3-verification-and-citation.md#R3.4.1)). Decisions come 
 - **Since:** research 1.14.0; no question in advance and one question per archive in a research newer than 1.46.0. Up
   to research 1.46.0, and with the setting `archive.way ask` further on, a task waits for the decision as soon as a
   download comes to such an archive
+- **From research 1.49.0:** the question stands under the site the book is on, not under the book's archive. A site
+  that only lists the books and has no images is not opened: instead, **What waits** offers **Have the addresses of
+  the books at their archive found (a task for the agent)**. Nothing is allowed by it. Terminal: `strom recordset
+  catalog <site>` (one task, at most 20 books)
 
+<!-- zdroj 1.49.0: research:789b49d0 src/core/catalogs.ts ADDRESS_BOOKS 20 · assets/lang/cs.json ui.archive.floor.catalog.* · strom help recordset catalog -->
 <!-- zdroj (novější než 1.46.0): research:c48ac36d src/core/terms.ts autoWay, src/core/archivetrouble.ts, browsernext.ts · cs.json ui.archive.trouble.* · dirigent:spec/205 -->
 <!-- zdroj: research:src/core/archivewait.ts:188-215 wakeForArchive (way "manual", check :205), waitingForDecision · src/core/waiting.ts:303-340 · assets/lang/cs.json wait.group.takeover -->
 

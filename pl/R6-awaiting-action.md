@@ -255,7 +255,12 @@ transkrypcje**, zob. [R3.4.1](R3-verification-and-citation.md#R3.4.1)). Decyzje 
 - **Obowiązuje od:** badanie 1.14.0; bez pytania z góry i jedno pytanie na archiwum w badaniu nowszym niż 1.46.0. Do
   badania 1.46.0, a przy ustawieniu `archive.way ask` nadal, zadanie czeka na decyzję, gdy tylko pobieranie natrafi na
   takie archiwum
+- **Od badania 1.49.0:** pytanie stoi pod stroną, na której księga jest, nie pod archiwum księgi. Strony, która księgi
+  tylko wykazuje i nie ma skanów, się nie otwiera: **Co czeka** proponuje zamiast tego **Zlecić znalezienie adresów
+  ksiąg w ich archiwum (zadanie dla agenta)**. Na nic się tym nie zezwala. Terminal: `strom recordset catalog
+  <strona>` (jedno zadanie, najwyżej 20 ksiąg)
 
+<!-- zdroj 1.49.0: research:789b49d0 src/core/catalogs.ts ADDRESS_BOOKS 20 · assets/lang/cs.json ui.archive.floor.catalog.* · strom help recordset catalog -->
 <!-- zdroj (novější než 1.46.0): research:c48ac36d src/core/terms.ts autoWay, src/core/archivetrouble.ts, browsernext.ts · cs.json ui.archive.trouble.* · dirigent:spec/205 -->
 <!-- zdroj: research:src/core/archivewait.ts:188-215 wakeForArchive (way "manual", check :205), waitingForDecision · src/core/waiting.ts:303-340 · assets/lang/cs.json wait.group.takeover -->
 

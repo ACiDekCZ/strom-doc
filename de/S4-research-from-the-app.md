@@ -1848,7 +1848,8 @@ Die Einstellungen der Bücher der Forschung ([R6.8.3](R6-awaiting-action.md#R6.8
   - ab Forschung 1.42.0 zeigt die Gruppe nach der Wahl, der Korrektur und dem Zurücknehmen der Korrektur sofort den
     neuen Stand (die Wahl, die Zahl der Aufgaben mit der anderen Art des Herunterladens, **Korrektur zurücknehmen**),
     nie den Stand von vor dem Schreiben;
-  - nur am Computer mit der Forschung: das Gerät hat weder den Schalter noch die Korrektur.
+  - nur am Computer mit der Forschung: das Gerät hat weder den Schalter noch die Korrektur. Eine zurückgestellte Datei
+    eines Buchs lässt sich ab App 3.44.0 (Forschung 1.49.0) auch vom Gerät aus erledigen.
 - **Grenzen:** nur mit einer Forschung, die Bücher schickt; nicht im Strom-Archiv oder in einer Forschung, die auf
   einen Agenten wartet. Wird die Forschung inzwischen auf das Strom-Archiv umgestellt, verschwindet die Gruppe.
   **Ganzes Buch zum Herunterladen** nur mit einer Forschung, die den Schalter kennt; sonst erscheint nichts Neues.
@@ -2892,8 +2893,9 @@ Zuordnung zu einer Region**.
 
 - **Grenzen:**
   - auf einem Gerät lassen sich Ereignisse ausblenden, löschen, wiederherstellen und die Reihenfolge der Aufgaben
-    ändern; **Planen**, **Suche** und **Ortsgeschichte von selbst** nur am Computer („Planen geht nur auf dem Computer
-    mit der Forschung.“, [S5.12](S5-phone.md#S5.12));
+    ändern, ab App 3.44.0 (Forschung 1.49.0) auch die Geschichte eines Ortes suchen und **Planen**; **Suche** und
+    **Ortsgeschichte von selbst** nur am Computer (bis dahin auch **Planen**: „Planen geht nur auf dem Computer mit
+    der Forschung.“, [S5.12](S5-phone.md#S5.12));
   - die Forschung als Archiv: „Die Forschung ist ein Archiv: Geschichte wird darin weder gesucht noch geplant.
     Ausblenden und Löschen gehen.“;
   - eine Forschung ohne verbundenen Agenten: „Planen geht, sobald der Agent verbunden ist.“; ausblenden und löschen
@@ -3049,9 +3051,10 @@ auf einmal zurück. Zuerst zeigt es eine Vorschau.
   ihn der Stammbaum zeigt, nicht mit der Nummer der Forschung; eine Person, die der Stammbaum nicht kennt, bleibt
   eine Nummer.
 - **Grenzen:**
-  - nur eine beendete Aufgabe, die noch nicht zurückgenommen wurde, und nur am Computer mit der Forschung (auf
-    einem Gerät: „Zurücknehmen geht am Computer mit der Forschung.“); läuft die Forschung nicht, ist die
-    Schaltfläche grau („Änderungen der Aufgabe lassen sich zurücknehmen, wenn die Forschung läuft.“);
+  - nur eine beendete Aufgabe, die noch nicht zurückgenommen wurde, am Computer mit der Forschung, ab App 3.44.0
+    (Forschung 1.49.0) auch auf einem Gerät (vorher dort „Zurücknehmen geht am Computer mit der Forschung.“); läuft
+    die Forschung nicht, ist die Schaltfläche grau („Änderungen der Aufgabe lassen sich zurücknehmen, wenn die
+    Forschung läuft.“);
   - das Zurücknehmen des Zurücknehmens bietet die App nicht an; es geht im Terminal mit
     `strom history back <head>` ([R11.8.2](R11-material-from-the-user.md#R11.8.2));
   - eine Aufgabe, die noch nicht begonnen hat, hat nichts geschrieben: es genügt, sie aus der Warteschlange zu nehmen.
@@ -3065,14 +3068,17 @@ auf einmal zurück. Zuerst zeigt es eine Vorschau.
 <a id="S4.9.5"></a>
 ### S4.9.5 Aufgabe für den Agenten auf einem Gerät
 
-Auf dem Telefon und einem weiteren gekoppelten Gerät werden Aufgaben für den Agenten nur gelesen: die Etiketten an
-Materialien, die Zeilen in der **Warteschlange**, **Erledigte Aufgaben für den Agenten** und die Übersicht **Was die
-Aufgabe geändert hat**. Eine Aufgabe stellen oder ihre Änderungen zurücknehmen geht dort nicht; die Brücke lehnt
-es vom Gerät ab.
+Auf dem Telefon und einem weiteren gekoppelten Gerät lassen sich Aufgaben für den Agenten lesen (die Etiketten an
+Materialien, die Zeilen in der **Warteschlange**, **Erledigte Aufgaben für den Agenten**, die Übersicht **Was die
+Aufgabe geändert hat**), stellen und ihre Änderungen zurücknehmen ([S4.9.4](#S4.9.4)). Eine gestellte Aufgabe kommt
+nur in die Warteschlange; den Agenten startet sie nicht.
 
-- **Bedienung:** Gerät: **Warteschlange**, **Materialien**, **Änderungen anzeigen**
-- **Gilt seit:** App 3.37.0, Forschung 1.42.0
+- **Grenzen:** bis App 3.43.0 und Forschung 1.48.0 werden die Aufgaben auf einem Gerät nur gelesen.
+- **Bedienung:** Gerät: **Warteschlange**, **Materialien**, **Änderungen anzeigen**, **Änderungen der Aufgabe
+  zurücknehmen…**
+- **Gilt seit:** App 3.37.0, Forschung 1.42.0; Stellen und Zurücknehmen seit App 3.44.0 mit Forschung 1.49.0
 
+<!-- zdroj 1.49.0: app:c733ec9f src/research-link.ts DEVICE_ALLOWS agent-task: tasks.add, agent-task-undo: tasks.undo · research:5d3b09fe src/core/device-allow.ts · dirigent:spec/157 U7 -->
 <!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskReadOn (i na zařízení, ne viewMode), agentTaskGate (researchDeviceAllows agent-task), undoPhone · research:7520279b, 5ab372d2 (GET /tasks… zařízení, POST /tasks a /undo jen počítač, device.computer-only) · dirigent:spec/173 K1.7, spec 157 -->
 
 <a id="S4.9.6"></a>

@@ -88,6 +88,15 @@ napojení.
 - **Od aplikace 3.33.0:** soubor s ochranou žijících má pod dlaždicemi řádek „Soubor je chráněný ({režim}): údaje
   N žijících osob v něm chybí.“ Průvodce importu začne volbou **Nový strom** a strom se jmenuje „{soubor}
   (chráněná kopie)“ ([S11.6](S11-protecting-living-people.md#S11.6)).
+- **Od aplikace 3.44.0:**
+  - **Napojit soubory médií…** nabízí i snímky u citací; napojený snímek je dokladem pramene. **Vybrat složku…** projde
+    celou složku i s podsložkami a soubory najde podle názvu;
+  - když odkazu odpovídá víc souborů stejně dobře, nenapojí se žádný a výsledek je jmenuje („Nenapojeno, protože
+    odpovídá víc souborů: …“). Soubory z internetových adres se nestahují;
+  - souhrn spočítá, co se nezobrazí nebo nepřevezme: „Přepisy textu u citací: N. Ve Stromu se nezobrazují…“
+    a „Poznámky u citací, které Strom nečte (například u místa): N. Nepřevzaly se.“
+
+<!-- zdroj 3.44.0: app:fc9a1655 src/ged-media-attach.ts, src/ui/import-export.ts · strings.ts attachFolder, mediaAmbiguous, citationTexts, citationNotes · docs/GEDCOM-IMPORT.md · dirigent:spec/214 K3.1–K3.4 -->
 
 <!-- zdroj 3.33.0: app:47500acc src/ui/import-export.ts:977 gedcom-protected, :818 openGedcomGuide protectedImport, :1500 protectedCopyName, :1930 import-tree-protected · src/ui/privacy-block.ts protectedImportLineHtml · strings.ts privacy.importProtected, protectedCopyName -->
 

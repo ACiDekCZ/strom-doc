@@ -95,7 +95,7 @@ drzewa przekazuje je wszystkie; badanie zapisuje każdy plik raz, według zawart
     tylko wewnątrz kwadratu portretu ([A12.3](A12-portrait-and-couple-photo.md#A12.3));
   - badanie do 1.34 plików drzewa nie trzyma: portrety, zdjęcia par i załączniki są tylko w aplikacji, a wczytanie
     z badania zostawia je w drzewie ([A12.8](A12-portrait-and-couple-photo.md#A12.8));
-  - tylko na komputerze i tylko z mostem badania.
+  - tylko z mostem badania; oryginały z urządzenia od aplikacji 3.44.0 z badaniem 1.49.0 ([S5.12](S5-phone.md#S5.12)).
 - **Obsługa:** aplikacja: zapis drzewa (**Wyślij**, [S2](S2-edits-from-the-app.md)); **Badanie dla drzewa →
   Wysyłanie oryginałów plików**.
 - **Obowiązuje od:** aplikacja 3.30.0, badanie 1.35.0

@@ -1703,7 +1703,8 @@ through the bridge into the research, so they hold just as in the terminal.
     unavailable;
   - from research 1.42.0 the group shows the new state right after a choice, a fix and an undone fix (the choice, the
     number of tasks with the opposite way of downloading, **Undo the fix**), never the state from before the write;
-  - only on the computer with the research: a device has neither the switch nor the fix.
+  - only on the computer with the research: a device has neither the switch nor the fix. A book's file set aside can
+    be dealt with from a device too from app 3.44.0 (research 1.49.0).
 - **Limits:** only with a research that sends books; not in a Strom archive or a research waiting for an agent. When
   the research meanwhile switches to a Strom archive, the group disappears. **Whole book to download** only with
   a research that knows the switch; otherwise nothing new is shown.
@@ -2689,8 +2690,9 @@ Each place has the state of its own history: **Local history:** **not looked for
 ### S4.8.7 A device, an archive, a research not running or older
 
 - **Limits:**
-  - on a device hiding, deleting, restoring and the order of tasks work; **Plan**, **Searching** and **Local history by
-    itself** only on the computer ("Planning is possible only on the computer with the research.",
+  - on a device hiding, deleting, restoring and the order of tasks work, from app 3.44.0 (research 1.49.0) also
+    searching for the history of a place and **Plan**; **Searching** and **Local history by itself** only on the
+    computer (until then **Plan** too: "Planning is possible only on the computer with the research.",
     [S5.12](S5-phone.md#S5.12));
   - a research as an archive: "The research is an archive: history is neither searched nor planned in it. Hiding and
     deleting work.";
@@ -2834,9 +2836,9 @@ first.
   disabled; nothing is undone by half. A person the tree knows is named in a change by the name the tree shows, not by
   the research number; a person the tree does not know stays a number.
 - **Limits:**
-  - only an ended task not undone yet, and only on the computer with the research (on a device: "Undoing is possible
-    on the computer with the research."); when the research is not running the button is greyed ("The task's changes
-    can be undone while the research is running.");
+  - only an ended task not undone yet, on the computer with the research, from app 3.44.0 (research 1.49.0) on a
+    device too (before that "Undoing is possible on the computer with the research." there); when the research is not
+    running the button is greyed ("The task's changes can be undone while the research is running.");
   - the app does not offer undoing an undo; it works in the terminal `strom history back <head>`
     ([R11.8.2](R11-material-from-the-user.md#R11.8.2));
   - a task that has not started has written nothing: dropping it from the queue is enough.
@@ -2849,13 +2851,15 @@ first.
 <a id="S4.9.5"></a>
 ### S4.9.5 A task for the agent on a device
 
-On a phone and another paired device the tasks for the agent are only read: the labels at materials, rows in the
-**Queue**, **Finished tasks for the agent** and the overview **What the task changed**. Giving a task or undoing its
-changes is not possible there; the bridge refuses it to the device.
+On a phone and another paired device the tasks for the agent can be read (the labels at materials, rows in the
+**Queue**, **Finished tasks for the agent**, the overview **What the task changed**), given, and their changes undone
+([S4.9.4](#S4.9.4)). A task given is only put in the queue; it does not start the agent.
 
-- **Controls:** device: **Queue**, **Materials**, **Show changes**
-- **Since:** app 3.37.0, research 1.42.0
+- **Limits:** up to app 3.43.0 and research 1.48.0 the tasks on a device are only read.
+- **Controls:** device: **Queue**, **Materials**, **Show changes**, **Undo the task's changes…**
+- **Since:** app 3.37.0, research 1.42.0; giving and undoing since app 3.44.0 with research 1.49.0
 
+<!-- zdroj 1.49.0: app:c733ec9f src/research-link.ts DEVICE_ALLOWS agent-task: tasks.add, agent-task-undo: tasks.undo · research:5d3b09fe src/core/device-allow.ts · dirigent:spec/157 U7 -->
 <!-- zdroj: app:src/ui/agent-task-ui.ts agentTaskReadOn (i na zařízení, ne viewMode), agentTaskGate (researchDeviceAllows agent-task), undoPhone · research:7520279b, 5ab372d2 (GET /tasks… zařízení, POST /tasks a /undo jen počítač, device.computer-only) · dirigent:spec/173 K1.7, spec 157 -->
 
 <a id="S4.9.6"></a>
