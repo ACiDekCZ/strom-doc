@@ -736,7 +736,7 @@ osobu**).
   (svazek bude rozvedený) a **Neznámo** (nic se nezmění); „nepovinné – bez volby se nic nezmění“. Další taková
   manželství: „a další manželství bez konce ve Spravovat vztahy“. Celé přidání je jeden krok **Zpět** („přidání
   partnera {jméno}“).
-- **Místa:** místo narození a úmrtí nabízí místa stromu.
+- **Místa:** místo narození a úmrtí nabízí místa stromu. Od aplikace 3.44.0 jsou v nabídce podle abecedy.
 - **Propojit existující osobu** vyhledá jméno, které už je napsané, a kurzor stojí v hledání.
 - **Přidat dítě:** podobná osoba, která už je dítětem osoby, se řekne nad nabídkou podobných osob:
   „{jméno (*rok)} už je dítětem této dvojice.“, když je dítětem i zvoleného druhého rodiče, jinak „{jméno (*rok)} už

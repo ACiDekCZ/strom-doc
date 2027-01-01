@@ -831,7 +831,8 @@ verknüpft eine Person, die schon im Stammbaum ist (**Vorhandene Person verknüp
   verstorben markiert), **Scheidung** (die Partnerschaft wird geschieden) und **Unbekannt** (nichts ändert sich);
   „freiwillig – ohne Wahl ändert sich nichts“. Weitere solche Ehen: „weitere Ehen ohne Ende unter Beziehungen
   verwalten“. Das ganze Hinzufügen ist ein Schritt **Rückgängig** („Partner {Name} hinzufügen“).
-- **Orte:** der Ort der Geburt und des Todes bietet die Orte des Stammbaums an.
+- **Orte:** der Ort der Geburt und des Todes bietet die Orte des Stammbaums an. Ab App 3.44.0 stehen sie in
+  alphabetischer Reihenfolge.
 - **Vorhandene Person verknüpfen** sucht nach dem schon geschriebenen Namen, und der Cursor steht in der Suche.
 - **Kind hinzufügen:** eine ähnliche Person, die schon ein Kind der Person ist, wird über dem Angebot ähnlicher
   Personen genannt: „{Name (*Jahr)} ist bereits ein Kind dieses Paares.“, wenn sie auch ein Kind des gewählten

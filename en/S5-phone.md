@@ -334,6 +334,24 @@ for a person, the finds and the lines. The tree is downloaded to the phone when 
 
 <!-- zdroj: research:1.38.0 src/core/glance.ts (GLANCE_WAITING) · app:3.33.0 src/ui/phone-research-ui.ts PHONE_WAITING_MAX, WAITING_ANSWERED_KEEP_MS, FINDS_OLDER_DAYS, PEOPLE_SEARCH_MAX, phoneComputerOnlyNote · src/device/device-research-data.ts watchDeviceResearch · strings.ts deviceResearch.* · dirigent:spec/094 K3.13 -->
 
+<a id="S5.11.1"></a>
+### S5.11.1 When a phone takes the changes of the research
+
+A phone connected to a research loads changes by itself only while the screen **Research** or the research overview is
+open. Elsewhere it shows only their number ("3 new"), and the tree does not change under the hand.
+
+- **Limits:**
+  - when the screen **Research** is opened, all waiting changes are loaded at once. When it is left before they are
+    loaded, the tree stays as it was and the changes go on waiting;
+  - moving and zooming the tree goes before loading; photos come after the tree;
+  - edits made on this phone are read back on any screen. When an edit meets a change from the research, the app asks
+    and overwrites nothing;
+  - this is for a phone (a narrow window, [S5.8](#S5.8)). A tablet and a computer take changes as they come.
+- **Controls:** phone: open **Research** in the bottom bar.
+- **Since:** app 3.44.0
+
+<!-- zdroj: app:8677aa410, 27e261c8d, 96097fbb3, a5ebd1d2b, 657089de3 liveRests, liveOnPhone (body.device-phone) · dirigent:spec/160 U11 -->
+
 <a id="S5.12"></a>
 ## S5.12 What works from a device and what only on the computer
 
@@ -524,6 +542,32 @@ wait on the device and are sent when the computer is reachable; nothing is disca
 
 <!-- zdroj 1.49.0: app:c733ec9f strings.ts answerKept, readWaits, readState · dirigent:spec/157 U7 -->
 <!-- zdroj: research:1.38.0 src/core/device-uploads.ts, src/core/tidy.ts DEVICE_UPLOAD_KEEP_MS · src/core/device-gateway.ts ZIP_MAX, device.busy, CLOCK_MS · src/core/phone.ts (jen stejná podsíť) · src/core/devices.ts stale · app:3.33.0 src/device/device-connection.ts (GATEWAY_TIMEOUT_MS, backoff, device.disabled → unreachable, 401 → forgetPairing) · src/device/media-blocks.ts MEDIA_BLOCK · src/ui/device-offline-ui.ts refreshDeviceOffline, askDiscardDeviceWaiting, deviceForgetHeldTree · src/device/device-store.ts forgetPairing · strings.ts device.down, device.homeOnly, device.pending*, device.discardText, device.back, device.unpaired, phoneDevices.rowStale -->
+
+<a id="S5.15.1"></a>
+### S5.15.1 The photos of a large tree stay in the research
+
+A tree with many photos keeps only small previews on the device. The full photo is loaded from the research when it is
+needed, for example when it is opened.
+
+| Device | Photos stay in the research from |
+|---|---|
+| phone | 500 photos or 150 MB |
+| computer, tablet | 5,000 photos or 2 GB |
+
+- **Without a connection to the research** the previews and the full photos already on the device are shown. The
+  others say "The photo is in the research; it will appear once connected."
+- **Save all photos on this device** in Settings downloads all the missing photos. After it is turned off, the
+  downloaded photos stay on the device.
+- **Limits:**
+  - outputs, exports, copies and merges first ask the research for the full photos. When some cannot be loaded,
+    a person decides whether to go on without them; a preview never goes into a file in place of the photo;
+  - an encrypted tree always has its photos whole on the device; so does a tree with an older research that gives no
+    previews;
+  - the switch is shown only for a tree whose photos stay in the research, or when it is on.
+- **Controls:** app: **Settings** › **Save all photos on this device**.
+- **Since:** app 3.44.0, research 1.49.0
+
+<!-- zdroj: app:d335a4cf7, 6bc51bbce, 37f419549, f3a60023d src/remote-photos.ts · strings.ts keepAll, keepAllHint, inResearch, continueWithout · research:bcd1843c GET /image/<sha>?thumb=, POST /images · dirigent:spec/160 U10 -->
 
 <a id="S5.16"></a>
 ## S5.16 The app on a device is a copy from the computer with the research

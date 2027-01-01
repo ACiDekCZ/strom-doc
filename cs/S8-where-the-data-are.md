@@ -40,6 +40,33 @@ smazat; zálohy v aplikaci leží ve stejném úložišti a zmizí s ním.
 
 <!-- zdroj: app:src/storage.ts strom-db · src/ui/file-copy-ui.ts · strings.ts fileCopy.title, intro, statePersistent, stateNotPersistent, statePrivate, backupsNote, save, quickHint, saveEncryptedBtn, details, settingLabel · materials.whereApp · S1.8 · 3.33.0: app:src/ui/encryption-ui.ts:1357 (exportQuick: záloha bez bloku ochrany) · dirigent:spec/151 K3.1 -->
 
+<a id="S8.1.1"></a>
+### S8.1.1 Uložený strom chybí nebo je poškozený
+
+Když strom ze seznamu v prohlížeči není nebo ho nejde přečíst, aplikace to řekne a neotevře místo něj prázdný strom.
+Co je uložené, nic samo nepřepíše.
+
+| Okno | Co se stalo |
+|---|---|
+| **Uložený strom chybí** | strom je v seznamu, ale jeho data v prohlížeči nejsou |
+| **Uložený strom je poškozený** | data v prohlížeči jsou, ale nejde je přečíst jako strom; zůstávají, jak jsou |
+
+- **Co okno nabízí:** když je v prohlížeči záloha, **Zobrazit zálohy**. Bez zálohy řekne: „V tomto prohlížeči žádná
+  záloha stromu není. Strom jde znovu importovat z exportovaného souboru.“
+- **Obnovení zálohy** se nejdřív zeptá. Nahradí chybějící nebo poškozený strom, odstraní, co z něj zbylo, a vrátit
+  zpět nejde. Když se zápis nepovede, zůstane uložené to, co tam bylo.
+- **Hranice:**
+  - pokus o uložení skončí hláškou „Nic se neuložilo: uložený strom chybí nebo je poškozený a nic ho nepřepíše.“;
+  - z takového stromu se nedělá záloha a nic se do něj neslučuje;
+  - nový strom, do kterého se ještě nic nezapsalo, chybějící není.
+- **Kopie souboru** ([A9.9.5](A9-using-the-app.md#A9.9.5)): když chybí nebo je poškozená kopie stromu z otevřeného
+  souboru, zůstane zobrazený strom ze souboru. Okno nabídne **Začít znovu ze souboru…** (nad poškozenou kopií se
+  nejdřív zeptá) a **Zobrazit zálohy**.
+- **Ovládání:** okno samo po otevření stromu; **Zobrazit zálohy**.
+- **Platí od:** aplikace 3.44.0
+
+<!-- zdroj: app:0840ac65f (uložený strom chybí nebo je poškozený; okno, zálohy, obnovení bez kroku zpět, kopie souboru) -->
+
 <a id="S8.2"></a>
 ## S8.2 Co je ve výzkumu a v Archivu Stromu
 

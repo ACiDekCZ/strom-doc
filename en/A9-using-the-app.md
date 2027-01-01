@@ -779,7 +779,8 @@ existing person**).
   marked deceased), **Divorce** (the union will be divorced) and **Unknown** (nothing changes); “optional – nothing
   changes without a choice”. Further such marriages: “more open marriages in Manage relationships”. The whole adding
   is one step of **Undo** (“adding partner {name}”).
-- **Places:** the place of birth and of death offers the tree's places.
+- **Places:** the place of birth and of death offers the tree's places. From app 3.44.0 they are offered in
+  alphabetical order.
 - **Link existing person** searches for the name already typed, and the cursor stands in the search.
 - **Add child:** a similar person who is already a child of the person is told above the offer of similar people:
   “{name (*year)} is already a child of this couple.” when they are also a child of the chosen other parent, otherwise

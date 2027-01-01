@@ -155,6 +155,23 @@ generation comes first.
 
 <!-- zdroj: research:9d9ca9f3 src/core/descend.ts (DESCEND_OPEN_MAX 10, CLOSED_YEARS marriage 80, children 110, death 80, ADULT_AGE 18, MARRIAGE_AGE_MAX 45, MOTHER_AGE_MAX 50, AGE_MAX 100, CHILDREN_YEARS 25; look: living, partner, covered, fresh → link, jinak locate jednou na místo a roky; grown po hledání úmrtí; never neverPeople; limits.before, limits.generations; descendProposals jen state active, busy) · src/core/taskcut.ts livingOfTree · src/commands/session.ts researchProposals, frontier · CHANGELOG.cs.md 1.49.0 · uzavření rodiny po hledání dětí: research:1ddcc518 src/core/descend.ts sought, dirigent:prace/1230-research-linie-nalezy N1 -->
 
+<a id="R2.1.7"></a>
+### R2.1.7 Own note of a line
+
+A line can have a note for people only. The agent does not get it, and it stays in the research.
+
+- **Limits:**
+  - it is not in the agent's brief or in what commands print, in a GEDCOM export or in a handed-over task, and the
+    search of the research does not find it;
+  - only a person writes it; strom refuses it from an agent;
+  - at most 2,000 characters; an empty text removes the note.
+- **Controls:** app: the field **Own note** in the window of a new or edited direction and in its detail
+  ([S4.3](S4-research-from-the-app.md#S4.3)); terminal: `strom research new|edit <G…> --own-note "<text>"`, in the
+  menu for editing a line **Note for oneself, no agent reads it**.
+- **Since:** research 1.49.0, app 3.44.0
+
+<!-- zdroj: research:3820c7df src/core/ownnote.ts (--own-note, 2 000 znaků, jen člověk) · app:a1fc646c7 (Vlastní poznámka ve formuláři a detailu linie) -->
+
 <a id="R2.2"></a>
 ## R2.2 The queue sets which task comes next
 

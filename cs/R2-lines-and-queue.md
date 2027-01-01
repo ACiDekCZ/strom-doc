@@ -144,6 +144,23 @@ Aktivní linie potomků sama navrhuje, co jejím osobám chybí: sňatek, dalš�
 
 <!-- zdroj: research:9d9ca9f3 src/core/descend.ts (DESCEND_OPEN_MAX 10, CLOSED_YEARS marriage 80, children 110, death 80, ADULT_AGE 18, MARRIAGE_AGE_MAX 45, MOTHER_AGE_MAX 50, AGE_MAX 100, CHILDREN_YEARS 25; look: living, partner, covered, fresh → link, jinak locate jednou na místo a roky; grown po hledání úmrtí; never neverPeople; limits.before, limits.generations; descendProposals jen state active, busy) · src/core/taskcut.ts livingOfTree · src/commands/session.ts researchProposals, frontier · CHANGELOG.cs.md 1.49.0 · uzavření rodiny po hledání dětí: research:1ddcc518 src/core/descend.ts sought, dirigent:prace/1230-research-linie-nalezy N1 -->
 
+<a id="R2.1.7"></a>
+### R2.1.7 Vlastní poznámka linie
+
+Linie může mít poznámku jen pro člověka. Agent ji nedostane a zůstává ve výzkumu.
+
+- **Hranice:**
+  - není v zadání pro agenta ani ve výpisech příkazů, v exportu GEDCOM ani v předaném úkolu, a hledání výzkumu ji
+    nenajde;
+  - píše ji jen člověk, agentovi strom zápis odmítne;
+  - nejvýš 2 000 znaků; prázdný text poznámku smaže.
+- **Ovládání:** aplikace: pole **Vlastní poznámka** v okně nové nebo upravované linie a v detailu linie
+  ([S4.3](S4-research-from-the-app.md#S4.3)); terminál: `strom research new|edit <G…> --own-note "<text>"`, v nabídce
+  úprav linie **Poznámka pro sebe, agent ji nečte**.
+- **Platí od:** výzkum 1.49.0, aplikace 3.44.0
+
+<!-- zdroj: research:3820c7df src/core/ownnote.ts (--own-note, 2 000 znaků, jen člověk) · app:a1fc646c7 (Vlastní poznámka ve formuláři a detailu linie) -->
+
 <a id="R2.2"></a>
 ## R2.2 Fronta určuje, který úkol přijde na řadu
 

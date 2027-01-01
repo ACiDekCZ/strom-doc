@@ -42,6 +42,34 @@ pamięć skasować; kopie zapasowe w aplikacji leżą w tej samej pamięci i zni
 
 <!-- zdroj: app:src/storage.ts strom-db · src/ui/file-copy-ui.ts · strings.ts fileCopy.title, intro, statePersistent, stateNotPersistent, statePrivate, backupsNote, save, quickHint, saveEncryptedBtn, details, settingLabel · materials.whereApp · S1.8 · 3.33.0: app:src/ui/encryption-ui.ts:1357 (exportQuick: záloha bez bloku ochrany) · dirigent:spec/151 K3.1 -->
 
+<a id="S8.1.1"></a>
+### S8.1.1 Zapisanego drzewa brakuje lub jest uszkodzone
+
+Gdy drzewa z listy nie ma w przeglądarce albo nie da się go odczytać, aplikacja to mówi i nie otwiera zamiast niego
+pustego drzewa. Tego, co jest zapisane, nic samo nie nadpisuje.
+
+| Okno | Co się stało |
+|---|---|
+| **Brak zapisanego drzewa** | drzewo jest na liście, ale jego danych nie ma w przeglądarce |
+| **Zapisane drzewo jest uszkodzone** | dane są w przeglądarce, ale nie da się ich odczytać jako drzewa; zostają takie, jakie są |
+
+- **Co proponuje okno:** gdy w przeglądarce jest kopia zapasowa, **Pokaż kopie zapasowe**. Bez niej mówi: „W tej
+  przeglądarce nie ma kopii zapasowej drzewa. Drzewo można ponownie zaimportować z wyeksportowanego pliku.”
+- **Przywrócenie kopii zapasowej** najpierw pyta. Kopia zastępuje brakujące lub uszkodzone drzewo, usuwa jego
+  pozostałości i nie da się tego cofnąć. Gdy zapis się nie uda, zostaje to, co było zapisane.
+- **Granice:**
+  - próba zapisu kończy się komunikatem „Nic nie zapisano: zapisanego drzewa brakuje lub jest uszkodzone i nic go nie
+    nadpisze.”;
+  - z takiego drzewa nie powstaje kopia zapasowa i nic nie jest z nim scalane;
+  - nowe drzewo, w którym jeszcze nic nie zapisano, nie jest drzewem brakującym.
+- **Kopia pliku** ([A9.9.5](A9-using-the-app.md#A9.9.5)): gdy brakuje kopii drzewa z otwartego pliku lub jest
+  uszkodzona, wyświetlone zostaje drzewo z pliku. Okno proponuje **Zacznij od nowa z pliku…** (przy uszkodzonej kopii
+  najpierw pyta) i **Pokaż kopie zapasowe**.
+- **Obsługa:** okno samo po otwarciu drzewa; **Pokaż kopie zapasowe**.
+- **Obowiązuje od:** aplikacja 3.44.0
+
+<!-- zdroj: app:0840ac65f (uložený strom chybí nebo je poškozený; okno, zálohy, obnovení bez kroku zpět, kopie souboru) -->
+
 <a id="S8.2"></a>
 ## S8.2 Co jest w badaniu i w Archiwum Strom
 

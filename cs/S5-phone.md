@@ -312,6 +312,24 @@ nálezy a linie. Strom se do telefonu stáhne, až se otevře.
 
 <!-- zdroj: research:1.38.0 src/core/glance.ts (GLANCE_WAITING) · app:3.33.0 src/ui/phone-research-ui.ts PHONE_WAITING_MAX, WAITING_ANSWERED_KEEP_MS, FINDS_OLDER_DAYS, PEOPLE_SEARCH_MAX, phoneComputerOnlyNote · src/device/device-research-data.ts watchDeviceResearch · strings.ts deviceResearch.* · dirigent:spec/094 K3.13 -->
 
+<a id="S5.11.1"></a>
+### S5.11.1 Kdy telefon bere změny výzkumu
+
+Telefon propojený s výzkumem načítá změny sám, jen když je otevřená obrazovka **Výzkum** nebo přehled výzkumu. Jinde
+ukáže jen jejich počet („3 nové“) a strom se pod rukama nemění.
+
+- **Hranice:**
+  - po otevření obrazovky **Výzkum** se všechny čekající změny načtou najednou. Kdo odejde dřív, než je načteno, má
+    strom beze změny a změny čekají dál;
+  - posouvání a zvětšování stromu má přednost před načítáním; fotky přijdou až po stromu;
+  - úpravy z tohoto telefonu se načtou zpět na kterékoli obrazovce. Když úprava narazí na změnu z výzkumu, aplikace se
+    zeptá a nic nepřepíše;
+  - platí pro telefon (úzké okno, [S5.8](#S5.8)). Tablet a počítač berou změny průběžně.
+- **Ovládání:** telefon: otevřít **Výzkum** ve spodní liště.
+- **Platí od:** aplikace 3.44.0
+
+<!-- zdroj: app:8677aa410, 27e261c8d, 96097fbb3, a5ebd1d2b, 657089de3 liveRests, liveOnPhone (body.device-phone) · dirigent:spec/160 U11 -->
+
 <a id="S5.12"></a>
 ## S5.12 Co jde ze zařízení a co jen na počítači
 
@@ -495,6 +513,31 @@ a odešlou se, až bude počítač dostupný; bez potvrzení se nic nezahodí.
 <!-- zdroj 1.49.0: app:c733ec9f strings.ts answerKept, readWaits, readState · dirigent:spec/157 U7 -->
 
 <!-- zdroj: research:1.38.0 src/core/device-uploads.ts, src/core/tidy.ts DEVICE_UPLOAD_KEEP_MS · src/core/device-gateway.ts ZIP_MAX, device.busy, CLOCK_MS · src/core/phone.ts (jen stejná podsíť) · src/core/devices.ts stale · app:3.33.0 src/device/device-connection.ts (GATEWAY_TIMEOUT_MS, backoff, device.disabled → unreachable, 401 → forgetPairing) · src/device/media-blocks.ts MEDIA_BLOCK · src/ui/device-offline-ui.ts refreshDeviceOffline, askDiscardDeviceWaiting, deviceForgetHeldTree · src/device/device-store.ts forgetPairing · strings.ts device.down, device.homeOnly, device.pending*, device.discardText, device.back, device.unpaired, phoneDevices.rowStale -->
+
+<a id="S5.15.1"></a>
+### S5.15.1 Fotky velkého stromu zůstávají ve výzkumu
+
+Strom s mnoha fotkami drží v zařízení jen malé náhledy. Celá fotka se z výzkumu načte, až když je potřeba, třeba po
+otevření.
+
+| Zařízení | Fotky zůstávají ve výzkumu od |
+|---|---|
+| telefon | 500 fotek nebo 150 MB |
+| počítač, tablet | 5 000 fotek nebo 2 GB |
+
+- **Bez spojení s výzkumem** jsou vidět náhledy a celé fotky, které už v zařízení jsou. U ostatních stojí „Fotka je ve
+  výzkumu, zobrazí se po připojení.“
+- **Uložit všechny fotky do tohoto zařízení** v Nastavení stáhne všechny chybějící fotky. Po vypnutí stažené fotky
+  v zařízení zůstanou.
+- **Hranice:**
+  - výstupy, exporty, kopie a sloučení si nejdřív vyžádají celé fotky z výzkumu. Když některé nejdou načíst, rozhodne
+    člověk, jestli pokračovat bez nich; náhled místo fotky do souboru nikdy nejde;
+  - zašifrovaný strom má fotky vždy celé v zařízení; se starším výzkumem, který náhledy nedává, také;
+  - přepínač je vidět jen u stromu, jehož fotky zůstávají ve výzkumu, nebo když je zapnutý.
+- **Ovládání:** aplikace: **Nastavení** › **Uložit všechny fotky do tohoto zařízení**.
+- **Platí od:** aplikace 3.44.0, výzkum 1.49.0
+
+<!-- zdroj: app:d335a4cf7, 6bc51bbce, 37f419549, f3a60023d src/remote-photos.ts · strings.ts keepAll, keepAllHint, inResearch, continueWithout · research:bcd1843c GET /image/<sha>?thumb=, POST /images · dirigent:spec/160 U10 -->
 
 <a id="S5.16"></a>
 ## S5.16 Aplikace na zařízení je kopie z počítače s výzkumem

@@ -359,6 +359,25 @@ was auf den Menschen wartet, Funde und Linien. Der Stammbaum wird erst auf das T
 
 <!-- zdroj: research:1.38.0 src/core/glance.ts (GLANCE_WAITING) · app:3.33.0 src/ui/phone-research-ui.ts PHONE_WAITING_MAX, WAITING_ANSWERED_KEEP_MS, FINDS_OLDER_DAYS, PEOPLE_SEARCH_MAX, phoneComputerOnlyNote · src/device/device-research-data.ts watchDeviceResearch · strings.ts deviceResearch.* · dirigent:spec/094 K3.13 -->
 
+<a id="S5.11.1"></a>
+### S5.11.1 Wann das Telefon die Änderungen der Forschung übernimmt
+
+Ein mit der Forschung verbundenes Telefon lädt Änderungen nur dann von selbst, wenn der Bildschirm **Forschung** oder
+die Übersicht der Forschung offen ist. Anderswo zeigt es nur ihre Zahl („3 neu“), und der Stammbaum ändert sich nicht
+unter der Hand.
+
+- **Grenzen:**
+  - beim Öffnen des Bildschirms **Forschung** werden alle wartenden Änderungen auf einmal geladen. Wird er vorher
+    verlassen, bleibt der Stammbaum unverändert und die Änderungen warten weiter;
+  - Verschieben und Vergrößern des Stammbaums gehen dem Laden vor; Fotos kommen nach dem Stammbaum;
+  - Änderungen von diesem Telefon werden auf jedem Bildschirm zurückgelesen. Trifft eine davon auf eine Änderung aus
+    der Forschung, fragt die App nach und überschreibt nichts;
+  - das gilt für das Telefon (schmales Fenster, [S5.8](#S5.8)). Tablet und Computer übernehmen Änderungen laufend.
+- **Bedienung:** Telefon: **Forschung** in der unteren Leiste öffnen.
+- **Gilt seit:** App 3.44.0
+
+<!-- zdroj: app:8677aa410, 27e261c8d, 96097fbb3, a5ebd1d2b, 657089de3 liveRests, liveOnPhone (body.device-phone) · dirigent:spec/160 U11 -->
+
 <a id="S5.12"></a>
 ## S5.12 Was vom Gerät aus geht und was nur am Computer
 
@@ -566,6 +585,34 @@ verworfen.
 
 <!-- zdroj 1.49.0: app:c733ec9f strings.ts answerKept, readWaits, readState · dirigent:spec/157 U7 -->
 <!-- zdroj: research:1.38.0 src/core/device-uploads.ts, src/core/tidy.ts DEVICE_UPLOAD_KEEP_MS · src/core/device-gateway.ts ZIP_MAX, device.busy, CLOCK_MS · src/core/phone.ts (jen stejná podsíť) · src/core/devices.ts stale · app:3.33.0 src/device/device-connection.ts (GATEWAY_TIMEOUT_MS, backoff, device.disabled → unreachable, 401 → forgetPairing) · src/device/media-blocks.ts MEDIA_BLOCK · src/ui/device-offline-ui.ts refreshDeviceOffline, askDiscardDeviceWaiting, deviceForgetHeldTree · src/device/device-store.ts forgetPairing · strings.ts device.down, device.homeOnly, device.pending*, device.discardText, device.back, device.unpaired, phoneDevices.rowStale -->
+
+<a id="S5.15.1"></a>
+### S5.15.1 Die Fotos eines großen Stammbaums bleiben in der Forschung
+
+Ein Stammbaum mit vielen Fotos hält auf dem Gerät nur kleine Vorschaubilder. Das ganze Foto wird erst bei Bedarf aus
+der Forschung geladen, etwa beim Öffnen.
+
+| Gerät | Fotos bleiben in der Forschung ab |
+|---|---|
+| Telefon | 500 Fotos oder 150 MB |
+| Computer, Tablet | 5.000 Fotos oder 2 GB |
+
+- **Ohne Verbindung zur Forschung** sind die Vorschaubilder und die ganzen Fotos zu sehen, die schon auf dem Gerät
+  sind. Bei den übrigen steht „Das Foto liegt in der Forschung und erscheint, sobald die Verbindung steht.“
+- **Alle Fotos auf diesem Gerät speichern** in den Einstellungen lädt alle fehlenden Fotos herunter. Nach dem
+  Ausschalten bleiben die geladenen Fotos auf dem Gerät.
+- **Grenzen:**
+  - Ausgaben, Exporte, Kopien und Zusammenführungen holen zuerst die ganzen Fotos aus der Forschung. Lassen sich
+    einige nicht laden, entscheidet der Mensch, ob es ohne sie weitergeht; ein Vorschaubild geht nie anstelle des
+    Fotos in eine Datei;
+  - ein verschlüsselter Stammbaum hat seine Fotos immer ganz auf dem Gerät; ebenso bei einer älteren Forschung, die
+    keine Vorschaubilder liefert;
+  - der Schalter erscheint nur bei einem Stammbaum, dessen Fotos in der Forschung bleiben, oder wenn er eingeschaltet
+    ist.
+- **Bedienung:** App: **Einstellungen** › **Alle Fotos auf diesem Gerät speichern**.
+- **Gilt seit:** App 3.44.0, Forschung 1.49.0
+
+<!-- zdroj: app:d335a4cf7, 6bc51bbce, 37f419549, f3a60023d src/remote-photos.ts · strings.ts keepAll, keepAllHint, inResearch, continueWithout · research:bcd1843c GET /image/<sha>?thumb=, POST /images · dirigent:spec/160 U10 -->
 
 <a id="S5.16"></a>
 ## S5.16 Die App auf dem Gerät ist eine Kopie vom Computer mit der Forschung

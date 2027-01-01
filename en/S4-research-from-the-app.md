@@ -1090,7 +1090,10 @@ got. In app 3.21.2 directions are only read; every change is confirmed in the re
   people and, of the tasks about houses, books, sources and places, those that serve them
   ([R2.1.3](R2-lines-and-queue.md#R2.1.3)). A descendants direction gains searches the research proposed by itself
   ([R2.1.6](R2-lines-and-queue.md#R2.1.6)).
+- **From app 3.44.0:** with research 1.49.0 a direction has the field **Own note**: "For people only: the agent does
+  not get it, and it stays in the research." ([R2.1.7](R2-lines-and-queue.md#R2.1.7)). Undo takes its change back.
 
+<!-- zdroj 3.44.0: app:a1fc646c7 · research:3820c7df -->
 <!-- zdroj: app:e4360924 src/ui/research-directions-ui.ts directionWaitingEl (scopedWaiting kind line → odkaz dirWaitingOpen, jinak dirWaiting), openWaitingScope · src/research-waiting.ts WaitingScope, scopedWaiting (w.research) · strings.ts live.dirWaitingOpen, dirWaiting · research:1bc0d87c src/core/waiting.ts (research u položky) -->
 <!-- zdroj: app:v3.21.2 src/ui/research-directions-ui.ts:156 linesMulti, :350-353 appendOverviewDirections, :385 canDo, :528 dirWork · strings.ts live.dirTitle, live.dirOutside, live.dirInactive, live.dirWork · research:v1.25.2 assets/lang/cs.json ui.link.what.direction.pause/done/resume · 3.22.0: research-directions-ui.ts:703 dirEnded, :852 dirNow, :878 dirFoundIn, :720 sheet; strings.ts live.dirLimitGen, dirLimitBefore, dirFound* -->
 

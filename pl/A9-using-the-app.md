@@ -779,7 +779,7 @@ z istniejącą osobą**).
   oznaczony jako zmarły), **Rozwód** (związek będzie rozwiedziony) i **Nieznane** (nic się nie zmienia);
   „nieobowiązkowe – bez wyboru nic się nie zmienia”. Kolejne takie małżeństwa: „kolejne małżeństwa bez końca
   w Zarządzaj relacjami”. Całe dodanie to jeden krok **Cofnij** („dodanie partnera {imię}”).
-- **Miejsca:** miejsce urodzenia i zgonu proponuje miejsca drzewa.
+- **Miejsca:** miejsce urodzenia i zgonu proponuje miejsca drzewa. Od aplikacji 3.44.0 są w kolejności alfabetycznej.
 - **Połącz z istniejącą osobą** wyszukuje imię, które jest już wpisane, a kursor stoi w wyszukiwaniu.
 - **Dodawanie dziecka:** podobna osoba, która jest już dzieckiem osoby, jest zgłaszana nad propozycją podobnych osób:
   „{imię (*rok)} jest już dzieckiem tej pary.”, gdy jest dzieckiem także wybranego drugiego rodzica, w przeciwnym

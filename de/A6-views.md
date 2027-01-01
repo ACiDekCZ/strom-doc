@@ -55,7 +55,10 @@ Die Ansicht Familie zeigt die zentrale Person in ihrer Familie, nicht den ganzen
   und reichen auch die nicht, wird die Zeile um ganze Daten gekürzt („um 1855 – …“): kein Wort bleibt ohne Jahr, und
   mindestens ein Jahr bleibt. Personenlisten und Fächer schreiben weiter Zeichen („~1855“, „>1919“); ein Zeitraum
   bleibt „1925–1928“.
+- **Ab App 3.44.0:** ein großer Stammbaum (ab 200 Karten) wird in Teilen gezeichnet: zuerst die Karten auf dem
+  Bildschirm, dann die übrigen von den nächsten an; verschieben und vergrößern lässt er sich sofort.
 
+<!-- zdroj 3.44.0: app:2d8e3a3be src/card-drawing.ts -->
 <!-- zdroj 3.38.0: app:1013bcd3 src/card-fields.ts CardYearForm, cardQualifiedYear, cardYear, cardDate, cardYearsCuts, cardYears · src/renderer.ts (cardYearsCuts u řádku let) · src/export-image.ts · src/fan-labels.ts beze změny (shownYear) · src/ui/person-lists-ui.ts, person-list-*.ts (form 'signs') · strings.ts card.dateWords · CHANGELOG.cs.md 3.38.0 · dirigent:prace/1210-app-178-p2 -->
 <!-- zdroj 3.38.0: app:2e1924eb src/card-fields.ts cardLifeYears, shortenYearRanges · src/renderer.ts metaYears · dirigent:prace/1210-app-ux-opravy Z9 -->
 <!-- zdroj 3.36.0: app:c638b6a2 src/dates.ts shownYear, lifeYears · src/card-fields.ts, src/fan-labels.ts, src/person-page.ts (formatFlexDate) · app:0231a5b6 src/privacy.ts presumedDeceasedSet (livingPersonIds, 110 let místo 120), src/renderer.ts:5343 · dirigent:spec/166 C18, C10, K2.8 -->

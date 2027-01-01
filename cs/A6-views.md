@@ -47,7 +47,10 @@ Pohled Rodina ukazuje ústřední osobu v její rodině, ne celý strom.
   karty, řádek data vlastní karty v podobě roku, i obrázek stromu). Na úzký řádek jdou krátká slova („kol. 1855 – př.
   1919“), a když nestačí ani ta, řádek se zkrátí po celých datech („kol. 1855 – …“): slovo nezůstane bez roku
   a aspoň jeden rok zůstane. Seznamy osob a vějíř dál píšou značky („~1855“, „>1919“); rozmezí zůstává „1925–1928“.
+- **Od aplikace 3.44.0:** velký strom (od 200 karet) se kreslí po částech: nejdřív karty na obrazovce, pak ostatní od
+  nejbližších; posouvat a zvětšovat jde hned.
 
+<!-- zdroj 3.44.0: app:2d8e3a3be src/card-drawing.ts -->
 <!-- zdroj 3.38.0: app:1013bcd3 src/card-fields.ts CardYearForm, cardQualifiedYear, cardYear, cardDate, cardYearsCuts, cardYears · src/renderer.ts (cardYearsCuts u řádku let) · src/export-image.ts · src/fan-labels.ts beze změny (shownYear) · src/ui/person-lists-ui.ts, person-list-*.ts (form 'signs') · strings.ts card.dateWords · CHANGELOG.cs.md 3.38.0 · dirigent:prace/1210-app-178-p2 -->
 <!-- zdroj 3.38.0: app:2e1924eb src/card-fields.ts cardLifeYears, shortenYearRanges · src/renderer.ts metaYears · dirigent:prace/1210-app-ux-opravy Z9 -->
 <!-- zdroj 3.36.0: app:c638b6a2 src/dates.ts shownYear, lifeYears · src/card-fields.ts, src/fan-labels.ts, src/person-page.ts (formatFlexDate) · app:0231a5b6 src/privacy.ts presumedDeceasedSet (livingPersonIds, 110 let místo 120), src/renderer.ts:5343 · dirigent:spec/166 C18, C10, K2.8 -->

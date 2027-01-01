@@ -166,6 +166,23 @@ Generation kommt zuerst.
 
 <!-- zdroj: research:9d9ca9f3 src/core/descend.ts (DESCEND_OPEN_MAX 10, CLOSED_YEARS marriage 80, children 110, death 80, ADULT_AGE 18, MARRIAGE_AGE_MAX 45, MOTHER_AGE_MAX 50, AGE_MAX 100, CHILDREN_YEARS 25; look: living, partner, covered, fresh → link, jinak locate jednou na místo a roky; grown po hledání úmrtí; never neverPeople; limits.before, limits.generations; descendProposals jen state active, busy) · src/core/taskcut.ts livingOfTree · src/commands/session.ts researchProposals, frontier · CHANGELOG.cs.md 1.49.0 · uzavření rodiny po hledání dětí: research:1ddcc518 src/core/descend.ts sought, dirigent:prace/1230-research-linie-nalezy N1 -->
 
+<a id="R2.1.7"></a>
+### R2.1.7 Eigene Notiz einer Linie
+
+Eine Linie kann eine Notiz nur für Menschen haben. Der Agent bekommt sie nicht, und sie bleibt in der Forschung.
+
+- **Grenzen:**
+  - sie steht weder in der Anweisung für den Agenten noch in den Ausgaben der Befehle, im GEDCOM-Export oder in einer
+    übergebenen Aufgabe, und die Suche der Forschung findet sie nicht;
+  - nur ein Mensch schreibt sie, einem Agenten verweigert strom das;
+  - höchstens 2.000 Zeichen; ein leerer Text löscht die Notiz.
+- **Bedienung:** App: das Feld **Eigene Notiz** im Fenster einer neuen oder bearbeiteten Richtung und in ihrem Detail
+  ([S4.3](S4-research-from-the-app.md#S4.3)); Terminal: `strom research new|edit <G…> --own-note "<Text>"`, im Menü
+  zum Bearbeiten einer Linie **Notiz für sich selbst, kein Agent liest sie**.
+- **Gilt seit:** Forschung 1.49.0, App 3.44.0
+
+<!-- zdroj: research:3820c7df src/core/ownnote.ts (--own-note, 2 000 znaků, jen člověk) · app:a1fc646c7 (Vlastní poznámka ve formuláři a detailu linie) -->
+
 <a id="R2.2"></a>
 ## R2.2 Die Warteschlange bestimmt, welche Aufgabe an die Reihe kommt
 

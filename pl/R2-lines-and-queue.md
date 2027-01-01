@@ -157,6 +157,23 @@ wcześniej.
 
 <!-- zdroj: research:9d9ca9f3 src/core/descend.ts (DESCEND_OPEN_MAX 10, CLOSED_YEARS marriage 80, children 110, death 80, ADULT_AGE 18, MARRIAGE_AGE_MAX 45, MOTHER_AGE_MAX 50, AGE_MAX 100, CHILDREN_YEARS 25; look: living, partner, covered, fresh → link, jinak locate jednou na místo a roky; grown po hledání úmrtí; never neverPeople; limits.before, limits.generations; descendProposals jen state active, busy) · src/core/taskcut.ts livingOfTree · src/commands/session.ts researchProposals, frontier · CHANGELOG.cs.md 1.49.0 · uzavření rodiny po hledání dětí: research:1ddcc518 src/core/descend.ts sought, dirigent:prace/1230-research-linie-nalezy N1 -->
 
+<a id="R2.1.7"></a>
+### R2.1.7 Własna notatka linii
+
+Linia może mieć notatkę tylko dla człowieka. Agent jej nie dostaje i zostaje w badaniu.
+
+- **Granice:**
+  - nie ma jej w poleceniu dla agenta ani w tym, co wypisują polecenia, w eksporcie GEDCOM ani w przekazanym zadaniu,
+    a wyszukiwanie badania jej nie znajduje;
+  - pisze ją tylko człowiek, agentowi strom odmawia;
+  - najwyżej 2000 znaków; pusty tekst usuwa notatkę.
+- **Obsługa:** aplikacja: pole **Własna notatka** w oknie nowej lub edytowanej linii i w szczegółach linii
+  ([S4.3](S4-research-from-the-app.md#S4.3)); terminal: `strom research new|edit <G…> --own-note "<tekst>"`, w menu
+  edycji linii **Notatka dla siebie, agent jej nie czyta**.
+- **Obowiązuje od:** badanie 1.49.0, aplikacja 3.44.0
+
+<!-- zdroj: research:3820c7df src/core/ownnote.ts (--own-note, 2 000 znaků, jen člověk) · app:a1fc646c7 (Vlastní poznámka ve formuláři a detailu linie) -->
+
 <a id="R2.2"></a>
 ## R2.2 Kolejka wyznacza, które zadanie przychodzi na kolej
 

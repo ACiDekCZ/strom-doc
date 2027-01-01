@@ -53,7 +53,10 @@ The Family view shows the central person within their family, not the whole tree
   narrow row the short words go (“c. 1855 – bef. 1919”), and when even those do not fit, the row is cut by whole dates
   (“c. 1855 – …”): a word is never left without a year and at least one year stays. Person lists and the fan still
   write the signs (“~1855”, “>1919”); a range stays “1925–1928”.
+- **From app 3.44.0:** a large tree (from 200 cards) is drawn in parts: first the cards on the screen, then the others
+  from the nearest; it can be moved and zoomed at once.
 
+<!-- zdroj 3.44.0: app:2d8e3a3be src/card-drawing.ts -->
 <!-- zdroj 3.38.0: app:1013bcd3 src/card-fields.ts CardYearForm, cardQualifiedYear, cardYear, cardDate, cardYearsCuts, cardYears · src/renderer.ts (cardYearsCuts u řádku let) · src/export-image.ts · src/fan-labels.ts beze změny (shownYear) · src/ui/person-lists-ui.ts, person-list-*.ts (form 'signs') · strings.ts card.dateWords · CHANGELOG.cs.md 3.38.0 · dirigent:prace/1210-app-178-p2 -->
 <!-- zdroj 3.38.0: app:2e1924eb src/card-fields.ts cardLifeYears, shortenYearRanges · src/renderer.ts metaYears · dirigent:prace/1210-app-ux-opravy Z9 -->
 <!-- zdroj 3.36.0: app:c638b6a2 src/dates.ts shownYear, lifeYears · src/card-fields.ts, src/fan-labels.ts, src/person-page.ts (formatFlexDate) · app:0231a5b6 src/privacy.ts presumedDeceasedSet (livingPersonIds, 110 let místo 120), src/renderer.ts:5343 · dirigent:spec/166 C18, C10, K2.8 -->

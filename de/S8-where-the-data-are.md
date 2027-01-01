@@ -45,6 +45,36 @@ kann den Speicher löschen; die Sicherungen in der App liegen im selben Speicher
 
 <!-- zdroj: app:src/storage.ts strom-db · src/ui/file-copy-ui.ts · strings.ts fileCopy.title, intro, statePersistent, stateNotPersistent, statePrivate, backupsNote, save, quickHint, saveEncryptedBtn, details, settingLabel · materials.whereApp · S1.8 · 3.33.0: app:src/ui/encryption-ui.ts:1357 (exportQuick: záloha bez bloku ochrany) · dirigent:spec/151 K3.1 -->
 
+<a id="S8.1.1"></a>
+### S8.1.1 Der gespeicherte Stammbaum fehlt oder ist beschädigt
+
+Wenn ein Stammbaum aus der Liste im Browser fehlt oder sich nicht lesen lässt, sagt es die App und öffnet stattdessen
+keinen leeren Stammbaum. Was gespeichert ist, überschreibt nichts von selbst.
+
+| Fenster | Was geschehen ist |
+|---|---|
+| **Der gespeicherte Stammbaum fehlt** | der Stammbaum steht in der Liste, aber seine Daten sind nicht im Browser |
+| **Der gespeicherte Stammbaum ist beschädigt** | die Daten sind im Browser, lassen sich aber nicht als Stammbaum lesen; sie bleiben, wie sie sind |
+
+- **Was das Fenster anbietet:** hat der Browser eine Sicherung, **Sicherungen anzeigen**. Ohne Sicherung sagt es: „In
+  diesem Browser gibt es keine Sicherung des Stammbaums. Der Stammbaum lässt sich aus einer exportierten Datei erneut
+  importieren.“
+- **Das Wiederherstellen einer Sicherung** fragt zuerst nach. Die Sicherung ersetzt den fehlenden oder beschädigten
+  Stammbaum, entfernt, was davon übrig ist, und das lässt sich nicht rückgängig machen. Misslingt das Schreiben,
+  bleibt gespeichert, was da war.
+- **Grenzen:**
+  - ein Versuch zu speichern endet mit „Nichts wurde gespeichert: Der gespeicherte Stammbaum fehlt oder ist
+    beschädigt, und nichts überschreibt ihn.“;
+  - von einem solchen Stammbaum entsteht keine Sicherung, und nichts wird in ihn zusammengeführt;
+  - ein neuer Stammbaum, in den noch nichts geschrieben wurde, gilt nicht als fehlend.
+- **Die Kopie einer Datei** ([A9.9.5](A9-using-the-app.md#A9.9.5)): fehlt die Kopie des Stammbaums aus einer
+  geöffneten Datei oder ist sie beschädigt, bleibt der Stammbaum aus der Datei angezeigt. Das Fenster bietet **Neu aus
+  der Datei beginnen…** (bei einer beschädigten Kopie fragt es zuerst nach) und **Sicherungen anzeigen** an.
+- **Bedienung:** das Fenster von selbst nach dem Öffnen des Stammbaums; **Sicherungen anzeigen**.
+- **Gilt seit:** App 3.44.0
+
+<!-- zdroj: app:0840ac65f (uložený strom chybí nebo je poškozený; okno, zálohy, obnovení bez kroku zpět, kopie souboru) -->
+
 <a id="S8.2"></a>
 ## S8.2 Was in der Forschung und im Strom-Archiv liegt
 

@@ -43,6 +43,34 @@ storage; the backups in the app lie in the same storage and disappear with it.
 
 <!-- zdroj: app:src/storage.ts strom-db · src/ui/file-copy-ui.ts · strings.ts fileCopy.title, intro, statePersistent, stateNotPersistent, statePrivate, backupsNote, save, quickHint, saveEncryptedBtn, details, settingLabel · materials.whereApp · S1.8 · 3.33.0: app:src/ui/encryption-ui.ts:1357 (exportQuick: záloha bez bloku ochrany) · dirigent:spec/151 K3.1 -->
 
+<a id="S8.1.1"></a>
+### S8.1.1 The saved tree is missing or damaged
+
+When a tree from the list is not in the browser or cannot be read, the app says so and does not open an empty tree in
+its place. Nothing overwrites what is saved by itself.
+
+| Window | What happened |
+|---|---|
+| **The saved tree is missing** | the tree is in the list, but its data are not in the browser |
+| **The saved tree is damaged** | the data are in the browser, but cannot be read as a tree; they stay as they are |
+
+- **What the window offers:** when the browser has a backup, **Show backups**. Without one it says: "This browser has
+  no backup of the tree. The tree can be imported again from an exported file."
+- **Restoring a backup** asks first. It takes the place of the missing or damaged tree, removes what is left of it,
+  and cannot be undone. When the write fails, what was saved stays.
+- **Limits:**
+  - an attempt to save ends with "Nothing was saved: the saved tree is missing or damaged, and nothing is written over
+    it.";
+  - no backup is made of such a tree and nothing is merged into it;
+  - a new tree with nothing written in it yet is not a missing one.
+- **The copy of a file** ([A9.9.5](A9-using-the-app.md#A9.9.5)): when the copy of the tree from an opened file is
+  missing or damaged, the tree from the file stays shown. The window offers **Start again from the file…** (over
+  a damaged copy it asks first) and **Show backups**.
+- **Controls:** the window by itself after the tree is opened; **Show backups**.
+- **Since:** app 3.44.0
+
+<!-- zdroj: app:0840ac65f (uložený strom chybí nebo je poškozený; okno, zálohy, obnovení bez kroku zpět, kopie souboru) -->
+
 <a id="S8.2"></a>
 ## S8.2 What is in the research and in the Strom archive
 
