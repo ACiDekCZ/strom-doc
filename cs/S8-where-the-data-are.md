@@ -64,7 +64,13 @@ Co je uložené, nic samo nepřepíše.
   nejdřív zeptá) a **Zobrazit zálohy**.
 - **Ovládání:** okno samo po otevření stromu; **Zobrazit zálohy**.
 - **Platí od:** aplikace 3.44.0
+- **Zachránit, co zbylo:** u velkého stromu, který prohlížeč ukládá po částech, jde často přečíst aspoň část. Okno pak řekne
+  „Přečíst jde ještě … z … osob“ a nabídne **Uložit, co zbylo, jako nový strom**. Nový strom se jmenuje „<název> –
+  zachráněno“ a otevře se; poškozený zůstane, jak je, i když se uložení nepovede. Místo ztraceného rodiče nebo partnera
+  je v něm „?“. Když se ztratil základ stromu, zůstanou jen osoby a svazky bez citací pramenů. Zašifrovaný strom chce
+  nejdřív heslo.
 
+<!-- zdroj: app:195686617, 4a270a045 src/tree-salvage.ts · strings.ts saveRemains, remainsName -->
 <!-- zdroj: app:0840ac65f (uložený strom chybí nebo je poškozený; okno, zálohy, obnovení bez kroku zpět, kopie souboru) -->
 
 <a id="S8.2"></a>
@@ -204,7 +210,12 @@ z archivu stáhnout znovu, rodinné fotky a originály ne.
   - rodokmen odebírá jen člověk u počítače, ne agent.
 - **Ovládání:** terminál: `strom pack [--all-images]`, `strom unpack "<soubor>"`, `strom trees remove`.
 - **Platí od:** výzkum 1.35.0
+- **Od výzkumu 1.49.0:** balík jde rozbalit i na počítači, kde výzkum už kdysi byl a mezitím se na něm pracovalo jinde.
+  `strom unpack` před otázkou řekne, že balík naposledy zapečetil jiný počítač, kdy se na výzkumu pracovalo tady a kolik
+  zápisů přibylo jinde. Převezme ho v podobě, v jaké přišel; rozhoduje jen člověk u počítače
+  ([R14.1](R14-seal-and-integrity.md#R14.1)).
 
+<!-- zdroj 1.49.0: research:36e684c9 · cs.json ui.unpack.elsewhere, ui.unpack.ask -->
 <!-- zdroj: research:31def74a src/commands/pack.ts (ui.pack.images, ui.pack.family, ui.pack.batches, pack.too-large), src/core/pack.ts (bez ZIP64), src/core/zip.ts ZIP_MAX_FILES=0xffff · src/commands/trees.ts:271-287 (záloha výchozí ano, skeny ano jen se zálohou, rodinné ne, název), ui.remove.images.folder · research:771d8af0 (zmenšené kopie v balíku) · assets/lang/cs.json ui.pack.*, ui.remove.*, ui.error.pack.too-large · ui.pack.batches, ui.unpack.batches (v1.35.0) · trees remove: strom pack --all-images · e6bbfb40 ui.pack.which, ui.remove.backup (1.36.0 jen texty) -->
 
 <a id="S8.7"></a>

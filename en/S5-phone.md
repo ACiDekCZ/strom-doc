@@ -566,7 +566,10 @@ needed, for example when it is opened.
   - the switch is shown only for a tree whose photos stay in the research, or when it is on.
 - **Controls:** app: **Settings** › **Save all photos on this device**.
 - **Since:** app 3.44.0, research 1.49.0
+- **The first load of a large tree:** when the phone's system closes the page during it for lack of memory, the tree is loaded
+  again by itself on return, at most twice.
 
+<!-- zdroj: app:5d45d45dc -->
 <!-- zdroj: app:d335a4cf7, 6bc51bbce, 37f419549, f3a60023d src/remote-photos.ts · strings.ts keepAll, keepAllHint, inResearch, continueWithout · research:bcd1843c GET /image/<sha>?thumb=, POST /images · dirigent:spec/160 U10 -->
 
 <a id="S5.16"></a>

@@ -611,7 +611,10 @@ der Forschung geladen, etwa beim Öffnen.
     ist.
 - **Bedienung:** App: **Einstellungen** › **Alle Fotos auf diesem Gerät speichern**.
 - **Gilt seit:** App 3.44.0, Forschung 1.49.0
+- **Erstes Laden eines großen Stammbaums:** schließt das System des Telefons dabei die Seite wegen des Speichers, wird der
+  Stammbaum nach der Rückkehr von selbst erneut geladen, höchstens zweimal.
 
+<!-- zdroj: app:5d45d45dc -->
 <!-- zdroj: app:d335a4cf7, 6bc51bbce, 37f419549, f3a60023d src/remote-photos.ts · strings.ts keepAll, keepAllHint, inResearch, continueWithout · research:bcd1843c GET /image/<sha>?thumb=, POST /images · dirigent:spec/160 U10 -->
 
 <a id="S5.16"></a>

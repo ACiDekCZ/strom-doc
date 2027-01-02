@@ -17,7 +17,8 @@ The procedure in brief:
 3. **The agent by itself:** the archive's downloader (images, [R8.2](R8-reading-scans.md#R8.2)), the web fetch of
    pages ([R9.3](#R9.3)) and the agent's browser in Chrome ([R9.4](#R9.4), [R9.5](#R9.5)) follow the same rules.
 4. **Waiting:** where the agent may not go, a person saves the images. The task waits for the images and returns by
-   itself once all of them are in the research ([R9.6](#R9.6)).
+   itself once all of them are in the research ([R9.6](#R9.6)). What only does not work just now strom tries again by
+   itself from research 1.49.0 ([R6.7.5](R6-awaiting-action.md#R6.7.5)).
 5. **Decision:** the table and the course of a task are in [R9.8](#R9.8), a person's steps in [R9.9](#R9.9) and
    examples in [R9.10](#R9.10).
 6. **Census records:** an optional source that only a person switches on; since research 1.36.0 ([R9.12](#R9.12)).
@@ -538,7 +539,12 @@ what the archive's image viewer shows.
   - only a person sets the folder, like the browser's pace: `strom config set|unset browser.downloads` run by an
     agent is confirmed by a person in their terminal or in a system window ("The folder strom takes what the browser
     downloaded from (the images of archives): … Set it so?").
+- **From research 1.49.0 (what was not saved):** neither an image held back nor images that could not be saved go to a
+  person at once. The task is parked and strom tries to save them again; only after the last try does it want downloads
+  allowed or the images saved by hand. They can be saved by hand meanwhile too
+  ([R6.7.5](R6-awaiting-action.md#R6.7.5)).
 
+<!-- zdroj 1.49.0: research:43ad920c, c1e80a1b src/core/saveagain.ts -->
 <!-- zdroj: research:a4a2f6c0 src/core/browser.ts SaveRecord, HELD_AFTER_MS 5000 · src/commands/media.ts heldSaves, heldLine (media add --inbox --waiting) · assets/lang/cs.json browser.wait.held · research:src/commands/media.ts:1206-1294 media save (browserGate, guarded browser, permission browser) · commit dadd91e7 (viewer paged on) · src/core/browserhelp.ts agentBrowserAdvice · src/agents/files.ts:80-95 · CHANGELOG.cs.md 1.27.0 · research:c6b6444d, dee0bb03 src/core/browser.ts VIEWER_HIDDEN_MS = 30_000, CAPTURE_JS (čekání jen na snímky kreslené karty, NOT_SHOWN, „the viewer's tiles did not all come in 30 s“, „the viewer was paged to another image … nothing saved“) · CHANGELOG.cs.md 1.31.0 · 1.33.0: research:7306f2a7 src/core/browser.ts researchMark (8 hex z id), waitFileBase (strom-<značka>-T…-NNNN), staré jméno jen podle SaveRecord.file · f6de01b7 src/commands/media.ts saveBookOf (kniha bez --recordset), tidyDownloads, TAKEN_KEEP_MS 14 dní · 903ce928 media add --inbox --waiting (zapisované stahování, STROM_DOWNLOAD_WAIT_MS, heldSaves dl.unfinished) · f5339b36 findViewer (OpenSeadragon v kódu stránky), hláška „strom cannot reach it … nothing saved“ · strom help media save · CHANGELOG.cs.md 1.33.0 · 1.37.0: research:66ef4451 src/commands/media.ts media save (--image seznam nebo rozsah, nejvýš 10, --at ke každému nebo {n}; skript pozná snímek podle adresy karty; neotevřená stránka není zadržená), agent strom-image-saver (model.cheap, delegate hook) · 81de7cdb, aae8f1aa src/core/waiting.ts savedByAgentNow, waitOnNow · 1c8a4380 (task wait --images po media save: uložení zahozena, čekání hned člověka) · src/core/ownsave.ts unsavedOwnWait, saveNeverOpened (návrat do fronty s koncem sezení) · CHANGELOG.cs.md 1.37.0· 1.39.0: research:c696ed2e src/commands/media.ts saveSeveral (BATCH_MAX 120 jen Claude Code, jinak SAVE_PAGES_MAX 10; leftOut „left out, registered already“), heldSaves (r.answer.saved false, batch bez odpovědi, givenBeforeAnswers, neverRan → nezadržený), media add --inbox --waiting („its script saved nothing … Navigate to its page once more … answered so again: stop and tell the user“) · src/core/browser.ts SaveRecord.answer, savedNothing, neverRan · src/core/waiting.ts ownWaitNow (task show) · src/agents/imagesaver.ts (jedno volání, až BATCH_MAX) · src/core/retry.ts resumeStoppedSaves, retry.note.resumed · src/commands/session.ts resumeStopped (session start, strom run; heldSaves napřed) · src/commands/tasks.ts refuseOwnBrowserWait · commits 48d079a1, f06caf0a, 476f065d, 9cdc7b7e, 165dd211 · CHANGELOG.cs.md 1.39.0 (Snímek, z jehož uložení nic nebylo; Snímky v dávkách) · 1.40.0: research:0a1752e0, e6592e44 src/core/paths.ts downloadsFolder (Windows známá složka i přesunutá, Linux XDG_DOWNLOAD_DIR, jinak ~/Downloads, USERPROFILE\Downloads), src/core/config.ts downloadsFrom (setting|system|default), src/commands/setup.ts doctor řádek downloads (ui.doc.downloads.setting|system|default, missing → strom config unset browser.downloads), setUserSetting browser.downloads requireHuman (ui.consent.browser.downloads, .unset) -->
 
 <a id="R9.5.1"></a>
@@ -929,7 +935,7 @@ the Claude in Chrome extension and with Chrome running.
 | restricted or unknown | slowly | any | images through the downloader at a person's pace | images in the research |
 | restricted or unknown | through the browser | Claude + Chrome | the downloader on its way through the browser | images in the research |
 | only through the browser | through the browser | Claude + Chrome, or Codex in the terminal with strom's hook confirmed and its browser plugin's skill | `strom media save`, image by image, also the range the task needs, at the pace of [R9.5.3](#R9.5.3) | images in the research, the task returns |
-| only through the browser | through the browser | Claude Code, no browser connected | `task wait --browser none` | waits for the agent's browser, returns by itself ([R6.2.3](R6-awaiting-action.md#R6.2.3)) |
+| only through the browser | through the browser | Claude Code, no browser connected | `task wait --browser none` | waits for the agent's browser, returns by itself ([R6.2.3](R6-awaiting-action.md#R6.2.3)); from research 1.49.0 it is also tried again by itself and strom asks a person only after the last try ([R6.7.5](R6-awaiting-action.md#R6.7.5)) |
 | only through the browser | through the browser | Claude Code, several browsers, none on this computer | `task wait --browser "A\|B"` | waits for a person to choose the browser ([R6.2.3](R6-awaiting-action.md#R6.2.3)) |
 | only through the browser | none | Claude + Chrome, or Codex in the terminal with strom's hook confirmed and its browser plugin's skill | the default way: as with the permission through the browser | images in the research, the task returns |
 | only through the browser | any | an agent whose browser strom does not watch, or without the extension | nothing in the archive; `task wait --images` | waits for images, a person saves them |
@@ -969,7 +975,10 @@ the Claude in Chrome extension and with Chrome running.
   saving stopped), or that waits for images of a book the agent's browser may go to, is returned to the agent by a
   person once the obstacle is gone ([R6.7.3](R6-awaiting-action.md#R6.7.3)); the task goes first in the queue and
   back to step 4.
+- **From research 1.49.0 (step 4):** an image held back does not go to a person at once. The task is parked and tried again;
+  it waits for a person only after the last try ([R6.7.5](R6-awaiting-action.md#R6.7.5)).
 
+<!-- zdroj 1.49.0: research:43ad920c, c1e80a1b src/core/saveagain.ts -->
 <!-- zdroj: research:src/commands/media.ts:141 wakeWaiting · src/core/archivewait.ts:188 wakeForArchive · src/core/inboxwatch.ts · src/commands/session.ts takeWaiting · src/core/live.ts waiting answer · 1.37.0: research:81de7cdb src/core/waiting.ts savedByAgentNow -->
 
 <a id="R9.9"></a>

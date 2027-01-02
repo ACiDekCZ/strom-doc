@@ -290,7 +290,11 @@ Unterlagen (eine Aufgabe der Art Unterlagen) und eine begonnene Aufgabe warten n
 - **Bedienung:** Terminal: `strom task list --off-tree` (Aufgaben außerhalb des Stammbaums).
 - **Gilt seit:** Forschung 1.9.0 (außerhalb des Stammbaums); die übrigen Gründe nach den Versionen in den
   verwiesenen Regeln.
+- **Ab Forschung 1.49.0:** außerhalb der Warteschlange steht auch eine Aufgabe, deren Bilder nicht gespeichert wurden, für
+  die kein Browser des Agenten verbunden war oder deren Archiv nicht geantwortet hat. strom stellt sie zurück und holt
+  sie zur bestimmten Zeit von selbst wieder ([R6.7.5](R6-awaiting-action.md#R6.7.5)).
 
+<!-- zdroj 1.49.0: research:c1e80a1b, b3ee2b79, d45b142a src/core/putoff.ts, src/core/putaside.ts -->
 <!-- zdroj: research:src/core/queue.ts:205-210 waits · src/core/kin.ts:98 offTree · assets/method/core.md „The tree first, then above it“ -->
 
 <a id="R2.2.4"></a>

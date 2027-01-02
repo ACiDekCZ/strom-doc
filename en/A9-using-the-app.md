@@ -251,7 +251,15 @@ An action that takes longer shows its progress in a notice: what is happening ri
     research before closing – the result is not known.** with **Find out**.
 - **Controls:** app: **Cancel**, **Continue in the background**, **Find out**, **Try again** in the notice.
 - **Since:** app 3.30.0
+- **From app 3.44.0 (research 1.49.0), handing over a large tree:**
+  - the research takes minutes to write a large tree. The window says so and can be closed; the work goes on. After the page
+    is loaded again, the app asks the research by itself how the handover ended;
+  - when the research stops responding while it takes the tree over, the app says it is not known yet whether the research has
+    it, and that the handover goes on by itself once the research runs;
+  - after a failed handover the tree in the app is unchanged and not connected to a research. **Start research** hands it
+    over again to the same research, which stayed empty. An empty research never replaces a tree with people.
 
+<!-- zdroj 3.44.0: app:cefbec85b, 3d64b578d, 3a6569cb6 · strings.ts adoptLongNote, adoptBackground · research:5717a36b, b07ed641, e2cd4d24 -->
 <!-- zdroj: app:2d01dffd, 3f841191, 1473151c, d2bdabac src/ui/toast.ts showProgressToast (ELAPSED_FROM_MS 10 s, TAKING_LONG_MIN_MS 20 s a 2× usualMs, SUMMARY_MS 4000, cancel jen kde jde) · src/ui/busy.ts BUSY_LONG_TOAST_MS 3000 · src/ui/adopt-progress.ts, research-adopt-ui.ts (kroky adoptBackup, adoptGedcom, adoptTaking, loadingTree; adoptBackground) · src/ui/tree-edit-lock.ts (load, adopt, switch; editsWaitLoad, editsWaitAdopt, editsWaitSwitch) · src/ui/busy-leave.ts (beforeunload při send, adopt, load; strom.busy.pending → unknownAfterLeave + findOut) · strings.ts busy.* · app:docs/ZADANI_DEV_tlacitka-cekani.md §2 · fáze 2–4: app:79a05311 src/ui/tree-switch-busy.ts (TREE_SWITCH_SEND_MS 15 s, beforeSwitchSend, switchNotSent, retry) · src/ui/book-ui.ts (nové okno book-window.ts preparingBook, chapterK, showProgressToast) · src/ui/split-ui.ts, split-families-ui.ts creatingTreeK · src/ui/encryption-ui.ts encryptingK · db6f48cd src/ui/in-parts.ts, import-export.ts (GED po částech, počet osob) · de144a3e jeden pruh .bar + .prog „k z n“ (dávka, snímky k úkolu, čtení dokumentu, obrazy pramenů, dohledání míst) · ZADANI_DEV §2.3, §2.6, §2.8, §3.4, §8 -->
 
 <a id="A9.7.2"></a>
@@ -689,7 +697,11 @@ what it found under the field in groups by type. It searches people by name as b
 - **Controls:** the field **Search the tree…** in the bar; the keys / and Ctrl+F ([A9.8](#A9.8)); arrows and Enter in
   the list. On a phone **Cancel** closes the search.
 - **Since:** app 3.36.0
+- **From app 3.44.0:** people are shown at once while typing. The other finds, houses and the research included, come under
+  them after a short pause in typing; another letter stops them. Rows already in the list do not move. Houses are also
+  searched by a query shorter than three characters ("no. 9").
 
+<!-- zdroj 3.44.0: app:4a35bce5c, 46be8629b -->
 <!-- zdroj: app:cc8fc500 src/fulltext/fulltext-index.ts (hlavička: pole osob, poznámek, svazků; FT_TYPES pořadí; kopie nese ochranu; dávky 1000/500 isPhoneBar) · src/fulltext/fulltext-query.ts parseQuery, ftQueryReady (FT_MIN_WORD 3, fráze, číslo) · src/fulltext/fulltext-fold.ts foldText (ß, ł, đ, ø, æ, œ) · src/fulltext/fulltext-search.ts matchFtDoc (byNumber), sortScored (číslo, titleScore, collator) · src/fulltext/fulltext-snippet.ts FT_SNIPPET_MAX 120 · src/fulltext/fulltext-choice.ts (paměť volby typů, kdy končí) · src/person-picker.ts renderFt (osoby filterAndSort + připojené z rejstříku, domy findHousesByQuery, FT_NARROWED), drawFt (5 osob, 3 ostatní, Zobrazit vše, Všechny výsledky, Hledá se dál, typesNone, min3, nothing, narrowElsewhere) · src/house-search.ts findHousesByQuery (≥ 3 znaky, nejvýš 5) · src/ui/search.ts (placeholderTree, filtersPersonsOnly :276, cancelSearch → setFtTypes(null)) · src/ui/misc.ts:1551, :1589 (Ctrl+F, /) · strings.ts search.placeholderTree, placeholderShort, shortcutAriaTree, fulltextHint, fulltextSyntax, filtersPersonsOnly, search.ft.* (group, groupHead, more, all, pending, edit, allTypes, typesNone, searchAllTypes, typesBadge, typesBadgeTitle, min3, nothing, narrowElsewhere, resultsSummary), searchScope.searchWhole · commity 236607e3, a17c8a01, d6cb45af, e9c93ef5, 8f94709f, 7cf0694d, 083bcddb, a4775428, ae50c9df, 575bc8d5, 62c535c6 · CHANGELOG.cs.md 3.36.0 „Hledání v celém stromu“ · dirigent:spec/165 §1–§6 -->
 
 <a id="A9.10.1"></a>

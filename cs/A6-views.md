@@ -47,8 +47,7 @@ Pohled Rodina ukazuje ústřední osobu v její rodině, ne celý strom.
   karty, řádek data vlastní karty v podobě roku, i obrázek stromu). Na úzký řádek jdou krátká slova („kol. 1855 – př.
   1919“), a když nestačí ani ta, řádek se zkrátí po celých datech („kol. 1855 – …“): slovo nezůstane bez roku
   a aspoň jeden rok zůstane. Seznamy osob a vějíř dál píšou značky („~1855“, „>1919“); rozmezí zůstává „1925–1928“.
-- **Od aplikace 3.44.0:** velký strom (od 200 karet) se kreslí po částech: nejdřív karty na obrazovce, pak ostatní od
-  nejbližších; posouvat a zvětšovat jde hned.
+- **Od aplikace 3.44.0:** velký strom se kreslí jinak než menší: [A6.1.9](#A6.1.9).
 
 <!-- zdroj 3.44.0: app:2d8e3a3be src/card-drawing.ts -->
 <!-- zdroj 3.38.0: app:1013bcd3 src/card-fields.ts CardYearForm, cardQualifiedYear, cardYear, cardDate, cardYearsCuts, cardYears · src/renderer.ts (cardYearsCuts u řádku let) · src/export-image.ts · src/fan-labels.ts beze změny (shownYear) · src/ui/person-lists-ui.ts, person-list-*.ts (form 'signs') · strings.ts card.dateWords · CHANGELOG.cs.md 3.38.0 · dirigent:prace/1210-app-178-p2 -->
@@ -358,6 +357,28 @@ jen zaměření na ni. Od aplikace 3.37.0 je ukáže záložka „▸ rodiče“
 - **Platí od:** aplikace 3.37.0
 
 <!-- zdroj: app:4d52c0eb src/layout/pipeline/4-measure.ts parentsWithoutBlock, src/layout/pipeline/index.ts extraDepthFor, types.ts LayoutResult.parentsNotBuilt · src/renderer.ts depthEdge (ancestorDepthEdge + parentsNotBuilt), parentsTab bublina (parentsOtherLine, nestedFocusHtml) · strings.ts focus.parentsOtherLine, nestedFocusRow, nestedFocusHint · e2e/parents-tab.spec.ts · test/implex-inlaws.json · CHANGELOG.cs.md 3.37.0 „Rodiče na místě a fotka na kartě“ · dirigent:spec/176 K1.1–K1.3, tiket K068 (a) -->
+
+<a id="A6.1.9"></a>
+### A6.1.9 Velký strom
+
+Strom s tisíci karet jde posouvat a přibližovat stejně jako malý, i na telefonu. Aplikace ho kvůli tomu kreslí úsporněji.
+
+| Karet v pohledu | Co je jinak |
+|---|---|
+| méně než 1 000 | nic |
+| od 1 000 | na stránce jsou jen karty a čáry na obrazovce a kolem ní, ostatní se dokreslují při posunu; z dálky se celý strom ukáže jako jeden obrázek |
+| nad 3 000 | navíc stojí rodiny blíž k sobě a děti blízko rodičů; přibudou štítky dětí a záložky místo dlouhých čar |
+
+- **Pohled z dálky:** karty mají stejné barvy, značky a zvýraznění jako zblízka. Místo textu mají čárky jen tam, kde by se
+  už přečíst nedal. Klik nebo klepnutí osobu otevře.
+- **Štítek dětí:** když na obrazovce není žádné dítě páru, stojí pod párem, kolik dětí je na které straně („◂ 3 děti“).
+  Klik nebo Enter vede k nejbližšímu. Z velké dálky se štítek neukazuje.
+- **Záložky místo dlouhé čáry:** čáru k příbuznému, který stojí mnoho obrazovek daleko, nahradí záložka u obou karet.
+  Bublina řekne „Rodiče stojí jinde ve stromu“ nebo „Děti stojí jinde ve stromu“ a klik vede ke druhé kartě.
+- **Ovládání:** nic: platí samo podle počtu karet v pohledu.
+- **Platí od:** aplikace 3.44.0
+
+<!-- zdroj: app:bf6263ff7 CARDS_FROM_LAYOUT 1000 · 5688a7255 LARGE_TREE_CARDS 3000, 0207e0ed4 štítek dětí · 53adeb500, ccf308578 obrázek z dálky · strings.ts linkParentsTooltip, linkChildrenTooltip · CHANGELOG.cs.md 3.44.0 „Stromy s desítkami tisíc osob“ -->
 
 <a id="A6.2"></a>
 ## A6.2 Pohled Potomci

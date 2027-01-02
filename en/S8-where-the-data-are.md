@@ -68,7 +68,13 @@ its place. Nothing overwrites what is saved by itself.
   a damaged copy it asks first) and **Show backups**.
 - **Controls:** the window by itself after the tree is opened; **Show backups**.
 - **Since:** app 3.44.0
+- **Saving what is left:** of a large tree, which the browser stores in parts, at least a part can often be read. The window
+  then says "… of … people can still be read" and offers **Save what is left as a new tree**. The new tree is called
+  "<name> – recovered" and opens; the damaged one stays as it is, even when the saving fails. In place of a lost parent or
+  partner it has "?". When the base of the tree is lost, only people and unions without citations of sources stay. An
+  encrypted tree wants its password first.
 
+<!-- zdroj: app:195686617, 4a270a045 src/tree-salvage.ts · strings.ts saveRemains, remainsName -->
 <!-- zdroj: app:0840ac65f (uložený strom chybí nebo je poškozený; okno, zálohy, obnovení bez kroku zpět, kopie souboru) -->
 
 <a id="S8.2"></a>
@@ -223,7 +229,12 @@ downloaded from the archive again, the family's photos and originals cannot.
   - only a person at the computer removes a family tree, not the agent.
 - **Controls:** terminal: `strom pack [--all-images]`, `strom unpack "<file>"`, `strom trees remove`.
 - **Since:** research 1.35.0
+- **From research 1.49.0:** a pack can also be unpacked on a computer where the research once was, when it was worked on
+  elsewhere meanwhile. Before the question `strom unpack` says that another computer sealed the pack last, when the
+  research was last worked on here and how many writes were added elsewhere. It is taken over in the form in which it
+  came; only a person at the computer decides ([R14.1](R14-seal-and-integrity.md#R14.1)).
 
+<!-- zdroj 1.49.0: research:36e684c9 · cs.json ui.unpack.elsewhere, ui.unpack.ask -->
 <!-- zdroj: research:31def74a src/commands/pack.ts (ui.pack.images, ui.pack.family, ui.pack.batches, pack.too-large), src/core/pack.ts (bez ZIP64), src/core/zip.ts ZIP_MAX_FILES=0xffff · src/commands/trees.ts:271-287 (záloha výchozí ano, skeny ano jen se zálohou, rodinné ne, název), ui.remove.images.folder · research:771d8af0 (zmenšené kopie v balíku) · assets/lang/cs.json ui.pack.*, ui.remove.*, ui.error.pack.too-large · ui.pack.batches, ui.unpack.batches (v1.35.0) · trees remove: strom pack --all-images · e6bbfb40 ui.pack.which, ui.remove.backup (1.36.0 jen texty) -->
 
 <a id="S8.7"></a>

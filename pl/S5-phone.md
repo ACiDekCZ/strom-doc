@@ -558,7 +558,10 @@ wtedy, gdy jest potrzebne, na przykład po otwarciu.
   - przełącznik widać tylko przy drzewie, którego zdjęcia zostają w badaniu, albo gdy jest włączony.
 - **Obsługa:** aplikacja: **Ustawienia** › **Zapisz wszystkie zdjęcia na tym urządzeniu**.
 - **Obowiązuje od:** aplikacja 3.44.0, badanie 1.49.0
+- **Pierwsze wczytanie dużego drzewa:** gdy system telefonu zamknie w tym czasie stronę z braku pamięci, po powrocie drzewo
+  wczytuje się samo ponownie, najwyżej dwa razy.
 
+<!-- zdroj: app:5d45d45dc -->
 <!-- zdroj: app:d335a4cf7, 6bc51bbce, 37f419549, f3a60023d src/remote-photos.ts · strings.ts keepAll, keepAllHint, inResearch, continueWithout · research:bcd1843c GET /image/<sha>?thumb=, POST /images · dirigent:spec/160 U10 -->
 
 <a id="S5.16"></a>

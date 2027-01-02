@@ -141,6 +141,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R6.7.2 | R6-awaiting-action.md | výzkum 1.0.0 | platí | Kdy se úkol vrátí sám a odložení | When a task returns by itself, and parking | Wann eine Aufgabe von selbst zurückkehrt, und das Zurückstellen | Kiedy zadanie wraca samo i odłożenie |
 | R6.7.3 | R6-awaiting-action.md | výzkum 1.37.0 | platí | Vrátit agentovi | Return to the agent | An den Agenten zurückgeben | Zwrócić agentowi |
 | R6.7.4 | R6-awaiting-action.md | výzkum 1.44.0 | platí | Odpověď první ve frontě, úprava a vzetí zpět: `strom task answer` | The answer first in the queue, set right or taken back: `strom task answer` | Die Antwort zuerst in der Warteschlange, berichtigt oder zurückgenommen: `strom task answer` | Odpowiedź pierwsza w kolejce, poprawa i wycofanie: `strom task answer` |
+| R6.7.5 | R6-awaiting-action.md | výzkum 1.49.0, aplikace 3.44.0 | platí | Co zrovna nejde, zkusí se znovu samo | What does not work just now is tried again by itself | Was gerade nicht geht, wird von selbst erneut versucht | Co akurat się nie udaje, jest próbowane ponownie samo |
 | R6.8 | R6-awaiting-action.md | výzkum 1.35.0 | platí | Knihy s nejvíc úkoly | Books with the most tasks | Bücher mit den meisten Aufgaben | Księgi z największą liczbą zadań |
 | R6.8.1 | R6-awaiting-action.md | výzkum 1.35.0 | platí | Co z knihy jde stáhnout: podmínky archivu | What can be downloaded from a book: the archive's terms | Was sich aus einem Buch herunterladen lässt: die Bedingungen des Archivs | Co można pobrać z księgi: warunki archiwum |
 | R6.8.2 | R6-awaiting-action.md | výzkum 1.35.0 | platí | Snímky uložené do složky knihy | Images saved to the book's folder | Bilder im Ordner des Buchs | Skany zapisane w folderze księgi |
@@ -300,6 +301,7 @@ nenapsáno) · `neplatí od <verze>`.
 | R14.2.2 | R14-seal-and-integrity.md | výzkum 1.30.1 | koncept | Co přijetí hlídá a nikdy neřeší | What accepting guards and never settles | Was das Annehmen hütet und nie regelt | Czego przyjęcie pilnuje i czego nigdy nie rozwiązuje |
 | R14.3 | R14-seal-and-integrity.md | výzkum 1.31.0 | koncept | `strom repair` se ptá člověka | `strom repair` asks the person | `strom repair` fragt den Menschen | `strom repair` pyta człowieka |
 | R14.3.1 | R14-seal-and-integrity.md | výzkum 1.31.0 | koncept | Vrátit opravu: `strom repair undo` | Undoing a repair: `strom repair undo` | Eine Reparatur rückgängig machen: `strom repair undo` | Cofnąć naprawę: `strom repair undo` |
+| R14.4 | R14-seal-and-integrity.md | výzkum 1.49.0 | platí | Přerušený zápis velkého rodokmenu | An interrupted write of a large family tree | Unterbrochenes Schreiben eines großen Stammbaums | Przerwany zapis dużego drzewa |
 | A1 | A1-the-app-in-brief.md | aplikace 1.0.0 | platí | Aplikace v kostce | The app in brief | Die App im Überblick | Aplikacja w skrócie |
 | A1.1 | A1-the-app-in-brief.md | aplikace 1.0.0 | platí | Rodokmen v prohlížeči, data na zařízení | A family tree in the browser, data on the device | Stammbaum im Browser, Daten auf dem Gerät | Drzewo genealogiczne w przeglądarce, dane na urządzeniu |
 | A1.2 | A1-the-app-in-brief.md | aplikace 1.0.0 | platí | Osoby, vztahy a rody | People, relationships and family lines | Personen, Beziehungen und Stammlinien | Osoby, relacje i rody |
@@ -448,6 +450,7 @@ nenapsáno) · `neplatí od <verze>`.
 | A6.1.6 | A6-views.md | aplikace 3.30.0 | platí | Zpět na výchozí osobu: ⌂ | Back to the default person: ⌂ | Zurück zur Standardperson: ⌂ | Powrót do osoby domyślnej: ⌂ |
 | A6.1.7 | A6-views.md | aplikace 3.33.0 | platí | Pořadí sňatků | Order of marriages | Reihenfolge der Ehen | Kolejność małżeństw |
 | A6.1.8 | A6-views.md | aplikace 3.37.0 | platí | Rodiče na místě, když jsou předci příbuzní přes víc větví | Parents in place where ancestors are related through more than one line | Eltern an Ort und Stelle, wenn Vorfahren über mehrere Linien verwandt sind | Rodzice na miejscu, gdy przodkowie są spokrewnieni przez kilka linii |
+| A6.1.9 | A6-views.md | aplikace 3.44.0 | platí | Velký strom | A large tree | Ein großer Stammbaum | Duże drzewo |
 | A6.2 | A6-views.md | aplikace 1.4.0 | platí | Pohled Potomci | The Descendants view | Ansicht Nachkommen | Widok Potomkowie |
 | A6.3 | A6-views.md | aplikace 1.5.0 | platí | Časová osa | Timeline | Zeitleiste | Oś czasu |
 | A6.3.1 | A6-views.md | aplikace 3.31.0 | platí | Řádek dějin přes celou osu | The history row across the whole timeline | Die Zeile der Geschichte über die ganze Zeitleiste | Wiersz historii przez całą oś |

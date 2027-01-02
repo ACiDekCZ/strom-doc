@@ -269,7 +269,11 @@ Material (a task of the kind material) and a task in progress never wait.
 
 - **Controls:** terminal: `strom task list --off-tree` (tasks off the tree).
 - **Since:** research 1.9.0 (off the tree); the other reasons by the versions in the rules referred to.
+- **From research 1.49.0:** a task whose images were not saved, whose agent had no browser connected, or whose archive did
+  not answer stands outside the queue too. Strom parks it and brings it back by itself at a set time
+  ([R6.7.5](R6-awaiting-action.md#R6.7.5)).
 
+<!-- zdroj 1.49.0: research:c1e80a1b, b3ee2b79, d45b142a src/core/putoff.ts, src/core/putaside.ts -->
 <!-- zdroj: research:src/core/queue.ts:205-210 waits · src/core/kin.ts:98 offTree · assets/method/core.md „The tree first, then above it“ -->
 
 <a id="R2.2.4"></a>

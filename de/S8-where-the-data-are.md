@@ -72,7 +72,14 @@ keinen leeren Stammbaum. Was gespeichert ist, überschreibt nichts von selbst.
   der Datei beginnen…** (bei einer beschädigten Kopie fragt es zuerst nach) und **Sicherungen anzeigen** an.
 - **Bedienung:** das Fenster von selbst nach dem Öffnen des Stammbaums; **Sicherungen anzeigen**.
 - **Gilt seit:** App 3.44.0
+- **Retten, was übrig ist:** bei einem großen Stammbaum, den der Browser in Teilen speichert, lässt sich oft wenigstens ein
+  Teil lesen. Das Fenster sagt dann „Noch lesbar: … von … Personen“ und bietet **Rest als neuen Stammbaum speichern** an. Der
+  neue Stammbaum heißt „<Name> – gerettet“ und öffnet sich; der beschädigte bleibt, wie er ist, auch wenn das Speichern
+  misslingt. An der Stelle eines verlorenen Elternteils oder Partners steht darin „?“. Ging die Grundlage des Stammbaums
+  verloren, bleiben nur Personen und Verbindungen ohne Quellenangaben. Ein verschlüsselter Stammbaum verlangt zuerst das
+  Passwort.
 
+<!-- zdroj: app:195686617, 4a270a045 src/tree-salvage.ts · strings.ts saveRemains, remainsName -->
 <!-- zdroj: app:0840ac65f (uložený strom chybí nebo je poškozený; okno, zálohy, obnovení bez kroku zpět, kopie souboru) -->
 
 <a id="S8.2"></a>
@@ -234,7 +241,13 @@ lassen sich aus dem Archiv wieder laden, Familienfotos und Originale nicht.
   - einen Stammbaum entfernt nur ein Mensch am Computer, nicht der Agent.
 - **Bedienung:** Terminal: `strom pack [--all-images]`, `strom unpack "<Datei>"`, `strom trees remove`.
 - **Gilt seit:** Forschung 1.35.0
+- **Ab Forschung 1.49.0:** ein Paket lässt sich auch auf einem Computer entpacken, auf dem die Forschung schon einmal war,
+  während inzwischen anderswo an ihr gearbeitet wurde. Vor der Frage sagt `strom unpack`, dass zuletzt ein anderer Computer
+  das Paket versiegelt hat, wann hier an der Forschung gearbeitet wurde und wie viele Einträge anderswo dazukamen. Übernommen
+  wird sie in der Form, in der sie kam; es entscheidet nur ein Mensch am Computer
+  ([R14.1](R14-seal-and-integrity.md#R14.1)).
 
+<!-- zdroj 1.49.0: research:36e684c9 · cs.json ui.unpack.elsewhere, ui.unpack.ask -->
 <!-- zdroj: research:31def74a src/commands/pack.ts (ui.pack.images, ui.pack.family, ui.pack.batches, pack.too-large), src/core/pack.ts (bez ZIP64), src/core/zip.ts ZIP_MAX_FILES=0xffff · src/commands/trees.ts:271-287 (záloha výchozí ano, skeny ano jen se zálohou, rodinné ne, název), ui.remove.images.folder · research:771d8af0 (zmenšené kopie v balíku) · assets/lang/cs.json ui.pack.*, ui.remove.*, ui.error.pack.too-large · ui.pack.batches, ui.unpack.batches (v1.35.0) · trees remove: strom pack --all-images · e6bbfb40 ui.pack.which, ui.remove.backup (1.36.0 jen texty) -->
 
 <a id="S8.7"></a>

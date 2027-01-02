@@ -253,7 +253,10 @@ Podklady (úkol typu podklady) a rozdělaný úkol nečekají nikdy.
 
 - **Ovládání:** terminál: `strom task list --off-tree` (úkoly mimo strom).
 - **Platí od:** výzkum 1.9.0 (mimo strom); ostatní důvody podle verzí v odkazovaných pravidlech.
+- **Od výzkumu 1.49.0:** mimo frontu stojí i úkol, u kterého se neuložily snímky, nebyl připojený prohlížeč agenta nebo
+  neodpověděl archiv. Strom ho odloží a v určený čas ho vrátí sám ([R6.7.5](R6-awaiting-action.md#R6.7.5)).
 
+<!-- zdroj 1.49.0: research:c1e80a1b, b3ee2b79, d45b142a src/core/putoff.ts, src/core/putaside.ts -->
 <!-- zdroj: research:src/core/queue.ts:205-210 waits · src/core/kin.ts:98 offTree · assets/method/core.md „The tree first, then above it“ -->
 
 <a id="R2.2.4"></a>

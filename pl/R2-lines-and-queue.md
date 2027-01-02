@@ -273,7 +273,11 @@ Materiały (zadanie typu materiały) i zadanie rozpoczęte nie czekają nigdy.
 
 - **Obsługa:** terminal: `strom task list --off-tree` (zadania poza drzewem).
 - **Obowiązuje od:** badanie 1.9.0 (poza drzewem); pozostałe powody według wersji w przywołanych zasadach.
+- **Od badania 1.49.0:** poza kolejką stoi także zadanie, którego skany się nie zapisały, dla którego nie była połączona
+  przeglądarka agenta albo którego archiwum nie odpowiedziało. Strom je odkłada i o określonym czasie przywraca sam
+  ([R6.7.5](R6-awaiting-action.md#R6.7.5)).
 
+<!-- zdroj 1.49.0: research:c1e80a1b, b3ee2b79, d45b142a src/core/putoff.ts, src/core/putaside.ts -->
 <!-- zdroj: research:src/core/queue.ts:205-210 waits · src/core/kin.ts:98 offTree · assets/method/core.md „The tree first, then above it“ -->
 
 <a id="R2.2.4"></a>

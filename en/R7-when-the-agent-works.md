@@ -52,7 +52,11 @@ session is one task. A run starts one or more sessions in a row; between them it
   recognised before already. The Strom app offers **Start with the default** at such an end
   ([S4.1.8](S4-research-from-the-app.md#S4.1.8)); reading scans ([R8](R8-reading-scans.md)) ends as a refused model.
   Grok replaces an unknown model with its default by itself and works on; the run does not end.
+- **From research 1.49.0:** when the tasks left are parked until the next try (images not saved, no browser connected, an
+  archive not answering; [R6.7.5](R6-awaiting-action.md#R6.7.5)), a run with `--loop` and `--until` waits for it
+  (**⏸ waiting until …**) and tries them again. Any other run ends and says until when there is nothing to do.
 
+<!-- zdroj 1.49.0: research:d45b142a src/commands/session.ts · cs.json ui.run.later.wait -->
 <!-- zdroj: research:006d84be src/runners/runner.ts looksLikeModelRejected (Claude Code „There's an issue with the selected model (…)“, OpenCode „Model not found“, ProviderModelNotFoundError; Codex 400 a starší vzory dřív), test/cli/run-model.test.ts, src/core/live.ts runsEnded why model · cs.json ui.run.stop.model · dirigent:prace/1211-vyzkum-181-model-why (Grok 1.0.62 „Requested model not found, falling back to current default model“) -->
 <!-- zdroj: research:src/commands/session.ts:853 Stop, :1220-1268, :1277-1285 · cs.json ui.run.summary, ui.run.stop.*, ui.run.asleep.wait · CHANGELOG.cs.md 1.22.0 · 1.32.0: session.ts Stop tasks|sessions, cs.json ui.run.stop.tasks, ui.run.stop.sessions -->
 

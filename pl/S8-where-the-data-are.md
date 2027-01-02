@@ -67,7 +67,13 @@ pustego drzewa. Tego, co jest zapisane, nic samo nie nadpisuje.
   najpierw pyta) i **Pokaż kopie zapasowe**.
 - **Obsługa:** okno samo po otwarciu drzewa; **Pokaż kopie zapasowe**.
 - **Obowiązuje od:** aplikacja 3.44.0
+- **Uratować to, co zostało:** z dużego drzewa, które przeglądarka zapisuje częściami, często da się odczytać przynajmniej
+  część. Okno mówi wtedy „Nadal da się odczytać … z … osób” i proponuje **Zapisz to, co zostało, jako nowe drzewo**. Nowe
+  drzewo nazywa się „<nazwa> – odzyskane” i otwiera się; uszkodzone zostaje, jakie jest, nawet gdy zapis się nie uda.
+  W miejscu utraconego rodzica lub partnera jest w nim „?”. Gdy przepadła podstawa drzewa, zostają tylko osoby i związki bez
+  cytatów źródeł. Zaszyfrowane drzewo wymaga najpierw hasła.
 
+<!-- zdroj: app:195686617, 4a270a045 src/tree-salvage.ts · strings.ts saveRemains, remainsName -->
 <!-- zdroj: app:0840ac65f (uložený strom chybí nebo je poškozený; okno, zálohy, obnovení bez kroku zpět, kopie souboru) -->
 
 <a id="S8.2"></a>
@@ -217,7 +223,12 @@ można z archiwum pobrać ponownie, rodzinnych zdjęć i oryginałów nie.
   - drzewo genealogiczne usuwa tylko człowiek przy komputerze, nie agent.
 - **Obsługa:** terminal: `strom pack [--all-images]`, `strom unpack "<plik>"`, `strom trees remove`.
 - **Obowiązuje od:** badanie 1.35.0
+- **Od badania 1.49.0:** paczkę można rozpakować także na komputerze, na którym badanie już kiedyś było, a w międzyczasie
+  pracowano nad nim gdzie indziej. Przed pytaniem `strom unpack` mówi, że paczkę ostatnio zapieczętował inny komputer, kiedy
+  pracowano nad badaniem tutaj i ile zapisów przybyło gdzie indziej. Przejmuje je w postaci, w jakiej przyszło; decyduje
+  tylko człowiek przy komputerze ([R14.1](R14-seal-and-integrity.md#R14.1)).
 
+<!-- zdroj 1.49.0: research:36e684c9 · cs.json ui.unpack.elsewhere, ui.unpack.ask -->
 <!-- zdroj: research:31def74a src/commands/pack.ts (ui.pack.images, ui.pack.family, ui.pack.batches, pack.too-large), src/core/pack.ts (bez ZIP64), src/core/zip.ts ZIP_MAX_FILES=0xffff · src/commands/trees.ts:271-287 (záloha výchozí ano, skeny ano jen se zálohou, rodinné ne, název), ui.remove.images.folder · research:771d8af0 (zmenšené kopie v balíku) · assets/lang/cs.json ui.pack.*, ui.remove.*, ui.error.pack.too-large · ui.pack.batches, ui.unpack.batches (v1.35.0) · trees remove: strom pack --all-images · e6bbfb40 ui.pack.which, ui.remove.backup (1.36.0 jen texty) -->
 
 <a id="S8.7"></a>

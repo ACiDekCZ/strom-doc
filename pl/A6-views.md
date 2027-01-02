@@ -51,8 +51,7 @@ Widok Rodzina pokazuje osobę w centrum w jej rodzinie, nie całe drzewo.
   mieszczą się nawet te słowa, wiersz skraca się o całe daty („ok. 1855 – …”): słowo nie zostanie bez roku i co
   najmniej jeden rok zostanie. Listy osób i wachlarz nadal piszą znaki („~1855”, „>1919”); przedział zostaje
   „1925–1928”.
-- **Od aplikacji 3.44.0:** duże drzewo (od 200 kart) rysuje się częściami: najpierw karty na ekranie, potem pozostałe
-  od najbliższych; przesuwać i powiększać można od razu.
+- **Od aplikacji 3.44.0:** duże drzewo rysuje się inaczej niż mniejsze: [A6.1.9](#A6.1.9).
 
 <!-- zdroj 3.44.0: app:2d8e3a3be src/card-drawing.ts -->
 <!-- zdroj 3.38.0: app:1013bcd3 src/card-fields.ts CardYearForm, cardQualifiedYear, cardYear, cardDate, cardYearsCuts, cardYears · src/renderer.ts (cardYearsCuts u řádku let) · src/export-image.ts · src/fan-labels.ts beze změny (shownYear) · src/ui/person-lists-ui.ts, person-list-*.ts (form 'signs') · strings.ts card.dateWords · CHANGELOG.cs.md 3.38.0 · dirigent:prace/1210-app-178-p2 -->
@@ -386,6 +385,30 @@ miejscu.
 - **Obowiązuje od:** aplikacja 3.37.0
 
 <!-- zdroj: app:4d52c0eb src/layout/pipeline/4-measure.ts parentsWithoutBlock, src/layout/pipeline/index.ts extraDepthFor, types.ts LayoutResult.parentsNotBuilt · src/renderer.ts depthEdge (ancestorDepthEdge + parentsNotBuilt), parentsTab bublina (parentsOtherLine, nestedFocusHtml) · strings.ts focus.parentsOtherLine, nestedFocusRow, nestedFocusHint · e2e/parents-tab.spec.ts · test/implex-inlaws.json · CHANGELOG.cs.md 3.37.0 „Rodiče na místě a fotka na kartě“ · dirigent:spec/176 K1.1–K1.3, tiket K068 (a) -->
+
+<a id="A6.1.9"></a>
+### A6.1.9 Duże drzewo
+
+Drzewo z tysiącami kart można przesuwać i powiększać tak samo jak małe, także na telefonie. W tym celu aplikacja rysuje je
+oszczędniej.
+
+| Kart w widoku | Co jest inaczej |
+|---|---|
+| mniej niż 1000 | nic |
+| od 1000 | na stronie są tylko karty i linie na ekranie i wokół niego, pozostałe dorysowują się przy przesuwaniu; z daleka całe drzewo pokazuje się jako jeden obraz |
+| ponad 3000 | ponadto rodziny stoją bliżej siebie, a dzieci blisko rodziców; dochodzą etykiety dzieci i zakładki zamiast długich linii |
+
+- **Widok z daleka:** karty mają te same kolory, znaki i wyróżnienia co z bliska. Kreski zamiast tekstu mają tylko tam, gdzie
+  i tak nie dałoby się go odczytać. Kliknięcie lub dotknięcie otwiera osobę.
+- **Etykieta dzieci:** gdy na ekranie nie ma żadnego dziecka pary, pod parą stoi, ile dzieci jest po której stronie
+  („◂ 3 dzieci”). Kliknięcie lub Enter prowadzi do najbliższego. Z bardzo daleka etykieta się nie pokazuje.
+- **Zakładki zamiast długiej linii:** linię do krewnego, który stoi wiele ekranów dalej, zastępuje zakładka przy obu kartach.
+  Dymek mówi „Rodzice są gdzie indziej w drzewie” albo „Dzieci są gdzie indziej w drzewie”, a kliknięcie prowadzi do
+  drugiej karty.
+- **Obsługa:** żadna: działa samo według liczby kart w widoku.
+- **Obowiązuje od:** aplikacja 3.44.0
+
+<!-- zdroj: app:bf6263ff7 CARDS_FROM_LAYOUT 1000 · 5688a7255 LARGE_TREE_CARDS 3000, 0207e0ed4 štítek dětí · 53adeb500, ccf308578 obrázek z dálky · strings.ts linkParentsTooltip, linkChildrenTooltip · CHANGELOG.cs.md 3.44.0 „Stromy s desítkami tisíc osob“ -->
 
 <a id="A6.2"></a>
 ## A6.2 Widok Potomkowie

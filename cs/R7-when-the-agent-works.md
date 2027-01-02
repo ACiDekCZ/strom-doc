@@ -50,7 +50,11 @@ jeden úkol. Běh spustí jedno nebo víc sezení za sebou; mezi nimi se může 
   nabídne **Spustit s výchozím** ([S4.1.8](S4-research-from-the-app.md#S4.1.8)); čtení snímků
   ([R8](R8-reading-scans.md)) skončí jako odmítnutý model. Grok neznámý model sám nahradí svým výchozím a pracuje
   dál; běh nekončí.
+- **Od výzkumu 1.49.0:** když jsou zbylé úkoly odložené do dalšího pokusu (neuložené snímky, nepřipojený prohlížeč,
+  archiv bez odpovědi; [R6.7.5](R6-awaiting-action.md#R6.7.5)), běh s `--loop` a `--until` na něj počká (**⏸ čekání do …**)
+  a zkusí je znovu. Jiný běh skončí a řekne, do kdy není co dělat.
 
+<!-- zdroj 1.49.0: research:d45b142a src/commands/session.ts · cs.json ui.run.later.wait -->
 <!-- zdroj: research:006d84be src/runners/runner.ts looksLikeModelRejected (Claude Code „There's an issue with the selected model (…)“, OpenCode „Model not found“, ProviderModelNotFoundError; Codex 400 a starší vzory dřív), test/cli/run-model.test.ts, src/core/live.ts runsEnded why model · cs.json ui.run.stop.model · dirigent:prace/1211-vyzkum-181-model-why (Grok 1.0.62 „Requested model not found, falling back to current default model“) -->
 <!-- zdroj: research:src/commands/session.ts:853 Stop, :1220-1268, :1277-1285 · cs.json ui.run.summary, ui.run.stop.*, ui.run.asleep.wait · CHANGELOG.cs.md 1.22.0 · 1.32.0: session.ts Stop tasks|sessions, cs.json ui.run.stop.tasks, ui.run.stop.sessions -->
 

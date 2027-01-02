@@ -717,7 +717,12 @@ fronta zůstává ve výzkumu.
   ([S4.2.5](#S4.2.5)); hledání najde úkol i podle místa ve frontě ([S4.2.1](#S4.2.1)). Agenta, model a důkladnost
   pro jeden běh nabízí okno **Pracovat na frontě** ([S4.2.3](#S4.2.3)); řádek vlastního běhu linie a věta filtru
   linie říkají agenta i model.
+- **Od aplikace 3.44.0 (výzkum 1.49.0):** odložený úkol, který strom zkusí znovu sám, říká proč a kdy (neuložené snímky,
+  nepřipojený prohlížeč, archiv, který neodpovídá; [R6.7.5](R6-awaiting-action.md#R6.7.5)). U neuložených snímků je
+  tlačítko **Uložit ručně**: otevře totéž okno jako úkol čekající na snímky ([S4.4.7](#S4.4.7)) a po uložení je úkol zase
+  ve frontě.
 
+<!-- zdroj 3.44.0: app:ee3dfac70, 5c16e678a, 79e621d18 src/research-holds.ts laterText · strings.ts live.laterByHand -->
 <!-- zdroj: app:a85c48b3 src/ui/research-offline-ui.ts changeTaskState, taskStateRefusedText (queue.doing, queue.state, queue.none, queue.permission), taskStateOffered · src/research-directions-write.ts QUEUE_STATE_FEATURE · strings.ts live.taskStateToast, taskStateDoing, taskStateWas, taskStatePermission, dirUndo · research:fd3172b6 src/core/live.ts queueWrite {do: park|drop|wake} · dirigent:spec/157 K1.4 -->
 <!-- zdroj: app:v3.21.2 src/ui/research-ui.ts:308 queueNoteText, :3373 appendQueueSection · research-overview-ui.ts:311 (20) · strings.ts research.queue, research.park/drop/wake, research.queueMore, research.queueOffLast, research.queueOffNever, research.queueHelps · HEAD src/research-queue-pages.ts:19 QUEUE_PAGE, :28 QUEUE_ROWS_CAP · src/ui/research-ui.ts:3884 taskDoNext/taskDoLast · strings.ts live.taskDoing, live.queueLoadMore, live.queueCapNote, live.branchQueueChip, live.branchQueueChipClear · 3.27.0: app 2ee3718d (queue[].kind ze /status i ze stránek fronty, jiná hodnota zahozena) strings.ts live.queueKind · research 5f48cdaf src/core/queue.ts RUN_TURNS, runOrder (most /status queue[], GET /queue, menu před strom run), kind story|history · 3.28.0: app 4ad34832 src/ui/research-ui.ts appendQueueSection (counted: queueTitleCount místo summary, když je pole nebo akce záhlaví) · spec 052 · 3.31.0 spec 127: app:f89b5166 src/research-holds.ts heldByText, archiveHeldText, queueHoldText (linie vynechána), src/ui/research-ui.ts queueHoldNote · strings.ts live.heldByTask, archiveHeld, archiveHolderOther, archiveHolderFetch, archiveHolderOwn, archiveHolderSession, archiveHeldWaiting · app:docs/ZADANI_VYZKUM_rezervace.md Odpověď aplikace -->
 
